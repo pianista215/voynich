@@ -1,0 +1,66 @@
+# Lenguas candidatas (1400-1500). Las palabras están ya en el alfabeto normalizado
+# de 24 letras (j->i, v->u, sin diacríticos, ç->c, ñ->n). Solo palabras de >=2 letras:
+# las de 1 letra aparecen por azar en cualquier texto continuo.
+# Las fuentes se descargan con `scripts/vms fetch` en data/raw/corpus/<id>/.
+
+la:
+  name: Latín medieval
+  sources:
+    - {type: url, name: kempis, urls: ["https://www.thelatinlibrary.com/kempis/kempis1.shtml", "https://www.thelatinlibrary.com/kempis/kempis2.shtml", "https://www.thelatinlibrary.com/kempis/kempis3.shtml", "https://www.thelatinlibrary.com/kempis/kempis4.shtml"]}
+    - {type: url, name: vulgata, urls: ["https://www.thelatinlibrary.com/bible/genesis.shtml", "https://www.thelatinlibrary.com/bible/exodus.shtml", "https://www.thelatinlibrary.com/bible/matthew.shtml", "https://www.thelatinlibrary.com/bible/john.shtml", "https://www.thelatinlibrary.com/bible/psalms.shtml"]}
+  words: [et, in, est, non, ad, cum, quod, qui, quae, de, per, sed, ut, deus, dominus, sunt, esse, enim, autem, ergo, sicut, aqua, herba, radix, contra, uel, eius, omnia, ipse, nos]
+
+osp_med:
+  name: Castellano antiguo (s. XIII-XIV)
+  sources:
+    - {type: wikisource, name: lucanor, lang: es, prefix: "Conde Lucanor/"}
+    - {type: wikisource, name: buen_amor, lang: es, prefix: "Libro de Buen Amor/"}
+    - {type: wikisource, name: cid, lang: es, title: "Cantar de mio Cid"}
+  words: [de, la, que, el, en, los, por, con, non, se, del, las, mas, como, dios, ella, quien, era, fue, todo, auie, dixo, assi, pora, mucho, grand, sennor, agua, yerua, omne]
+
+osp_xv:
+  name: Español del s. XV (preclásico)
+  sources:
+    - {type: gutenberg, name: celestina, id: 1619}
+  words: [que, de, la, el, en, los, con, por, "no", se, mas, como, dios, es, su, lo, al, esta, todo, assi, mucho, quando, porque, agora, senor, bien, muy, ella, agua, yerua]
+
+ca:
+  name: Catalán antiguo
+  sources:
+    - {type: wikisource, name: tirant, lang: ca, prefix: "Tirant lo Blanch (1905)/", max_pages: 250}
+    - {type: wikisource, name: amic_amat, lang: ca, title: "Llibre d'Amic e Amat"}
+  words: [que, la, lo, les, los, per, ab, en, del, "no", es, com, mes, molt, deu, senyor, son, dix, aco, tot, axi, gran, quant, aygua, herba, fill, ella, seu, sa, hun]
+
+gp:
+  name: Galaicoportugués (s. XIII-XIV)
+  sources:
+    - {type: wikisource, name: cantigas, lang: pt, prefix: "Cantigas de Santa Maria/", max_pages: 250}
+  words: [que, de, da, do, non, en, por, ca, mui, como, santa, maria, deus, ela, mais, sa, seu, foi, ben, assi, gran, aquel, era, auia, dela, uirgen, quen, pois, logo, sennor]
+
+gl_pt_xv:
+  name: Gallego/portugués del s. XV
+  sources:
+    - {type: wikisource, name: leal_conselheiro, lang: pt, prefix: "Leal Consselheiro"}
+    - {type: wikisource, name: bem_cavalgar, lang: pt, prefix: "Livro da ensinança de bem cavalgar toda sella"}
+  words: [que, de, do, da, nom, em, por, com, mais, muito, como, deus, el, rei, ella, seu, sua, foi, assi, porque, quando, aquel, outro, bem, todo, auia, senhor, agua, sse, poder]
+
+it:
+  name: Italiano antiguo (toscano)
+  sources:
+    - {type: gutenberg, name: commedia, id: 1012}
+    - {type: wikisource, name: decameron, lang: it, prefix: "Decameron/", max_pages: 120}
+  words: [che, di, il, la, non, per, con, del, della, si, lo, le, piu, come, era, dio, ma, sua, suo, essere, quando, tutto, molto, cosa, acqua, erba, perche, ancora, uno, questo]
+
+enm:
+  name: Inglés medio
+  sources:
+    - {type: gutenberg, name: chaucer4, id: 22120}
+  words: [and, the, of, that, to, in, he, is, his, with, for, not, was, as, him, hir, but, at, she, al, so, god, been, thou, which, whan, shal, hath, water, herbe]
+
+gmh:
+  name: Alemán medio / temprano nuevo alto alemán
+  sources:
+    - {type: crawl, name: ackermann, start: "https://www.tha.de/~harsch/germanica/Chronologie/15Jh/Tepl/tep_tod.html", pattern: "tep_tod", encoding: latin-1}
+    - {type: crawl, name: ring, start: "https://www.tha.de/~harsch/germanica/Chronologie/15Jh/Wittenwiler/wit_rin0.html", pattern: "wit_rin[0-9]", encoding: latin-1}
+    - {type: crawl, name: narrenschiff, start: "https://www.tha.de/~harsch/germanica/Chronologie/15Jh/Brant/bra_intr.html", pattern: "bra_[a-z]*[0-9]", encoding: latin-1, max_pages: 150}
+  words: [und, der, die, daz, das, ich, in, ze, niht, nit, ist, er, mit, sie, den, des, an, got, mir, wol, waz, uf, ouch, auch, so, sin, also, wasser, krut, man]

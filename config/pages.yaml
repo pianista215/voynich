@@ -1,0 +1,17 @@
+# Páginas de exploración: prosa corrida, centrales y "sosas" (sin herbario,
+# astronomía, f1r, f116v, f57v, f49v). Mezcla de Currier A y B.
+explore:
+  - {folio: f58r,  note: "texto casi puro con estrellas al margen, Currier A, mano 3"}
+  - {folio: f58v,  note: "idem, Currier A"}
+  - {folio: f105r, note: "sección recetas, Currier B"}
+  - {folio: f111r, note: "sección recetas, Currier B (la más larga, ~3300 glifos)"}
+
+# Escalado: si algo supera el umbral en 'explore', se aplica la MISMA clave aquí.
+verify:
+  - f2r      # herbario A
+  - f26r     # herbario B
+  - f75r     # biológica (B)
+  - f78r     # biológica (B)
+  - f103r    # recetas B
+  - f113r    # recetas B
+  - f88r     # farmacéutica

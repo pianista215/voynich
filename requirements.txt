@@ -1,0 +1,6 @@
+numpy
+cupy-cuda12x[ctk]
+pyyaml
+requests
+tqdm
+pytest

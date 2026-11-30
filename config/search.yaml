@@ -1,0 +1,55 @@
+# Parámetros del motor y campañas de búsqueda.
+
+engine:
+  jobs_per_batch: 16          # trabajos empaquetados por lanzamiento GPU
+  blocks_per_job: 8           # x128 hilos = 1024 reinicios (cadenas SA) por trabajo
+  checkpoint_seconds: 60
+  target_launch_seconds: 0.5  # duración de cada lanzamiento (granularidad de parada)
+  kl_weight: 2.0              # penalización KL de frecuencias de letras (anti-colapso homofónico)
+
+modes_params:
+  mono:     {t0: 8.0}                                         # biyectivo
+  homo:     {t0: 8.0}                                         # homofónico
+  homonull: {t0: 8.0, max_null_types: 3, max_null_frac: 0.25} # + nulos/separadores
+
+findings:                     # SIEMPRE relativos al control Markov (nunca absolutos)
+  min_delta_vs_control: 0.15  # legibilidad real - mejor control
+  min_word_z_vs_control: 4.0  # word_z real - word_z del control, y además...
+  min_long_hits: 3            # ...al menos 3 palabras clave DISTINTAS de >=4 letras
+
+campaigns:
+  # Fase 1: sustitución (mono/homofónica/nulos) x tokenización x dirección x lengua
+  explore:
+    pages: explore
+    schemes: [eva, glyph, glyph_i, verbose]
+    directions: [fwd, rev, wordrev]
+    modes: [mono, homo, homonull]
+    periods: [1]
+    iters: 20000
+    controls: true
+    control_kind: markov1
+
+  # Fase 2: polialfabético periódico (Alberti 1467 / Vigenère-Trithemius con alfabeto mezclado)
+  alberti:
+    pages: explore
+    schemes: [eva, glyph]
+    directions: [fwd, rev]
+    modes: [mono]
+    periods: [2, 3, 4, 5, 6, 7]
+    iters: 40000
+    controls: true
+    control_kind: markov1
+
+  # Fase 3: transposición previa + sustitución
+  transp:
+    pages: explore
+    schemes: [glyph, glyph_i]
+    directions: [fwd]
+    transps: ["rail:2", "rail:3", "rail:4", "rail:5",
+              "col:2", "col:3", "col:4", "col:5", "col:6", "col:7", "col:8", "col:10", "col:12",
+              "brev:2", "brev:3", "brev:4", "brev:5", "brev:6"]
+    modes: [mono, homo]
+    periods: [1]
+    iters: 20000
+    controls: true
+    control_kind: markov1

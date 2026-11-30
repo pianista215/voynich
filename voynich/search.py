@@ -1,0 +1,347 @@
+"""Motor de búsqueda: genera trabajos, los ejecuta en lotes GPU, persiste y reanuda.
+
+Estado:
+  state/search.db         SQLite: jobs, results, findings
+  state/ckpt/batch.npz    checkpoint del lote en curso (escritura atómica)
+
+Un trabajo = (campaña, página, tokenización, dirección, transposición, lengua, modo, periodo, control).
+control='markov1' -> mismo trabajo sobre un texto SINTÉTICO generado con la misma
+estadística de pares de tokens (cadena de Markov de orden 1) que la página. Es la línea
+base de "cuánto inventa el optimizador" aprovechando solo la estructura local del Voynich.
+(Barajar sin más es un control demasiado débil: el Voynich siempre le gana por +0,5.)
+"""
+from __future__ import annotations
+
+import hashlib
+import itertools
+import json
+import signal
+import sqlite3
+import time
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+from . import langmodel, scoring
+from .ciphers import substitution, transposition
+from .ivtff import parse
+from .tokenize import page_tokens
+
+ROOT = Path(__file__).resolve().parent.parent
+STATE = ROOT / "state"
+DB = STATE / "search.db"
+CKPT = STATE / "ckpt" / "batch.npz"
+TRANSCRIPTION = ROOT / "data" / "raw" / "voynich" / "ZL3b-n.txt"
+LANGDIR = ROOT / "data" / "lang"
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS jobs(
+  id INTEGER PRIMARY KEY, campaign TEXT, jkey TEXT UNIQUE,
+  page TEXT, scheme TEXT, direction TEXT, transp TEXT, lang TEXT, mode TEXT,
+  period INTEGER, control TEXT, iters INTEGER, seed INTEGER,
+  status TEXT DEFAULT 'pending', started REAL, finished REAL);
+CREATE INDEX IF NOT EXISTS jobs_status ON jobs(status, campaign);
+CREATE TABLE IF NOT EXISTS results(
+  job_id INTEGER PRIMARY KEY, best_total REAL, mean_quad REAL, legibility REAL,
+  restart_mean REAL, restart_sd REAL, hits_best INTEGER, ntok INTEGER, ct_len INTEGER, kl REAL,
+  key_json TEXT, shifts_json TEXT, vocab_json TEXT, plaintext TEXT,
+  words_json TEXT, word_z REAL, long_hits INTEGER);
+CREATE TABLE IF NOT EXISTS findings(
+  id INTEGER PRIMARY KEY, job_id INTEGER UNIQUE, reason TEXT, legibility REAL,
+  control_legibility REAL, delta REAL, word_z REAL, created REAL);
+"""
+
+
+def db() -> sqlite3.Connection:
+    STATE.mkdir(exist_ok=True)
+    con = sqlite3.connect(DB, timeout=30)
+    con.row_factory = sqlite3.Row
+    con.executescript(SCHEMA)
+    return con
+
+
+def load_cfg(name: str) -> dict:
+    return yaml.safe_load((ROOT / "config" / f"{name}.yaml").read_text())
+
+
+# ------------------------------------------------------------------ ciphertext
+_PAGES = None
+
+
+def pages():
+    global _PAGES
+    if _PAGES is None:
+        _PAGES = parse(TRANSCRIPTION)
+    return _PAGES
+
+
+def ciphertext(page: str, scheme: str, direction: str, transp: str, mode: str,
+               control: str, seed: int) -> tuple[np.ndarray, list[str]]:
+    """Devuelve (ids uint8, vocab). Se descartan glifos ilegibles '?'."""
+    words = [w.replace("?", "") for w in pages()[page].text_spaced.split()]
+    words = [w for w in words if w]
+    toks = page_tokens(words, scheme, direction)
+    from collections import Counter
+    vocab = [t for t, _ in Counter(toks).most_common()]
+    maxtok = langmodel.NL if mode == "mono" else 64
+    if len(vocab) > maxtok:  # tokens más raros fuera (pocas apariciones)
+        keep = set(vocab[:maxtok])
+        toks = [t for t in toks if t in keep]
+        vocab = vocab[:maxtok]
+    idx = {t: i for i, t in enumerate(vocab)}
+    ct = np.array([idx[t] for t in toks], dtype=np.uint8)
+    if control == "shuffle":
+        ct = np.random.default_rng(seed ^ 0x5EED).permutation(ct)
+    elif control == "markov1":
+        ct = markov_surrogate(ct, len(vocab), seed ^ 0x5EED)
+    ct = transposition.apply(ct, transp)
+    return ct, vocab
+
+
+def markov_surrogate(ct: np.ndarray, ntok: int, seed: int) -> np.ndarray:
+    """Texto sintético de igual longitud con las mismas transiciones token->token."""
+    rng = np.random.default_rng(seed)
+    T = np.zeros((ntok, ntok))
+    np.add.at(T, (ct[:-1], ct[1:]), 1)
+    T += 1e-9
+    T /= T.sum(axis=1, keepdims=True)
+    cdf = np.cumsum(T, axis=1)
+    out = np.empty_like(ct)
+    out[0] = ct[0]
+    u = rng.random(len(ct))
+    for i in range(1, len(ct)):
+        out[i] = min(int(np.searchsorted(cdf[out[i - 1]], u[i])), ntok - 1)
+    return out
+
+
+# ------------------------------------------------------------------ jobs
+def job_key(d: dict) -> str:
+    return "|".join(str(d[k]) for k in ("campaign", "page", "scheme", "direction", "transp",
+                                         "lang", "mode", "period", "control"))
+
+
+def plan_campaign(name: str) -> int:
+    """Inserta en la DB los trabajos de una campaña (idempotente)."""
+    cfg = load_cfg("search")["campaigns"][name]
+    pg = load_cfg("pages")[cfg.get("pages", "explore")]
+    page_list = [p["folio"] if isinstance(p, dict) else p for p in pg]
+    langs = cfg.get("langs") or list(load_cfg("languages").keys())
+    con = db()
+    n = 0
+    rows = []
+    for page, scheme, transp, lang, mode, period in itertools.product(
+            page_list, cfg["schemes"], cfg.get("transps", ["none"]), langs, cfg["modes"],
+            cfg.get("periods", [1])):
+        dirs = cfg["directions"]
+        variants = [(d, "real") for d in dirs]
+        if cfg.get("controls", True):
+            variants.append(("fwd", cfg.get("control_kind", "markov1")))
+        for direction, control in variants:
+            d = dict(campaign=name, page=page, scheme=scheme, direction=direction, transp=transp,
+                     lang=lang, mode=mode, period=period, control=control)
+            k = job_key(d)
+            seed = int(hashlib.sha1(k.encode()).hexdigest()[:8], 16)
+            rows.append((name, k, page, scheme, direction, transp, lang, mode, period, control,
+                         cfg["iters"], seed))
+    with con:
+        for r in rows:
+            cur = con.execute(
+                "INSERT OR IGNORE INTO jobs(campaign,jkey,page,scheme,direction,transp,lang,mode,"
+                "period,control,iters,seed) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", r)
+            n += cur.rowcount
+    return n
+
+
+# ------------------------------------------------------------------ ejecución
+class Stopper:
+    def __init__(self):
+        self.flag = False
+        signal.signal(signal.SIGINT, self._h)
+        signal.signal(signal.SIGTERM, self._h)
+
+    def _h(self, *_):
+        if self.flag:
+            raise KeyboardInterrupt
+        print("\n[!] Parada solicitada: guardando checkpoint... (Ctrl+C otra vez = salir ya)")
+        self.flag = True
+
+    def __call__(self):
+        return self.flag
+
+
+def _specs_for(rows, lms, cfg):
+    from .gpu.engine import JobSpec
+    specs, meta = [], {}
+    for r in rows:
+        ct, vocab = ciphertext(r["page"], r["scheme"], r["direction"], r["transp"], r["mode"],
+                               r["control"], r["seed"])
+        hp = cfg["modes_params"][r["mode"]]
+        specs.append(JobSpec(job_id=r["id"], ct=ct, ntok=len(vocab), lang=r["lang"], mode=r["mode"],
+                             period=r["period"], iters=r["iters"], t0=hp["t0"],
+                             max_null_types=hp.get("max_null_types", 0),
+                             max_null_frac=hp.get("max_null_frac", 1.0), seed=r["seed"],
+                             kl_weight=cfg["engine"]["kl_weight"]))
+        meta[r["id"]] = (ct, vocab)
+    return specs, meta
+
+
+def load_lms(langs) -> dict:
+    out = {}
+    for l in langs:
+        m = langmodel.load(LANGDIR / l)
+        m["words"] = scoring.load_words(l)
+        out[l] = m
+    return out
+
+
+def run(campaign: str | None = None, max_batches: int | None = None):
+    from .gpu.engine import Batch
+    cfg = load_cfg("search")
+    eng = cfg["engine"]
+    con = db()
+    stop = Stopper()
+    lms_cache: dict = {}
+    nb = 0
+    while not stop() and (max_batches is None or nb < max_batches):
+        # 1) lote interrumpido -> se retoma; 2) si no, siguiente lote pendiente
+        resumed = False
+        rows = con.execute("SELECT * FROM jobs WHERE status='running' ORDER BY id").fetchall()
+        if rows and CKPT.exists():
+            resumed = True
+        else:
+            if rows:
+                with con:
+                    con.execute("UPDATE jobs SET status='pending' WHERE status='running'")
+            ready = sorted(p.parent.name for p in LANGDIR.glob("*/model.npz"))
+            q = ("SELECT * FROM jobs WHERE status='pending' AND lang IN (%s)"
+                 % ",".join("?" * len(ready)))
+            args: tuple = tuple(ready)
+            if campaign:
+                q += " AND campaign=?"
+                args = (campaign,)
+            rows = con.execute(q + " ORDER BY id LIMIT ?", args + (eng["jobs_per_batch"],)).fetchall()
+            if not rows:
+                print("No quedan trabajos pendientes.")
+                break
+        langs = {r["lang"] for r in rows}
+        for l in langs - lms_cache.keys():
+            lms_cache.update(load_lms([l]))
+        specs, meta = _specs_for(rows, lms_cache, cfg)
+        batch = Batch(specs, lms_cache, eng["blocks_per_job"])
+        if not (resumed and batch.load(CKPT)):
+            batch.init_state()
+            with con:
+                con.executemany("UPDATE jobs SET status='running', started=? WHERE id=?",
+                                [(time.time(), r["id"]) for r in rows])
+        t = time.time()
+        label = f"lote {rows[0]['id']}-{rows[-1]['id']} ({len(rows)} trabajos{', reanudado' if resumed else ''})"
+
+        def prog(p, _t=t):
+            print(f"\r  {label}: {p*100:5.1f}%  {time.time()-_t:6.1f}s", end="", flush=True)
+
+        finished = batch.run(CKPT, stop, ckpt_every=eng["checkpoint_seconds"],
+                             target_launch_s=eng["target_launch_seconds"], on_progress=prog)
+        print()
+        if not finished:
+            print(f"Checkpoint guardado en {CKPT}. Relanza `scripts/vms search` para continuar.")
+            break
+        _store_results(con, batch.results(), meta, lms_cache, rows, eng["kl_weight"])
+        CKPT.unlink(missing_ok=True)
+        evaluate_findings(con, cfg)
+        nb += 1
+
+
+def _store_results(con, results, meta, lms, rows, kl_weight=0.0):
+    by_id = {r["id"]: r for r in rows}
+    with con:
+        for res in results:
+            r = by_id[res["job_id"]]
+            ct, vocab = meta[res["job_id"]]
+            lm = lms[r["lang"]]
+            plain = substitution.decrypt(ct, res["key"], res["shifts"] or [0], r["period"])
+            ev = scoring.evaluate(plain, lm, kl_weight)
+            con.execute(
+                "INSERT OR REPLACE INTO results VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (res["job_id"], res["best_total"], ev["mean_quad"], ev["legibility"],
+                 res["restart_mean"], res["restart_sd"], res["hits_best"], len(vocab), len(ct),
+                 ev["kl"],
+                 json.dumps(res["key"]), json.dumps(res["shifts"]), json.dumps(vocab),
+                 substitution.ids_to_str(plain), json.dumps(ev["words"]), ev["word_z"],
+                 ev["long_hits"]))
+            con.execute("UPDATE jobs SET status='done', finished=? WHERE id=?",
+                        (time.time(), res["job_id"]))
+
+
+def evaluate_findings(con, cfg):
+    """Hallazgo = supera claramente a su control (texto sintético con la misma estructura local).
+
+    Nunca se usan umbrales absolutos: con homófonos el optimizador alcanza legibilidad ~1
+    incluso sobre texto sintético, así que solo cuenta la diferencia con el control.
+    Se evalúa cuando el control de esa configuración ya está hecho.
+    """
+    th = cfg["findings"]
+    ctl_cond = """c.control!='real' AND c.campaign=j.campaign AND c.page=j.page
+               AND c.scheme=j.scheme AND c.transp=j.transp AND c.lang=j.lang
+               AND c.mode=j.mode AND c.period=j.period"""
+    q = f"""
+    SELECT j.id, r.legibility, r.word_z, r.long_hits,
+      (SELECT MAX(rc.legibility) FROM jobs c JOIN results rc ON rc.job_id=c.id WHERE {ctl_cond}) AS ctl,
+      (SELECT MAX(rc.word_z) FROM jobs c JOIN results rc ON rc.job_id=c.id WHERE {ctl_cond}) AS ctl_wz
+    FROM jobs j JOIN results r ON r.job_id=j.id
+    WHERE j.control='real' AND j.id NOT IN (SELECT job_id FROM findings)"""
+    with con:
+        for row in con.execute(q).fetchall():
+            ctl = row["ctl"]
+            if ctl is None:
+                continue  # el control aún no se ha ejecutado
+            reasons = []
+            delta = row["legibility"] - ctl
+            if delta >= th["min_delta_vs_control"]:
+                reasons.append(f"legibilidad +{delta:.3f} sobre control")
+            dwz = row["word_z"] - (row["ctl_wz"] or 0.0)
+            if dwz >= th["min_word_z_vs_control"] and row["long_hits"] >= th["min_long_hits"] and delta > 0:
+                reasons.append(f"palabras z={row['word_z']:.1f} (+{dwz:.1f} sobre control, "
+                               f"{row['long_hits']} largas)")
+            if reasons:
+                con.execute("INSERT OR IGNORE INTO findings(job_id,reason,legibility,"
+                            "control_legibility,delta,word_z,created) VALUES (?,?,?,?,?,?,?)",
+                            (row["id"], "; ".join(reasons), row["legibility"], ctl, delta,
+                             row["word_z"], time.time()))
+    export_findings(con)
+
+
+def export_findings(con):
+    """results/findings.json: copia versionable de los hallazgos (la DB no se versiona)."""
+    rows = con.execute("""SELECT f.*, j.campaign, j.page, j.scheme, j.direction, j.transp, j.lang,
+                          j.mode, j.period, r.key_json, r.shifts_json, r.vocab_json, r.plaintext,
+                          r.words_json FROM findings f JOIN jobs j ON j.id=f.job_id
+                          JOIN results r ON r.job_id=j.id ORDER BY f.delta DESC""").fetchall()
+    out = ROOT / "results" / "findings.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps([dict(r) for r in rows], indent=1, ensure_ascii=False))
+
+
+# ------------------------------------------------------------------ verificación
+def verify(job_id: int, folios: list[str] | None = None) -> list[dict]:
+    """Aplica la clave de un trabajo (sin re-optimizar) a otras páginas."""
+    con = db()
+    j = con.execute("SELECT * FROM jobs WHERE id=?", (job_id,)).fetchone()
+    r = con.execute("SELECT * FROM results WHERE job_id=?", (job_id,)).fetchone()
+    vocab = json.loads(r["vocab_json"])
+    key = json.loads(r["key_json"])
+    shifts = json.loads(r["shifts_json"]) or [0]
+    lm = load_lms([j["lang"]])[j["lang"]]
+    folios = folios or load_cfg("pages")["verify"]
+    out = []
+    for f in folios:
+        words = [w.replace("?", "") for w in pages()[f].text_spaced.split()]
+        toks = page_tokens([w for w in words if w], j["scheme"], j["direction"])
+        idx = {t: i for i, t in enumerate(vocab)}
+        ct = np.array([idx[t] for t in toks if t in idx], dtype=np.uint8)
+        ct = transposition.apply(ct, j["transp"])
+        plain = substitution.decrypt(ct, key, shifts, j["period"])
+        ev = scoring.evaluate(plain, lm, load_cfg("search")["engine"]["kl_weight"])
+        out.append({"folio": f, "coverage": len(ct) / max(1, len(toks)), **ev,
+                    "sample": substitution.ids_to_str(plain[:200])})
+    return out

@@ -200,6 +200,7 @@ def run(campaign: str | None = None, max_batches: int | None = None):
     cfg = load_cfg("search")
     eng = cfg["engine"]
     con = db()
+    CKPT.parent.mkdir(parents=True, exist_ok=True)
     stop = Stopper()
     lms_cache: dict = {}
     nb = 0
@@ -219,7 +220,7 @@ def run(campaign: str | None = None, max_batches: int | None = None):
             args: tuple = tuple(ready)
             if campaign:
                 q += " AND campaign=?"
-                args = (campaign,)
+                args += (campaign,)
             rows = con.execute(q + " ORDER BY id LIMIT ?", args + (eng["jobs_per_batch"],)).fetchall()
             if not rows:
                 print("No quedan trabajos pendientes.")

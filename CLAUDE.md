@@ -151,7 +151,7 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 5 | Algoritmos: mono, homo, nulos, Alberti/Vigenère, transposiciones | ✅ (kernel + CPU ref) |
 | 6 | Motor GPU reanudable (SQLite + checkpoints) | ✅ |
 | 7 | Controles positivos OK (con KL): mono 100 %, homo30 99,7 %, homo40 99,9 %, homonull 99,7 %, Alberti p3 100 % | ✅ |
-| 8 | Campaña `explore` (1728 trabajos) | en curso — latín y español s. XV hechos: 0 hallazgos |
+| 8 | Campaña `explore` (1728 trabajos) | PAUSADA el 2026-11-30 con checkpoint: 400 hechos (la, osp_xv completos + inicio del resto), 0 hallazgos. Retomar: `scripts/vms search --campaign explore` |
 | 9 | Campañas `alberti`, `transp` | pendiente |
 | 10 | Verificación de hallazgos en páginas grandes | pendiente |
 

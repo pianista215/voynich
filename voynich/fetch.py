@@ -87,10 +87,10 @@ def gutenberg(book_id: int) -> str:
     raise RuntimeError(f"Gutenberg {book_id} no encontrado en el mirror")
 
 
-def wikisource_pages(lang: str, prefix: str) -> list[str]:
+def wikisource_pages(lang: str, prefix: str, ns: int = 0) -> list[str]:
+    """Títulos con ese prefijo. ns=104/102... para el espacio 'Página' (texto de los DjVu)."""
     api = f"https://{lang}.wikisource.org/w/api.php"
     titles, cont = [], {}
-    ns = 0
     while True:
         params = {"action": "query", "list": "allpages", "apprefix": prefix, "apnamespace": ns,
                   "aplimit": 500, "format": "json", **cont}
@@ -114,6 +114,61 @@ def wikisource_text(lang: str, title: str) -> str:
     return html_to_text(h)
 
 
+_HEADER_TPL = re.compile(r"(?is)\{\{\s*(encabezado|header|intestazione|cabeçalho|capçalera|"
+                         r"versión|version|textquality|calidad|qualità|ws-header)\b")
+
+
+def wikitext_to_text(w: str) -> str:
+    """Wikitexto -> texto. Elimina cabeceras/navegación pero CONSERVA el contenido
+    de las plantillas envoltorio ({{bc|<poem>...}}, {{prose|...}})."""
+    w = re.sub(r"(?is)<ref[^>]*/>|<ref[^>]*>.*?</ref>", " ", w)
+    w = re.sub(r"(?is)<noinclude>.*?</noinclude>", " ", w)
+    # cabeceras: borrar el bloque completo (con llaves equilibradas)
+    while True:
+        m = _HEADER_TPL.search(w)
+        if not m:
+            break
+        i, depth = m.start(), 0
+        j = i
+        while j < len(w) - 1:
+            if w[j:j + 2] == "{{":
+                depth += 1; j += 2; continue
+            if w[j:j + 2] == "}}":
+                depth -= 1; j += 2
+                if depth == 0:
+                    break
+                continue
+            j += 1
+        w = w[:i] + " " + w[j:]
+    w = re.sub(r"(?s)\{\|.*?\|\}", " ", w)                         # tablas
+    w = re.sub(r"\[\[(?:Categor[ií]a|Category|Categoria|Kategorie|File|Archivo|Imagen|Image)[^\]]*\]\]", " ", w, flags=re.I)
+    w = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", w)          # [[a|b]] -> b
+    w = re.sub(r"\[https?://\S+\s*([^\]]*)\]", r"\1", w)
+    w = re.sub(r"\{\{[^|{}]*\|", " ", w)                               # apertura de envoltorio
+    w = re.sub(r"\{\{[^{}]*\}\}", " ", w)                              # plantillas simples restantes
+    w = w.replace("}}", " ").replace("{{", " ")
+    w = re.sub(r"(?s)<[^>]+>", " ", w)
+    w = re.sub(r"'{2,}|={2,}|^[*#:;]+", " ", w, flags=re.M)
+    w = re.sub(r"__\w+__", " ", w)
+    return html.unescape(w)
+
+
+def wikisource_bulk(lang: str, titles: list[str]) -> list[str]:
+    """Wikitexto de hasta 50 páginas por petición (mucho más rápido que action=parse)."""
+    api = f"https://{lang}.wikisource.org/w/api.php"
+    out = {}
+    for i in range(0, len(titles), 50):
+        chunk = titles[i:i + 50]
+        d = _get(api, {"action": "query", "prop": "revisions", "rvprop": "content",
+                       "rvslots": "main", "titles": "|".join(chunk), "format": "json",
+                       "formatversion": 2}).json()
+        for pg in d["query"]["pages"]:
+            revs = pg.get("revisions")
+            if revs:
+                out[pg["title"]] = wikitext_to_text(revs[0]["slots"]["main"]["content"])
+    return [out.get(t, "") for t in titles]
+
+
 def fetch_source(src: dict, cache_dir: Path) -> Path:
     """src: {'type': 'gutenberg'|'wikisource'|'url', ...}. Guarda texto plano en cache_dir."""
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -126,15 +181,12 @@ def fetch_source(src: dict, cache_dir: Path) -> Path:
         txt = gutenberg(int(src["id"]))
     elif t == "wikisource":
         if src.get("prefix"):
-            titles = wikisource_pages(src["lang"], src["prefix"])
+            titles = wikisource_pages(src["lang"], src["prefix"], int(src.get("ns", 0)))
             if src.get("max_pages"):
                 titles = titles[: int(src["max_pages"])]
         else:
             titles = [src["title"]]
-        parts = []
-        for ti in titles:
-            parts.append(wikisource_text(src["lang"], ti))
-        txt = "\n\n".join(parts)
+        txt = "\n\n".join(wikisource_bulk(src["lang"], titles))
     elif t == "url":
         urls = src["urls"] if "urls" in src else [src["url"]]
         parts = []

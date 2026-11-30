@@ -7,6 +7,13 @@ engine:
   target_launch_seconds: 0.5  # duración de cada lanzamiento (granularidad de parada)
   kl_weight: 2.0              # penalización KL de frecuencias de letras (anti-colapso homofónico)
 
+# Perfil conservador (GPU de ~5 años). Para ir más rápido: subir duty_cycle hacia 1.0.
+gpu_safety:
+  duty_cycle: 0.6     # 60 % del tiempo calculando, 40 % descansando
+  max_temp: 72        # °C: pausa la búsqueda (checkpoint incluido)...
+  resume_temp: 62     # ...y la reanuda al bajar de aquí
+  max_power_w: 250    # si se supera de forma sostenida, se reduce el ciclo de trabajo
+
 modes_params:
   mono:     {t0: 8.0}                                         # biyectivo
   homo:     {t0: 8.0}                                         # homofónico

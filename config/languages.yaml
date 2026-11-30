@@ -15,8 +15,7 @@ osp_med:
   sources:
     - {type: wikisource, name: lucanor, lang: es, prefix: "Conde Lucanor/"}
     - {type: wikisource, name: buen_amor, lang: es, prefix: "Libro de Buen Amor/"}
-    - {type: wikisource, name: cid, lang: es, title: "Cantar de mio Cid"}
-  words: [de, la, que, el, en, los, por, con, non, se, del, las, mas, como, dios, ella, quien, era, fue, todo, auie, dixo, assi, pora, mucho, grand, sennor, agua, yerua, omne]
+  words: [de, la, que, el, en, los, por, con, non, se, del, las, mas, como, dios, ella, quien, era, fue, todo, dixo, assi, nin, para, mucho, grand, conde, porque, esto, omne]
 
 osp_xv:
   name: Español del s. XV (preclásico)
@@ -27,7 +26,8 @@ osp_xv:
 ca:
   name: Catalán antiguo
   sources:
-    - {type: wikisource, name: tirant, lang: ca, prefix: "Tirant lo Blanch (1905)/", max_pages: 250}
+    # texto transcluido desde el espacio 'Pàgina' (ns 102) del DjVu
+    - {type: wikisource, name: tirant_p, lang: ca, ns: 102, prefix: "Tirant lo Blanch I (1873-1905).djvu/"}
     - {type: wikisource, name: amic_amat, lang: ca, title: "Llibre d'Amic e Amat"}
   words: [que, la, lo, les, los, per, ab, en, del, "no", es, com, mes, molt, deu, senyor, son, dix, aco, tot, axi, gran, quant, aygua, herba, fill, ella, seu, sa, hun]
 
@@ -40,15 +40,16 @@ gp:
 gl_pt_xv:
   name: Gallego/portugués del s. XV
   sources:
-    - {type: wikisource, name: leal_conselheiro, lang: pt, prefix: "Leal Consselheiro"}
-    - {type: wikisource, name: bem_cavalgar, lang: pt, prefix: "Livro da ensinança de bem cavalgar toda sella"}
-  words: [que, de, do, da, nom, em, por, com, mais, muito, como, deus, el, rei, ella, seu, sua, foi, assi, porque, quando, aquel, outro, bem, todo, auia, senhor, agua, sse, poder]
+    # D. Duarte, años 1430; espacio 'Página' (ns 106)
+    - {type: wikisource, name: leal_conselheiro_p, lang: pt, ns: 106, prefix: "Leal consselheiro.djvu/"}
+    - {type: wikisource, name: bem_cavalgar_p, lang: pt, ns: 106, prefix: "Bem cavalgar.djvu/"}
+  words: [que, de, per, em, do, da, por, como, mais, pera, nom, assy, muyto, das, dos, cousas, grande, tal, seer, deue, segundo, bem, lhe, boa, outro, todo, quando, senhor, poder, sse]
 
 it:
   name: Italiano antiguo (toscano)
   sources:
     - {type: gutenberg, name: commedia, id: 1012}
-    - {type: wikisource, name: decameron, lang: it, prefix: "Decameron/", max_pages: 120}
+    - {type: wikisource, name: decameron_p, lang: it, ns: 108, prefix: "Boccaccio - Decameron I.djvu/"}
   words: [che, di, il, la, non, per, con, del, della, si, lo, le, piu, come, era, dio, ma, sua, suo, essere, quando, tutto, molto, cosa, acqua, erba, perche, ancora, uno, questo]
 
 enm:
@@ -62,5 +63,4 @@ gmh:
   sources:
     - {type: crawl, name: ackermann, start: "https://www.tha.de/~harsch/germanica/Chronologie/15Jh/Tepl/tep_tod.html", pattern: "tep_tod", encoding: latin-1}
     - {type: crawl, name: ring, start: "https://www.tha.de/~harsch/germanica/Chronologie/15Jh/Wittenwiler/wit_rin0.html", pattern: "wit_rin[0-9]", encoding: latin-1}
-    - {type: crawl, name: narrenschiff, start: "https://www.tha.de/~harsch/germanica/Chronologie/15Jh/Brant/bra_intr.html", pattern: "bra_[a-z]*[0-9]", encoding: latin-1, max_pages: 150}
-  words: [und, der, die, daz, das, ich, in, ze, niht, nit, ist, er, mit, sie, den, des, an, got, mir, wol, waz, uf, ouch, auch, so, sin, also, wasser, krut, man]
+  words: [und, der, die, daz, das, ich, in, ze, nicht, nit, ist, er, mit, sie, den, des, an, got, mir, wol, uon, zuo, auf, auch, so, sein, sich, sprach, man, uil]

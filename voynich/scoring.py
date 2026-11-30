@@ -41,7 +41,10 @@ def word_hits(text: str, words, min_len: int = 3) -> tuple[dict, float, int]:
         return {}, 0.0, 0
     freq = np.array([text.count(c) for c in ALPHABET], dtype=float) / L
     fmap = dict(zip(ALPHABET, freq))
-    hits, obs, exp, long_hits = {}, 0.0, 0.0, 0
+    # Se cuentan palabras clave DISTINTAS presentes (no apariciones): el Voynich repite
+    # palabras enteras y una sola palabra repetida 30 veces no es señal.
+    # Esperado bajo letras independientes: P(aparece) = 1 - exp(-lambda).
+    hits, obs, exp, var, long_hits = {}, 0.0, 0.0, 0.0, 0
     for w in words:
         for form, label in ((w, w), (w[::-1], w[::-1] + "(inv)")):
             if label.endswith("(inv)") and form == w:
@@ -50,13 +53,14 @@ def word_hits(text: str, words, min_len: int = 3) -> tuple[dict, float, int]:
             if c:
                 hits[label] = c
             if len(w) >= min_len:
-                e = (L - len(w) + 1) * math.prod(fmap.get(ch, 0.0) for ch in form)
-                obs += c
-                exp += e
+                lam = (L - len(w) + 1) * math.prod(fmap.get(ch, 0.0) for ch in form)
+                p = 1.0 - math.exp(-lam)
+                obs += 1.0 if c else 0.0
+                exp += p
+                var += p * (1.0 - p)
                 if len(w) >= 4 and c:
-                    long_hits += 1  # palabras DISTINTAS: el Voynich repite mucho y una sola
-                                    # palabra repetida no es señal
-    z = (obs - exp) / math.sqrt(exp) if exp > 0 else 0.0
+                    long_hits += 1
+    z = (obs - exp) / math.sqrt(var) if var > 0 else 0.0
     return hits, z, long_hits
 
 

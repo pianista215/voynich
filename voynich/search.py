@@ -203,6 +203,8 @@ def run(campaign: str | None = None, max_batches: int | None = None):
     CKPT.parent.mkdir(parents=True, exist_ok=True)
     stop = Stopper()
     lms_cache: dict = {}
+    from .gpu.safety import GpuGuard
+    guard = GpuGuard(cfg.get("gpu_safety"))
     nb = 0
     while not stop() and (max_batches is None or nb < max_batches):
         # 1) lote interrumpido -> se retoma; 2) si no, siguiente lote pendiente
@@ -239,10 +241,12 @@ def run(campaign: str | None = None, max_batches: int | None = None):
         label = f"lote {rows[0]['id']}-{rows[-1]['id']} ({len(rows)} trabajos{', reanudado' if resumed else ''})"
 
         def prog(p, _t=t):
-            print(f"\r  {label}: {p*100:5.1f}%  {time.time()-_t:6.1f}s", end="", flush=True)
+            print(f"\r  {label}: {p*100:5.1f}%  {time.time()-_t:6.1f}s  {guard.status()}   ",
+                  end="", flush=True)
 
         finished = batch.run(CKPT, stop, ckpt_every=eng["checkpoint_seconds"],
-                             target_launch_s=eng["target_launch_seconds"], on_progress=prog)
+                             target_launch_s=eng["target_launch_seconds"], on_progress=prog,
+                             guard=guard)
         print()
         if not finished:
             print(f"Checkpoint guardado en {CKPT}. Relanza `scripts/vms search` para continuar.")

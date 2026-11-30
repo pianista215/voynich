@@ -1,0 +1,69 @@
+"""Protección de la GPU: ciclo de trabajo + guardián térmico/potencia (NVML, sin sudo).
+
+La GPU tiene ~5 años: preferimos ir más lentos que forzarla.
+- duty_cycle: fracción del tiempo calculando (0.6 = descansa 40 %).
+- Si la temperatura llega a max_temp (o la potencia supera max_power_w de forma
+  sostenida) se pausa hasta bajar a resume_temp.
+"""
+from __future__ import annotations
+
+import time
+
+
+class GpuGuard:
+    def __init__(self, cfg: dict | None, device: int = 0):
+        cfg = cfg or {}
+        self.duty = float(cfg.get("duty_cycle", 1.0))
+        self.max_temp = int(cfg.get("max_temp", 83))
+        self.resume_temp = int(cfg.get("resume_temp", self.max_temp - 10))
+        self.max_power = float(cfg.get("max_power_w", 1e9))
+        self.h = None
+        try:
+            import pynvml
+            pynvml.nvmlInit()
+            self.nv = pynvml
+            self.h = pynvml.nvmlDeviceGetHandleByIndex(device)
+        except Exception as e:  # noqa: BLE001
+            print(f"[guard] NVML no disponible ({e}); solo se aplica el ciclo de trabajo")
+        self._over_power = 0
+
+    def temp(self) -> int | None:
+        if self.h is None:
+            return None
+        return self.nv.nvmlDeviceGetTemperature(self.h, self.nv.NVML_TEMPERATURE_GPU)
+
+    def power(self) -> float | None:
+        if self.h is None:
+            return None
+        return self.nv.nvmlDeviceGetPowerUsage(self.h) / 1000.0
+
+    def status(self) -> str:
+        t, p = self.temp(), self.power()
+        return "" if t is None else f"{t}°C {p:.0f}W"
+
+    def after_launch(self, launch_seconds: float, stop) -> bool:
+        """Llamar tras cada lanzamiento. Devuelve True si hubo pausa térmica."""
+        if self.duty < 1.0:
+            rest = launch_seconds * (1.0 - self.duty) / self.duty
+            end = time.time() + rest
+            while time.time() < end and not stop():
+                time.sleep(min(0.1, end - time.time()))
+        t, p = self.temp(), self.power()
+        if t is None:
+            return False
+        # potencia: si 5 lanzamientos seguidos superan el máximo, descansar más
+        self._over_power = self._over_power + 1 if p > self.max_power else 0
+        if self._over_power >= 5:
+            self.duty = max(0.2, self.duty * 0.9)
+            self._over_power = 0
+            print(f"\n[guard] potencia {p:.0f}W > {self.max_power:.0f}W: ciclo de trabajo -> {self.duty:.2f}")
+        if t >= self.max_temp:
+            print(f"\n[guard] {t}°C >= {self.max_temp}°C: pausa hasta {self.resume_temp}°C")
+            while not stop():
+                time.sleep(2)
+                t = self.temp()
+                if t <= self.resume_temp:
+                    print(f"[guard] {t}°C: reanudando")
+                    break
+            return True
+        return False

@@ -37,6 +37,10 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    (64 GB libres). Si falta espacio, moverlo a `/media/pianista/Disco Viejo/ai`
    (NTFS + espacio en la ruta: usar symlink).
 8. **Tests**: nunca los ejecuta Claude; se da el comando al usuario.
+9. **GPU conservadora** (la 3080 Ti tiene ~5 años): `config/search.yaml: gpu_safety`
+   con ciclo de trabajo 60 %, pausa a 72 °C y reanudación a 62 °C, y tope blando de 250 W
+   (`voynich/gpu/safety.py`, vía NVML, sin sudo). Tope duro opcional (lo pone el usuario):
+   `sudo nvidia-smi -pl 250` (se pierde al reiniciar). No subir estos valores sin preguntar.
 
 ## Advertencias realistas
 
@@ -47,10 +51,16 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
   **tokenización** es un eje de búsqueda (`voynich/tokenize.py`: `eva`, `glyph`,
   `glyph_i`, `verbose`).
 - Con homófonos y nulos, el optimizador puede "inventar" lengua en cualquier texto. Por
-  eso **cada configuración tiene un control**: la misma página con los tokens barajados
-  (`control=shuffle`). Solo cuenta lo que supera claramente a su control.
-- Palabras de 1-2 letras aparecen por azar en texto continuo; `word_z` solo usa >= 3 y
-  `long_hits` cuenta las de >= 4.
+  eso **cada configuración tiene un control `markov1`**: texto sintético con las mismas
+  transiciones glifo→glifo que la página. Solo cuenta lo que supera claramente a su
+  control. (Barajar sin más NO sirve: el Voynich siempre gana +0,5 por su estructura local.)
+- **Nunca usar umbrales absolutos**: el homofónico alcanza legibilidad ~1 incluso en texto
+  sintético.
+- El Voynich **repite palabras enteras**; contar apariciones de palabras clave da falsos
+  positivos ("ella" ×27). `word_z` cuenta palabras clave DISTINTAS presentes frente a las
+  esperadas por azar (solo >= 3 letras); `long_hits` = distintas de >= 4 letras.
+- Sin penalización KL el homofónico colapsa a 3-4 letras ("etisitis...") para inflar
+  cuadrigramas. `engine.kl_weight: 2.0` lo evita sin perjudicar soluciones reales.
 
 ## Arquitectura
 
@@ -99,8 +109,9 @@ transposición columnar con clave no trivial, anagramas por palabra.
 - **Cuadrigramas con probabilidad CONJUNTA y suelo bajo para no vistos.** No usar
   condicional add-k: un contexto no visto recibe 1/24 y el optimizador fabrica galimatías
   de letras raras (bug real detectado por el control positivo el 2026-11-30).
-- Hallazgo (`config/search.yaml: findings`): legibilidad ≥ control + 0,15, o ≥ 0,85, o
-  (word_z ≥ 4 y ≥ 3 palabras clave de ≥ 4 letras).
+- `legibility` incluye la penalización KL (misma función objetivo que la GPU).
+- Hallazgo (`config/search.yaml: findings`), siempre frente al control: legibilidad ≥
+  control + 0,15, o (word_z ≥ control + 4 y ≥ 3 palabras clave distintas de ≥ 4 letras).
 
 ### Reanudación
 
@@ -135,16 +146,23 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 0 | Esqueleto, venv (CuPy cuda12x + ctk), CLAUDE.md | ✅ |
 | 1 | Transcripción ZL3b descargada y parseada (227 págs, 194.645 glifos, h2=2,37) | ✅ |
 | 2 | Páginas de exploración elegidas y verificadas (1805-3281 glifos) | ✅ |
-| 3 | Corpus y modelos de las 9 lenguas | ver `vms build-lang` |
+| 3 | Corpus y modelos de las 9 lenguas (300k-1,1M letras cada una) | ✅ |
 | 4 | Índice de legibilidad + palabras clave (normal e invertidas) | ✅ |
 | 5 | Algoritmos: mono, homo, nulos, Alberti/Vigenère, transposiciones | ✅ (kernel + CPU ref) |
 | 6 | Motor GPU reanudable (SQLite + checkpoints) | ✅ |
-| 7 | Controles positivos OK: mono 100 %, homo30 99,7 %, homo40 98 %, Alberti p2/p3 100 % | ✅ |
-| 8 | Campaña `explore` | pendiente |
+| 7 | Controles positivos OK (con KL): mono 100 %, homo30 99,7 %, homo40 99,9 %, homonull 99,7 %, Alberti p3 100 % | ✅ |
+| 8 | Campaña `explore` (1728 trabajos) | en curso — latín y español s. XV hechos: 0 hallazgos |
 | 9 | Campañas `alberti`, `transp` | pendiente |
 | 10 | Verificación de hallazgos en páginas grandes | pendiente |
 
 ## Notas de corpus
+
+- Muchas obras de Wikisource están **transcluidas desde el espacio "Página"** del DjVu
+  (`<pages index=...>`): hay que descargar ese espacio (`ns: 102` en ca, `106` en pt,
+  `108` en it). `fetch.py` pide el wikitexto en lotes de 50 páginas (`prop=revisions`);
+  `action=parse` página a página es lentísimo.
+- gl_pt_xv (D. Duarte) viene de OCR: errores tipo "corn"=com, "bern"=bem. Tolerable.
+- Palabras clave ajustadas a las grafías reales de cada corpus (p.ej. "muyto", "assy").
 
 - Gutenberg (gutenberg.org) devuelve 503 a clientes automáticos: usar el mirror
   `http://mirrors.xmission.com/gutenberg` (ya configurado en `fetch.py`).

@@ -160,7 +160,7 @@ class Batch:
         self.cp.cuda.Stream.null.synchronize()
 
     def run(self, ckpt: Path, stop, ckpt_every: float = 60.0, target_launch_s: float = 0.5,
-            on_progress=None) -> bool:
+            on_progress=None, guard=None) -> bool:
         """Ejecuta hasta terminar o hasta que stop() sea True. Devuelve True si terminó."""
         chunk = 200
         last = time.time()
@@ -170,6 +170,8 @@ class Batch:
             self.step(chunk)
             dt = time.time() - t
             chunk = int(max(50, min(20000, chunk * target_launch_s / max(dt, 1e-3))))
+            if guard is not None and guard.after_launch(dt, stop):
+                self.save(ckpt, job_ids)  # pausa térmica: dejar el estado a salvo
             if on_progress:
                 on_progress(self.progress())
             if stop():

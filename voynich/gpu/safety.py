@@ -49,8 +49,11 @@ class GpuGuard:
         if self.duty < 1.0:
             rest = launch_seconds * (1.0 - self.duty) / self.duty
             end = time.time() + rest
-            while time.time() < end and not stop():
-                time.sleep(min(0.1, end - time.time()))
+            while not stop():
+                left = end - time.time()  # se calcula UNA vez: antes podía salir negativo
+                if left <= 0:
+                    break
+                time.sleep(min(0.1, left))
         t, p = self.temp(), self.power()
         if t is None:
             return False

@@ -165,6 +165,15 @@ def cmd_eyeball(a):
     run(a.folio or [p["folio"] for p in pc["explore"]], a.lang, a.top)
 
 
+def cmd_spaces(a):
+    from .spacetest import run
+    md = run(a.scheme, a.section)
+    out = ROOT / "results" / f"espacios_{a.scheme}{'_' + a.section if a.section else ''}.md"
+    out.write_text(md)
+    print(md)
+    print(f"Guardado en {out}")
+
+
 def cmd_selftest(a):
     from .selftest import positive_control
     positive_control(a.lang, a.mode, a.nsym, a.period, a.length, a.iters,
@@ -186,6 +195,8 @@ def main():
     x = s.add_parser("verify", help="aplica la clave de un trabajo a otras páginas"); x.add_argument("job_id", type=int); x.add_argument("--folio", nargs="*"); x.set_defaults(f=cmd_verify)
     x = s.add_parser("eyeball", help="César/Atbash/afín/Vigenère sobre EVA: galería para revisar a ojo")
     x.add_argument("--folio", nargs="*"); x.add_argument("--lang", nargs="*"); x.add_argument("--top", type=int, default=12); x.set_defaults(f=cmd_eyeball)
+    x = s.add_parser("spaces", help="¿qué glifo funciona como espacio? (ignora los espacios originales)")
+    x.add_argument("--scheme", default="glyph"); x.add_argument("--section", choices=["A", "B"]); x.set_defaults(f=cmd_spaces)
     x = s.add_parser("selftest", help="control positivo: cifra texto conocido y comprueba que se recupera")
     x.add_argument("--lang", default="la"); x.add_argument("--mode", default="homo"); x.add_argument("--nsym", type=int, default=30)
     x.add_argument("--period", type=int, default=1); x.add_argument("--length", type=int, default=2000); x.add_argument("--iters", type=int, default=20000)

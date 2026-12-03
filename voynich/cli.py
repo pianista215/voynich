@@ -151,6 +151,14 @@ def cmd_refind(a):
     print(f"Hallazgos recalculados: {con.execute('SELECT COUNT(*) FROM findings').fetchone()[0]}")
 
 
+def cmd_verdict(a):
+    from . import archive
+    from .search import db
+    archive.set_verdict(a.job_id, a.verdict, " ".join(a.note or []))
+    archive.update(db())
+    print(f"#{a.job_id}: {a.verdict}")
+
+
 def cmd_verify(a):
     from .search import verify
     for v in verify(a.job_id, a.folio):
@@ -192,6 +200,8 @@ def main():
     x = s.add_parser("report", help="mejores resultados"); x.add_argument("--campaign"); x.add_argument("--top", type=int, default=20); x.add_argument("--text", action="store_true"); x.add_argument("--by", choices=["legibility", "delta"], default="delta"); x.set_defaults(f=cmd_report)
     x = s.add_parser("findings", help="hallazgos guardados"); x.set_defaults(f=cmd_findings)
     x = s.add_parser("refind", help="recalcula los hallazgos con los criterios actuales"); x.set_defaults(f=cmd_refind)
+    x = s.add_parser("verdict", help="anota un veredicto manual en el archivo de hallazgos")
+    x.add_argument("job_id", type=int); x.add_argument("verdict"); x.add_argument("note", nargs="*"); x.set_defaults(f=cmd_verdict)
     x = s.add_parser("verify", help="aplica la clave de un trabajo a otras páginas"); x.add_argument("job_id", type=int); x.add_argument("--folio", nargs="*"); x.set_defaults(f=cmd_verify)
     x = s.add_parser("eyeball", help="César/Atbash/afín/Vigenère sobre EVA: galería para revisar a ojo")
     x.add_argument("--folio", nargs="*"); x.add_argument("--lang", nargs="*"); x.add_argument("--top", type=int, default=12); x.set_defaults(f=cmd_eyeball)

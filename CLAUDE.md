@@ -89,6 +89,12 @@ data/raw/               descargas (no versionado)
 data/lang/<id>/         model.npz (cuadrigramas), corpus.txt, top_words.txt, stats.json
 state/                  search.db + ckpt/batch.npz (no versionado)
 results/                hallazgos exportados (versionado)
+results/hallazgos/      ARCHIVO PERMANENTE: un .md por hallazgo (configuración, clave legible,
+                        transcripción EVA, texto descifrado, controles, verificación, JSON para
+                        recuperarlo sin la DB) + INDEX.md. Nunca se borra: los que caen se marcan
+                        "retirado"; `vms verdict <id> descartado "nota"` anota el veredicto manual
+results/verificaciones.md  análisis manual de cada hallazgo
+results/eyeball/        galerías César y derivados; results/espacios_*.md prueba glifo-espacio
 ```
 
 ### Modelo de cifrado (un kernel cubre casi todo)
@@ -130,6 +136,13 @@ clave no trivial, abreviaturas con signos de suspensión que borran letras.
   tiene a 0 porque se lanzó antes (coherencia interna).
 - Criterio de palabras: además de superar al control, `word_z` ≥ 3 en términos absolutos
   (un control muy negativo inflaba la diferencia).
+- **Todo hallazgo exige `word_z` ≥ 2** (`min_word_z_any`): un texto auténtico de 2000 letras
+  da SIEMPRE ≥ 2,4 en las 9 lenguas; los bucles de sílabas ("seraseraser...") que engañan a
+  los cuadrigramas dan word_z negativo. Con multiletra hacen falta **3 controles**
+  (`controls_n: 3`), se compara con el mejor y los hallazgos se recalculan enteros.
+- Prueba glifo-como-espacio (`vms spaces`): ningún glifo da palabras con aspecto de lengua;
+  la repetición ("qokeedy qokeedy") está en la secuencia de glifos, no en los espacios; los
+  espacios originales son la segmentación más parecida a una lengua.
 - Hallazgo (`config/search.yaml: findings`), siempre frente al control: legibilidad ≥
   control + 0,15, o (word_z ≥ control + 4 y ≥ 3 palabras clave distintas de ≥ 4 letras).
 
@@ -155,7 +168,9 @@ scripts/vms status
 scripts/vms report --top 20 --text [--by legibility|delta]
 scripts/vms findings
 scripts/vms verify <job_id> [--folio f2r f75r]
-scripts/vms refind                     # recalcula hallazgos tras cambiar criterios
+scripts/vms refind                     # recalcula hallazgos y actualiza results/hallazgos/
+scripts/vms verdict <id> descartado "motivo"   # veredicto manual permanente
+scripts/vms spaces [--section A|B]     # ¿qué glifo funciona como espacio?
 scripts/vms eyeball [--folio f58r]     # galería César/Atbash/afín/Vigenère para revisar a ojo
 scripts/vms selftest --lang la --mode multi --nsym 40 --strategy beam+sa
 scripts/vms selftest --lang la --mode homo --scorer anagram

@@ -25,6 +25,7 @@ modes_params:
   multinull: {t0: 8.0, multi_prob: 0.25, max_null_types: 3, max_null_frac: 0.25}
 
 findings:                     # SIEMPRE relativos al control Markov (nunca absolutos)
+  min_word_z_any: 2.0         # requisito para TODO hallazgo: texto real de 2000 letras da >= 2,4
   min_delta_vs_control: 0.15  # legibilidad real - mejor control
   min_word_z_vs_control: 4.0  # word_z real - word_z del control, y además...
   min_word_z: 3.0             # ...el propio word_z debe ser significativo frente al azar, y...

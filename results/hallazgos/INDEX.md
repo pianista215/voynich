@@ -1,0 +1,17 @@
+# Índice de hallazgos
+
+Todos los que han aparecido alguna vez. Los retirados se conservan (no se borra nada).
+Ver también `results/verificaciones.md` (análisis manual de cada caso).
+
+| # | estado | veredicto | fichero | motivo | primera vez | retirado |
+|---|---|---|---|---|---|---|
+| 1242 | activo | descartado | [1242_gp_f105r.md](1242_gp_f105r.md) | palabras z=4.6 (+5.2 sobre control, 3 largas) | 2026-12-03 22:17 |  |
+| 1730 | retirado | descartado | [1730_la_f58r.md](1730_la_f58r.md) | legibilidad +0.159 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
+| 1814 | retirado | descartado | [1814_gl_pt_xv_f58r.md](1814_gl_pt_xv_f58r.md) | legibilidad +0.528 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
+| 1817 | retirado | descartado | [1817_gl_pt_xv_f58r.md](1817_gl_pt_xv_f58r.md) | legibilidad +0.514 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
+| 1868 | retirado | descartado | [1868_gl_pt_xv_f58r.md](1868_gl_pt_xv_f58r.md) | legibilidad +0.244 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
+| 1870 | retirado | descartado | [1870_gl_pt_xv_f58r.md](1870_gl_pt_xv_f58r.md) | legibilidad +0.301 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
+| 1871 | retirado | descartado | [1871_gl_pt_xv_f58r.md](1871_gl_pt_xv_f58r.md) | legibilidad +0.551 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
+| 1895 | retirado | descartado | [1895_la_f58v.md](1895_la_f58v.md) | legibilidad +0.207 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
+| 1921 | retirado | descartado | [1921_gl_pt_xv_f58v.md](1921_gl_pt_xv_f58v.md) | legibilidad +0.360 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
+| 1924 | retirado | descartado | [1924_gl_pt_xv_f58v.md](1924_gl_pt_xv_f58v.md) | legibilidad +0.357 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |

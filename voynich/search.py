@@ -363,6 +363,10 @@ def evaluate_findings(con, cfg):
             ctl = row["ctl"]
             if ctl is None:
                 continue  # el control aún no se ha ejecutado
+            # un texto auténtico de ~2000 letras SIEMPRE tiene word_z >= 2,4 en las 9 lenguas;
+            # los bucles de sílabas ("serasera...") dan word_z negativo aunque puntúen alto
+            if row["word_z"] < th.get("min_word_z_any", 2.0):
+                continue
             reasons = []
             delta = row["legibility"] - ctl
             if delta >= th["min_delta_vs_control"]:
@@ -389,6 +393,8 @@ def export_findings(con):
     out = ROOT / "results" / "findings.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps([dict(r) for r in rows], indent=1, ensure_ascii=False))
+    from . import archive
+    archive.update(con)  # archivo permanente results/hallazgos/ (nunca borra)
 
 
 # ------------------------------------------------------------------ verificación

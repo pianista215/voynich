@@ -1,0 +1,621 @@
+{
+ "1242": {
+  "first_seen": "2026-12-03 22:17",
+  "status": "activo",
+  "last_seen": "2026-12-03 22:18",
+  "reason": "palabras z=4.6 (+5.2 sobre control, 3 largas)",
+  "file": "1242_gp_f105r.md",
+  "verify": [
+   {
+    "folio": "f2r",
+    "coverage": 0.9932432432432432,
+    "legibility": 0.4743524807820886,
+    "word_z": -0.5670836143197812,
+    "sample": "onouonarauneaasedeaseaseanaroaeaeaesedooueoueaeseeaeuenegasadououeouaereaerereadsdouseassdeaesauadueaeruoaauereaeauenooneaaserasauenaoreoraaueasauaeaouenluaoardareaeoueueadeageaasaeeueeoueaeoueeeredoo"
+   },
+   {
+    "folio": "f26r",
+    "coverage": 0.99644128113879,
+    "legibility": 0.5639346741793343,
+    "word_z": 2.6772850604779297,
+    "sample": "renonseonsadsosaaeseosenaeseaoooageosenoeeaanseeoseroseroseauenoaeseroserosadeaoosereaeloseauadooesoeaansaaeoserneaoseroseiassoseroserossdeaeoosososadooroquendeoseseoseaoseroseaonseoserodoasaareoseuos"
+   },
+   {
+    "folio": "f75r",
+    "coverage": 0.9984338292873923,
+    "legibility": 0.6155853676409124,
+    "word_z": 3.095661565370035,
+    "sample": "areoronroaeeauaeouoaseaareosenroeuoseuenosareoserusaoseraserdenosenoserosenaenuaoosenaseragaosaooaeeduquenaenouenosenoserosenrooseeouaenaeererouaeseosaaeeoseraseroseroserosaeaooseoaerosenoserosenoosai"
+   },
+   {
+    "folio": "f78r",
+    "coverage": 0.9988974641675854,
+    "legibility": 0.6340560496921253,
+    "word_z": 1.5528058038431043,
+    "sample": "raenaeeaurenaenareseealanraeaederoseaoserarenearandlereoreroseaeereauederosarrosaoserosenderderoseduosendaoaudsadouronergdorroseoseroseroseerauoseadedeaesereragseroaqursendenaearerosearoserosaeaeooseu"
+   },
+   {
+    "folio": "f103r",
+    "coverage": 0.9972283813747228,
+    "legibility": 0.6791901088128305,
+    "word_z": 1.1272971014771058,
+    "sample": "aeraseroseaeasserasaeaenroseraseraseroseaseroaderoserasaoaorenderasearaeaseaeraseroserrasenreseadonseasaasesedorerasererasenaseraseaserrasarasaoqurossraerosaoserusaaseresaurrirasenquoaeeurseanaeeaaser"
+   },
+   {
+    "folio": "f113r",
+    "coverage": 0.9955506117908788,
+    "legibility": 0.651956420008603,
+    "word_z": 1.8458224658339517,
+    "sample": "aanrrrendenontreuderuseaosendenonseronserenasederonseasenoseerrendeeraseerassenasseraseraseenseasserooeriagsedeuseraeeusaageasaderaaeaneequederrenaoseerresederoseueaseseusaaudaoneaseronseronseaereeder"
+   },
+   {
+    "folio": "f88r",
+    "coverage": 0.9895615866388309,
+    "legibility": 0.493969546348746,
+    "word_z": 0.8777050461606806,
+    "sample": "qnseesesrueueaseaerlnaeeseeseruseasenseeseasseareueeeeueroneuseueraseeeaoraasaeoasgaseueuseaeareudeaseueueruerueuerouenoouausaseuaensaasnanerlnqueenreaeoalnroueeeueseuedenaseaeusausauaeanauseronsaueeu"
+   }
+  ],
+  "verdict": "descartado",
+  "verdict_note": "sobreajuste: la clave no aguanta en otras 7 páginas; ver results/verificaciones.md",
+  "verdict_date": "2026-12-03 22:18"
+ },
+ "1730": {
+  "first_seen": "2026-12-03 22:17",
+  "status": "retirado",
+  "last_seen": "2026-12-03 22:17",
+  "reason": "legibilidad +0.159 sobre control",
+  "file": "1730_la_f58r.md",
+  "verify": [
+   {
+    "folio": "f2r",
+    "coverage": 1.0,
+    "legibility": 0.4987613773899206,
+    "word_z": -1.6825508813709065,
+    "sample": "diterditeriusterconenconterterisentententisentententdiconconterumentamentententamamuientterentiusenteriusentuiententententisamententdiconconteriusditerententditerinterentinterentisentinterentententent"
+   },
+   {
+    "folio": "f26r",
+    "coverage": 1.0,
+    "legibility": 0.5351360795950204,
+    "word_z": -1.1859268770364784,
+    "sample": "enteristerentumteramententiusteramentiusdiconconteramiusamentiusentuiamentententumamamuiterentententamamuiententumentumiusententuiententententumamuiterentumententumententiusteramententisentumamuiterat"
+   },
+   {
+    "folio": "f75r",
+    "coverage": 0.9994994994994995,
+    "legibility": 0.565292394899142,
+    "word_z": -3.5630507150344175,
+    "sample": "entdiconterumentumenteriusterdiconteriusentisentententterinterumiusenteriusentamentententententerumentumamamuiterenteriusinterenterentumamentententeristerentumamentiusdiconterumentumamuiteratenteramen"
+   },
+   {
+    "folio": "f78r",
+    "coverage": 1.0,
+    "legibility": 0.5519524754417557,
+    "word_z": -2.684291432484439,
+    "sample": "enterinteruiterentinterinterentterenumterinteristerententerumamententumententperconterenterinteruminterumdiconconteruiteratentumamententesentumamententenententeristeruiententeresterdiconconterperenten"
+   },
+   {
+    "folio": "f103r",
+    "coverage": 1.0,
+    "legibility": 0.5573849238555277,
+    "word_z": -3.371147090010379,
+    "sample": "entisteratentamuiteratentumamententinterumentamamamisteratentamamentiusumentisterenentumamententenentamamuiteratentamamuiteratentumamentententamamuiteratentumentiusdiconconteruiteratentumamuiteratenta"
+   },
+   {
+    "folio": "f113r",
+    "coverage": 1.0,
+    "legibility": 0.5455381616057836,
+    "word_z": -3.6436398340185345,
+    "sample": "entinterterenenterenteruiterdiconconteruiterentumterinconterenteruienterdiconconteruiteratenteramamuiententumamamisterdiconconteruiterentumteramamuiteratentumteramamententdiconteristerentamententdicon"
+   },
+   {
+    "folio": "f88r",
+    "coverage": 0.997229916897507,
+    "legibility": 0.5446770970905588,
+    "word_z": -1.4142043314369082,
+    "sample": "queteramententinteramuiamteratenterumenterententinteramententinterumenterperterentententisamententinteramuiteratenteramentententamisteramententinteramentententamamamuiententerumenterententinterententu"
+   }
+  ],
+  "retired": "2026-12-03 22:18",
+  "verdict": "descartado",
+  "verdict_note": "bucle de sílabas (word_z negativo); la clave convierte cualquier página en 'serasera...'",
+  "verdict_date": "2026-12-03 22:18"
+ },
+ "1814": {
+  "first_seen": "2026-12-03 22:17",
+  "status": "retirado",
+  "last_seen": "2026-12-03 22:17",
+  "reason": "legibilidad +0.528 sobre control",
+  "file": "1814_gl_pt_xv_f58r.md",
+  "verify": [
+   {
+    "folio": "f2r",
+    "coverage": 1.0,
+    "legibility": 0.7466030875965498,
+    "word_z": 0.16799125599990516,
+    "sample": "omraomratoraentseentraracoseseeimosomententradeseremossererequeseradoseratosequesemossecoremosomententratoomramosomraperaseperaeiperamossemosseraqueraperagusereredoomententratoseraomradeomradoperasera"
+   },
+   {
+    "folio": "f26r",
+    "coverage": 1.0,
+    "legibility": 0.7552412013627066,
+    "word_z": 0.19438049489641648,
+    "sample": "seracorasederaremostoraredoomententraretoredosequeremossedererequerasemosrerequesesedesedetosegumossederequerasedemosdesedoraremoscosederequeradasedererequeradasederecoseseraqueratoperadererecoradased"
+   },
+   {
+    "folio": "f75r",
+    "coverage": 0.9994514536478333,
+    "legibility": 0.758330081807634,
+    "word_z": -4.659993864971908,
+    "sample": "seomentradesedeseratoraomentratosecomosseraperadetoseratoseremosseseseradesedererequeraseratoperaserasederemosseracorasederedoomentradesederequeradaseraredosederequeradaserequeradaomententraqueraseder"
+   },
+   {
+    "folio": "f78r",
+    "coverage": 1.0,
+    "legibility": 0.7826563015259704,
+    "word_z": -2.4154642160223374,
+    "sample": "seraperaqueraseperaperaserasederaperacoraseseraderemosdeselheientraseraperadeperadeomententraqueradasederemosuisederemosseseseracoraqueseserauiraomententraeimosomentradesedeomentraqueradasederemospera"
+   },
+   {
+    "folio": "f103r",
+    "coverage": 1.0,
+    "legibility": 0.7781722919160704,
+    "word_z": -4.034596928084694,
+    "sample": "secoradaserequeradasederemosperadeserererecoradasereredodesecorasesederemossesererequeradasererequeradasederemossererequeradasededoomententraqueradasederequeradaseredotosetoseracoraomententraquesesere"
+   },
+   {
+    "folio": "f113r",
+    "coverage": 1.0,
+    "legibility": 0.849375346505718,
+    "word_z": -3.824653834571837,
+    "sample": "seperaraseseraseraqueraomententraquerasederapeentraseraqueseraomententraqueradaserarerequesesedererecoraomententraquerasederarerequeradasederareremosomentracoraseremosomententraquesetorareremosserereq"
+   },
+   {
+    "folio": "f88r",
+    "coverage": 0.9969135802469136,
+    "legibility": 0.7936188293630861,
+    "word_z": -0.9799070748001364,
+    "sample": "queraremosperarequereradaseradeseramosperaremosperadeseraeirasemoscoremosperarequeradaseraremosserecoraremosperaremosserererequeseseradeseramosperamosqueseraqueradasederamosseraremosseraqueradaseremos"
+   }
+  ],
+  "retired": "2026-12-03 22:18",
+  "verdict": "descartado",
+  "verdict_note": "bucle de sílabas (word_z negativo); la clave convierte cualquier página en 'serasera...'",
+  "verdict_date": "2026-12-03 22:18"
+ },
+ "1817": {
+  "first_seen": "2026-12-03 22:17",
+  "status": "retirado",
+  "last_seen": "2026-12-03 22:17",
+  "reason": "legibilidad +0.514 sobre control",
+  "file": "1817_gl_pt_xv_f58r.md",
+  "verify": [
+   {
+    "folio": "f2r",
+    "coverage": 1.0,
+    "legibility": 0.7503189820647128,
+    "word_z": 0.1590954960275434,
+    "sample": "omraomratoraentseentraracoseseeimosomententradeseremossererequeseradoseratosequesemossecoremosomententratoomramosomraperaseperaeiperamossemosseraqueraperagusereredoomententratoseraomradeomradoperasera"
+   },
+   {
+    "folio": "f26r",
+    "coverage": 1.0,
+    "legibility": 0.7600988767092082,
+    "word_z": 0.1482521757437819,
+    "sample": "seracorasederaremostoraredoomententraretoredosequeremossedererequerasemosrerequesesedesedetosegumossederequerasedemosdesedoraremoscosederequeradasedererequeradasederecoseseraqueratoperadererecoradased"
+   },
+   {
+    "folio": "f75r",
+    "coverage": 0.9994514536478333,
+    "legibility": 0.758330081807634,
+    "word_z": -4.659993864971908,
+    "sample": "seomentradesedeseratoraomentratosecomosseraperadetoseratoseremosseseseradesedererequeraseratoperaserasederemosseracorasederedoomentradesederequeradaseraredosederequeradaserequeradaomententraqueraseder"
+   },
+   {
+    "folio": "f78r",
+    "coverage": 1.0,
+    "legibility": 0.781381268086212,
+    "word_z": -3.0620016456078547,
+    "sample": "seraperaqueraseperaperaserasederaperacoraseseraderemosdeselhouentraseraperadeperadeomententraqueradasederemosuisederemosseseseracoraqueseserauiraomententraoumosomentradesedeomentraqueradasederemospera"
+   },
+   {
+    "folio": "f103r",
+    "coverage": 1.0,
+    "legibility": 0.7785140067553712,
+    "word_z": -4.038910769593027,
+    "sample": "secoradaserequeradasederemosperadeserererecoradasereredodesecorasesederemossesererequeradasererequeradasederemossererequeradasededoomententraqueradasederequeradaseredotosetoseracoraomententraquesesere"
+   },
+   {
+    "folio": "f113r",
+    "coverage": 1.0,
+    "legibility": 0.8510518813457691,
+    "word_z": -3.8627069797960853,
+    "sample": "seperaraseseraseraqueraomententraquerasederapeentraseraqueseraomententraqueradaserarerequesesedererecoraomententraquerasederarerequeradasederareremosomentracoraseremosomententraquesetorareremosserereq"
+   },
+   {
+    "folio": "f88r",
+    "coverage": 0.9969135802469136,
+    "legibility": 0.7908762813414608,
+    "word_z": -1.5525916302574856,
+    "sample": "queraremosperarequereradaseradeseramosperaremosperadeseraourasemoscoremosperarequeradaseraremosserecoraremosperaremosserererequeseseradeseramosperamosqueseraqueradasederamosseraremosseraqueradaseremos"
+   }
+  ],
+  "retired": "2026-12-03 22:18",
+  "verdict": "descartado",
+  "verdict_note": "bucle de sílabas (word_z negativo); la clave convierte cualquier página en 'serasera...'",
+  "verdict_date": "2026-12-03 22:18"
+ },
+ "1868": {
+  "first_seen": "2026-12-03 22:17",
+  "status": "retirado",
+  "last_seen": "2026-12-03 22:17",
+  "reason": "legibilidad +0.244 sobre control",
+  "file": "1868_gl_pt_xv_f58r.md",
+  "verify": [
+   {
+    "folio": "f2r",
+    "coverage": 0.9725274725274725,
+    "legibility": 0.6553799553703353,
+    "word_z": -0.644234980245259,
+    "sample": "raratoraaseararaquededeeimosterasedecomosderesederadoseratodesedemosdequecomosteratoramosraperadeperaeiperamosdemosseraseraperaguderedoteratoseraraseradoperaserasedemosserasedaramosdeteracoteratoserac"
+   },
+   {
+    "folio": "f26r",
+    "coverage": 1.0,
+    "legibility": 0.6598781757727394,
+    "word_z": -0.24439526330869937,
+    "sample": "seraqueradeseracomostoracodoteracotocododesecomosdesereserademosresededesedesetodegumosdesecoseradesemossededoracomosquedesecoserandesereserandesecoquedeseraseratoperaserequerandesereserandesecodotera"
+   },
+   {
+    "folio": "f75r",
+    "coverage": 0.9982547993019197,
+    "legibility": 0.6977784945006203,
+    "word_z": -3.1840789098608804,
+    "sample": "dedarasedeseseratoradaratodequemosderaperasetoseratodecomosdedeserasedesereseraseratoperaseradesecomosseraqueradesecododarasedesecoseranseracododesecoserandecoseranteraseradesecoqueradesecoquerandesec"
+   },
+   {
+    "folio": "f78r",
+    "coverage": 0.9983700081499592,
+    "legibility": 0.6904259651669652,
+    "word_z": -2.2128142908337725,
+    "sample": "seraperaseradeperaperaderaseseraperaqueradeserasecomossedelheiaraseraperaseperaseteraserandesecomosoudesecomossedeseraquerasedeseraourateraeimosdarasedesedaraserandesecomosperasemosdarasedeseraseteras"
+   },
+   {
+    "folio": "f103r",
+    "coverage": 0.9991166077738516,
+    "legibility": 0.7453167980020371,
+    "word_z": -2.954658783393081,
+    "sample": "dequerandecoserandesecomosperasedecorequeranderedosedequerasedesecomossedereserandereserandesecomosdereserandesedoteraserandesecoserandecodotodetoseraqueraterasesedecomosourandemosoucomosdequeranderes"
+   },
+   {
+    "folio": "f113r",
+    "coverage": 0.9982166740971913,
+    "legibility": 0.8068330303527051,
+    "word_z": -2.79197152135106,
+    "sample": "deperaraseseraseraserateraseradeserauiraseraseserateraseranseraresededeserequerateraseradeserareserandeseraremosdaraqueradecomosterasesetoraremosdereseradesecomosqueseradaraquerateraperamossedecomosse"
+   },
+   {
+    "folio": "f88r",
+    "coverage": 0.9967845659163987,
+    "legibility": 0.737735580604358,
+    "word_z": -1.9104664768700446,
+    "sample": "entracomosperacosecoranseraseseramosperacomosperaseseraeirademosquecomosperacoseranseracomosdecoqueracomosperacomosdecoresedeseraseseramosperamosseseraserandeseramosseracomosseraserandecomosperasedeto"
+   }
+  ],
+  "retired": "2026-12-03 22:18",
+  "verdict": "descartado",
+  "verdict_note": "bucle de sílabas (word_z negativo); la clave convierte cualquier página en 'serasera...'",
+  "verdict_date": "2026-12-03 22:18"
+ },
+ "1870": {
+  "first_seen": "2026-12-03 22:17",
+  "status": "retirado",
+  "last_seen": "2026-12-03 22:17",
+  "reason": "legibilidad +0.301 sobre control",
+  "file": "1870_gl_pt_xv_f58r.md",
+  "verify": [
+   {
+    "folio": "f2r",
+    "coverage": 0.9725274725274725,
+    "legibility": 0.504643487300741,
+    "word_z": -1.7251769852647687,
+    "sample": "seraperairarauiseraseperadoraqueseraserauiseradoguraseteraperaseseraseraseserasetecoraselratoqueraentraqueradolderaraseraseseraraperaseradotoraraomomperasequerapeperaseraperaseteseraseradoperaqueraser"
+   },
+   {
+    "folio": "f26r",
+    "coverage": 1.0,
+    "legibility": 0.5628457825974696,
+    "word_z": -2.225534857009272,
+    "sample": "uicoderaseraraperanentrararaoucorapeserauisederarauisedeperaraiseraourasedeuieiperapesederaradorapemeraperarasedelderasedeperaraquedeperaperasedeldeperaseteraradocolraldeperaraserararasemeperarasesede"
+   },
+   {
+    "folio": "f75r",
+    "coverage": 0.9982547993019197,
+    "legibility": 0.5212450635000571,
+    "word_z": -5.444068221759176,
+    "sample": "sesedeperaseraserarasemeraentraserasecorasesedeperaentraquerasecodeperaperaicoderaseratecoderaseentraseseeiperasedeperaserasesedesemeperaseraseentraseraiseraserasesederaentderaseraicomeserasequerairas"
+   },
+   {
+    "folio": "f78r",
+    "coverage": 0.9983700081499592,
+    "legibility": 0.5447049892975874,
+    "word_z": -5.024774076947118,
+    "sample": "rasesepesepeseraraseseperaquecodeperasecodeperaentrauisedeperaentrasedeperaperaentraseraseraseraentrasemeperaentrasedeperacodeperaquesedeperaraqueraserasesedeperaperamosentgudeperasedeseraperasesedepe"
+   },
+   {
+    "folio": "f103r",
+    "coverage": 0.9991166077738516,
+    "legibility": 0.6044545686309353,
+    "word_z": -5.261906678310475,
+    "sample": "uisedeperasecoperaraquedeserauiseraraquederasecoderaentraquemeraentraquerasecodeperaracoperaseperairaseraseperaseperaperaicodeseseseeiperaperaseraserarauisedeperauidecorasesedeuiraseraqueserateraseses"
+   },
+   {
+    "folio": "f113r",
+    "coverage": 0.9982166740971913,
+    "legibility": 0.629649092243376,
+    "word_z": -4.734422007657856,
+    "sample": "uisedeteserarauisemeperaouseperasedequeraseentrauisedeperadoraquemeraraqueraseseseraseraperairaserasesedeperaperaserasemeperaraquemeraperaentrasedeperaraquesedeserarasederaseserasesemeratesedeperasera"
+   },
+   {
+    "folio": "f88r",
+    "coverage": 0.9967845659163987,
+    "legibility": 0.5301897336454504,
+    "word_z": -2.4990868555037453,
+    "sample": "raquerasesedequerarateraseraseraseperaseperaseraqueraseraraqueraseraperasecoderaralderaseentraguderaperaseracoderasecoraseouseraseperaseselraseserasecoderamossederasesederasecodeseraseentraseraseperad"
+   }
+  ],
+  "retired": "2026-12-03 22:18",
+  "verdict": "descartado",
+  "verdict_note": "bucle de sílabas (word_z negativo); la clave convierte cualquier página en 'serasera...'",
+  "verdict_date": "2026-12-03 22:18"
+ },
+ "1871": {
+  "first_seen": "2026-12-03 22:17",
+  "status": "retirado",
+  "last_seen": "2026-12-03 22:17",
+  "reason": "legibilidad +0.551 sobre control",
+  "file": "1871_gl_pt_xv_f58r.md",
+  "verify": [
+   {
+    "folio": "f2r",
+    "coverage": 0.9725274725274725,
+    "legibility": 0.6612866603200563,
+    "word_z": -0.5768173747918439,
+    "sample": "raratoraaseararaquededeeimosterasedecomosderesederadoseratodesedemosdequecomosteratoramosraperadeperaeiperamosdemosseraseraperaguderedoteratoseraraseradoperaserasedemosseraseiramosdeteracoteratoseraco"
+   },
+   {
+    "folio": "f26r",
+    "coverage": 1.0,
+    "legibility": 0.6570594914958128,
+    "word_z": -0.22695130316881432,
+    "sample": "seraqueradeseracomostoracodoteracotocododesecomosdesereserademosresededesedesetodegumosdesecoseradesemossededoracomosquedesecoserandesereserandesecoquedeseraseratoperaserequerandesereserandesecodotera"
+   },
+   {
+    "folio": "f75r",
+    "coverage": 0.9982547993019197,
+    "legibility": 0.6907608831892083,
+    "word_z": -3.1735618337249223,
+    "sample": "deirasedeseseratorairatodequemosderaperasetoseratodecomosdedeserasedesereseraseratoperaseradesecomosseraqueradesecodoirasedesecoseranseracododesecoserandecoseranteraseradesecoqueradesecoquerandesecoqu"
+   },
+   {
+    "folio": "f78r",
+    "coverage": 0.9983700081499592,
+    "legibility": 0.6891930547509231,
+    "word_z": -2.1444182781305554,
+    "sample": "seraperaseradeperaperaderaseseraperaqueradeserasecomossedelheiaraseraperaseperaseteraserandesecomosoudesecomossedeseraquerasedeseraourateraeimosirasedeseiraserandesecomosperasemosirasedeseraseterasera"
+   },
+   {
+    "folio": "f103r",
+    "coverage": 0.9991166077738516,
+    "legibility": 0.7466476149830696,
+    "word_z": -2.947249370763188,
+    "sample": "dequerandecoserandesecomosperasedecorequeranderedosedequerasedesecomossedereserandereserandesecomosdereserandesedoteraserandesecoserandecodotodetoseraqueraterasesedecomosourandemosoucomosdequeranderes"
+   },
+   {
+    "folio": "f113r",
+    "coverage": 0.9982166740971913,
+    "legibility": 0.8052416126312772,
+    "word_z": -3.368112367778426,
+    "sample": "deperaraseseraseraserateraseradeserauiraseraseserateraseranseraresededeserequerateraseradeserareserandeseraremosiraqueradecomosterasesetoraremosdereseradesecomosqueserairaquerateraperamossedecomossese"
+   },
+   {
+    "folio": "f88r",
+    "coverage": 0.9967845659163987,
+    "legibility": 0.7364212405449607,
+    "word_z": -1.9011111595456356,
+    "sample": "entracomosperacosecoranseraseseramosperacomosperaseseraeirademosquecomosperacoseranseracomosdecoqueracomosperacomosdecoresedeseraseseramosperamosseseraserandeseramosseracomosseraserandecomosperasedeto"
+   }
+  ],
+  "retired": "2026-12-03 22:18",
+  "verdict": "descartado",
+  "verdict_note": "bucle de sílabas (word_z negativo); la clave convierte cualquier página en 'serasera...'",
+  "verdict_date": "2026-12-03 22:18"
+ },
+ "1895": {
+  "first_seen": "2026-12-03 22:17",
+  "status": "retirado",
+  "last_seen": "2026-12-03 22:17",
+  "reason": "legibilidad +0.207 sobre control",
+  "file": "1895_la_f58v.md",
+  "verify": [
+   {
+    "folio": "f2r",
+    "coverage": 1.0,
+    "legibility": 0.5706161959672187,
+    "word_z": -1.5396312307037359,
+    "sample": "queentqueteriusentconinconterentatententeratumerumqueconconteramententerumententententententeriusinteriusentententerumentatenterumqueconconteriusquetererumqueterisententisenteratumisenterumenteruminen"
+   },
+   {
+    "folio": "f26r",
+    "coverage": 1.0,
+    "legibility": 0.48536204320418025,
+    "word_z": -1.1922686223683066,
+    "sample": "interatententamententerumiusententeriusqueconconterentiusenteriusentententerumentamentententententerumentententententamentamiusenterentumerumentamententententamerumamenteriusententerumatentamententent"
+   },
+   {
+    "folio": "f75r",
+    "coverage": 0.9994994994994995,
+    "legibility": 0.47700635061435254,
+    "word_z": -3.3516620056045934,
+    "sample": "entqueconteramentaminteriusentqueconteriusentaterumentteristeramiusinentiusententerumententinteramentamententententinteriusisentinententamenteruminentatententamenteriusqueconteramentamentententesinent"
+   },
+   {
+    "folio": "f78r",
+    "coverage": 1.0,
+    "legibility": 0.46410901959720174,
+    "word_z": -2.7787278567376714,
+    "sample": "interisterentententisentisententterinamentisteratententinteramenterumamenterperconentinteristeramisteramqueconconterententesentamenterumdientamenteruminentinteratentententinterdientqueconconterpererum"
+   },
+   {
+    "folio": "f103r",
+    "coverage": 1.0,
+    "legibility": 0.45434767342570415,
+    "word_z": -3.7967741044752006,
+    "sample": "entatentesententententesentamenterumisteramententententatentesentententeriusamentatentinentamenteruminentententententesentententententesentamenterumentententententesentameriusqueconconterententesentam"
+   },
+   {
+    "folio": "f113r",
+    "coverage": 1.0,
+    "legibility": 0.5299593283739467,
+    "word_z": -4.374971834566882,
+    "sample": "entisterentininterinterententqueconconterentententamentisconterinterentinentqueconconterententesinententententententamententatentqueconconterentententamentententententesentamentententerumqueconteraten"
+   },
+   {
+    "folio": "f88r",
+    "coverage": 0.997229916897507,
+    "legibility": 0.4825151491951855,
+    "word_z": -1.229225140221393,
+    "sample": "uiententerumisentententententesinentaminenterumisterenterumisteraminterperententerumatenterumisententententesinententerumententatententerumisententerumententententententinteraminenterumisenterumentine"
+   }
+  ],
+  "retired": "2026-12-03 22:18",
+  "verdict": "descartado",
+  "verdict_note": "bucle de sílabas (word_z negativo); la clave convierte cualquier página en 'serasera...'",
+  "verdict_date": "2026-12-03 22:18"
+ },
+ "1921": {
+  "first_seen": "2026-12-03 22:17",
+  "status": "retirado",
+  "last_seen": "2026-12-03 22:17",
+  "reason": "legibilidad +0.360 sobre control",
+  "file": "1921_gl_pt_xv_f58v.md",
+  "verify": [
+   {
+    "folio": "f2r",
+    "coverage": 1.0,
+    "legibility": 0.7695200704657108,
+    "word_z": -1.0343247678964165,
+    "sample": "raquemosseentoquequeuiperaseramosseententosedeperaseraqueuiperaseententoperaraseracoquemosseraperaseraqueperaraseracocoraserapederaquepedeserasedeseententopederadoquequeperaseraperaquequemosqueperasee"
+   },
+   {
+    "folio": "f26r",
+    "coverage": 1.0,
+    "legibility": 0.7086702702773171,
+    "word_z": -1.2273726622238803,
+    "sample": "uicoradoseraquesemosseententrarasequeseoucorasemosperaqueuiperadoquequeuiperadomosqueseentoperaseouseperadouiramosquemosperadoqueseententosemosdodosemosquequeradopederadoqueperadomosquequededomosquemo"
+   },
+   {
+    "folio": "f75r",
+    "coverage": 0.9994994994994995,
+    "legibility": 0.6849831086470257,
+    "word_z": -5.8507972183923975,
+    "sample": "raperadomosqueraseraqueseradodoqueraseraseracoraqueraperadomosquerasedeseracoradomosquemosseentocoradoqueraquecocoradoseraraseraperaramosqueperadomosqueraseraperadoradodomosqueraseraraseraseentoperase"
+   },
+   {
+    "folio": "f78r",
+    "coverage": 1.0,
+    "legibility": 0.7094804183236151,
+    "word_z": -5.418041905236376,
+    "sample": "seraperamosramosraseseraperamosquedecoradomosseracoradomosqueraseuiperadomosqueraseradomosquemosqueraseraseraseraqueraseradodomosqueraseradomosquecoradomosquedeperadomosquesedeseraseraradomosquemosser"
+   },
+   {
+    "folio": "f103r",
+    "coverage": 1.0,
+    "legibility": 0.7296637965033769,
+    "word_z": -6.617055988734734,
+    "sample": "uiperadomosseracoramosquequededoperaqueuiperaquesededoqueracoradoquerasededodoquerasedeseracoradomosquequecoramosseramosseentoseraseramosseramosquemosseentocoradoraperapeuiraramosquemosseraseraqueseui"
+   },
+   {
+    "folio": "f113r",
+    "coverage": 1.0,
+    "legibility": 0.7696011366533002,
+    "word_z": -7.378240623107618,
+    "sample": "uiperadocoperaquequeuiperadodomosqueouperamosqueperadodeseraraseuiperadomosseententosededodoquesedequeraraperaqueperasemosseentoseraseraperadomosquemosseraseradodomosquesededodosemosqueraseradomosques"
+   },
+   {
+    "folio": "f88r",
+    "coverage": 0.997229916897507,
+    "legibility": 0.7024587461614255,
+    "word_z": -2.974298825918013,
+    "sample": "sedeseraperadodequesecoseraseraseramosseramosserasedeseraquesedeseraquemosseracoradosequepederadoseraraseperaradoquemosseraquecoradoseracoraseraouperaseramosseraperapederaseraraseracoradosereradoserap"
+   }
+  ],
+  "retired": "2026-12-03 22:18",
+  "verdict": "descartado",
+  "verdict_note": "bucle de sílabas (word_z negativo); la clave convierte cualquier página en 'serasera...'",
+  "verdict_date": "2026-12-03 22:18"
+ },
+ "1924": {
+  "first_seen": "2026-12-03 22:17",
+  "status": "retirado",
+  "last_seen": "2026-12-03 22:17",
+  "reason": "legibilidad +0.357 sobre control",
+  "file": "1924_gl_pt_xv_f58v.md",
+  "verify": [
+   {
+    "folio": "f2r",
+    "coverage": 1.0,
+    "legibility": 0.7712438554514266,
+    "word_z": -1.041136615128047,
+    "sample": "raquemosseentoquequeasperaseramosseententosedeperaseraqueasperaseententoperaraseracoquemosseraperaseraqueperaraseracocoraserapederaquepedeserasedeseententopederadoquequeperaseraperaquequemosqueperasee"
+   },
+   {
+    "folio": "f26r",
+    "coverage": 1.0,
+    "legibility": 0.7218516277178362,
+    "word_z": -1.2913580634330868,
+    "sample": "ascoradoseraquesemosseententrarasequeseuicorasemosperaqueasperadoquequeasperadomosqueseentoperaseuiseperadoasramosquemosperadoqueseententosemosdodosemosquequeradopederadoqueperadomosquequededomosquemo"
+   },
+   {
+    "folio": "f75r",
+    "coverage": 0.9994994994994995,
+    "legibility": 0.6860235280119759,
+    "word_z": -5.845824133463187,
+    "sample": "raperadomosqueraseraqueseradodoqueraseraseracoraqueraperadomosquerasedeseracoradomosquemosseentocoradoqueraquecocoradoseraraseraperaramosqueperadomosqueraseraperadoradodomosqueraseraraseraseentoperase"
+   },
+   {
+    "folio": "f78r",
+    "coverage": 1.0,
+    "legibility": 0.7117380155369311,
+    "word_z": -5.404342470785394,
+    "sample": "seraperamosramosraseseraperamosquedecoradomosseracoradomosqueraseasperadomosqueraseradomosquemosqueraseraseraseraqueraseradodomosqueraseradomosquecoradomosquedeperadomosquesedeseraseraradomosquemosser"
+   },
+   {
+    "folio": "f103r",
+    "coverage": 1.0,
+    "legibility": 0.7346763361983386,
+    "word_z": -6.563032059084493,
+    "sample": "asperadomosseracoramosquequededoperaqueasperaquesededoqueracoradoquerasededodoquerasedeseracoradomosquequecoramosseramosseentoseraseramosseramosquemosseentocoradoraperapeasraramosquemosseraseraqueseas"
+   },
+   {
+    "folio": "f113r",
+    "coverage": 1.0,
+    "legibility": 0.774376919685625,
+    "word_z": -7.22389469203925,
+    "sample": "asperadocoperaquequeasperadodomosqueuiperamosqueperadodeseraraseasperadomosseententosededodoquesedequeraraperaqueperasemosseentoseraseraperadomosquemosseraseradodomosquesededodosemosqueraseradomosques"
+   },
+   {
+    "folio": "f88r",
+    "coverage": 0.997229916897507,
+    "legibility": 0.6982873506022166,
+    "word_z": -2.987365041417466,
+    "sample": "sedeseraperadodequesecoseraseraseramosseramosserasedeseraquesedeseraquemosseracoradosequepederadoseraraseperaradoquemosseraquecoradoseracoraserauiperaseramosseraperapederaseraraseracoradosereradoserap"
+   }
+  ],
+  "retired": "2026-12-03 22:18",
+  "verdict": "descartado",
+  "verdict_note": "bucle de sílabas (word_z negativo); la clave convierte cualquier página en 'serasera...'",
+  "verdict_date": "2026-12-03 22:18"
+ }
+}

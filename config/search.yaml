@@ -80,6 +80,7 @@ campaigns:
     strategy: beam+sa
     controls: true
     control_kind: markov1
+    controls_n: 3
 
   # Fase 5: letras CAMBIADAS DE ORDEN dentro de cada palabra (anagrama, letras ordenadas,
   # rotadas...). Usa las fronteras de palabra del manuscrito (única excepción a ignorar
@@ -94,3 +95,4 @@ campaigns:
     iters: 20000
     controls: true
     control_kind: markov1
+    controls_n: 3

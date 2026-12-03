@@ -110,7 +110,7 @@ def ciphertext(page: str, scheme: str, direction: str, transp: str, mode: str,
     ct = np.array([idx[t] for t in toks], dtype=np.uint8)
     if control == "shuffle":
         ct = np.random.default_rng(seed ^ 0x5EED).permutation(ct)
-    elif control == "markov1":
+    elif control.startswith("markov1"):  # markov1, markov1#2, markov1#3... (semillas distintas)
         ct = markov_surrogate(ct, len(vocab), seed ^ 0x5EED)
     ct = transposition.apply(ct, transp)
     return ct, vocab
@@ -162,7 +162,12 @@ def plan_campaign(name: str) -> int:
         dirs = cfg["directions"]
         variants = [(d, "real") for d in dirs]
         if cfg.get("controls", True):
-            variants.append(("fwd", cfg.get("control_kind", "markov1")))
+            kind = cfg.get("control_kind", "markov1")
+            variants.append(("fwd", kind))
+            # varios controles: con paisajes accidentados (multiletra) uno solo mide la suerte
+            # del optimizador, no la señal. Se compara con el MEJOR de ellos.
+            for i in range(2, int(cfg.get("controls_n", 1)) + 1):
+                variants.append(("fwd", f"{kind}#{i}"))
         for direction, control in variants:
             d = dict(campaign=name, page=page, scheme=scheme, direction=direction, transp=transp,
                      lang=lang, mode=mode, period=period, control=control, scorer=scorer)
@@ -341,6 +346,8 @@ def evaluate_findings(con, cfg):
     Se evalúa cuando el control de esa configuración ya está hecho.
     """
     th = cfg["findings"]
+    with con:  # se recalculan enteros: si llegan controles más fuertes, el hallazgo cae
+        con.execute("DELETE FROM findings")
     ctl_cond = """c.control!='real' AND c.campaign=j.campaign AND c.page=j.page
                AND c.scheme=j.scheme AND c.transp=j.transp AND c.lang=j.lang
                AND c.mode=j.mode AND c.period=j.period
@@ -350,7 +357,7 @@ def evaluate_findings(con, cfg):
       (SELECT MAX(rc.legibility) FROM jobs c JOIN results rc ON rc.job_id=c.id WHERE {ctl_cond}) AS ctl,
       (SELECT MAX(rc.word_z) FROM jobs c JOIN results rc ON rc.job_id=c.id WHERE {ctl_cond}) AS ctl_wz
     FROM jobs j JOIN results r ON r.job_id=j.id
-    WHERE j.control='real' AND j.id NOT IN (SELECT job_id FROM findings)"""
+    WHERE j.control='real'"""
     with con:
         for row in con.execute(q).fetchall():
             ctl = row["ctl"]

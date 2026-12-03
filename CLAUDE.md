@@ -43,6 +43,7 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    `sudo nvidia-smi -pl 250` (se pierde al reiniciar). No subir estos valores sin preguntar.
    Si NVML no puede leer la temperatura (p.ej. "Driver/library version mismatch" tras
    actualizar el driver sin reiniciar), el guardián baja solo a `blind_duty_cycle: 0.5`.
+   (Ocurrió el 2026-12-03: el usuario debe reiniciar el equipo para recuperar la lectura.)
 10. **Variantes pedidas el 2026-12-03**: (a) letras cambiadas de orden → puntuador de
    anagramas por palabra; (b) un glifo = varias letras según las posibilidades de cada
    lengua → unidades multiletra; (c) **backtracking/poda en vez de fuerza bruta** → árbol
@@ -193,9 +194,11 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 8 | Campaña `explore` (1728 trabajos) | ✅ 2026-12-03. 1 hallazgo (#1242, gp) **descartado** en la verificación por sobreajuste; sin señal. Ver `results/verificaciones.md` |
 | 8b | Controles positivos nuevos: árbol solo mono 100 % (0,3 s); multi sa 90 %, multi beam+sa 96 %; anagrama mono/homo 100 % | ✅ |
 | 8c | Galería César y derivados (`vms eyeball`, 5814 candidatos/página): nada destaca (mejor z ≈ 3, lo esperable por azar) | ✅ |
-| 9 | Campañas `multi` (648) y `anagram` (648) | en curso desde 2026-12-03 (`scripts/vms search`; ¡nunca dos búsquedas en paralelo: comparten checkpoint!) |
+| 9 | Campañas `multi` (1080 con 3 controles) y `anagram` (1296) | **PAUSADAS el 2026-12-03 23:09 con checkpoint**: multi 288 hechos (+16 en el lote guardado), anagram 592. 0 hallazgos vigentes (10 archivados y descartados). Retomar: `scripts/vms search --campaign multi` y después `scripts/vms search --campaign anagram` (~3 h al 50 %) |
 | 9b | Campañas `alberti`, `transp` | pendiente |
-| 10 | Verificación de hallazgos en páginas grandes | pendiente |
+| 10 | Verificación de hallazgos en páginas grandes | automática en `results/hallazgos/` |
+| 11 | **Pendiente propuesto**: velocidad (puntuación incremental: solo ventanas del glifo cambiado, ~10-20× en mono/homo; cortar cadenas ya convergidas) | pendiente |
+| 12 | **Pendiente propuesto**: autocopia (Timm & Schinner) vs. lengua: ¿las palabras se parecen más a las de líneas cercanas que al resto de la página? (estadística, sin GPU) | pendiente |
 
 ## Notas de corpus
 

@@ -24,7 +24,10 @@ class GpuGuard:
             self.nv = pynvml
             self.h = pynvml.nvmlDeviceGetHandleByIndex(device)
         except Exception as e:  # noqa: BLE001
-            print(f"[guard] NVML no disponible ({e}); solo se aplica el ciclo de trabajo")
+            # sin lectura de temperatura (p.ej. driver actualizado sin reiniciar): ir más suave
+            self.duty = min(self.duty, float(cfg.get("blind_duty_cycle", 0.5)))
+            print(f"[guard] NVML no disponible ({e}); sin control térmico -> ciclo de trabajo "
+                  f"{self.duty:.2f}. Reinicia el equipo para recuperar la lectura de temperatura.")
         self._over_power = 0
 
     def temp(self) -> int | None:

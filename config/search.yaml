@@ -15,6 +15,7 @@ gpu_safety:
   max_temp: 72        # °C: pausa la búsqueda (checkpoint incluido)...
   resume_temp: 62     # ...y la reanuda al bajar de aquí
   max_power_w: 250    # si se supera de forma sostenida, se reduce el ciclo de trabajo
+  blind_duty_cycle: 0.5  # si no se puede leer la temperatura (NVML caído), ir aún más suave
 
 modes_params:
   mono:     {t0: 8.0}                                         # biyectivo

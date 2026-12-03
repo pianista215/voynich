@@ -41,6 +41,8 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    con ciclo de trabajo 60 %, pausa a 72 °C y reanudación a 62 °C, y tope blando de 250 W
    (`voynich/gpu/safety.py`, vía NVML, sin sudo). Tope duro opcional (lo pone el usuario):
    `sudo nvidia-smi -pl 250` (se pierde al reiniciar). No subir estos valores sin preguntar.
+   Si NVML no puede leer la temperatura (p.ej. "Driver/library version mismatch" tras
+   actualizar el driver sin reiniciar), el guardián baja solo a `blind_duty_cycle: 0.5`.
 10. **Variantes pedidas el 2026-12-03**: (a) letras cambiadas de orden → puntuador de
    anagramas por palabra; (b) un glifo = varias letras según las posibilidades de cada
    lengua → unidades multiletra; (c) **backtracking/poda en vez de fuerza bruta** → árbol
@@ -173,10 +175,10 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 5 | Algoritmos: mono, homo, nulos, Alberti/Vigenère, transposiciones | ✅ (kernel + CPU ref) |
 | 6 | Motor GPU reanudable (SQLite + checkpoints) | ✅ |
 | 7 | Controles positivos OK (con KL): mono 100 %, homo30 99,7 %, homo40 99,9 %, homonull 99,7 %, Alberti p3 100 % | ✅ |
-| 8 | Campaña `explore` (1728 trabajos) | en curso (reanudada 2026-12-03); 0 hallazgos tras `refind` |
+| 8 | Campaña `explore` (1728 trabajos) | ✅ 2026-12-03. 1 hallazgo (#1242, gp) **descartado** en la verificación por sobreajuste; sin señal. Ver `results/verificaciones.md` |
 | 8b | Controles positivos nuevos: árbol solo mono 100 % (0,3 s); multi sa 90 %, multi beam+sa 96 %; anagrama mono/homo 100 % | ✅ |
 | 8c | Galería César y derivados (`vms eyeball`, 5814 candidatos/página): nada destaca (mejor z ≈ 3, lo esperable por azar) | ✅ |
-| 9 | Campañas `multi` (648) y `anagram` (648) | encoladas; lanzar con `scripts/vms search` cuando acabe `explore` (¡no en paralelo: comparten checkpoint!) |
+| 9 | Campañas `multi` (648) y `anagram` (648) | en curso desde 2026-12-03 (`scripts/vms search`; ¡nunca dos búsquedas en paralelo: comparten checkpoint!) |
 | 9b | Campañas `alberti`, `transp` | pendiente |
 | 10 | Verificación de hallazgos en páginas grandes | pendiente |
 

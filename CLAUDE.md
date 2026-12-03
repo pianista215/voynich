@@ -37,15 +37,15 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    (64 GB libres). Si falta espacio, moverlo a `/media/pianista/Disco Viejo/ai`
    (NTFS + espacio en la ruta: usar symlink).
 8. **Tests**: nunca los ejecuta Claude; se da el comando al usuario.
+9. **GPU conservadora** (la 3080 Ti tiene ~5 años): `config/search.yaml: gpu_safety`
+   con ciclo de trabajo 60 %, pausa a 72 °C y reanudación a 62 °C, y tope blando de 250 W
+   (`voynich/gpu/safety.py`, vía NVML, sin sudo). Tope duro opcional (lo pone el usuario):
+   `sudo nvidia-smi -pl 250` (se pierde al reiniciar). No subir estos valores sin preguntar.
 10. **Variantes pedidas el 2026-12-03**: (a) letras cambiadas de orden → puntuador de
    anagramas por palabra; (b) un glifo = varias letras según las posibilidades de cada
    lengua → unidades multiletra; (c) **backtracking/poda en vez de fuerza bruta** → árbol
    con poda (beam search) + recocido; (d) César y derivados → galería para revisar a ojo
    (`vms eyeball`), porque su espacio de claves es diminuto.
-9. **GPU conservadora** (la 3080 Ti tiene ~5 años): `config/search.yaml: gpu_safety`
-   con ciclo de trabajo 60 %, pausa a 72 °C y reanudación a 62 °C, y tope blando de 250 W
-   (`voynich/gpu/safety.py`, vía NVML, sin sudo). Tope duro opcional (lo pone el usuario):
-   `sudo nvidia-smi -pl 250` (se pierde al reiniciar). No subir estos valores sin preguntar.
 
 ## Advertencias realistas
 
@@ -110,8 +110,8 @@ results/                hallazgos exportados (versionado)
 Tabla de unidades (kernel y CPU): `0..23` letra · `24` nulo · `25..63` multiletra
 (`[len, l0, l1, l2]`).
 
-Pendiente (fases futuras): abreviaturas latinas, nomencladores con palabras-código,
-transposición columnar con clave no trivial, anagramas por palabra.
+Pendiente (fases futuras): nomencladores con palabras-código, transposición columnar con
+clave no trivial, abreviaturas con signos de suspensión que borran letras.
 
 ### Puntuación
 

@@ -68,3 +68,13 @@ def page_tokens(words: list[str], scheme: str, direction: str) -> list[str]:
             out.extend(tokenize(w, scheme)[::-1])
         return out
     raise ValueError(direction)
+
+
+def page_word_tokens(words: list[str], scheme: str, direction: str) -> list[list[str]]:
+    """Tokens agrupados por palabra del manuscrito (para el puntuador de anagramas)."""
+    out = [tokenize(w, scheme) for w in words]
+    if direction == "rev":
+        out = [t[::-1] for t in out[::-1]]
+    elif direction == "wordrev":
+        out = [t[::-1] for t in out]
+    return out

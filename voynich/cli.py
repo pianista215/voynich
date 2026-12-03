@@ -38,7 +38,7 @@ def cmd_build_lang(a):
         if not texts:
             print(f"[{lid}] sin corpus, ejecuta `vms fetch --lang {lid}`")
             continue
-        st = langmodel.build(ROOT / "data" / "lang" / lid, texts)
+        st = langmodel.build(ROOT / "data" / "lang" / lid, texts, curated_units=cfg.get("units"))
         top = [l.split("\t")[0] for l in (ROOT / "data" / "lang" / lid / "top_words.txt").read_text().splitlines()]
         rank = {w: i for i, w in enumerate(top)}
         ws = cfg["words"]
@@ -46,6 +46,7 @@ def cmd_build_lang(a):
         print(f"[{lid}] {st['n_words']:>7} palabras, {st['n_letters']:>8} letras | "
               f"techo={st['ceiling']:.3f} suelo={st['floor']:.3f} | "
               f"palabras clave fuera del top-300: {missing}")
+        print(f"        unidades multiletra ({len(st['units'])}): {' '.join(st['units'])}")
         (ROOT / "data" / "lang" / lid / "stats.json").write_text(json.dumps(st, indent=1))
 
 
@@ -141,6 +142,15 @@ def cmd_findings(a):
         print("    ", r["plaintext"][:200])
 
 
+def cmd_refind(a):
+    from .search import db, evaluate_findings, load_cfg
+    con = db()
+    with con:
+        con.execute("DELETE FROM findings")
+    evaluate_findings(con, load_cfg("search"))
+    print(f"Hallazgos recalculados: {con.execute('SELECT COUNT(*) FROM findings').fetchone()[0]}")
+
+
 def cmd_verify(a):
     from .search import verify
     for v in verify(a.job_id, a.folio):
@@ -149,9 +159,16 @@ def cmd_verify(a):
         print("        ", v["sample"])
 
 
+def cmd_eyeball(a):
+    from .eyeball import run
+    pc = yaml.safe_load((ROOT / "config" / "pages.yaml").read_text())
+    run(a.folio or [p["folio"] for p in pc["explore"]], a.lang, a.top)
+
+
 def cmd_selftest(a):
     from .selftest import positive_control
-    positive_control(a.lang, a.mode, a.nsym, a.period, a.length, a.iters)
+    positive_control(a.lang, a.mode, a.nsym, a.period, a.length, a.iters,
+                     strategy=a.strategy, scorer=a.scorer)
 
 
 def main():
@@ -165,10 +182,14 @@ def main():
     x = s.add_parser("status", help="progreso"); x.set_defaults(f=cmd_status)
     x = s.add_parser("report", help="mejores resultados"); x.add_argument("--campaign"); x.add_argument("--top", type=int, default=20); x.add_argument("--text", action="store_true"); x.add_argument("--by", choices=["legibility", "delta"], default="delta"); x.set_defaults(f=cmd_report)
     x = s.add_parser("findings", help="hallazgos guardados"); x.set_defaults(f=cmd_findings)
+    x = s.add_parser("refind", help="recalcula los hallazgos con los criterios actuales"); x.set_defaults(f=cmd_refind)
     x = s.add_parser("verify", help="aplica la clave de un trabajo a otras páginas"); x.add_argument("job_id", type=int); x.add_argument("--folio", nargs="*"); x.set_defaults(f=cmd_verify)
+    x = s.add_parser("eyeball", help="César/Atbash/afín/Vigenère sobre EVA: galería para revisar a ojo")
+    x.add_argument("--folio", nargs="*"); x.add_argument("--lang", nargs="*"); x.add_argument("--top", type=int, default=12); x.set_defaults(f=cmd_eyeball)
     x = s.add_parser("selftest", help="control positivo: cifra texto conocido y comprueba que se recupera")
     x.add_argument("--lang", default="la"); x.add_argument("--mode", default="homo"); x.add_argument("--nsym", type=int, default=30)
     x.add_argument("--period", type=int, default=1); x.add_argument("--length", type=int, default=2000); x.add_argument("--iters", type=int, default=20000)
+    x.add_argument("--strategy", choices=["sa", "beam+sa"], default="sa"); x.add_argument("--scorer", choices=["quad", "anagram"], default="quad")
     x.set_defaults(f=cmd_selftest)
     a = p.parse_args()
     a.f(a)

@@ -37,6 +37,11 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    (64 GB libres). Si falta espacio, moverlo a `/media/pianista/Disco Viejo/ai`
    (NTFS + espacio en la ruta: usar symlink).
 8. **Tests**: nunca los ejecuta Claude; se da el comando al usuario.
+10. **Variantes pedidas el 2026-12-03**: (a) letras cambiadas de orden → puntuador de
+   anagramas por palabra; (b) un glifo = varias letras según las posibilidades de cada
+   lengua → unidades multiletra; (c) **backtracking/poda en vez de fuerza bruta** → árbol
+   con poda (beam search) + recocido; (d) César y derivados → galería para revisar a ojo
+   (`vms eyeball`), porque su espacio de claves es diminuto.
 9. **GPU conservadora** (la 3080 Ti tiene ~5 años): `config/search.yaml: gpu_safety`
    con ciclo de trabajo 60 %, pausa a 72 °C y reanudación a 62 °C, y tope blando de 250 W
    (`voynich/gpu/safety.py`, vía NVML, sin sudo). Tope duro opcional (lo pone el usuario):
@@ -97,6 +102,13 @@ results/                hallazgos exportados (versionado)
 | `period` 2..7 | polialfabético periódico: disco de Alberti (1467), Vigenère/Trithemius con alfabeto mezclado |
 | `transp` | transposición previa: `rail:K`, `col:W` (columnar clave identidad), `brev:B` (inversión por bloques) |
 | tokenización `verbose` | cifrado verboso (grupos `qo`, `aiin`, `dy`, `ch`... = 1 letra) |
+| `multi` / `multinull` | **un glifo = varias letras**: cada lengua tiene 39 unidades (dígrafos y abreviaturas: `qu`, `ll`, `ny`, `lh`, `nh`, `sch`, `th`, `-us`, `-rum`, `con-`...) en `languages.yaml: units` + bigramas frecuentes del corpus |
+| `scorer: anagram` | **letras cambiadas de orden dentro de cada palabra** (anagrama, ordenadas, rotadas): cada palabra descifrada se busca como bolsa de letras (firma Zobrist aditiva) en el diccionario. Usa las fronteras de palabra del manuscrito (WB=255) |
+| `strategy: beam+sa` | **backtracking con poda** (beam search, Nuhn et al. 2013): asigna glifos en el orden que antes completa ventanas de 4, puntúa ramas parciales en GPU, conserva 1024 (máx. 12 hijos por rama); la mitad de las cadenas de recocido parten de sus ramas |
+| `vms eyeball` | César, Atbash, afín (a·x+b mod 24) y Vigenère con las palabras clave, sobre letras EVA: galería en `results/eyeball/<folio>.md` para revisar a ojo |
+
+Tabla de unidades (kernel y CPU): `0..23` letra · `24` nulo · `25..63` multiletra
+(`[len, l0, l1, l2]`).
 
 Pendiente (fases futuras): abreviaturas latinas, nomencladores con palabras-código,
 transposición columnar con clave no trivial, anagramas por palabra.
@@ -109,7 +121,13 @@ transposición columnar con clave no trivial, anagramas por palabra.
 - **Cuadrigramas con probabilidad CONJUNTA y suelo bajo para no vistos.** No usar
   condicional add-k: un contexto no visto recibe 1/24 y el optimizador fabrica galimatías
   de letras raras (bug real detectado por el control positivo el 2026-11-30).
-- `legibility` incluye la penalización KL (misma función objetivo que la GPU).
+- `legibility` incluye las penalizaciones KL (misma función objetivo que la GPU).
+- **KL de bigramas** (`engine.kl2_weight: 2.0`): con unidades multiletra, sin ella el
+  optimizador fabrica sílabas frecuentes en bucle ("eriteratisent...") que puntúan MÁS que el
+  texto real (control positivo multi: 13 % → 90-96 % al añadirla). La campaña `explore` la
+  tiene a 0 porque se lanzó antes (coherencia interna).
+- Criterio de palabras: además de superar al control, `word_z` ≥ 3 en términos absolutos
+  (un control muy negativo inflaba la diferencia).
 - Hallazgo (`config/search.yaml: findings`), siempre frente al control: legibilidad ≥
   control + 0,15, o (word_z ≥ control + 4 y ≥ 3 palabras clave distintas de ≥ 4 letras).
 
@@ -135,6 +153,10 @@ scripts/vms status
 scripts/vms report --top 20 --text [--by legibility|delta]
 scripts/vms findings
 scripts/vms verify <job_id> [--folio f2r f75r]
+scripts/vms refind                     # recalcula hallazgos tras cambiar criterios
+scripts/vms eyeball [--folio f58r]     # galería César/Atbash/afín/Vigenère para revisar a ojo
+scripts/vms selftest --lang la --mode multi --nsym 40 --strategy beam+sa
+scripts/vms selftest --lang la --mode homo --scorer anagram
 ```
 
 Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
@@ -151,8 +173,11 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 5 | Algoritmos: mono, homo, nulos, Alberti/Vigenère, transposiciones | ✅ (kernel + CPU ref) |
 | 6 | Motor GPU reanudable (SQLite + checkpoints) | ✅ |
 | 7 | Controles positivos OK (con KL): mono 100 %, homo30 99,7 %, homo40 99,9 %, homonull 99,7 %, Alberti p3 100 % | ✅ |
-| 8 | Campaña `explore` (1728 trabajos) | PAUSADA el 2026-11-30 con checkpoint: 400 hechos (la, osp_xv completos + inicio del resto), 0 hallazgos. Retomar: `scripts/vms search --campaign explore` |
-| 9 | Campañas `alberti`, `transp` | pendiente |
+| 8 | Campaña `explore` (1728 trabajos) | en curso (reanudada 2026-12-03); 0 hallazgos tras `refind` |
+| 8b | Controles positivos nuevos: árbol solo mono 100 % (0,3 s); multi sa 90 %, multi beam+sa 96 %; anagrama mono/homo 100 % | ✅ |
+| 8c | Galería César y derivados (`vms eyeball`, 5814 candidatos/página): nada destaca (mejor z ≈ 3, lo esperable por azar) | ✅ |
+| 9 | Campañas `multi` (648) y `anagram` (648) | encoladas; lanzar con `scripts/vms search` cuando acabe `explore` (¡no en paralelo: comparten checkpoint!) |
+| 9b | Campañas `alberti`, `transp` | pendiente |
 | 10 | Verificación de hallazgos en páginas grandes | pendiente |
 
 ## Notas de corpus

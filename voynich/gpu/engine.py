@@ -1,38 +1,47 @@
-"""Ejecución de lotes de trabajos en la GPU con checkpoints reanudables."""
+"""Ejecución de lotes de trabajos en la GPU con checkpoints reanudables.
+
+Dos estrategias de búsqueda de la clave:
+  - sa:       recocido simulado desde claves aleatorias / por frecuencia (1024 cadenas).
+  - beam+sa:  backtracking con poda (beam search) sobre claves parciales y después las
+              mejores ramas se pulen con recocido. Nada de fuerza bruta: se poda el árbol.
+"""
 from __future__ import annotations
 
 import os
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
 
-from ..langmodel import NL
+from ..langmodel import ANA_SIZE, MAXU, NL, ZOB
 
 MAXTOK, MAXP, MAXCT, TPB = 64, 8, 4096, 128
 NULLSYM = 24
-MODES = {"homo": 0, "mono": 1, "homonull": 0}
+WB = 255
+UNASSIGNED = 255
+MODES = {"homo": 0, "mono": 1, "homonull": 0, "multi": 0, "multinull": 0}
+SCORERS = {"quad": 0, "anagram": 1}
 
-_KERNEL = None
+_MOD = None
 
 
-def _kernel():
-    global _KERNEL
-    if _KERNEL is None:
+def _module():
+    global _MOD
+    if _MOD is None:
         import cupy as cp
         src = (Path(__file__).parent / "kernels.cu").read_text()
-        _KERNEL = cp.RawModule(code=src, options=("--use_fast_math",)).get_function("anneal")
-    return _KERNEL
+        _MOD = cp.RawModule(code=src, options=("--use_fast_math",))
+    return _MOD
 
 
 @dataclass
 class JobSpec:
     job_id: int
-    ct: np.ndarray          # uint8 token ids
+    ct: np.ndarray          # uint8 token ids (WB=255 = frontera de palabra, solo scorer anagram)
     ntok: int
     lang: str
-    mode: str               # mono | homo | homonull
+    mode: str               # mono | homo | homonull | multi | multinull
     period: int
     iters: int
     t0: float
@@ -40,26 +49,40 @@ class JobSpec:
     max_null_frac: float
     seed: int
     kl_weight: float = 0.0
+    scorer: str = "quad"
+    multi_prob: float = 0.0  # prob. de proponer una unidad multiletra en una reasignación
+    kl2_weight: float = 0.0  # penalización KL de bigramas (anti sílabas en bucle)
+    nunits: int = 25         # 25 = solo letras + nulo
+    init_keys: np.ndarray | None = field(default=None, repr=False)
 
 
 def init_keys(spec: JobSpec, nthreads: int, uni_lang: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Claves iniciales: 1/4 por coincidencia de frecuencias (con ruido), resto aleatorias."""
+    """Claves iniciales. Con árbol con poda: la MITAD de las cadenas parte de sus ramas
+    (las mejores primero) y la otra mitad de cero, para no perder diversidad. Sin árbol:
+    1/4 por frecuencias y el resto al azar."""
     rng = np.random.default_rng(spec.seed)
     keys = np.full((nthreads, MAXTOK), 0, dtype=np.uint8)
     shifts = np.zeros((nthreads, MAXP), dtype=np.uint8)
-    by_freq = np.argsort(-uni_lang)  # letras de más a menos frecuentes
+    by_freq = np.argsort(-uni_lang)
+    pre = spec.init_keys
     for t in range(nthreads):
-        freq_init = t % 4 == 0
-        if spec.mode == "mono":
+        if pre is not None and len(pre) and t % 2 == 0:
+            k = pre[(t // 2) % len(pre)].copy()
+            if spec.mode == "mono":  # completar posiciones libres con las letras no usadas
+                used = set(k[:spec.ntok].tolist())
+                free = [l for l in range(NL) if l not in used]
+                k[spec.ntok:NL] = free[:NL - spec.ntok]
+            keys[t] = k
+        elif spec.mode == "mono":
             perm = rng.permutation(NL)
-            if freq_init:
+            if t % 4 == 0:
                 perm = by_freq.copy()
                 for _ in range(t % 13):
                     a, b = rng.integers(0, NL, 2)
                     perm[a], perm[b] = perm[b], perm[a]
             keys[t, :NL] = perm
         else:
-            if freq_init:
+            if t % 4 == 0:
                 k = by_freq[np.arange(spec.ntok) % NL].copy()
                 for _ in range(t % 13):
                     k[rng.integers(spec.ntok)] = rng.integers(NL)
@@ -69,6 +92,104 @@ def init_keys(spec: JobSpec, nthreads: int, uni_lang: np.ndarray) -> tuple[np.nd
         if spec.period > 1:
             shifts[t, 1:spec.period] = rng.integers(0, NL, spec.period - 1)
     return keys, shifts
+
+
+def bigram_logq(lm: dict) -> np.ndarray:
+    """log10 P(ab) conjunta (24x24) derivada de la tabla de cuadrigramas (marginal)."""
+    if "big" in lm:
+        return lm["big"]
+    q = 10.0 ** lm["quad"].astype(np.float64).reshape(NL, NL, NL, NL)
+    b = q.sum(axis=(2, 3))
+    b /= b.sum()
+    lm["big"] = np.log10(np.maximum(b, 1e-7)).reshape(-1).astype(np.float32)
+    return lm["big"]
+
+
+# ------------------------------------------------------------------ backtracking con poda
+def extension_order(ct: np.ndarray, ntok: int) -> list[int]:
+    """Orden de asignación de tokens: el que más ventanas de 4 completa (desempate por
+    frecuencia). Así las ramas se pueden podar con n-gramas reales desde muy pronto."""
+    seq = ct[ct != WB].astype(np.int64)
+    freq = np.bincount(seq, minlength=ntok)
+    wins = np.stack([seq[i:len(seq) - 3 + i] for i in range(4)], axis=1)  # ventanas de 4 tokens
+    assigned = np.zeros(ntok, dtype=bool)
+    order: list[int] = []
+    for _ in range(ntok):
+        best, best_key = -1, None
+        a_w = assigned[wins]
+        for t in range(ntok):
+            if assigned[t] or freq[t] == 0:
+                continue
+            done = (a_w | (wins == t)).all(axis=1).sum()
+            key = (done, freq[t])
+            if best_key is None or key > best_key:
+                best, best_key = t, key
+        if best < 0:
+            break
+        assigned[best] = True
+        order.append(best)
+    order += [t for t in range(ntok) if t not in order]
+    return order
+
+
+def beam_search(spec: JobSpec, lm: dict, width: int = 1024, per_parent: int = 12,
+                stop=None, guard=None) -> np.ndarray:
+    """Backtracking con poda sobre claves parciales. Devuelve hasta `width` claves completas.
+
+    Cada nivel asigna un token (orden de extension_order); cada rama se extiende con todas
+    las unidades permitidas, se puntúa en GPU con los cuadrigramas ya determinados y se
+    conservan las `width` mejores (máx. `per_parent` hijos por rama, para no perder diversidad).
+    """
+    import cupy as cp
+    kern = _module().get_function("beam_score")
+    ct = spec.ct[spec.ct != WB] if spec.scorer == "quad" else spec.ct
+    d_ct = cp.asarray(ct.astype(np.uint8))
+    d_lm = cp.asarray(lm["quad"].astype(np.float32))
+    d_logq = cp.asarray(np.log10(np.maximum(lm["uni"], 1e-6)).astype(np.float32))
+    d_logq2 = cp.asarray(bigram_logq(lm).astype(np.float32))
+    d_units = cp.asarray(lm["units"].astype(np.uint8))
+    empty = np.float32(float(lm["floor"]))
+    allowed = list(range(NL))
+    if spec.max_null_types > 0:
+        allowed.append(NULLSYM)
+    if spec.mode.startswith("multi"):
+        allowed += list(range(25, spec.nunits))
+    beam = np.full((1, MAXTOK), UNASSIGNED, dtype=np.uint8)
+    nnull = np.zeros(1, dtype=np.int32)
+    for tok in extension_order(spec.ct, spec.ntok):
+        if stop is not None and stop():
+            break
+        t0 = time.time()
+        cands = np.array(allowed, dtype=np.uint8)
+        B, nc = len(beam), len(cands)
+        out = cp.empty(B * nc, dtype=cp.float32)
+        kern(((B * nc + 255) // 256,), (256,), (
+            d_ct, np.int32(len(ct)), cp.asarray(beam), np.int32(B), np.int32(tok),
+            cp.asarray(cands), np.int32(nc), d_lm, d_logq, d_logq2, d_units,
+            np.float32(spec.kl_weight), np.float32(spec.kl2_weight), empty, out))
+        sc = cp.asnumpy(out).reshape(B, nc)
+        if spec.mode == "mono":  # biyectivo: una letra no puede repetirse
+            for b in range(B):
+                used = beam[b][beam[b] < NL]
+                sc[b, used] = -np.inf
+        if NULLSYM in allowed:
+            ci = allowed.index(NULLSYM)
+            sc[nnull >= spec.max_null_types, ci] = -np.inf
+        k = min(per_parent, nc)
+        top_c = np.argpartition(-sc, k - 1, axis=1)[:, :k]
+        par = np.repeat(np.arange(B), k)
+        chi = top_c.reshape(-1)
+        vals = sc[par, chi]
+        keep = np.argsort(-vals)[:width]
+        keep = keep[np.isfinite(vals[keep])]
+        nb = beam[par[keep]].copy()
+        nb[:, tok] = cands[chi[keep]]
+        nnull = nnull[par[keep]] + (cands[chi[keep]] == NULLSYM)
+        beam = nb
+        if guard is not None:
+            guard.after_launch(time.time() - t0, stop or (lambda: False))
+    beam[beam == UNASSIGNED] = 0
+    return beam
 
 
 class Batch:
@@ -82,8 +203,8 @@ class Batch:
         self.nthreads_job = blocks_per_job * TPB
         lang_list = sorted({s.lang for s in specs})
         self.lang_idx = {l: i for i, l in enumerate(lang_list)}
-        lm_all = np.concatenate([lms[l]["quad"] for l in lang_list]).astype(np.float32)
-        logq = np.concatenate([np.log10(np.maximum(lms[l]["uni"], 1e-6)) for l in lang_list]).astype(np.float32)
+        L = [lms[l] for l in lang_list]
+        need_ana = any(s.scorer == "anagram" for s in specs)
         offs, cts = [], []
         off = 0
         for s in specs:
@@ -92,13 +213,26 @@ class Batch:
             cts.append(s.ct)
             off += len(s.ct)
         jobp = np.array([[offs[i], len(s.ct), s.ntok, self.lang_idx[s.lang], MODES[s.mode],
-                          s.period, s.max_null_types, s.iters] for i, s in enumerate(specs)],
-                        dtype=np.int32)
-        jobf = np.array([[s.t0, s.max_null_frac, s.kl_weight] for s in specs], dtype=np.float32)
+                          s.period, s.max_null_types, s.iters, s.nunits, SCORERS[s.scorer]]
+                         for i, s in enumerate(specs)], dtype=np.int32)
+        jobf = np.array([[s.t0, s.max_null_frac, s.kl_weight, s.multi_prob, s.kl2_weight]
+                         for s in specs], dtype=np.float32)
         block_job = np.repeat(np.arange(len(specs), dtype=np.int32), blocks_per_job)
         self.d_ct = cp.asarray(np.concatenate(cts).astype(np.uint8))
-        self.d_lm = cp.asarray(lm_all)
-        self.d_logq = cp.asarray(logq)
+        self.d_lm = cp.asarray(np.concatenate([m["quad"] for m in L]).astype(np.float32))
+        self.d_logq = cp.asarray(np.concatenate(
+            [np.log10(np.maximum(m["uni"], 1e-6)) for m in L]).astype(np.float32))
+        self.d_logq2 = cp.asarray(np.concatenate([bigram_logq(m) for m in L]).astype(np.float32))
+        self.d_units = cp.asarray(np.concatenate([m["units"] for m in L]).astype(np.uint8))
+        if need_ana:
+            self.d_akeys = cp.asarray(np.concatenate([m["ana_keys"] for m in L]))
+            self.d_avals = cp.asarray(np.concatenate([m["ana_vals"] for m in L]))
+            self.d_afloor = cp.asarray(np.array([float(m["ana_floor"]) for m in L], dtype=np.float32))
+        else:  # no se leen, pero el kernel necesita punteros válidos
+            self.d_akeys = cp.zeros(len(L) * ANA_SIZE, dtype=cp.uint64)
+            self.d_avals = cp.zeros(len(L) * ANA_SIZE, dtype=cp.float32)
+            self.d_afloor = cp.zeros(len(L), dtype=cp.float32)
+        self.d_zob = cp.asarray(ZOB)
         self.d_jobp = cp.asarray(jobp)
         self.d_jobf = cp.asarray(jobf)
         self.d_block_job = cp.asarray(block_job)
@@ -153,8 +287,9 @@ class Batch:
 
     def step(self, chunk: int):
         st = self.state
-        _kernel()((self.nblocks,), (TPB,), (
-            self.d_ct, self.d_lm, self.d_logq, self.d_jobp, self.d_jobf, self.d_block_job,
+        _module().get_function("anneal")((self.nblocks,), (TPB,), (
+            self.d_ct, self.d_lm, self.d_logq, self.d_logq2, self.d_units, self.d_akeys, self.d_avals,
+            self.d_afloor, self.d_zob, self.d_jobp, self.d_jobf, self.d_block_job,
             st["keys"], st["shifts"], st["cur_score"], st["best_keys"], st["best_shifts"],
             st["best_score"], st["rng"], st["iter_done"], np.int32(chunk)))
         self.cp.cuda.Stream.null.synchronize()

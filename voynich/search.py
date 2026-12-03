@@ -26,7 +26,7 @@ import yaml
 from . import langmodel, scoring
 from .ciphers import substitution, transposition
 from .ivtff import parse
-from .tokenize import page_tokens
+from .tokenize import page_tokens, page_word_tokens
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "state"
@@ -58,6 +58,10 @@ def db() -> sqlite3.Connection:
     con = sqlite3.connect(DB, timeout=30)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
+    cols = {r[1] for r in con.execute("PRAGMA table_info(jobs)")}
+    if "scorer" not in cols:  # migración: puntuador (quad | anagram)
+        with con:
+            con.execute("ALTER TABLE jobs ADD COLUMN scorer TEXT DEFAULT 'quad'")
     return con
 
 
@@ -77,19 +81,32 @@ def pages():
 
 
 def ciphertext(page: str, scheme: str, direction: str, transp: str, mode: str,
-               control: str, seed: int) -> tuple[np.ndarray, list[str]]:
-    """Devuelve (ids uint8, vocab). Se descartan glifos ilegibles '?'."""
+               control: str, seed: int, scorer: str = "quad") -> tuple[np.ndarray, list[str]]:
+    """Devuelve (ids uint8, vocab). Se descartan glifos ilegibles '?'.
+
+    scorer='anagram': se conservan las fronteras de palabra del manuscrito como WB=255
+    (única excepción a "ignorar espacios": un anagrama por palabra necesita la palabra).
+    """
     words = [w.replace("?", "") for w in pages()[page].text_spaced.split()]
     words = [w for w in words if w]
-    toks = page_tokens(words, scheme, direction)
     from collections import Counter
-    vocab = [t for t, _ in Counter(toks).most_common()]
+    if scorer == "anagram":
+        wt = page_word_tokens(words, scheme, direction)
+        toks = []
+        for w in wt:
+            toks.extend(w)
+            toks.append(None)  # frontera
+        vocab = [t for t, _ in Counter(t for t in toks if t is not None).most_common()]
+    else:
+        toks = page_tokens(words, scheme, direction)
+        vocab = [t for t, _ in Counter(toks).most_common()]
     maxtok = langmodel.NL if mode == "mono" else 64
     if len(vocab) > maxtok:  # tokens más raros fuera (pocas apariciones)
-        keep = set(vocab[:maxtok])
+        keep = set(vocab[:maxtok]) | {None}
         toks = [t for t in toks if t in keep]
         vocab = vocab[:maxtok]
     idx = {t: i for i, t in enumerate(vocab)}
+    idx[None] = substitution.WB
     ct = np.array([idx[t] for t in toks], dtype=np.uint8)
     if control == "shuffle":
         ct = np.random.default_rng(seed ^ 0x5EED).permutation(ct)
@@ -100,7 +117,12 @@ def ciphertext(page: str, scheme: str, direction: str, transp: str, mode: str,
 
 
 def markov_surrogate(ct: np.ndarray, ntok: int, seed: int) -> np.ndarray:
-    """Texto sintético de igual longitud con las mismas transiciones token->token."""
+    """Texto sintético de igual longitud con las mismas transiciones token->token.
+    Las fronteras de palabra (WB) se tratan como un token más (conserva longitudes)."""
+    if (ct == substitution.WB).any():
+        c2 = np.where(ct == substitution.WB, ntok, ct).astype(np.uint8)
+        out = markov_surrogate(c2, ntok + 1, seed)
+        return np.where(out == ntok, substitution.WB, out).astype(np.uint8)
     rng = np.random.default_rng(seed)
     T = np.zeros((ntok, ntok))
     np.add.at(T, (ct[:-1], ct[1:]), 1)
@@ -117,8 +139,11 @@ def markov_surrogate(ct: np.ndarray, ntok: int, seed: int) -> np.ndarray:
 
 # ------------------------------------------------------------------ jobs
 def job_key(d: dict) -> str:
-    return "|".join(str(d[k]) for k in ("campaign", "page", "scheme", "direction", "transp",
-                                         "lang", "mode", "period", "control"))
+    k = "|".join(str(d[k]) for k in ("campaign", "page", "scheme", "direction", "transp",
+                                      "lang", "mode", "period", "control"))
+    if d.get("scorer", "quad") != "quad":  # las claves antiguas no cambian
+        k += "|" + d["scorer"]
+    return k
 
 
 def plan_campaign(name: str) -> int:
@@ -130,6 +155,7 @@ def plan_campaign(name: str) -> int:
     con = db()
     n = 0
     rows = []
+    scorer = cfg.get("scorer", "quad")
     for page, scheme, transp, lang, mode, period in itertools.product(
             page_list, cfg["schemes"], cfg.get("transps", ["none"]), langs, cfg["modes"],
             cfg.get("periods", [1])):
@@ -139,16 +165,16 @@ def plan_campaign(name: str) -> int:
             variants.append(("fwd", cfg.get("control_kind", "markov1")))
         for direction, control in variants:
             d = dict(campaign=name, page=page, scheme=scheme, direction=direction, transp=transp,
-                     lang=lang, mode=mode, period=period, control=control)
+                     lang=lang, mode=mode, period=period, control=control, scorer=scorer)
             k = job_key(d)
             seed = int(hashlib.sha1(k.encode()).hexdigest()[:8], 16)
             rows.append((name, k, page, scheme, direction, transp, lang, mode, period, control,
-                         cfg["iters"], seed))
+                         cfg["iters"], seed, scorer))
     with con:
         for r in rows:
             cur = con.execute(
                 "INSERT OR IGNORE INTO jobs(campaign,jkey,page,scheme,direction,transp,lang,mode,"
-                "period,control,iters,seed) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", r)
+                "period,control,iters,seed,scorer) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", r)
             n += cur.rowcount
     return n
 
@@ -174,16 +200,26 @@ def _specs_for(rows, lms, cfg):
     from .gpu.engine import JobSpec
     specs, meta = [], {}
     for r in rows:
+        scorer = r["scorer"] or "quad"
         ct, vocab = ciphertext(r["page"], r["scheme"], r["direction"], r["transp"], r["mode"],
-                               r["control"], r["seed"])
+                               r["control"], r["seed"], scorer)
         hp = cfg["modes_params"][r["mode"]]
+        multi = r["mode"].startswith("multi")
         specs.append(JobSpec(job_id=r["id"], ct=ct, ntok=len(vocab), lang=r["lang"], mode=r["mode"],
                              period=r["period"], iters=r["iters"], t0=hp["t0"],
                              max_null_types=hp.get("max_null_types", 0),
                              max_null_frac=hp.get("max_null_frac", 1.0), seed=r["seed"],
-                             kl_weight=cfg["engine"]["kl_weight"]))
+                             kl_weight=cfg["engine"]["kl_weight"], scorer=scorer,
+                             kl2_weight=_kl2(cfg, r["campaign"]),
+                             multi_prob=hp.get("multi_prob", 0.0) if multi else 0.0,
+                             nunits=int(lms[r["lang"]]["nunits"]) if multi else 25))
         meta[r["id"]] = (ct, vocab)
     return specs, meta
+
+
+def _kl2(cfg: dict, campaign: str) -> float:
+    c = cfg["campaigns"].get(campaign, {})
+    return float(c.get("kl2_weight", cfg["engine"].get("kl2_weight", 0.0)))
 
 
 def load_lms(langs) -> dict:
@@ -233,6 +269,18 @@ def run(campaign: str | None = None, max_batches: int | None = None):
         specs, meta = _specs_for(rows, lms_cache, cfg)
         batch = Batch(specs, lms_cache, eng["blocks_per_job"])
         if not (resumed and batch.load(CKPT)):
+            # estrategia beam+sa: árbol con poda -> claves iniciales para el recocido
+            for i, (sp, r) in enumerate(zip(specs, rows)):
+                strat = cfg["campaigns"].get(r["campaign"], {}).get("strategy", "sa")
+                if strat == "beam+sa" and sp.scorer == "quad" and not stop():
+                    from .gpu.engine import beam_search
+                    print(f"\r  árbol con poda {i+1}/{len(specs)} (#{r['id']})   ", end="", flush=True)
+                    sp.init_keys = beam_search(sp, lms_cache[sp.lang], width=batch.nthreads_job,
+                                               per_parent=eng.get("beam_per_parent", 12),
+                                               stop=stop, guard=guard)
+            if stop():
+                print("\nParado durante el árbol (no hay nada que guardar: se repetirá).")
+                break
             batch.init_state()
             with con:
                 con.executemany("UPDATE jobs SET status='running', started=? WHERE id=?",
@@ -251,28 +299,35 @@ def run(campaign: str | None = None, max_batches: int | None = None):
         if not finished:
             print(f"Checkpoint guardado en {CKPT}. Relanza `scripts/vms search` para continuar.")
             break
-        _store_results(con, batch.results(), meta, lms_cache, rows, eng["kl_weight"])
+        _store_results(con, batch.results(), meta, lms_cache, rows, eng["kl_weight"], cfg)
         CKPT.unlink(missing_ok=True)
         evaluate_findings(con, cfg)
         nb += 1
 
 
-def _store_results(con, results, meta, lms, rows, kl_weight=0.0):
+def _store_results(con, results, meta, lms, rows, kl_weight=0.0, cfg=None):
     by_id = {r["id"]: r for r in rows}
     with con:
         for res in results:
             r = by_id[res["job_id"]]
             ct, vocab = meta[res["job_id"]]
             lm = lms[r["lang"]]
-            plain = substitution.decrypt(ct, res["key"], res["shifts"] or [0], r["period"])
-            ev = scoring.evaluate(plain, lm, kl_weight)
+            words = substitution.decrypt_words(ct, res["key"], res["shifts"] or [0], r["period"],
+                                               lm["units"])
+            if (r["scorer"] or "quad") == "anagram":
+                ev = scoring.evaluate_anagram(words, lm, kl_weight)
+                text = " ".join(substitution.ids_to_str(w) for w in words)
+            else:
+                plain = np.array([l for w in words for l in w], dtype=np.uint8)
+                ev = scoring.evaluate(plain, lm, kl_weight, _kl2(cfg, r["campaign"]) if cfg else 0.0)
+                text = substitution.ids_to_str(plain)
             con.execute(
                 "INSERT OR REPLACE INTO results VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (res["job_id"], res["best_total"], ev["mean_quad"], ev["legibility"],
                  res["restart_mean"], res["restart_sd"], res["hits_best"], len(vocab), len(ct),
                  ev["kl"],
                  json.dumps(res["key"]), json.dumps(res["shifts"]), json.dumps(vocab),
-                 substitution.ids_to_str(plain), json.dumps(ev["words"]), ev["word_z"],
+                 text, json.dumps(ev["words"]), ev["word_z"],
                  ev["long_hits"]))
             con.execute("UPDATE jobs SET status='done', finished=? WHERE id=?",
                         (time.time(), res["job_id"]))
@@ -288,7 +343,8 @@ def evaluate_findings(con, cfg):
     th = cfg["findings"]
     ctl_cond = """c.control!='real' AND c.campaign=j.campaign AND c.page=j.page
                AND c.scheme=j.scheme AND c.transp=j.transp AND c.lang=j.lang
-               AND c.mode=j.mode AND c.period=j.period"""
+               AND c.mode=j.mode AND c.period=j.period
+               AND IFNULL(c.scorer,'quad')=IFNULL(j.scorer,'quad')"""
     q = f"""
     SELECT j.id, r.legibility, r.word_z, r.long_hits,
       (SELECT MAX(rc.legibility) FROM jobs c JOIN results rc ON rc.job_id=c.id WHERE {ctl_cond}) AS ctl,
@@ -305,7 +361,8 @@ def evaluate_findings(con, cfg):
             if delta >= th["min_delta_vs_control"]:
                 reasons.append(f"legibilidad +{delta:.3f} sobre control")
             dwz = row["word_z"] - (row["ctl_wz"] or 0.0)
-            if dwz >= th["min_word_z_vs_control"] and row["long_hits"] >= th["min_long_hits"] and delta > 0:
+            if (dwz >= th["min_word_z_vs_control"] and row["word_z"] >= th.get("min_word_z", 3.0)
+                    and row["long_hits"] >= th["min_long_hits"] and delta > 0):
                 reasons.append(f"palabras z={row['word_z']:.1f} (+{dwz:.1f} sobre control, "
                                f"{row['long_hits']} largas)")
             if reasons:
@@ -339,14 +396,29 @@ def verify(job_id: int, folios: list[str] | None = None) -> list[dict]:
     lm = load_lms([j["lang"]])[j["lang"]]
     folios = folios or load_cfg("pages")["verify"]
     out = []
+    klw = load_cfg("search")["engine"]["kl_weight"]
+    scorer = j["scorer"] or "quad"
+    idx = {t: i for i, t in enumerate(vocab)}
     for f in folios:
         words = [w.replace("?", "") for w in pages()[f].text_spaced.split()]
-        toks = page_tokens([w for w in words if w], j["scheme"], j["direction"])
-        idx = {t: i for i, t in enumerate(vocab)}
-        ct = np.array([idx[t] for t in toks if t in idx], dtype=np.uint8)
-        ct = transposition.apply(ct, j["transp"])
-        plain = substitution.decrypt(ct, key, shifts, j["period"])
-        ev = scoring.evaluate(plain, lm, load_cfg("search")["engine"]["kl_weight"])
-        out.append({"folio": f, "coverage": len(ct) / max(1, len(toks)), **ev,
-                    "sample": substitution.ids_to_str(plain[:200])})
+        words = [w for w in words if w]
+        if scorer == "anagram":
+            toks = []
+            for w in page_word_tokens(words, j["scheme"], j["direction"]):
+                toks += [idx[t] for t in w if t in idx] + [substitution.WB]
+            ntoks_all = sum(len(w) for w in page_word_tokens(words, j["scheme"], j["direction"]))
+            ct = np.array(toks, dtype=np.uint8)
+            dw = substitution.decrypt_words(ct, key, shifts, j["period"], lm["units"])
+            ev = scoring.evaluate_anagram(dw, lm, klw)
+            sample = " ".join(substitution.ids_to_str(w) for w in dw)[:200]
+            cov = (ct != substitution.WB).sum() / max(1, ntoks_all)
+        else:
+            toks = page_tokens(words, j["scheme"], j["direction"])
+            ct = np.array([idx[t] for t in toks if t in idx], dtype=np.uint8)
+            ct = transposition.apply(ct, j["transp"])
+            plain = substitution.decrypt(ct, key, shifts, j["period"], lm["units"])
+            ev = scoring.evaluate(plain, lm, klw, _kl2(load_cfg("search"), j["campaign"]))
+            sample = substitution.ids_to_str(plain[:200])
+            cov = len(ct) / max(1, len(toks))
+        out.append({"folio": f, "coverage": cov, **ev, "sample": sample})
     return out

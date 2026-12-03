@@ -62,7 +62,97 @@ def mean_quad_score(ids: np.ndarray, quad: np.ndarray) -> float:
     return float(quad[idx].mean())
 
 
-def build(lang_dir: Path, raw_texts: list[str], holdout_frac: float = 0.1, seed: int = 0) -> dict:
+# ---------------------------------------------------------------- unidades multiletra
+# Un glifo puede valer varias letras (dígrafos de la lengua o abreviaturas medievales).
+# Tabla de unidades (MAXU x 4, uint8): [longitud, l0, l1, l2]
+#   0..23  -> letra simple; 24 -> NULO (longitud 0); 25.. -> unidades multiletra
+MAXU = 64
+NULLSYM = 24
+
+
+def build_units(curated: list[str], train: np.ndarray, max_multi: int = MAXU - 25) -> list[str]:
+    """Unidades = las curadas (válidas en el alfabeto) + bigramas más frecuentes del corpus."""
+    out: list[str] = []
+    for u in curated:
+        u = "".join(normalize_words(u))
+        if 2 <= len(u) <= 3 and u not in out:
+            out.append(u)
+    big = np.bincount(train[:-1].astype(np.int64) * NL + train[1:], minlength=NL * NL)
+    for i in np.argsort(-big):
+        if len(out) >= max_multi:
+            break
+        u = ALPHABET[i // NL] + ALPHABET[i % NL]
+        if u not in out:
+            out.append(u)
+    return out[:max_multi]
+
+
+def units_table(multi: list[str]) -> np.ndarray:
+    t = np.zeros((MAXU, 4), dtype=np.uint8)
+    for i in range(NL):
+        t[i] = (1, i, 0, 0)
+    t[NULLSYM] = (0, 0, 0, 0)
+    for j, u in enumerate(multi):
+        t[25 + j, 0] = len(u)
+        for k, c in enumerate(u):
+            t[25 + j, 1 + k] = A2I[c]
+    return t
+
+
+# ---------------------------------------------------------------- anagramas por palabra
+# Firma de una palabra independiente del orden de sus letras: suma (mod 2^64) de valores
+# aleatorios por letra (hash de Zobrist aditivo). Misma función en GPU (kernels.cu).
+ANA_BITS = 17
+ANA_SIZE = 1 << ANA_BITS
+ZOB = np.random.default_rng(20261203).integers(1, 2**63 - 1, NL, dtype=np.int64).astype(np.uint64)
+
+
+def ana_hash(ids) -> np.uint64:
+    with np.errstate(over="ignore"):
+        return np.uint64(ZOB[np.asarray(ids, dtype=np.int64)].sum(dtype=np.uint64))
+
+
+def ana_slot(h: np.uint64) -> int:
+    return int((h ^ (h >> np.uint64(29))) & np.uint64(ANA_SIZE - 1))
+
+
+def build_anagram(words: list[str], seed: int = 0) -> dict:
+    """Tabla hash firma->log10 P(firma) + techo/suelo por longitud para la legibilidad."""
+    cnt = Counter()
+    for w in words:
+        cnt[ana_hash(to_ids(w))] += 1
+    total = sum(cnt.values())
+    keys = np.zeros(ANA_SIZE, dtype=np.uint64)
+    vals = np.zeros(ANA_SIZE, dtype=np.float32)
+    for h, c in cnt.items():
+        i = ana_slot(h)
+        while keys[i] != 0:
+            i = (i + 1) & (ANA_SIZE - 1)
+        keys[i] = h
+        vals[i] = np.log10(c / total)
+    floor = float(np.log10(0.1 / total))
+    lut = {h: float(np.log10(c / total)) for h, c in cnt.items()}
+    # techo: palabras reales de cada longitud; suelo: letras al azar con la frecuencia de la lengua
+    maxlen = 16
+    ceil_len = np.zeros(maxlen + 1, dtype=np.float32)
+    floor_len = np.zeros(maxlen + 1, dtype=np.float32)
+    bylen: dict[int, list[float]] = {}
+    for w, c in Counter(words).items():
+        L = min(len(w), maxlen)
+        bylen.setdefault(L, []).extend([lut[ana_hash(to_ids(w))]] * c)
+    allids = to_ids("".join(words))
+    uni = np.bincount(allids, minlength=NL) / len(allids)
+    rng = np.random.default_rng(seed)
+    for L in range(1, maxlen + 1):
+        ceil_len[L] = np.mean(bylen[L]) if L in bylen else floor
+        sims = rng.choice(NL, size=(500, L), p=uni)
+        floor_len[L] = np.mean([lut.get(ana_hash(r), floor) for r in sims])
+    return {"ana_keys": keys, "ana_vals": vals, "ana_floor": floor,
+            "ana_ceil_len": ceil_len, "ana_floor_len": floor_len}
+
+
+def build(lang_dir: Path, raw_texts: list[str], holdout_frac: float = 0.1, seed: int = 0,
+          curated_units: list[str] | None = None) -> dict:
     """Construye y guarda el modelo de una lengua. Devuelve estadísticas."""
     words: list[str] = []
     for t in raw_texts:
@@ -91,9 +181,16 @@ def build(lang_dir: Path, raw_texts: list[str], holdout_frac: float = 0.1, seed:
         "floor": float(np.mean(floor_s)), "floor_sd": float(np.std(floor_s)),
         "unigram": uni.tolist(),
     }
+    multi = build_units(curated_units or [], train)
+    ana = build_anagram(words, seed)
+    stats["units"] = multi
     lang_dir.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(lang_dir / "model.npz", quad=quad, tri=tri, uni=uni.astype(np.float32),
-                        ceiling=stats["ceiling"], floor=stats["floor"])
+    tmp = lang_dir / "model.tmp.npz"
+    np.savez_compressed(tmp, quad=quad, tri=tri, uni=uni.astype(np.float32),
+                        ceiling=stats["ceiling"], floor=stats["floor"],
+                        units=units_table(multi), nunits=25 + len(multi), **ana)
+    import os
+    os.replace(tmp, lang_dir / "model.npz")  # atómico: puede haber una búsqueda leyendo
     (lang_dir / "corpus.txt").write_text(" ".join(words))
     freq = Counter(words)
     (lang_dir / "top_words.txt").write_text(
@@ -103,7 +200,15 @@ def build(lang_dir: Path, raw_texts: list[str], holdout_frac: float = 0.1, seed:
 
 def load(lang_dir: Path) -> dict:
     d = np.load(lang_dir / "model.npz")
-    return {k: d[k] for k in d.files}
+    m = {k: d[k] for k in d.files}
+    if "units" not in m:  # modelos antiguos
+        m["units"], m["nunits"] = units_table([]), 25
+    return m
+
+
+def unit_strings(model: dict) -> list[str]:
+    t = model["units"]
+    return ["".join(ALPHABET[c] for c in t[i, 1:1 + t[i, 0]]) for i in range(int(model["nunits"]))]
 
 
 def legibility(score: float, model: dict) -> float:

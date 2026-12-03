@@ -12,13 +12,36 @@ from ..langmodel import ALPHABET, NL
 NULLSYM = 24
 
 
-def decrypt(ct: np.ndarray, key, shifts=(0,), period: int = 1) -> np.ndarray:
+WB = 255  # frontera de palabra en el cifrado (solo puntuador de anagramas)
+
+
+def decrypt(ct: np.ndarray, key, shifts=(0,), period: int = 1, units=None) -> np.ndarray:
+    """Texto en claro continuo (ids de letra). units: tabla (MAXU,4) [len,l0,l1,l2] o None."""
+    words = decrypt_words(ct, key, shifts, period, units)
+    return np.array([l for w in words for l in w], dtype=np.uint8)
+
+
+def decrypt_words(ct: np.ndarray, key, shifts=(0,), period: int = 1, units=None) -> list[list[int]]:
+    """Igual que decrypt pero respetando las fronteras WB (una lista de letras por palabra).
+    Sin fronteras en el cifrado devuelve una sola 'palabra'."""
     key = np.asarray(key, dtype=np.int64)
-    l = key[ct]
-    if period > 1:
-        sh = np.asarray(shifts, dtype=np.int64)[np.arange(len(ct)) % period]
-        l = np.where(l == NULLSYM, NULLSYM, (l + sh) % NL)
-    return l[l != NULLSYM].astype(np.uint8)
+    if units is None:
+        from ..langmodel import units_table
+        units = units_table([])
+    words, cur = [], []
+    for i, t in enumerate(np.asarray(ct)):
+        if t == WB:
+            if cur:
+                words.append(cur)
+            cur = []
+            continue
+        u = units[key[t]]
+        shv = int(shifts[i % period]) if period > 1 else 0
+        for k in range(int(u[0])):
+            cur.append((int(u[1 + k]) + shv) % NL)
+    if cur:
+        words.append(cur)
+    return words
 
 
 def ids_to_str(ids) -> str:

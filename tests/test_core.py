@@ -60,3 +60,43 @@ def test_word_hits_reversed():
     hits, z, long_hits = scoring.word_hits("xxsuimodxxdominusxx", ["dominus", "domi"])
     assert hits.get("dominus") == 1
     assert "imod(inv)" in hits
+
+
+# ---------------------------------------------------------------- unidades, anagramas, árbol
+def test_decrypt_units_and_word_boundaries():
+    t = langmodel.units_table(["qu", "rum"])
+    # token0 -> 'qu' (25), token1 -> 'a', token2 -> nulo, token3 -> 'rum' (26)
+    key = [25, langmodel.A2I["a"], substitution.NULLSYM, 26]
+    ct = np.array([0, 1, substitution.WB, 2, 3, 1], dtype=np.uint8)
+    words = substitution.decrypt_words(ct, key, units=t)
+    assert [substitution.ids_to_str(w) for w in words] == ["qua", "ruma"]
+    assert substitution.ids_to_str(substitution.decrypt(ct, key, units=t)) == "quaruma"
+
+
+def test_anagram_hash_is_order_invariant():
+    a = langmodel.ana_hash(langmodel.to_ids("roma"))
+    b = langmodel.ana_hash(langmodel.to_ids("amor"))
+    c = langmodel.ana_hash(langmodel.to_ids("ramo"))
+    d = langmodel.ana_hash(langmodel.to_ids("romb"))
+    assert a == b == c and a != d
+
+
+def test_extension_order_is_permutation():
+    from voynich.gpu.engine import extension_order
+    ct = np.random.default_rng(0).integers(0, 12, 400).astype(np.uint8)
+    order = extension_order(ct, 12)
+    assert sorted(order) == list(range(12))
+
+
+def test_page_word_tokens_directions():
+    from voynich.tokenize import page_word_tokens
+    w = ["chol", "dar"]
+    assert page_word_tokens(w, "glyph", "rev") == [["r", "a", "d"], ["l", "o", "ch"]]
+    assert page_word_tokens(w, "glyph", "wordrev") == [["l", "o", "ch"], ["r", "a", "d"]]
+
+
+def test_eyeball_affine_includes_caesar_and_atbash():
+    from voynich.eyeball import _apply
+    words = [[0, 1, 2]]
+    assert _apply(words, ("affine", 1, 3)).tolist() == [3, 4, 5]
+    assert _apply(words, ("affine", 23, 23)).tolist() == [23, 22, 21]

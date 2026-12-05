@@ -172,6 +172,7 @@ scripts/vms verify <job_id> [--folio f2r f75r]
 scripts/vms refind                     # recalcula hallazgos y actualiza results/hallazgos/
 scripts/vms verdict <id> descartado "motivo"   # veredicto manual permanente
 scripts/vms spaces [--section A|B]     # ¿qué glifo funciona como espacio?
+scripts/vms selfcite                   # ¿autocopia o lengua? variantes en líneas vecinas
 scripts/vms eyeball [--folio f58r]     # galería César/Atbash/afín/Vigenère para revisar a ojo
 scripts/vms selftest --lang la --mode multi --nsym 40 --strategy beam+sa
 scripts/vms selftest --lang la --mode homo --scorer anagram
@@ -197,8 +198,9 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 9 | Campañas `multi` (1080 con 3 controles) y `anagram` (1296) | **PAUSADAS el 2026-12-03 23:09 con checkpoint**: multi 288 hechos (+16 en el lote guardado), anagram 592. 0 hallazgos vigentes (10 archivados y descartados). Retomar: `scripts/vms search --campaign multi` y después `scripts/vms search --campaign anagram` (~3 h al 50 %) |
 | 9b | Campañas `alberti`, `transp` | pendiente |
 | 10 | Verificación de hallazgos en páginas grandes | automática en `results/hallazgos/` |
-| 11 | **Pendiente propuesto**: velocidad (puntuación incremental: solo ventanas del glifo cambiado, ~10-20× en mono/homo; cortar cadenas ya convergidas) | pendiente |
-| 12 | **Pendiente propuesto**: autocopia (Timm & Schinner) vs. lengua: ¿las palabras se parecen más a las de líneas cercanas que al resto de la página? (estadística, sin GPU) | pendiente |
+| 11 | Velocidad: puntuación incremental implementada y validada (misma puntuación) pero **más lenta** en esta GPU (mono 77 s vs 34 s; Alberti p3 390 s vs 100 s): el recorrido secuencial completo gana. Desactivada (`JobSpec.allow_inc=False`). No reintentar sin otra idea | ✅ descartado |
+| 12 | Autocopia (`vms selfcite`, `results/autocopia.md`): variantes a un glifo en líneas vecinas 11-18 % (lenguas 2-8 %), concentración en la página cerca/lejos 1,6-1,9 (lenguas ≤ 1,37); repeticiones exactas como en una lengua. Compatible con autocopia o con vocabulario propio de cada página | ✅ |
+| 13 | Campañas `alberti` (1296) y `transp` (5184) | encoladas; tras `multi` y `anagram` |
 
 ## Notas de corpus
 

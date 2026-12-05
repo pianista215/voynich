@@ -53,6 +53,10 @@ class JobSpec:
     multi_prob: float = 0.0  # prob. de proponer una unidad multiletra en una reasignación
     kl2_weight: float = 0.0  # penalización KL de bigramas (anti sílabas en bucle)
     nunits: int = 25         # 25 = solo letras + nulo
+    # Puntuación incremental: validada (misma puntuación que el recorrido completo) pero
+    # MÁS LENTA en esta GPU (mono 77 s vs 34 s, Alberti p3 390 s vs 100 s, 2026-12-05):
+    # 2-4 pasadas con accesos dispersos pierden contra un recorrido secuencial. Desactivada.
+    allow_inc: bool = False
     init_keys: np.ndarray | None = field(default=None, repr=False)
 
 
@@ -213,11 +217,24 @@ class Batch:
             cts.append(s.ct)
             off += len(s.ct)
         jobp = np.array([[offs[i], len(s.ct), s.ntok, self.lang_idx[s.lang], MODES[s.mode],
-                          s.period, s.max_null_types, s.iters, s.nunits, SCORERS[s.scorer]]
+                          s.period, s.max_null_types, s.iters, s.nunits, SCORERS[s.scorer],
+                          int(s.allow_inc)]
                          for i, s in enumerate(specs)], dtype=np.int32)
         jobf = np.array([[s.t0, s.max_null_frac, s.kl_weight, s.multi_prob, s.kl2_weight]
                          for s in specs], dtype=np.float32)
         block_job = np.repeat(np.arange(len(specs), dtype=np.int32), blocks_per_job)
+        # listas de posiciones de cada token (para la puntuación incremental)
+        pos_parts, posoff, base = [], np.zeros((len(specs), MAXTOK + 1), dtype=np.int32), 0
+        for i, s in enumerate(specs):
+            ct = s.ct
+            for t in range(MAXTOK):
+                posoff[i, t] = base
+                p = np.flatnonzero(ct == t).astype(np.uint16) if t < s.ntok else np.zeros(0, np.uint16)
+                pos_parts.append(p)
+                base += len(p)
+            posoff[i, MAXTOK] = base
+        self.d_pos = cp.asarray(np.concatenate(pos_parts) if base else np.zeros(1, np.uint16))
+        self.d_posoff = cp.asarray(posoff)
         self.d_ct = cp.asarray(np.concatenate(cts).astype(np.uint8))
         self.d_lm = cp.asarray(np.concatenate([m["quad"] for m in L]).astype(np.float32))
         self.d_logq = cp.asarray(np.concatenate(
@@ -290,7 +307,7 @@ class Batch:
         _module().get_function("anneal")((self.nblocks,), (TPB,), (
             self.d_ct, self.d_lm, self.d_logq, self.d_logq2, self.d_units, self.d_akeys, self.d_avals,
             self.d_afloor, self.d_zob, self.d_jobp, self.d_jobf, self.d_block_job,
-            st["keys"], st["shifts"], st["cur_score"], st["best_keys"], st["best_shifts"],
+            self.d_pos, self.d_posoff, st["keys"], st["shifts"], st["cur_score"], st["best_keys"], st["best_shifts"],
             st["best_score"], st["rng"], st["iter_done"], np.int32(chunk)))
         self.cp.cuda.Stream.null.synchronize()
 

@@ -31,8 +31,8 @@
 #define ANA_SIZE (1 << ANA_BITS)
 
 // jobp (int): [ct_off, ct_len, ntok, lm_idx, mode, period, max_null_types, iters_total,
-//              nunits, scorer]
-#define JP 10
+//              nunits, scorer, allow_inc]
+#define JP 11
 // jobf (float): [t0, max_null_frac, kl_weight, multi_prob, kl2_weight]
 #define JF 5
 
@@ -153,6 +153,103 @@ __device__ float score_text(const unsigned char *ct, int n, const unsigned char 
     return total;
 }
 
+// ------------------------------------------------------------------------------------
+// PUNTUACIÓN INCREMENTAL (solo si cada glifo es siempre UNA letra: sin nulos, sin
+// multiletra, puntuador de cuadrigramas). Al cambiar la clave solo se recalculan las
+// ventanas de 4 y los bigramas que tocan las posiciones del glifo cambiado (listas de
+// posiciones precalculadas por el host), y se mantienen las sumas de KL de forma exacta:
+//   KL1 = S1u/n - log10 n - S2u/n   con S1u = sum c·log10 c, S2u = sum c·log10 q
+//   KL2 = S1b/Nb - log10 Nb - S2b/Nb (bigramas, Nb = n-1)
+// El estado se recalcula desde cero al empezar cada lanzamiento (sin deriva acumulada).
+struct IncS {
+    float q, S1u, S2u, S1b, S2b;
+    int cu[NL];
+    unsigned short cb[NL * NL];
+};
+
+__device__ __forceinline__ int LET(const unsigned char *ct, const unsigned char *key,
+                                   const unsigned char *sh, int period, int i) {
+    int l = key[ct[i]];
+    if (period > 1) { l += sh[i % period]; if (l >= NL) l -= NL; }
+    return l;
+}
+
+__device__ void inc_init(IncS &S, const unsigned char *ct, int n, const unsigned char *key,
+                         const unsigned char *sh, int period, const Ctx &c, const float *clogc) {
+    S.q = 0.f;
+    for (int k = 0; k < NL; k++) S.cu[k] = 0;
+    for (int k = 0; k < NL * NL; k++) S.cb[k] = 0;
+    int w0 = 0, w1 = 0, w2 = 0;
+    for (int i = 0; i < n; i++) {
+        int l = LET(ct, key, sh, period, i);
+        S.cu[l]++;
+        if (i >= 1) S.cb[w2 * NL + l]++;
+        if (i >= 3) S.q += __ldg(&c.lm[((w0 * NL + w1) * NL + w2) * NL + l]);
+        w0 = w1; w1 = w2; w2 = l;
+    }
+    S.S1u = S.S2u = S.S1b = S.S2b = 0.f;
+    for (int k = 0; k < NL; k++) { S.S1u += clogc[S.cu[k]]; S.S2u += S.cu[k] * c.logq[k]; }
+    for (int k = 0; k < NL * NL; k++) if (S.cb[k]) { S.S1b += clogc[S.cb[k]]; S.S2b += S.cb[k] * c.logq2[k]; }
+}
+
+__device__ __forceinline__ float inc_score(float q, const IncS &S, int n, const Ctx &c) {
+    float total = q / (n - 3) * n;
+    if (c.kl_w > 0.f) {
+        float kl = S.S1u / n - log10f((float)n) - S.S2u / n;
+        total -= c.kl_w * kl * n;
+    }
+    if (c.kl2_w > 0.f) {
+        float Nb = (float)(n - 1);
+        float kl2 = S.S1b / Nb - log10f(Nb) - S.S2b / Nb;
+        total -= c.kl2_w * kl2 * n;
+    }
+    return total;
+}
+
+// Recorre las posiciones afectadas (unión ordenada de A y B, o una progresión de paso
+// `sstep` para un cambio de desplazamiento periódico). Devuelve la suma de cuadrigramas de
+// las ventanas afectadas y aplica `sign` (-1 quitar / +1 poner) a los contadores.
+__device__ float inc_sweep(IncS &S, const unsigned char *ct, int n, const unsigned char *key,
+                           const unsigned char *sh, int period, const Ctx &c, const float *clogc,
+                           const unsigned short *A, int na, const unsigned short *B, int nb,
+                           int ss, int sstep, int sign) {
+    float qs = 0.f;
+    int lastw = -1, lastb = -1, ia = 0, ib = 0, sp = ss;
+    while (true) {
+        int p;
+        if (sstep > 0) {
+            if (sp >= n) break;
+            p = sp; sp += sstep;
+        } else {
+            if (ia < na && (ib >= nb || A[ia] <= B[ib])) { p = A[ia++]; if (ib < nb && B[ib] == p) ib++; }
+            else if (ib < nb) p = B[ib++];
+            else break;
+        }
+        int l = LET(ct, key, sh, period, p);
+        int cc = S.cu[l];
+        S.S1u += clogc[cc + sign] - clogc[cc];
+        S.S2u += sign * c.logq[l];
+        S.cu[l] = cc + sign;
+        int s0 = max(lastw + 1, p - 3), s1 = min(p, n - 4);
+        for (int s = s0; s <= s1; s++) {
+            int l0 = LET(ct, key, sh, period, s), l1 = LET(ct, key, sh, period, s + 1);
+            int l2 = LET(ct, key, sh, period, s + 2), l3 = LET(ct, key, sh, period, s + 3);
+            qs += __ldg(&c.lm[((l0 * NL + l1) * NL + l2) * NL + l3]);
+        }
+        if (s1 > lastw) lastw = s1;
+        int b0 = max(lastb + 1, p - 1), b1 = min(p, n - 2);
+        for (int s = b0; s <= b1; s++) {
+            int bi = LET(ct, key, sh, period, s) * NL + LET(ct, key, sh, period, s + 1);
+            int c2 = S.cb[bi];
+            S.S1b += clogc[c2 + sign] - clogc[c2];
+            S.S2b += sign * c.logq2[bi];
+            S.cb[bi] = c2 + sign;
+        }
+        if (b1 > lastb) lastb = b1;
+    }
+    return qs;
+}
+
 extern "C" __global__ void anneal(
     const unsigned char *__restrict__ ct_all, const float *__restrict__ lm_all,
     const float *__restrict__ logq_all, const float *__restrict__ logq2_all,
@@ -161,12 +258,14 @@ extern "C" __global__ void anneal(
     const float *__restrict__ afloor_all, const unsigned long long *__restrict__ zob,
     const int *__restrict__ jobp, const float *__restrict__ jobf,
     const int *__restrict__ block_job,
+    const unsigned short *__restrict__ pos_all, const int *__restrict__ posoff_all,
     unsigned char *keys, unsigned char *shifts, float *cur_score,
     unsigned char *best_keys, unsigned char *best_shifts, float *best_score,
     unsigned int *rng, int *iter_done, int chunk_iters)
 {
     __shared__ unsigned char s_ct[MAXCT];
     __shared__ unsigned char s_key[TPB * MAXTOK];
+    __shared__ float s_clogc[MAXCT + 2];  // c·log10(c) para las sumas de KL incrementales
     const int tid = threadIdx.x;
     const int g = blockIdx.x * blockDim.x + tid;
     const int job = block_job[blockIdx.x];
@@ -193,6 +292,7 @@ extern "C" __global__ void anneal(
     c.scorer = scorer;
 
     for (int i = tid; i < n; i += blockDim.x) s_ct[i] = ct_all[ct_off + i];
+    for (int i = tid; i < MAXCT + 2; i += blockDim.x) s_clogc[i] = i > 0 ? i * log10f((float)i) : 0.f;
     unsigned char *key = s_key + tid * MAXTOK;
     for (int i = 0; i < MAXTOK; i++) key[i] = keys[(size_t)g * MAXTOK + i];
     unsigned char sh[MAXP];
@@ -217,8 +317,67 @@ extern "C" __global__ void anneal(
     const int keylen = (mode == 1) ? NL : ntok;
     const int nmulti = nunits - 25;
     const int end = min(it + chunk_iters, iters_total);
+    const bool inc = jp[10] && scorer == 0 && max_null_types == 0 && nunits == 25 && n >= 8;
 
-    for (; it < end; it++) {
+    if (inc) {
+        const int *po = posoff_all + job * (MAXTOK + 1);
+        IncS S;
+        inc_init(S, s_ct, n, key, sh, period, c, s_clogc);
+        cur = inc_score(S.q, S, n, c);
+        if (it == 0) { best = cur; best_score[g] = cur; }
+        for (; it < end; it++) {
+            float T = t0 * (1.0f - (float)it / iters_total) + 1e-3f;
+            int kind = xorshift(st) % 100;
+            int mv, a = -1, b = -1, nv = 0, sk = -1, nsh = 0;
+            if (period > 1 && kind < 20) {
+                mv = 0; sk = 1 + (xorshift(st) % (period - 1)); nsh = xorshift(st) % NL;
+                if (nsh == sh[sk]) continue;
+            } else if (mode == 1 || kind < 60) {
+                mv = 1; a = xorshift(st) % ntok; b = xorshift(st) % keylen;
+                if (a == b || key[a] == key[b]) continue;
+            } else {
+                mv = 2; a = xorshift(st) % ntok; nv = xorshift(st) % NL;
+                if (nv == key[a]) continue;
+            }
+            const unsigned short *A = 0, *B = 0;
+            int na = 0, nb = 0, ss = 0, sstep = 0;
+            if (mv == 0) { ss = sk; sstep = period; }
+            else {
+                A = pos_all + po[a]; na = po[a + 1] - po[a];
+                if (mv == 1 && b < ntok) { B = pos_all + po[b]; nb = po[b + 1] - po[b]; }
+            }
+            float qo = inc_sweep(S, s_ct, n, key, sh, period, c, s_clogc, A, na, B, nb, ss, sstep, -1);
+            int old1 = 0, old2 = 0;
+            if (mv == 0) { old1 = sh[sk]; sh[sk] = nsh; }
+            else if (mv == 1) { old1 = key[a]; old2 = key[b]; key[a] = old2; key[b] = old1; }
+            else { old1 = key[a]; key[a] = nv; }
+            float qn = inc_sweep(S, s_ct, n, key, sh, period, c, s_clogc, A, na, B, nb, ss, sstep, +1);
+            float qnew = S.q + qn - qo;
+            float ns = inc_score(qnew, S, n, c);
+            float d = ns - cur;
+            bool accept = d >= 0.f;
+            if (!accept) {
+                float u = (xorshift(st) & 0xFFFFFF) / 16777216.0f;
+                accept = u < __expf(d / T);
+            }
+            if (accept) {
+                S.q = qnew; cur = ns;
+                if (cur > best) {
+                    best = cur;
+                    for (int i = 0; i < MAXTOK; i++) best_keys[(size_t)g * MAXTOK + i] = key[i];
+                    for (int i = 0; i < MAXP; i++) best_shifts[g * MAXP + i] = sh[i];
+                }
+            } else {  // deshacer: quitar lo nuevo, restaurar la clave, volver a poner lo viejo
+                inc_sweep(S, s_ct, n, key, sh, period, c, s_clogc, A, na, B, nb, ss, sstep, -1);
+                if (mv == 0) sh[sk] = old1;
+                else if (mv == 1) { key[a] = old1; key[b] = old2; }
+                else key[a] = old1;
+                inc_sweep(S, s_ct, n, key, sh, period, c, s_clogc, A, na, B, nb, ss, sstep, +1);
+            }
+        }
+    }
+
+    for (; !inc && it < end; it++) {
         float T = t0 * (1.0f - (float)it / iters_total) + 1e-3f;
         unsigned int r = xorshift(st);
         int kind = r % 100;

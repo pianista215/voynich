@@ -174,7 +174,13 @@ def cmd_eyeball(a):
 
 
 def cmd_spaces(a):
-    from .spacetest import run
+    from .spacetest import run, run_extra
+    if a.faltan:
+        md = run_extra(a.scheme)
+        out = ROOT / "results" / "espacios_faltan.md"
+        out.write_text(md)
+        print(md)
+        return
     md = run(a.scheme, a.section)
     out = ROOT / "results" / f"espacios_{a.scheme}{'_' + a.section if a.section else ''}.md"
     out.write_text(md)
@@ -213,7 +219,9 @@ def main():
     x = s.add_parser("eyeball", help="César/Atbash/afín/Vigenère sobre EVA: galería para revisar a ojo")
     x.add_argument("--folio", nargs="*"); x.add_argument("--lang", nargs="*"); x.add_argument("--top", type=int, default=12); x.set_defaults(f=cmd_eyeball)
     x = s.add_parser("spaces", help="¿qué glifo funciona como espacio? (ignora los espacios originales)")
-    x.add_argument("--scheme", default="glyph"); x.add_argument("--section", choices=["A", "B"]); x.set_defaults(f=cmd_spaces)
+    x.add_argument("--scheme", default="glyph"); x.add_argument("--section", choices=["A", "B"])
+    x.add_argument("--faltan", action="store_true", help="espacios originales + un glifo como separador extra / conjunción pegada")
+    x.set_defaults(f=cmd_spaces)
     x = s.add_parser("selfcite", help="¿autocopia (Timm & Schinner) o lengua? variantes en líneas vecinas")
     x.set_defaults(f=cmd_selfcite)
     x = s.add_parser("selftest", help="control positivo: cifra texto conocido y comprueba que se recupera")

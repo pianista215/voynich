@@ -135,3 +135,95 @@ def run(scheme: str = "glyph", section: str | None = None, min_freq: float = 0.0
     for name, f, s in sorted(rows, key=lambda r: r[2]["dist_len"])[:6]:
         out.append(f"- **{name}**: " + ", ".join(f"{w}({v})" for w, v in s["top"]))
     return "\n".join(out) + "\n"
+
+
+# ---------------------------------------------------------------- espacios que FALTAN
+def _split_extra(words, g, mode):
+    """mode 'sep': g parte la palabra y desaparece. 'clitic': g inicial/final se separa
+    como palabra propia (conjunción pegada tipo 'e'/'y'/'et' abreviado)."""
+    out = []
+    for w in words:
+        if mode == "sep":
+            cur = []
+            for t in w:
+                if t == g:
+                    if cur:
+                        out.append(tuple(cur))
+                    cur = []
+                else:
+                    cur.append(t)
+            if cur:
+                out.append(tuple(cur))
+        else:
+            w = list(w)
+            pre, post = [], []
+            if len(w) > 1 and w[0] == g:
+                pre = [(g,)]; w = w[1:]
+            if len(w) > 1 and w[-1] == g:
+                post = [(g,)]; w = w[:-1]
+            out += pre + [tuple(w)] + post
+    return out
+
+
+def _next_diversity(words, target) -> float:
+    """Variedad de la palabra siguiente a `target` (tipos distintos / apariciones)."""
+    nxt = [b for a, b in zip(words, words[1:]) if a == target]
+    return len(set(nxt)) / max(1, len(nxt))
+
+
+def run_extra(scheme: str = "glyph", min_freq: float = 0.01) -> str:
+    import yaml
+    from .search import pages
+    words = []
+    for p in pages().values():
+        for w in p.text_spaced.split():
+            w = w.replace("?", "")
+            if w:
+                words.append(tuple(tokenize(w, scheme)))
+    N = sum(len(w) for w in words)
+    freq = Counter(t for w in words for t in w)
+    langs = list(yaml.safe_load((ROOT / "config" / "languages.yaml").read_text()))
+    ref, fw = {}, {}
+    for l in langs:
+        f = ROOT / "data" / "lang" / l / "corpus.txt"
+        if f.exists():
+            ws = f.read_text().split()
+            ws = ws[len(ws) // 2: len(ws) // 2 + 40000]
+            ref[l] = word_stats(ws)
+            c = Counter(ws)
+            top1 = [(w, v) for w, v in c.most_common(40) if len(w) <= 2][:3]
+            fw[l] = [(w, v / len(ws), _next_diversity(ws, w)) for w, v in top1]
+    ref_hist = np.mean([r["hist"] for r in ref.values()], axis=0)
+    base = word_stats(words)
+    base["dist_len"] = _js(base["hist"], ref_hist)
+    rows = []
+    for g, c in freq.most_common():
+        if c / N < min_freq:
+            break
+        for mode in ("sep", "clitic"):
+            ws = _split_extra(words, g, mode)
+            st = word_stats(ws)
+            st["dist_len"] = _js(st["hist"], ref_hist)
+            cnt = Counter(ws)
+            st["solo"] = cnt[(g,)] / len(ws)
+            st["div"] = _next_diversity(ws, (g,))
+            rows.append((g, mode, c / N, st))
+
+    def fmt(name, s, extra=""):
+        return (f"| {name:28} | {s['len_media']:4.1f} | {s['corta']*100:5.1f} | {s['rep']*100:5.2f} | "
+                f"{s['dist_len']:.3f} | {extra}")
+
+    out = [f"# ¿Faltan espacios? Espacios originales + un glifo como separador extra (`{scheme}`)", "",
+           "**sep**: el glifo parte palabras y desaparece. **clitic**: si va al principio o al final",
+           "de una palabra se separa como palabra propia (conjunción pegada tipo 'e', 'y', 'et').", "",
+           "| texto / variante | len_media | corta% | rep% | dist_len | palabra de 1 glifo: frec · variedad del siguiente |",
+           "|---|---|---|---|---|---|"]
+    for l, s in ref.items():
+        s["dist_len"] = _js(s["hist"], ref_hist)
+        fws = ", ".join(f"'{w}' {f*100:.1f}% · {d:.2f}" for w, f, d in fw[l])
+        out.append(fmt(l, s, fws + " |"))
+    out.append(fmt("Voynich (espacios originales)", base, " |"))
+    for g, mode, f, s in sorted(rows, key=lambda r: r[3]["dist_len"]):
+        sol = f"`{g}` {s['solo']*100:.1f}% · {s['div']:.2f} |" if mode == "clitic" else " |"
+        out.append(fmt(f"+ `{g}` {mode} ({f*100:.1f}%)", s, sol))
+    return "\n".join(out) + "\n"

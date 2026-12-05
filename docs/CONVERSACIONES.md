@@ -160,6 +160,16 @@ puede distinguir: un procedimiento no sabe de qué trata cada página.
 propia página más de lo esperable? (2) ¿el vocabulario temático sigue a los dibujos más allá
 de la copia local?
 
+## 2026-12-05 · Conjuros y ataque brutal a las páginas poco estudiadas
+
+**Usuario:** las páginas de plantas y constelaciones son lo más estudiado; podría ser un conjuro
+("fuego, fuegos, para curar") con palabras repetidas y variaciones, y creerías que habla de la
+planta. Prefiere atacar a fondo las páginas menos exploradas.
+**Respuesta/decisiones:** un texto de fórmulas repetidas (ensalmos, letanías) explicaría la
+repetición, las variantes y el exceso de predictibilidad sin cifrado raro; nuestros modelos están
+entrenados con prosa → idea pendiente: corpus de letanías/ensalmos. Nueva campaña `brutal` sobre
+las 26 páginas de texto poco estudiadas (todas Currier B), detrás de `aprendido`.
+
 ## 2026-12-05 · Persistencia final
 
 **Usuario:** cuando acabes, guardar todo lo hablado en el proyecto, commitear y pushear.

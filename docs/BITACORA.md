@@ -187,6 +187,12 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   vocabulario ×2-3). Voynich: −0,93, 71 % hapax, 8.544 tipos (latín 7.698) → compatible con
   sistemas que conservan la palabra; segundo argumento contra progresivos/polialfabéticos.
 
+### E23 · Ataque brutal a las páginas poco estudiadas (2026-12-05)
+- Decisión del usuario: priorizar las páginas menos exploradas frente a herbario y astronomía.
+  26 páginas Currier B (recetas casi completas + f66r, f76r, rosetas) × {glyph, apr_todo} ×
+  {fwd, rev} × {homo, homonull, multi} × 9 lenguas, árbol + recocido, 2 controles → campaña
+  `brutal` (5616 trabajos), detrás de `aprendido` en la cola.
+
 ---
 
 ## Trampas conocidas (no volver a caer)
@@ -221,6 +227,8 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
 - Resultados de la cola (en este orden): `multi`, `anagram`, `cribs`, `cribs_anagram`,
   `aprendido`, `pum`, `posicional` (word:free), `slots`, `alberti`, `transp`,
   `posicional_progresivo`.
+- **Conjuros / letanías**: un texto en claro de fórmulas repetidas explicaría la repetición y
+  las variantes; entrenar un modelo con letanías y ensalmos de la época y comparar perfiles.
 - **Contenido real vs. generación por procedimiento**: ¿las etiquetas de cada figura aparecen
   en el texto de su misma página por encima del azar? ¿el vocabulario temático sigue a los
   dibujos más allá de la autocopia local? (sin GPU)

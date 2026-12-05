@@ -229,7 +229,8 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 16 | Perfil de entropía (`results/entropia.md`): los "todo o nada" sencillos aplanan el texto; el Voynich es más predecible que una lengua → descartados como capa única; encaja con verboso | ✅ |
 | 17 | Agrupación verbosa aprendida `apr_todo` (`vms pum learn`): nulos a/h/i/e + fusiones qo/ol/or/ok; campaña `aprendido` (720) | encolada |
 | 18 | "Todo o nada" de álgebra sencilla (`vms pum scan`): enumeración exhaustiva por página; la huella no discrimina (exceso de orden); 3 mejores por familia → campaña `pum` (5760) | encolada |
-| 19 | Cola: `multi` → `anagram` → `cribs` → `cribs_anagram` → `aprendido` → `pum` → `posicional` (word:free) → `slots` → `alberti` → `transp` → `posicional_progresivo` (3888, al final por E19); tras cada una `refind` + `export` | en curso |
+| 19 | Campaña **`brutal`** (decisión del usuario: atacar a fondo las páginas poco estudiadas): 26 páginas Currier B (`pages.yaml: sosas_ampliadas`) × glyph/apr_todo × fwd/rev × homo/homonull/multi × 9 lenguas, 2 controles (5616) | encolada |
+| 20 | Cola: `multi` → `anagram` → `cribs` → `cribs_anagram` → `aprendido` → **`brutal`** → `pum` → `posicional` → `slots` → `alberti` → `transp` → `posicional_progresivo`; tras cada una `refind` + `export`; al final commit + push automáticos | en curso |
 
 ## Operativa de la cola (importante)
 
@@ -238,6 +239,8 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
   después su `tail --pid` (si se mata solo el `tail`, la cadena lanza la siguiente campaña en
   paralelo).
 - Mover trabajos de campaña en la DB: actualizar `campaign` y el prefijo de `jkey` a la vez.
+- `pgrep -f <texto>` también coincide con la propia línea de comandos si contiene ese texto:
+  matar por PID tras listar con `ps -eo pid,ppid,args`.
 
 ## Notas de corpus
 

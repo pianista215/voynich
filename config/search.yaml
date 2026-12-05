@@ -197,3 +197,16 @@ campaigns:
     controls: true
     control_kind: markov1
     controls_n: 3
+
+  # Fase 9: ATAQUE BRUTAL a las 26 páginas poco estudiadas (pages.yaml: sosas_ampliadas), con lo
+  # más fuerte: homofónico, nulos y multiletra, sobre glifos y sobre la agrupación aprendida.
+  brutal:
+    pages: sosas_ampliadas
+    schemes: [glyph, apr_todo]
+    directions: [fwd, rev]
+    modes: [homo, homonull, multi]
+    iters: 20000
+    strategy: beam+sa
+    controls: true
+    control_kind: markov1
+    controls_n: 2

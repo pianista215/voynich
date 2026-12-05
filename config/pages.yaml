@@ -15,3 +15,10 @@ verify:
   - f103r    # recetas B
   - f113r    # recetas B
   - f88r     # farmacéutica
+
+# Ataque "brutal" a TODAS las páginas de texto poco estudiadas (decisión del usuario,
+# 2026-12-05): sección de recetas casi entera + páginas solo de texto (f66r, f76r, rosetas).
+# Excluidas: herbario, astronomía/zodiaco, f1r, f116v y las 4 de `explore`. Todas Currier B.
+sosas_ampliadas: [f66r, f76r, f85r1, f86v5, f86v6, f103r, f103v, f104r, f104v, f105v, f106r,
+                  f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r,
+                  f114v, f115r, f115v, f116r]

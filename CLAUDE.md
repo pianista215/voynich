@@ -230,10 +230,15 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 17 | Agrupación verbosa aprendida `apr_todo` (`vms pum learn`): nulos a/h/i/e + fusiones qo/ol/or/ok; campaña `aprendido` (720) | encolada |
 | 18 | "Todo o nada" de álgebra sencilla (`vms pum scan`): enumeración exhaustiva por página; la huella no discrimina (exceso de orden); 3 mejores por familia → campaña `pum` (5760) | encolada |
 | 19 | Campaña **`brutal`** (decisión del usuario: atacar a fondo las páginas poco estudiadas): 26 páginas Currier B (`pages.yaml: sosas_ampliadas`) × glyph/apr_todo × fwd/rev × homo/homonull/multi × 9 lenguas, 2 controles (5616) | encolada |
-| 20 | Cola: `multi` → `anagram` → `cribs` → `cribs_anagram` → `aprendido` → **`brutal`** → `pum` → `posicional` → `slots` → `alberti` → `transp` → `posicional_progresivo`; tras cada una `refind` + `export`; al final commit + push automáticos | en curso |
+| 20 | Cola repriorizada (2026-12-05, criterio: lo que más apoyan los datos primero): `cribs` → `aprendido` → `brutal` → `slots` → `posicional` → `cribs_anagram` → resto de `multi` y `anagram` → `alberti` → `transp` → `pum` → `posicional_progresivo`. Lanzada con `scripts/cola.sh ...` (commit + push tras cada campaña) + `scripts/autosave.sh` (commit + push horario) | en curso |
 
 ## Operativa de la cola (importante)
 
+- **El usuario quiere commit + push continuo** de todo lo que se procesa (resultados, archivo de
+  hallazgos, documentación). Lanzar la cola con `scripts/cola.sh <campañas...>` (commit + push
+  tras cada campaña) y `scripts/autosave.sh` (commit + push cada hora). El usuario avisa
+  cuando quiere parar por la noche: SIGINT al python de `vms search` (checkpoint), matar
+  `cola.sh` y `autosave.sh` por PID, commit + push.
 - Nunca dos `vms search` a la vez (comparten `state/ckpt/batch.npz`).
 - Para reordenar una cadena encadenada en segundo plano: matar PRIMERO el bash de la cadena y
   después su `tail --pid` (si se mata solo el `tail`, la cadena lanza la siguiente campaña en

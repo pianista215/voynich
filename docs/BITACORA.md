@@ -213,6 +213,20 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
 
 ---
 
+### E26 · ¿Compensa la GPU frente a la CPU? (2026-12-05) · `scripts/bench/cpu_anneal.c`
+- **Pregunta** (usuario): ¿hay ganancia real con CUDA frente a la CPU de 12 núcleos / 24 hilos?
+- **Método**: misma unidad de trabajo = una ventana de cuadrigrama puntuada (iters × longitud × cadenas).
+  GPU medida con la campaña `cribs` real (720 trabajos, 3,03e13 ventanas en 3895 s de reloj, ciclo 60 %,
+  incluye beam, controles, KL1+KL2 y refind/export). CPU: bucle de recocido equivalente en C
+  (`gcc -O3 -march=native -fopenmp`, sin KL2 → favorable a la CPU).
+- **Resultado**: GPU 7,8e9 ventanas/s al 60 % (≈ 13e9 estimado al 100 %). CPU 0,61e9 con 1 hilo,
+  6,7e9 con 12, 8,7e9 con 24.
+- **Conclusión**: con el perfil conservador la GPU rinde **como la CPU entera**; al 100 % sería ~1,5-2×.
+  La ganancia es modesta porque el kernel es de 1 hilo = 1 cadena con accesos aleatorios a la tabla de
+  cuadrigramas (1,3 MB, no cabe en memoria compartida): limitado por memoria, no por cálculo. Ventaja
+  práctica: la CPU queda libre para los análisis. Mejoras posibles si hiciera falta: varios trabajos por
+  lanzamiento para llenar la GPU, cuadrigramas en fp16/texturas, o ejecutar CPU y GPU a la vez (casi 2×).
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

@@ -170,6 +170,16 @@ repetición, las variantes y el exceso de predictibilidad sin cifrado raro; nues
 entrenados con prosa → idea pendiente: corpus de letanías/ensalmos. Nueva campaña `brutal` sobre
 las 26 páginas de texto poco estudiadas (todas Currier B), detrás de `aprendido`.
 
+## 2026-12-05 · Repriorizar y commit/push continuo
+
+**Usuario:** adelante, anota lo que necesites, reprioriza y siempre commitea y pushea lo que se
+vaya viendo y procesando; avisará cuando se vaya a dormir para parar la exploración.
+**Decisiones:** cola por evidencia (cribs → aprendido → brutal → slots → posicional →
+cribs_anagram → resto de multi/anagram → alberti → transp → pum → posicional_progresivo) con
+`scripts/cola.sh` (commit + push por campaña) y `scripts/autosave.sh` (cada hora). Mientras la
+GPU trabaja, pruebas de CPU: etiquetas (E24, relación débil) y conjuro (E25: el texto de
+fórmulas explica la repetición pero no las variantes ni la baja entropía → nueva lengua `la_rit`).
+
 ## 2026-12-05 · Persistencia final
 
 **Usuario:** cuando acabes, guardar todo lo hablado en el proyecto, commitear y pushear.

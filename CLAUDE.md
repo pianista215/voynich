@@ -40,6 +40,8 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    (`gp`), gallego/portugués s. XV (`gl_pt_xv`), italiano antiguo (`it`), inglés medio
    (`enm`; "inglés antiguo" en 1400-1500 es inglés medio), alemán medio/temprano nuevo
    alto alemán (`gmh`). 20-30 palabras clave por lengua en `config/languages.yaml`.
+   Añadido 2026-12-05: **latín ritual** (`la_rit`: letanías, exorcismos, bendiciones) por la
+   hipótesis del "conjuro" del usuario (E25).
 7. **Venvs**: el `.venv` (2,9 GB) está en el repo porque el disco del home tiene espacio
    (64 GB libres). Si falta espacio, moverlo a `/media/pianista/Disco Viejo/ai`
    (NTFS + espacio en la ruta: usar symlink).

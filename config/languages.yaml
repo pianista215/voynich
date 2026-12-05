@@ -84,3 +84,11 @@ gmh:
   words: [und, der, die, daz, das, ich, in, ze, nicht, nit, ist, er, mit, sie, den, des, an, got, mir, wol, uon, zuo, auf, auch, so, sein, sich, sprach, man, uil]
   units: [sch, ch, ei, ie, uo, ou, ck, tz, en, er, un, nd, st, ng, der, die, und, ich, ht, in, ae, ll, zz]
   conj: [und]   # conjunción copulativa más frecuente del corpus (cribs)
+
+la_rit:
+  name: Latín RITUAL (letanías, exorcismos, bendiciones) — hipótesis del "conjuro" (2026-12-05)
+  sources:
+    - {type: file, name: ritual, path: data/raw/corpus/la_rit/ritual.txt}
+  words: [et, in, ora, pro, nobis, sancte, sancta, domine, deus, christe, eleison, kyrie, miserere, libera, nos, te, rogamus, audi, per, omnes, qui, dominum, nostrum, amen, spiritus, benedic, hanc, creaturam, aquae, filii]
+  units: [qu, us, um, rum, bus, que, con, per, pro, ur, is, er, et, en, in, it, es, am, nt, ti, tur, ae, ius, ent, ter, st]
+  conj: [et]   # conjunción copulativa más frecuente del corpus (cribs)

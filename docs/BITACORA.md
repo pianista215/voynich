@@ -201,6 +201,16 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   dibujado puede no ser el tema.
 - (El parser IVTFF ahora conserva el tipo de cada línea en `Page.items`: P, L, C, R.)
 
+### E25 · ¿Conjuro / texto de fórmulas? (idea del usuario, 2026-12-05) · `results/conjuro.md`
+- Corpus de latín ritual (letanías, exorcismos, bendiciones; Wikisource, 142 kB) frente a prosa
+  y Voynich. La repetición de palabras seguidas SÍ la explica un texto de fórmulas (ritual
+  1,95 %, Voynich 0,78 %, prosa 0,19 %). Las variantes casi iguales (Voynich 3,6 % seguidas,
+  13,7 % en línea vecina; ritual 0,6 % / 1,5 %) y el exceso de predictibilidad (1,50 frente a
+  0,46) NO: vienen del sistema de escritura.
+- Síntesis: texto de fórmulas + sistema verboso con variantes. Nueva lengua candidata `la_rit`
+  (modelo entrenado con latín ritual, crib "et"), añadida a cribs, aprendido, brutal, slots,
+  posicional y cribs_anagram.
+
 ---
 
 ## Trampas conocidas (no volver a caer)
@@ -235,8 +245,8 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
 - Resultados de la cola (en este orden): `multi`, `anagram`, `cribs`, `cribs_anagram`,
   `aprendido`, `pum`, `posicional` (word:free), `slots`, `alberti`, `transp`,
   `posicional_progresivo`.
-- **Conjuros / letanías**: un texto en claro de fórmulas repetidas explicaría la repetición y
-  las variantes; entrenar un modelo con letanías y ensalmos de la época y comparar perfiles.
+- Ampliar el corpus ritual (ensalmos en lenguas vulgares: castellano, catalán, alemán) si
+  `la_rit` da alguna señal.
 - ¿El vocabulario temático sigue a los dibujos más allá de la autocopia local? (sin GPU; la
   prueba de etiquetas ya está hecha: E24)
 - Aprender agrupaciones por sección (`scripts/vms pum learn --section A|B`): Currier A y B

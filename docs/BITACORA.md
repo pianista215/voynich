@@ -221,6 +221,9 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
 - Resultados de la cola (en este orden): `multi`, `anagram`, `cribs`, `cribs_anagram`,
   `aprendido`, `pum`, `posicional` (word:free), `slots`, `alberti`, `transp`,
   `posicional_progresivo`.
+- **Contenido real vs. generación por procedimiento**: ¿las etiquetas de cada figura aparecen
+  en el texto de su misma página por encima del azar? ¿el vocabulario temático sigue a los
+  dibujos más allá de la autocopia local? (sin GPU)
 - Aprender agrupaciones por sección (`scripts/vms pum learn --section A|B`): Currier A y B
   podrían ser "dialectos" distintos del mismo sistema.
 - Autoclave (desplazamiento según la letra anterior; Bellaso/Cardano, s. XVI).

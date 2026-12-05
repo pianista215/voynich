@@ -145,6 +145,21 @@ vocabulario propio de cada página) junto a las rarezas (exceso de predictibilid
 variantes) apuntan más a contenido real en un sistema poco habitual (verboso / notación propia)
 que a una broma: es la hipótesis que se persigue.
 
+## 2026-12-05 · ¿Un falsificador sería tan detallista?
+
+**Usuario:** para engañar a un rey no hace falta un sistema y un idioma copiados a la perfección
+sin correcciones; bastaría con dibujos y letras inventadas.
+**Respuesta:** de acuerdo en que descarta el "fraude chapucero a mano" (reglas internas de
+palabra, dos dialectos A/B, vocabulario por sección, Zipf: esfuerzo absurdo para engañar). Pero
+la consistencia sale gratis con un PROCEDIMIENTO de generación (Rugg 2004: tablas + rejilla;
+Timm & Schinner 2020: copiar y modificar palabras cercanas, compatible con nuestra medida de
+autocopia). La falta de correcciones vale para ambos casos (un galimatías no tiene errores
+posibles). La alternativa seria al contenido real es la generación por procedimiento, y se
+puede distinguir: un procedimiento no sabe de qué trata cada página.
+**Propuesta pendiente:** (1) ¿las ETIQUETAS de plantas/figuras aparecen en el texto de su
+propia página más de lo esperable? (2) ¿el vocabulario temático sigue a los dibujos más allá
+de la copia local?
+
 ## 2026-12-05 · Persistencia final
 
 **Usuario:** cuando acabes, guardar todo lo hablado en el proyecto, commitear y pushear.

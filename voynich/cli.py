@@ -81,6 +81,11 @@ def cmd_plan(a):
 
 
 def cmd_search(a):
+    import os
+    if a.cpu:  # mismo kernel compilado para CPU (voynich/cpu/backend.py); antes de importar engine
+        os.environ["VOYNICH_BACKEND"] = "cpu"
+        if a.threads:
+            os.environ["OMP_NUM_THREADS"] = str(a.threads)
     from .search import run
     run(a.campaign, a.max_batches)
 
@@ -226,7 +231,7 @@ def main():
     x = s.add_parser("build-lang", help="construye modelos de n-gramas"); x.add_argument("--lang", nargs="*"); x.set_defaults(f=cmd_build_lang)
     x = s.add_parser("stats", help="estadísticas de páginas"); x.add_argument("--folio", nargs="*"); x.add_argument("--show", action="store_true"); x.set_defaults(f=cmd_stats)
     x = s.add_parser("plan", help="encola una campaña"); x.add_argument("campaign"); x.set_defaults(f=cmd_plan)
-    x = s.add_parser("search", help="ejecuta (o retoma) la búsqueda en GPU"); x.add_argument("--campaign"); x.add_argument("--max-batches", type=int); x.set_defaults(f=cmd_search)
+    x = s.add_parser("search", help="ejecuta (o retoma) la búsqueda en GPU (o en CPU con --cpu)"); x.add_argument("--campaign"); x.add_argument("--max-batches", type=int); x.add_argument("--cpu", action="store_true", help="trabajador CPU (puede convivir con el de GPU)"); x.add_argument("--threads", type=int, help="hilos OpenMP del trabajador CPU"); x.set_defaults(f=cmd_search)
     x = s.add_parser("status", help="progreso"); x.set_defaults(f=cmd_status)
     x = s.add_parser("report", help="mejores resultados"); x.add_argument("--campaign"); x.add_argument("--top", type=int, default=20); x.add_argument("--text", action="store_true"); x.add_argument("--by", choices=["legibility", "delta"], default="delta"); x.set_defaults(f=cmd_report)
     x = s.add_parser("findings", help="hallazgos guardados"); x.set_defaults(f=cmd_findings)

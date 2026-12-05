@@ -26,8 +26,24 @@ SCORERS = {"quad": 0, "anagram": 1}
 _MOD = None
 
 
+def cpu_backend() -> bool:
+    """VOYNICH_BACKEND=cpu: mismo kernel compilado para CPU (voynich/cpu/backend.py)."""
+    return os.environ.get("VOYNICH_BACKEND", "gpu") == "cpu"
+
+
+def _cp():
+    if cpu_backend():
+        from ..cpu.backend import FakeCupy
+        return FakeCupy
+    import cupy as cp
+    return cp
+
+
 def _module():
     global _MOD
+    if _MOD is None and cpu_backend():
+        from ..cpu.backend import Module
+        _MOD = Module()
     if _MOD is None:
         import cupy as cp
         src = (Path(__file__).parent / "kernels.cu").read_text()
@@ -161,7 +177,7 @@ def beam_search(spec: JobSpec, lm: dict, width: int = 1024, per_parent: int = 12
     las unidades permitidas, se puntúa en GPU con los cuadrigramas ya determinados y se
     conservan las `width` mejores (máx. `per_parent` hijos por rama, para no perder diversidad).
     """
-    import cupy as cp
+    cp = _cp()
     kern = _module().get_function("beam_score")
     ct = spec.ct[spec.ct != WB] if spec.scorer == "quad" else spec.ct
     d_ct = cp.asarray(ct.astype(np.uint8))
@@ -220,7 +236,7 @@ class Batch:
     """Varios trabajos empaquetados en un solo lanzamiento (bloques por trabajo)."""
 
     def __init__(self, specs: list[JobSpec], lms: dict[str, dict], blocks_per_job: int):
-        import cupy as cp
+        cp = _cp()
         self.cp = cp
         self.specs = specs
         self.bpj = blocks_per_job

@@ -65,6 +65,9 @@ def db() -> sqlite3.Connection:
     if "pos" not in cols:  # migración: cifrado posicional (none | text:K | wordidx:K | word:free | slots)
         with con:
             con.execute("ALTER TABLE jobs ADD COLUMN pos TEXT DEFAULT 'none'")
+    if "worker" not in cols:  # migración: quién ejecuta el trabajo (gpu | cpu); NULL = gpu
+        with con:
+            con.execute("ALTER TABLE jobs ADD COLUMN worker TEXT")
     if "crib" not in cols:  # migración: crib "glifo=valor" (p.ej. "s=et"), 'none' = sin crib
         with con:
             con.execute("ALTER TABLE jobs ADD COLUMN crib TEXT DEFAULT 'none'")
@@ -311,27 +314,45 @@ def load_lms(langs) -> dict:
     return out
 
 
+class _NoGuard:
+    """Trabajador CPU: sin guardián térmico de la GPU."""
+    def after_launch(self, dt, stop):
+        return False
+
+    def status(self):
+        return "cpu"
+
+
 def run(campaign: str | None = None, max_batches: int | None = None):
-    from .gpu.engine import Batch
+    from .gpu.engine import Batch, cpu_backend
     cfg = load_cfg("search")
     eng = cfg["engine"]
     con = db()
+    # dos trabajadores pueden convivir (GPU y CPU): cada uno con su checkpoint y sus trabajos
+    worker = "cpu" if cpu_backend() else "gpu"
+    CKPT = STATE / "ckpt" / ("batch_cpu.npz" if worker == "cpu" else "batch.npz")
+    mine = "COALESCE(worker,'gpu')=?"
     CKPT.parent.mkdir(parents=True, exist_ok=True)
     stop = Stopper()
     lms_cache: dict = {}
-    from .gpu.safety import GpuGuard
-    guard = GpuGuard(cfg.get("gpu_safety"))
+    if worker == "cpu":
+        guard = _NoGuard()
+    else:
+        from .gpu.safety import GpuGuard
+        guard = GpuGuard(cfg.get("gpu_safety"))
     nb = 0
     while not stop() and (max_batches is None or nb < max_batches):
         # 1) lote interrumpido -> se retoma; 2) si no, siguiente lote pendiente
         resumed = False
-        rows = con.execute("SELECT * FROM jobs WHERE status='running' ORDER BY id").fetchall()
+        rows = con.execute(f"SELECT * FROM jobs WHERE status='running' AND {mine} ORDER BY id",
+                           (worker,)).fetchall()
         if rows and CKPT.exists():
             resumed = True
         else:
             if rows:
                 with con:
-                    con.execute("UPDATE jobs SET status='pending' WHERE status='running'")
+                    con.execute(f"UPDATE jobs SET status='pending' WHERE status='running' AND {mine}",
+                                (worker,))
             ready = sorted(p.parent.name for p in LANGDIR.glob("*/model.npz"))
             q = ("SELECT * FROM jobs WHERE status='pending' AND lang IN (%s)"
                  % ",".join("?" * len(ready)))
@@ -339,7 +360,12 @@ def run(campaign: str | None = None, max_batches: int | None = None):
             if campaign:
                 q += " AND campaign=?"
                 args += (campaign,)
+            # reserva atómica (el otro trabajador no puede coger los mismos trabajos)
+            con.execute("BEGIN IMMEDIATE")
             rows = con.execute(q + " ORDER BY id LIMIT ?", args + (eng["jobs_per_batch"],)).fetchall()
+            con.executemany("UPDATE jobs SET status='running', worker=?, started=? WHERE id=?",
+                            [(worker, time.time(), r["id"]) for r in rows])
+            con.commit()
             if not rows:
                 print("No quedan trabajos pendientes.")
                 break
@@ -360,6 +386,9 @@ def run(campaign: str | None = None, max_batches: int | None = None):
                                                stop=stop, guard=guard)
             if stop():
                 print("\nParado durante el árbol (no hay nada que guardar: se repetirá).")
+                with con:
+                    con.executemany("UPDATE jobs SET status='pending' WHERE id=?",
+                                    [(r["id"],) for r in rows])
                 break
             batch.init_state()
             with con:

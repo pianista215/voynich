@@ -185,3 +185,13 @@ fórmulas explica la repetición pero no las variantes ni la baja entropía → 
 **Usuario:** cuando acabes, guardar todo lo hablado en el proyecto, commitear y pushear.
 → este documento + commit/push automático al terminar la cola (resultados, hallazgos, CSV,
 manifiesto).
+
+## 2026-12-05 (noche) · ¿Compensa CUDA? CPU y GPU a la vez
+
+- Usuario: "¿Ha sido buena idea usar CUDA? ¿Comparado con mi CPU de 12 núcleos hay ganancia?"
+  Medido (E26): GPU al 60 % ≈ CPU entera en el banco sintético; ganancia modesta porque el trabajo
+  está limitado por la latencia de memoria (accesos aleatorios a la tabla de cuadrigramas), no por cálculo.
+- Usuario: "¿No hay VRAM suficiente vs la RAM? ... podemos lanzar cosas en la CPU y otras en la GPU".
+  Respuesta: la VRAM sobra (la tabla ocupa 1,3 MB de 12 GB); más RAM no ayudaría. Decisión: trabajador
+  CPU con el mismo kernel, en paralelo con la GPU sobre la misma cola (reserva atómica). +~45 % de ritmo.
+- Estimación previa de lo pendiente (~37 h solo GPU, ~12,5 h lo prioritario) baja en proporción (~25 h).

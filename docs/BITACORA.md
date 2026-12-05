@@ -226,6 +226,12 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   cuadrigramas (1,3 MB, no cabe en memoria compartida): limitado por memoria, no por cálculo. Ventaja
   práctica: la CPU queda libre para los análisis. Mejoras posibles si hiciera falta: varios trabajos por
   lanzamiento para llenar la GPU, cuadrigramas en fp16/texturas, o ejecutar CPU y GPU a la vez (casi 2×).
+- **Hecho (mismo día)**: trabajador CPU con el MISMO kernel compilado por g++/OpenMP (`voynich/cpu/`),
+  sin duplicar lógica. Controles positivos en CPU: homo nsym 30 100 % (28 s, 12 hilos), multi beam+sa
+  96 % (32 s) — idénticos a la GPU. En producción (`aprendido`): lote de 16 trabajos ~280 s en CPU
+  (22 hilos) frente a ~125 s en GPU → la CPU añade ~45 % (en el banco sintético parecía 1:1; el lote
+  real lleva KL2, beam y textos cortos). La VRAM no es el límite (12 GB sobran; la tabla ocupa 1,3 MB):
+  lo es la latencia de los accesos aleatorios.
 
 ## Trampas conocidas (no volver a caer)
 

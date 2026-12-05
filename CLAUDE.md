@@ -232,6 +232,7 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 17 | Agrupación verbosa aprendida `apr_todo` (`vms pum learn`): nulos a/h/i/e + fusiones qo/ol/or/ok; campaña `aprendido` (720) | encolada |
 | 18 | "Todo o nada" de álgebra sencilla (`vms pum scan`): enumeración exhaustiva por página; la huella no discrimina (exceso de orden); 3 mejores por familia → campaña `pum` (5760) | encolada |
 | 19 | Campaña **`brutal`** (decisión del usuario: atacar a fondo las páginas poco estudiadas): 26 páginas Currier B (`pages.yaml: sosas_ampliadas`) × glyph/apr_todo × fwd/rev × homo/homonull/multi × 9 lenguas, 2 controles (5616) | encolada |
+| 21 | Trabajador CPU (E26): mismo kernel con g++/OpenMP, controles positivos en CPU homo 100 %, multi beam+sa 96 % (igual que GPU). Corre a la vez que la GPU sobre la misma cola (+~45 % de ritmo) | ✅ en marcha |
 | 20 | Cola repriorizada (2026-12-05, criterio: lo que más apoyan los datos primero): `cribs` → `aprendido` → `brutal` → `slots` → `posicional` → `cribs_anagram` → resto de `multi` y `anagram` → `alberti` → `transp` → `pum` → `posicional_progresivo`. Lanzada con `scripts/cola.sh ...` (commit + push tras cada campaña) + `scripts/autosave.sh` (commit + push horario) | en curso |
 
 ## Operativa de la cola (importante)
@@ -241,7 +242,14 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
   tras cada campaña) y `scripts/autosave.sh` (commit + push cada hora). El usuario avisa
   cuando quiere parar por la noche: SIGINT al python de `vms search` (checkpoint), matar
   `cola.sh` y `autosave.sh` por PID, commit + push.
-- Nunca dos `vms search` a la vez (comparten `state/ckpt/batch.npz`).
+- **Dos trabajadores a la vez (desde 2026-12-05): GPU y CPU.** El trabajador CPU ejecuta el MISMO
+  kernel (`voynich/gpu/kernels.cu`) compilado con g++/OpenMP (`voynich/cpu/`: `cuda_shim.h`,
+  `kernels_cpu.cpp`, `backend.py`; se compila solo en `state/build/` cuando cambia el kernel).
+  `scripts/vms search --cpu --threads 22` o `WORKER=cpu THREADS=22 scripts/cola.sh <campañas>`.
+  La reserva de trabajos es atómica (`BEGIN IMMEDIATE`, columna `jobs.worker`; NULL = gpu) y cada
+  uno tiene su checkpoint (`batch.npz` / `batch_cpu.npz`), así que pueden recorrer la MISMA lista.
+  Los commits de `cola.sh`/`autosave.sh` van serializados con `flock state/git.lock`.
+  Nunca dos trabajadores del MISMO tipo a la vez. Al parar por la noche: parar los dos.
 - Para reordenar una cadena encadenada en segundo plano: matar PRIMERO el bash de la cadena y
   después su `tail --pid` (si se mata solo el `tail`, la cadena lanza la siguiente campaña en
   paralelo).

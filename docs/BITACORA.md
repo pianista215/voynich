@@ -233,6 +233,13 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   real lleva KL2, beam y textos cortos). La VRAM no es el límite (12 GB sobran; la tabla ocupa 1,3 MB):
   lo es la latencia de los accesos aleatorios.
 
+### E27 · Cuello de botella en la evaluación de hallazgos (2026-12-06)
+- Síntoma: GPU al 0 % y ~31 W entre lotes de `brutal`. Causa: `evaluate_findings` (tras CADA lote, en los
+  dos trabajadores) usa subconsultas correlacionadas sin índice: 12,4 s × 2 por lote con 33.000 trabajos
+  (crece con la DB) → la GPU esperaba ~25 s de cada ~70.
+- Arreglo: índice `jobs_ctl(campaign, page, lang, mode, scheme, period, control)` → 0,03 s. Sin reiniciar.
+  Tras el arreglo la GPU solo descansa lo que marca su ciclo de trabajo (60 %).
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

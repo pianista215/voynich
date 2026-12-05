@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS jobs(
   period INTEGER, control TEXT, iters INTEGER, seed INTEGER,
   status TEXT DEFAULT 'pending', started REAL, finished REAL);
 CREATE INDEX IF NOT EXISTS jobs_status ON jobs(status, campaign);
+CREATE INDEX IF NOT EXISTS jobs_ctl ON jobs(campaign, page, lang, mode, scheme, period, control);
 CREATE TABLE IF NOT EXISTS results(
   job_id INTEGER PRIMARY KEY, best_total REAL, mean_quad REAL, legibility REAL,
   restart_mean REAL, restart_sd REAL, hits_best INTEGER, ntok INTEGER, ct_len INTEGER, kl REAL,

@@ -12,6 +12,7 @@ la:
     - {type: url, name: vulgata, urls: ["https://www.thelatinlibrary.com/bible/genesis.shtml", "https://www.thelatinlibrary.com/bible/exodus.shtml", "https://www.thelatinlibrary.com/bible/matthew.shtml", "https://www.thelatinlibrary.com/bible/john.shtml", "https://www.thelatinlibrary.com/bible/psalms.shtml"]}
   words: [et, in, est, non, ad, cum, quod, qui, quae, de, per, sed, ut, deus, dominus, sunt, esse, enim, autem, ergo, sicut, aqua, herba, radix, contra, uel, eius, omnia, ipse, nos]
   units: [qu, us, um, rum, bus, que, con, per, pro, ur, is, er, et, en, in, it, es, am, nt, ti, tur, ae, ius, ent, ter, st]
+  conj: [et]   # conjunción copulativa más frecuente del corpus (cribs)
 
 osp_med:
   name: Castellano antiguo (s. XIII-XIV)
@@ -20,6 +21,7 @@ osp_med:
     - {type: wikisource, name: buen_amor, lang: es, prefix: "Libro de Buen Amor/"}
   words: [de, la, que, el, en, los, por, con, non, se, del, las, mas, como, dios, ella, quien, era, fue, todo, dixo, assi, nin, para, mucho, grand, conde, porque, esto, omne]
   units: [qu, gu, ll, ch, rr, ss, nn, ie, ue, que, es, en, de, la, el, os, as, er, ar, ad, an, "on", mos, ien]
+  conj: [et, e]   # conjunción copulativa más frecuente del corpus (cribs)
 
 osp_xv:
   name: Español del s. XV (preclásico)
@@ -27,6 +29,7 @@ osp_xv:
     - {type: gutenberg, name: celestina, id: 1619}
   words: [que, de, la, el, en, los, con, por, "no", se, mas, como, dios, es, su, lo, al, esta, todo, assi, mucho, quando, porque, agora, senor, bien, muy, ella, agua, yerua]
   units: [qu, gu, ll, ch, rr, ss, nn, ie, ue, que, es, en, de, la, el, os, as, er, ar, ad, an, "on", mos, ien]
+  conj: [y, e]   # conjunción copulativa más frecuente del corpus (cribs)
 
 ca:
   name: Catalán antiguo
@@ -36,6 +39,7 @@ ca:
     - {type: wikisource, name: amic_amat, lang: ca, title: "Llibre d'Amic e Amat"}
   words: [que, la, lo, les, los, per, ab, en, del, "no", es, com, mes, molt, deu, senyor, son, dix, aco, tot, axi, gran, quant, aygua, herba, fill, ella, seu, sa, hun]
   units: [ny, ll, ix, qu, gu, ss, rr, ts, tz, ig, que, es, en, la, el, ar, er, nt, ent, ment, men, ue, au, eu]
+  conj: [e]   # conjunción copulativa más frecuente del corpus (cribs)
 
 gp:
   name: Galaicoportugués (s. XIII-XIV)
@@ -43,6 +47,7 @@ gp:
     - {type: wikisource, name: cantigas, lang: pt, prefix: "Cantigas de Santa Maria/", max_pages: 250}
   words: [que, de, da, do, non, en, por, ca, mui, como, santa, maria, deus, ela, mais, sa, seu, foi, ben, assi, gran, aquel, era, auia, dela, uirgen, quen, pois, logo, sennor]
   units: [lh, nh, ch, qu, gu, ss, rr, ou, ei, ao, am, em, om, que, de, os, as, er, ar, ent, mos, ui, ua]
+  conj: [e]   # conjunción copulativa más frecuente del corpus (cribs)
 
 gl_pt_xv:
   name: Gallego/portugués del s. XV
@@ -52,6 +57,7 @@ gl_pt_xv:
     - {type: wikisource, name: bem_cavalgar_p, lang: pt, ns: 106, prefix: "Bem cavalgar.djvu/"}
   words: [que, de, per, em, do, da, por, como, mais, pera, nom, assy, muyto, das, dos, cousas, grande, tal, seer, deue, segundo, bem, lhe, boa, outro, todo, quando, senhor, poder, sse]
   units: [lh, nh, ch, qu, gu, ss, rr, ou, ei, ao, am, em, om, que, de, os, as, er, ar, ent, mos, ui, oo, ee]
+  conj: [e]   # conjunción copulativa más frecuente del corpus (cribs)
 
 it:
   name: Italiano antiguo (toscano)
@@ -60,6 +66,7 @@ it:
     - {type: wikisource, name: decameron_p, lang: it, ns: 108, prefix: "Boccaccio - Decameron I.djvu/"}
   words: [che, di, il, la, non, per, con, del, della, si, lo, le, piu, come, era, dio, ma, sua, suo, essere, quando, tutto, molto, cosa, acqua, erba, perche, ancora, uno, questo]
   units: [ch, gh, gl, gn, sc, zz, ss, ll, tt, cc, che, chi, gli, del, la, il, er, "on", in, re, to, io, ia, uo]
+  conj: [e]   # conjunción copulativa más frecuente del corpus (cribs)
 
 enm:
   name: Inglés medio
@@ -67,6 +74,7 @@ enm:
     - {type: gutenberg, name: chaucer4, id: 22120}
   words: [and, the, of, that, to, in, he, is, his, with, for, not, was, as, him, hir, but, at, she, al, so, god, been, thou, which, whan, shal, hath, water, herbe]
   units: [th, sh, gh, ch, wh, ng, ou, ee, oo, the, and, ing, er, en, an, at, ed, es, ht, ll, ow, ay]
+  conj: [and]   # conjunción copulativa más frecuente del corpus (cribs)
 
 gmh:
   name: Alemán medio / temprano nuevo alto alemán
@@ -75,3 +83,4 @@ gmh:
     - {type: crawl, name: ring, start: "https://www.tha.de/~harsch/germanica/Chronologie/15Jh/Wittenwiler/wit_rin0.html", pattern: "wit_rin[0-9]", encoding: latin-1}
   words: [und, der, die, daz, das, ich, in, ze, nicht, nit, ist, er, mit, sie, den, des, an, got, mir, wol, uon, zuo, auf, auch, so, sein, sich, sprach, man, uil]
   units: [sch, ch, ei, ie, uo, ou, ck, tz, en, er, un, nd, st, ng, der, die, und, ich, ht, in, ae, ll, zz]
+  conj: [und]   # conjunción copulativa más frecuente del corpus (cribs)

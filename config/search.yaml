@@ -128,3 +128,33 @@ campaigns:
     controls: true
     control_kind: markov1
     controls_n: 3
+
+  # Fase 7: CRIBS de conjunción (2026-12-05). La prueba `vms spaces --faltan` señaló s, t y k
+  # como glifos con perfil de conjunción pegada (frecuencia 3-6 % y vecinos variados, como
+  # "e"/"y"/"et"). Hipótesis: ese glifo ES la conjunción de la lengua (languages.yaml: conj).
+  # Se congela en la clave y se busca el resto. Va antes que `posicional` en la cola.
+  cribs:
+    pages: explore
+    schemes: [glyph]
+    directions: [fwd, rev]
+    modes: [homo]
+    crib_glyphs: [s, t, k]
+    iters: 20000
+    strategy: beam+sa
+    controls: true
+    control_kind: markov1
+    controls_n: 3
+
+  # Igual, puntuando ANAGRAMAS sobre las palabras del manuscrito con la conjunción separada
+  # de la palabra a la que va pegada (s/t/k inicial o final -> palabra propia).
+  cribs_anagram:
+    pages: explore
+    scorer: anagram
+    schemes: [glyph]
+    directions: [fwd]
+    modes: [homo]
+    crib_glyphs: [s, t, k]
+    iters: 20000
+    controls: true
+    control_kind: markov1
+    controls_n: 3

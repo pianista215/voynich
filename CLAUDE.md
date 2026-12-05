@@ -4,6 +4,12 @@ Guía persistente del proyecto. **Léela entera antes de tocar nada**: aquí est
 las decisiones tomadas (y por qué) y el estado de cada fase. Actualiza la tabla de estado
 al terminar cada paso.
 
+**Bitácora: `docs/BITACORA.md`** — cada experimento con su pregunta, método, comando,
+resultado, conclusión y commit, más las trampas conocidas y lo descartado. **Todo
+experimento nuevo se registra allí** (petición del usuario: no volver sobre nuestros pasos y
+poder replicar). Tras cada campaña: `scripts/vms refind && scripts/vms export` (CSV por
+campaña en `results/campanas/` y `results/manifest_datos.json` con sha256 de los datos).
+
 ## Objetivo
 
 Intentar descifrar el Manuscrito Voynich (MS 408, Beinecke) con una búsqueda local,
@@ -96,6 +102,9 @@ results/hallazgos/      ARCHIVO PERMANENTE: un .md por hallazgo (configuración,
                         "retirado"; `vms verdict <id> descartado "nota"` anota el veredicto manual
 results/verificaciones.md  análisis manual de cada hallazgo
 results/eyeball/        galerías César y derivados; results/espacios_*.md prueba glifo-espacio
+results/campanas/       CSV por campaña (configuración, métricas, clave, inicio del descifrado)
+results/manifest_datos.json  sha256 de transcripción/corpus/modelos, commit, versiones, GPU
+docs/BITACORA.md        bitácora de experimentos (leer antes de proponer algo "nuevo")
 ```
 
 ### Modelo de cifrado (un kernel cubre casi todo)
@@ -180,6 +189,8 @@ scripts/vms refind                     # recalcula hallazgos y actualiza results
 scripts/vms verdict <id> descartado "motivo"   # veredicto manual permanente
 scripts/vms spaces [--section A|B]     # ¿qué glifo funciona como espacio?
 scripts/vms selfcite                   # ¿autocopia o lengua? variantes en líneas vecinas
+scripts/vms spaces --faltan            # espacios originales + glifo separador extra / conjunción pegada
+scripts/vms export                     # CSV por campaña + manifiesto de datos (versionables)
 scripts/vms eyeball [--folio f58r]     # galería César/Atbash/afín/Vigenère para revisar a ojo
 scripts/vms selftest --lang la --mode multi --nsym 40 --strategy beam+sa
 scripts/vms selftest --lang la --mode homo --scorer anagram
@@ -208,7 +219,9 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 11 | Velocidad: puntuación incremental implementada y validada (misma puntuación) pero **más lenta** en esta GPU (mono 77 s vs 34 s; Alberti p3 390 s vs 100 s): el recorrido secuencial completo gana. Desactivada (`JobSpec.allow_inc=False`). No reintentar sin otra idea | ✅ descartado |
 | 12 | Autocopia (`vms selfcite`, `results/autocopia.md`): variantes a un glifo en líneas vecinas 11-18 % (lenguas 2-8 %), concentración en la página cerca/lejos 1,6-1,9 (lenguas ≤ 1,37); repeticiones exactas como en una lengua. Compatible con autocopia o con vocabulario propio de cada página | ✅ |
 | 13 | Cifrados posicionales (idea del usuario 2026-12-05): controles positivos César progresivo texto 100 %, por palabra 100 %, posición en palabra 100 %, alfabetos por posición 98,8 % | ✅ |
-| 14 | Cola encadenada: `multi` → `anagram` → **`posicional` (4212)** → **`slots` (540)** → `alberti` (1296) → `transp` (5184) | en curso |
+| 14 | `vms spaces --faltan`: con `ch` como espacio extra las longitudes parecen de lengua (0,026) pero la repetición no baja; `s`, `t`, `k` tienen perfil de conjunción pegada | ✅ |
+| 15 | Cribs de conjunción (`s`/`t`/`k` = et/e/y/and/und congelado en la clave): campañas `cribs` (660) y `cribs_anagram` (528) | encoladas |
+| 16 | Cola encadenada: `multi` → `anagram` → **`cribs`** → **`cribs_anagram`** → `posicional` (4212) → `slots` (540) → `alberti` (1296) → `transp` (5184); tras cada una `refind` + `export` | en curso |
 
 ## Notas de corpus
 

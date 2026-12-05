@@ -95,6 +95,7 @@ def _render(con, fid_row, info) -> str:
          f"| modo de cifrado | `{j['mode']}` |",
          f"| periodo (Alberti/Vigenère) | {j['period']} |",
          f"| cifrado posicional | `{j['pos'] or 'none'}` |",
+         f"| crib (glifo=valor fijado) | `{j['crib'] or 'none'}` |",
          f"| puntuador | `{j['scorer'] or 'quad'}` |",
          f"| estrategia | `{camp.get('strategy', 'sa')}` |",
          f"| iteraciones / cadenas | {j['iters']} / 1024 |",
@@ -129,9 +130,10 @@ def _render(con, fid_row, info) -> str:
             """SELECT j.id, j.control, j.direction, r.legibility, r.plaintext FROM jobs j
                JOIN results r ON r.job_id=j.id WHERE j.campaign=? AND j.page=? AND j.scheme=?
                AND j.transp=? AND j.lang=? AND j.mode=? AND j.period=?
-               AND IFNULL(j.scorer,'quad')=IFNULL(?,'quad') AND j.id!=?""",
+               AND IFNULL(j.scorer,'quad')=IFNULL(?,'quad') AND IFNULL(j.pos,'none')=IFNULL(?,'none')
+               AND IFNULL(j.crib,'none')=IFNULL(?,'none') AND j.id!=?""",
             (j["campaign"], j["page"], j["scheme"], j["transp"], j["lang"], j["mode"],
-             j["period"], j["scorer"], jid)).fetchall():
+             j["period"], j["scorer"], j["pos"], j["crib"], jid)).fetchall():
         L.append(f"- #{c['id']} {c['control']} {c['direction']}: L={c['legibility']:.3f} · `{c['plaintext'][:120]}`")
     if "verify" not in info:
         try:

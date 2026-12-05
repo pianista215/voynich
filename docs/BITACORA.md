@@ -1,0 +1,175 @@
+# Bitácora de investigación — Manuscrito Voynich
+
+Registro cronológico de **todo lo probado, por qué, cómo reproducirlo y qué salió**, para no
+volver sobre nuestros pasos y poder replicar los resultados. Complementa a `CLAUDE.md`
+(decisiones y estado) y a `results/` (datos).
+
+- Datos y entorno exactos: `results/manifest_datos.json` (sha256 de transcripción, corpus y
+  modelos; commit; versiones; GPU). Regenerar: `scripts/vms export`.
+- Resultados por campaña (una fila por trabajo, configuración completa + clave + inicio del
+  descifrado): `results/campanas/<campaña>.csv`.
+- Hallazgos (aunque luego se descarten): `results/hallazgos/INDEX.md` y un `.md` por hallazgo.
+- Análisis manual de hallazgos: `results/verificaciones.md`.
+
+---
+
+## Cómo replicar desde cero
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # CuPy cuda12x[ctk]
+scripts/vms fetch            # transcripción ZL3b (voynich.nu) + corpus de las 9 lenguas
+scripts/vms build-lang       # cuadrigramas, unidades multiletra, tabla de anagramas
+# comprobar que los sha256 coinciden con results/manifest_datos.json
+scripts/vms selftest --lang la --mode homo --nsym 30        # el motor recupera texto conocido
+for c in explore multi anagram cribs cribs_anagram posicional slots alberti transp; do
+  scripts/vms plan $c && scripts/vms search --campaign $c
+done
+scripts/vms refind && scripts/vms export
+```
+Las semillas son deterministas (hash de la configuración del trabajo): misma configuración +
+mismos datos → mismo resultado. Parámetros de cada campaña en `config/search.yaml`.
+
+---
+
+## Experimentos (orden cronológico)
+
+### E0 · Transcripción y páginas (2026-11-30) — commit `120ca1d`
+- ZL3b (Zandbergen-Landini, IVTFF/EVA). 227 páginas, 194.645 glifos, h2 = 2,37 bits
+  (texto continuo); coincide con la literatura → parseo correcto (`vms stats`).
+- Páginas "sosas" elegidas por el usuario: f58r, f58v (Currier A), f105r, f111r (B).
+
+### E1 · Primer control positivo: bug del modelo de lengua (2026-11-30) — `120ca1d`
+- Pregunta: ¿el motor recupera un cifrado conocido? (`vms selftest`)
+- Resultado inicial: las cadenas con inicio aleatorio NUNCA convergían; el "descifrado" estaba
+  lleno de z/w/k/q. **Causa**: cuadrigramas condicionales con suavizado add-k: un contexto no
+  visto recibe 1/24, mejor que muchas combinaciones reales.
+- **Arreglo**: probabilidad CONJUNTA con suelo bajo. Después: mono 100 %, homo30 99,7 %,
+  Alberti p2/p3 100 %. **No volver a usar condicionales add-k.**
+
+### E2 · Controles débiles y colapso homofónico (2026-11-30) — `9165d17`
+- Lote de prueba: todo salía "hallazgo". (a) El control barajado es demasiado débil: el
+  Voynich siempre le gana +0,5 por su estructura local. (b) El homofónico con nulos colapsaba
+  a 3-4 letras ("setietisitis...", legibilidad 1,12 > texto real).
+- **Arreglos**: control `markov1` (texto sintético con las mismas transiciones glifo→glifo) y
+  penalización KL de frecuencias de letras (`kl_weight 2`). Tras ello el control empata con el
+  real: el optimizador "inventa" lengua con cualquier texto de estructura Voynich.
+
+### E3 · Palabras clave y repetición (2026-11-30) — `9165d17`
+- "ella" ×27 daba word_z = 14,6: el Voynich repite palabras enteras.
+- **Arreglo**: word_z cuenta palabras clave DISTINTAS frente a lo esperado por azar; los
+  hallazgos se miden siempre frente al control, nunca con umbrales absolutos.
+
+### E4 · Corpus (2026-11-30) — `9165d17`
+- Gutenberg da 503 a clientes automáticos → mirror xmission. Wikisource: muchas obras están
+  transcluidas desde el espacio "Página" (ns 102/106/108) → se descarga ese espacio en lotes.
+  YAML: `no`/`on` sin comillas son booleanos. Tamaños: 300k-1,1M letras por lengua.
+
+### E5 · Campaña `explore` (2026-11-30 → 12-03) — `c5a9ca4` · `results/campanas/explore.csv`
+- Sustitución mono / homofónica / con nulos × tokenizaciones eva, glyph, glyph_i, verbose ×
+  direcciones fwd, rev, wordrev × 9 lenguas × 4 páginas = 1728 trabajos.
+- **Resultado: ninguna configuración se lee mejor que su control.** Un hallazgo (#1242, gp,
+  palabras "deus", "auia", "quen") **descartado**: con la misma clave, la legibilidad cae en
+  otras 7 páginas; word_z real y de control tienen la misma distribución (media −0,67).
+
+### E6 · Protección de la GPU (2026-11-30) — `9165d17`, `c5a9ca4`, `158bad7`
+- Ciclo de trabajo 60 %, pausa a 72 °C, tope blando 250 W (NVML). Si NVML falla (driver
+  actualizado sin reiniciar, 2026-12-03) baja a 50 %. Bug de carrera en el descanso corregido.
+
+### E7 · Un glifo = varias letras (2026-12-03) — `d32eb0a`
+- Unidades multiletra por lengua (dígrafos y abreviaturas: qu, ll, ny, lh, nh, sch, th, -us,
+  -rum, con-...) + bigramas frecuentes del corpus, 39 por lengua.
+- Primer control positivo: 13 %. El optimizador fabricaba sílabas frecuentes en bucle
+  ("eriteratisent...") que puntúan MÁS que el texto real.
+- **Arreglo**: KL de bigramas (`kl2_weight 2`). Control positivo: 90 % (recocido), 96 %
+  (árbol + recocido).
+
+### E8 · Letras cambiadas de orden: anagramas por palabra (2026-12-03) — `d32eb0a`
+- Firma de cada palabra independiente del orden (Zobrist aditivo) buscada en el diccionario.
+  Control positivo (letras barajadas dentro de cada palabra): 100 % (mono y homo).
+
+### E9 · Backtracking con poda (beam search) (2026-12-03) — `d32eb0a`
+- Árbol de claves parciales, orden de asignación que completa ventanas de 4 cuanto antes,
+  1024 ramas, máx. 12 hijos por rama. Solo, resuelve un monoalfabético al 100 % en 0,3 s.
+
+### E10 · César y derivados a ojo (2026-12-03) — `d32eb0a` · `results/eyeball/`
+- Afín (incl. César, Atbash) y Vigenère con palabras clave, sobre letras EVA, 3 direcciones,
+  9 lenguas: 5814 candidatos/página. **Nada destaca** (mejor z ≈ 3, lo esperable por azar).
+
+### E11 · ¿Un glifo hace de espacio? (sustituyendo los espacios) (2026-12-03) — `b91ad75` · `results/espacios_glyph.md`
+- Ningún glifo da palabras con aspecto de lengua. La repetición de palabras seguidas
+  (0,4-0,8 %) no baja con ningún separador: **está en la secuencia de glifos**. Los espacios
+  originales son la segmentación más parecida a una lengua.
+
+### E12 · Falsos positivos de `multi` y criterio word_z (2026-12-03) — `6d87f2a`, `21f67ee`
+- 7 "hallazgos" eran bucles de sílabas ganando a un control por suerte del optimizador.
+  **Arreglos**: 3 controles por configuración (se compara con el mejor); todo hallazgo exige
+  word_z ≥ 2 (un texto auténtico de 2000 letras da SIEMPRE ≥ 2,4 en las 9 lenguas; los
+  bucles dan negativo). Hallazgos recalculados enteros cada vez.
+
+### E13 · Archivo permanente de hallazgos (2026-12-03) — `21f67ee` · `results/hallazgos/`
+- Un `.md` por hallazgo con configuración, clave legible, transcripción EVA, descifrado,
+  controles, verificación y JSON. Nunca se borran; veredictos manuales (`vms verdict`).
+  10 hallazgos archivados, los 10 descartados.
+
+### E14 · ¿Autocopia o lengua? (2026-12-05) — `9565052` · `results/autocopia.md`
+- Variantes a un glifo en líneas vecinas: 11-18 % en el Voynich, 2-8 % en las lenguas;
+  concentración en la página (cerca/lejos 1,6-1,9 frente a ≤ 1,37). Repeticiones exactas
+  como en una lengua. Compatible con autocopia (Timm & Schinner 2020) o con vocabulario propio
+  de cada página. (La dirección de la copia no es medible con esta estadística simétrica.)
+
+### E15 · Puntuación incremental (2026-12-05) — `278a932`
+- Recalcular solo lo que toca el glifo cambiado. Validada (misma puntuación) pero **más
+  lenta** en esta GPU (mono 77 s vs 34 s; Alberti p3 390 s vs 100 s). Desactivada.
+  No reintentar sin otra idea.
+
+### E16 · Cifrados posicionales caseros (idea del usuario, 2026-12-05) — `047b85c`
+- Motivación: cada glifo del Voynich tiene posiciones casi fijas en la palabra; un cifrado
+  que dependa de la posición lo produciría. Variantes: César progresivo en el texto (letra i
+  desplazada K·i), por palabra (palabra j desplazada K·j), desplazamiento libre según la
+  posición dentro de la palabra, alfabetos por posición (inicial/medio/final).
+- Controles positivos: 100 %, 100 %, 100 %, 98,8 %. Campañas `posicional` (4212) y `slots` (540).
+
+### E17 · ¿Faltan espacios? (2026-12-05) — `42d5b98` · `results/espacios_faltan.md`
+- Espacios originales + un glifo como separador extra: con `ch` la distribución de
+  longitudes pasa a ser la de una lengua (0,026; lenguas 0,005-0,049; Voynich tal cual
+  0,058), pero la repetición no baja (sube a 1,0 %).
+- Conjunción pegada (glifo inicial/final separado como palabra): `s` (5,9 %, variedad del
+  siguiente 0,37), `t` (2,8 %, 0,37) y `k` (3,4 %, 0,30) tienen perfil de conjunción
+  (en las lenguas: 3-7 % y 0,25-0,5). `o` e `y` (los candidatos clásicos) no.
+
+### E18 · Cribs de conjunción (2026-12-05) — este commit
+- Hipótesis: `s`, `t` o `k` ES la conjunción de la lengua (`languages.yaml: conj`: et, e, y,
+  and, und). Se congela en la clave (`frozen_tok` en el kernel) y se busca el resto.
+  Campañas `cribs` (660, texto continuo, árbol + recocido) y `cribs_anagram` (528, anagramas
+  con la conjunción separada de la palabra). Comprobado que el crib queda fijo tras la búsqueda.
+
+---
+
+## Trampas conocidas (no volver a caer)
+
+| trampa | síntoma | solución |
+|---|---|---|
+| cuadrigramas condicionales add-k | galimatías de letras raras, cadenas aleatorias no convergen | probabilidad conjunta con suelo |
+| homofónico sin KL | colapso a 3-4 letras frecuentes | `kl_weight` |
+| multiletra sin KL de bigramas | sílabas en bucle que superan al texto real | `kl2_weight` |
+| control barajado | el Voynich siempre gana +0,5 | control Markov-1 |
+| un solo control con paisajes accidentados | "hallazgos" por suerte del optimizador | 3 controles, comparar con el mejor |
+| contar apariciones de palabras clave | "ella" ×27 | palabras DISTINTAS; word_z ≥ 2 obligatorio |
+| umbrales absolutos de legibilidad | todo homofónico llega a ~1 | siempre frente al control |
+| matar el `tail` de una cadena encadenada | arranca la siguiente campaña en paralelo (comparten checkpoint) | matar primero el bash de la cadena |
+| emparejar controles sin `pos`/`crib` | controles de otro esquema | `evaluate_findings` empareja todos los campos |
+
+## Descartado (con motivo)
+
+- Sustitución mono/homofónica/nulos de las 9 lenguas sobre las 4 páginas (E5).
+- César, Atbash, afines, Vigenère con palabras clave sobre EVA (E10).
+- Un glifo como sustituto de los espacios (E11).
+- Puntuación incremental para acelerar (E15).
+
+## Pendiente / ideas
+
+- Resultados de `multi`, `anagram`, `cribs`, `cribs_anagram`, `posicional`, `slots`,
+  `alberti`, `transp` (en cola, por ese orden).
+- Autoclave (desplazamiento según la letra anterior; Bellaso/Cardano, s. XVI).
+- Desplazamiento por número de línea (casi gratis con las clases de posición).
+- Combinar `ch` como espacio extra con el puntuador de anagramas.

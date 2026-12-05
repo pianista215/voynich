@@ -34,8 +34,10 @@
 #define ANA_SIZE (1 << ANA_BITS)
 
 // jobp (int): [ct_off, ct_len, ntok, lm_idx, mode, period(=nº clases), max_null_types,
-//              iters_total, nunits, scorer, allow_inc, shift_free]
-#define JP 12
+//              iters_total, nunits, scorer, allow_inc, shift_free, frozen_tok]
+// frozen_tok: token CONGELADO (crib: "este glifo es la conjunción"), -1 = ninguno. Su valor
+// lo fija el host en la clave inicial y ningún movimiento lo cambia.
+#define JP 13
 // jobf (float): [t0, max_null_frac, kl_weight, multi_prob, kl2_weight]
 #define JF 5
 
@@ -278,7 +280,7 @@ extern "C" __global__ void anneal(
     const int *jp = jobp + job * JP;
     const int ct_off = jp[0], n = jp[1], ntok = jp[2], lm_idx = jp[3];
     const int mode = jp[4], period = jp[5], max_null_types = jp[6], iters_total = jp[7];
-    const int nunits = jp[8], scorer = jp[9], shift_free = jp[11];
+    const int nunits = jp[8], scorer = jp[9], shift_free = jp[11], frozen = jp[12];
     const float t0 = jobf[job * JF + 0];
     const float multi_prob = jobf[job * JF + 3];
 
@@ -342,10 +344,10 @@ extern "C" __global__ void anneal(
                 if (nsh == sh[sk]) continue;
             } else if (mode == 1 || kind < 60) {
                 mv = 1; a = xorshift(st) % ntok; b = xorshift(st) % keylen;
-                if (a == b || key[a] == key[b]) continue;
+                if (a == b || key[a] == key[b] || a == frozen || b == frozen) continue;
             } else {
                 mv = 2; a = xorshift(st) % ntok; nv = xorshift(st) % NL;
-                if (nv == key[a]) continue;
+                if (nv == key[a] || a == frozen) continue;
             }
             const unsigned short *A = 0, *B = 0;
             int na = 0, nb = 0, ss = 0, sstep = 0;
@@ -397,11 +399,12 @@ extern "C" __global__ void anneal(
         } else if (mode == 1 || kind < 60) {
             a = xorshift(st) % ntok;
             b = xorshift(st) % keylen;
-            if (a == b) continue;
+            if (a == b || a == frozen || b == frozen) continue;
             old_a = key[a]; old_b = key[b];
             key[a] = old_b; key[b] = old_a;
         } else {
             a = xorshift(st) % ntok;
+            if (a == frozen) continue;
             old_a = key[a];
             int nv;
             float u = (xorshift(st) & 0xFFFF) / 65536.0f;

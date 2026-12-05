@@ -65,6 +65,9 @@ def db() -> sqlite3.Connection:
     if "pos" not in cols:  # migración: cifrado posicional (none | text:K | wordidx:K | word:free | slots)
         with con:
             con.execute("ALTER TABLE jobs ADD COLUMN pos TEXT DEFAULT 'none'")
+    if "crib" not in cols:  # migración: crib "glifo=valor" (p.ej. "s=et"), 'none' = sin crib
+        with con:
+            con.execute("ALTER TABLE jobs ADD COLUMN crib TEXT DEFAULT 'none'")
     return con
 
 
@@ -84,7 +87,8 @@ def pages():
 
 
 def build_cipher(words: list[str], scheme: str, direction: str, transp: str, mode: str,
-                 scorer: str = "quad", pos: str = "none", vocab: list[str] | None = None):
+                 scorer: str = "quad", pos: str = "none", vocab: list[str] | None = None,
+                 clitic: str | None = None):
     """Palabras EVA -> (ct uint8, vocab, pinfo). Base común de búsqueda y verificación.
 
     scorer='anagram': se conservan las fronteras de palabra del manuscrito como WB=255
@@ -99,6 +103,15 @@ def build_cipher(words: list[str], scheme: str, direction: str, transp: str, mod
     pinfo = None
     if scorer == "anagram":
         wt = page_word_tokens(words, scheme, direction)
+        if clitic:  # conjunción pegada: el glifo inicial/final se separa como palabra propia
+            wt2 = []
+            for w in wt:
+                pre = [[clitic]] if len(w) > 1 and w[0] == clitic else []
+                w = w[1:] if pre else w
+                post = [[clitic]] if len(w) > 1 and w[-1] == clitic else []
+                w = w[:-1] if post else w
+                wt2 += pre + [w] + post
+            wt = wt2
         toks = []
         for w in wt:
             toks.extend(w)
@@ -128,11 +141,14 @@ def build_cipher(words: list[str], scheme: str, direction: str, transp: str, mod
 
 
 def ciphertext(page: str, scheme: str, direction: str, transp: str, mode: str,
-               control: str, seed: int, scorer: str = "quad", pos: str = "none"):
+               control: str, seed: int, scorer: str = "quad", pos: str = "none",
+               crib: str = "none"):
     """Devuelve (ids uint8, vocab, pinfo). Se descartan glifos ilegibles '?'."""
     words = [w.replace("?", "") for w in pages()[page].text_spaced.split()]
     words = [w for w in words if w]
-    ct, vocab, pinfo = build_cipher(words, scheme, direction, transp, mode, scorer, pos)
+    clitic = crib.split("=")[0] if crib != "none" else None
+    ct, vocab, pinfo = build_cipher(words, scheme, direction, transp, mode, scorer, pos,
+                                    clitic=clitic)
     if control == "shuffle":
         ct = np.random.default_rng(seed ^ 0x5EED).permutation(ct)
     elif control.startswith("markov1"):  # markov1, markov1#2, markov1#3... (semillas distintas)
@@ -170,6 +186,8 @@ def job_key(d: dict) -> str:
         k += "|" + d["scorer"]
     if d.get("pos", "none") != "none":
         k += "|pos=" + d["pos"]
+    if d.get("crib", "none") != "none":
+        k += "|crib=" + d["crib"]
     return k
 
 
@@ -183,34 +201,44 @@ def plan_campaign(name: str) -> int:
     n = 0
     rows = []
     scorer = cfg.get("scorer", "quad")
+    lang_cfg = load_cfg("languages")
     for page, scheme, transp, lang, mode, period, pos in itertools.product(
             page_list, cfg["schemes"], cfg.get("transps", ["none"]), langs, cfg["modes"],
             cfg.get("periods", [1]), cfg.get("pos", ["none"])):
         if pos == "slots" and mode == "mono":
             continue  # los alfabetos por posición multiplican los símbolos: solo homofónico
-        dirs = cfg["directions"]
-        variants = [(d, "real") for d in dirs]
-        if cfg.get("controls", True):
-            kind = cfg.get("control_kind", "markov1")
-            variants.append(("fwd", kind))
-            # varios controles: con paisajes accidentados (multiletra) uno solo mide la suerte
-            # del optimizador, no la señal. Se compara con el MEJOR de ellos.
-            for i in range(2, int(cfg.get("controls_n", 1)) + 1):
-                variants.append(("fwd", f"{kind}#{i}"))
-        for direction, control in variants:
-            d = dict(campaign=name, page=page, scheme=scheme, direction=direction, transp=transp,
-                     lang=lang, mode=mode, period=period, control=control, scorer=scorer, pos=pos)
-            k = job_key(d)
-            seed = int(hashlib.sha1(k.encode()).hexdigest()[:8], 16)
-            rows.append((name, k, page, scheme, direction, transp, lang, mode, period, control,
-                         cfg["iters"], seed, scorer, pos))
+        cribs = ["none"]
+        if cfg.get("crib_glyphs"):  # crib: cada glifo candidato = cada conjunción de la lengua
+            cribs = [f"{g}={c}" for g in cfg["crib_glyphs"] for c in lang_cfg[lang].get("conj", [])]
+        for crib in cribs:
+            _plan_variants(rows, cfg, name, page, scheme, transp, lang, mode, period, pos, scorer, crib)
     with con:
         for r in rows:
             cur = con.execute(
                 "INSERT OR IGNORE INTO jobs(campaign,jkey,page,scheme,direction,transp,lang,mode,"
-                "period,control,iters,seed,scorer,pos) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", r)
+                "period,control,iters,seed,scorer,pos,crib) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", r)
             n += cur.rowcount
     return n
+
+
+def _plan_variants(rows, cfg, name, page, scheme, transp, lang, mode, period, pos, scorer, crib):
+    dirs = cfg["directions"]
+    variants = [(d, "real") for d in dirs]
+    if cfg.get("controls", True):
+        kind = cfg.get("control_kind", "markov1")
+        variants.append(("fwd", kind))
+        # varios controles: con paisajes accidentados (multiletra) uno solo mide la suerte
+        # del optimizador, no la señal. Se compara con el MEJOR de ellos.
+        for i in range(2, int(cfg.get("controls_n", 1)) + 1):
+            variants.append(("fwd", f"{kind}#{i}"))
+    for direction, control in variants:
+        d = dict(campaign=name, page=page, scheme=scheme, direction=direction, transp=transp,
+                 lang=lang, mode=mode, period=period, control=control, scorer=scorer, pos=pos,
+                 crib=crib)
+        k = job_key(d)
+        seed = int(hashlib.sha1(k.encode()).hexdigest()[:8], 16)
+        rows.append((name, k, page, scheme, direction, transp, lang, mode, period, control,
+                     cfg["iters"], seed, scorer, pos, crib))
 
 
 # ------------------------------------------------------------------ ejecución
@@ -236,8 +264,9 @@ def _specs_for(rows, lms, cfg):
     for r in rows:
         scorer = r["scorer"] or "quad"
         pos = r["pos"] or "none"
+        crib = r["crib"] or "none"
         ct, vocab, pinfo = ciphertext(r["page"], r["scheme"], r["direction"], r["transp"],
-                                      r["mode"], r["control"], r["seed"], scorer, pos)
+                                      r["mode"], r["control"], r["seed"], scorer, pos, crib)
         hp = cfg["modes_params"][r["mode"]]
         multi = r["mode"].startswith("multi")
         specs.append(JobSpec(job_id=r["id"], ct=ct, ntok=len(vocab), lang=r["lang"], mode=r["mode"],
@@ -248,6 +277,13 @@ def _specs_for(rows, lms, cfg):
                              kl2_weight=_kl2(cfg, r["campaign"]),
                              multi_prob=hp.get("multi_prob", 0.0) if multi else 0.0,
                              nunits=int(lms[r["lang"]]["nunits"]) if multi else 25))
+        if crib != "none":  # crib: congelar el glifo al valor (letra o unidad multiletra)
+            g, val = crib.split("=")
+            if g in vocab:
+                from .langmodel import unit_strings
+                us = unit_strings(lms[r["lang"]])
+                if val in us:
+                    specs[-1].frozen_tok, specs[-1].frozen_val = vocab.index(g), us.index(val)
         if pinfo:
             specs[-1].period = pinfo["period"]
             specs[-1].pclass = pinfo["pclass"]
@@ -394,7 +430,9 @@ def evaluate_findings(con, cfg):
     ctl_cond = """c.control!='real' AND c.campaign=j.campaign AND c.page=j.page
                AND c.scheme=j.scheme AND c.transp=j.transp AND c.lang=j.lang
                AND c.mode=j.mode AND c.period=j.period
-               AND IFNULL(c.scorer,'quad')=IFNULL(j.scorer,'quad')"""
+               AND IFNULL(c.scorer,'quad')=IFNULL(j.scorer,'quad')
+               AND IFNULL(c.pos,'none')=IFNULL(j.pos,'none')
+               AND IFNULL(c.crib,'none')=IFNULL(j.crib,'none')"""
     q = f"""
     SELECT j.id, r.legibility, r.word_z, r.long_hits,
       (SELECT MAX(rc.legibility) FROM jobs c JOIN results rc ON rc.job_id=c.id WHERE {ctl_cond}) AS ctl,

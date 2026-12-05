@@ -195,6 +195,13 @@ def cmd_selfcite(a):
     print(md)
 
 
+def cmd_export(a):
+    from .export import export_campaigns, manifest
+    for p in export_campaigns():
+        print(f"{p}  ({p.stat().st_size/1e6:.1f} MB)")
+    print(manifest())
+
+
 def cmd_selftest(a):
     from .selftest import positive_control
     positive_control(a.lang, a.mode, a.nsym, a.period, a.length, a.iters,
@@ -224,6 +231,8 @@ def main():
     x.set_defaults(f=cmd_spaces)
     x = s.add_parser("selfcite", help="¿autocopia (Timm & Schinner) o lengua? variantes en líneas vecinas")
     x.set_defaults(f=cmd_selfcite)
+    x = s.add_parser("export", help="CSV por campaña en results/campanas/ + manifiesto de datos")
+    x.set_defaults(f=cmd_export)
     x = s.add_parser("selftest", help="control positivo: cifra texto conocido y comprueba que se recupera")
     x.add_argument("--lang", default="la"); x.add_argument("--mode", default="homo"); x.add_argument("--nsym", type=int, default=30)
     x.add_argument("--period", type=int, default=1); x.add_argument("--length", type=int, default=2000); x.add_argument("--iters", type=int, default=20000)

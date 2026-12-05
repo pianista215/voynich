@@ -119,3 +119,16 @@ def test_decrypt_with_position_classes():
     ct = np.array([0, 0, 0], dtype=np.uint8)
     out = substitution.decrypt(ct, key, shifts=[0, 1, 2], period=3, pclass=np.array([2, 1, 0]))
     assert out.tolist() == [2, 1, 0]
+
+
+def test_clitic_resegmentation_for_cribs():
+    from voynich.search import build_cipher
+    ct, vocab, _ = build_cipher(["sol", "dar", "ols"], "glyph", "fwd", "none", "homo",
+                                scorer="anagram", clitic="s")
+    words, cur = [], []
+    for t in ct:
+        if t == 255:
+            words.append("".join(vocab[i] for i in cur)); cur = []
+        else:
+            cur.append(t)
+    assert words == ["s", "ol", "dar", "ol", "s"]

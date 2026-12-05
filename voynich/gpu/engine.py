@@ -62,6 +62,9 @@ class JobSpec:
     pclass: np.ndarray | None = field(default=None, repr=False)
     shift_free: bool = True
     fixed_shifts: list | None = None
+    # crib: token congelado a un valor (letra 0..23 o unidad multiletra 25..), -1 = ninguno
+    frozen_tok: int = -1
+    frozen_val: int = 0
     init_keys: np.ndarray | None = field(default=None, repr=False)
 
 
@@ -98,6 +101,13 @@ def init_keys(spec: JobSpec, nthreads: int, uni_lang: np.ndarray) -> tuple[np.nd
             else:
                 k = rng.integers(0, NL, spec.ntok)
             keys[t, :spec.ntok] = k
+        if spec.frozen_tok >= 0:
+            ft, fv = spec.frozen_tok, spec.frozen_val
+            if spec.mode == "mono" and fv < NL:  # mantener la permutación: intercambiar
+                j = int(np.flatnonzero(keys[t, :NL] == fv)[0])
+                keys[t, j], keys[t, ft] = keys[t, ft], fv
+            else:
+                keys[t, ft] = fv
         if spec.fixed_shifts is not None:
             shifts[t, :len(spec.fixed_shifts)] = np.asarray(spec.fixed_shifts) % NL
         elif spec.period > 1:
@@ -167,11 +177,14 @@ def beam_search(spec: JobSpec, lm: dict, width: int = 1024, per_parent: int = 12
         allowed += list(range(25, spec.nunits))
     beam = np.full((1, MAXTOK), UNASSIGNED, dtype=np.uint8)
     nnull = np.zeros(1, dtype=np.int32)
-    for tok in extension_order(spec.ct, spec.ntok):
+    order = extension_order(spec.ct, spec.ntok)
+    if spec.frozen_tok >= 0:  # el crib va primero (en biyectivo, nadie más puede gastar su letra)
+        order = [spec.frozen_tok] + [t for t in order if t != spec.frozen_tok]
+    for tok in order:
         if stop is not None and stop():
             break
         t0 = time.time()
-        cands = np.array(allowed, dtype=np.uint8)
+        cands = np.array([spec.frozen_val] if tok == spec.frozen_tok else allowed, dtype=np.uint8)
         B, nc = len(beam), len(cands)
         out = cp.empty(B * nc, dtype=cp.float32)
         kern(((B * nc + 255) // 256,), (256,), (
@@ -183,7 +196,7 @@ def beam_search(spec: JobSpec, lm: dict, width: int = 1024, per_parent: int = 12
             for b in range(B):
                 used = beam[b][beam[b] < NL]
                 sc[b, used] = -np.inf
-        if NULLSYM in allowed:
+        if NULLSYM in allowed and tok != spec.frozen_tok:
             ci = allowed.index(NULLSYM)
             sc[nnull >= spec.max_null_types, ci] = -np.inf
         k = min(per_parent, nc)
@@ -225,7 +238,8 @@ class Batch:
             off += len(s.ct)
         jobp = np.array([[offs[i], len(s.ct), s.ntok, self.lang_idx[s.lang], MODES[s.mode],
                           s.period, s.max_null_types, s.iters, s.nunits, SCORERS[s.scorer],
-                          int(s.allow_inc), int(s.shift_free and s.fixed_shifts is None)]
+                          int(s.allow_inc), int(s.shift_free and s.fixed_shifts is None),
+                          s.frozen_tok]
                          for i, s in enumerate(specs)], dtype=np.int32)
         jobf = np.array([[s.t0, s.max_null_frac, s.kl_weight, s.multi_prob, s.kl2_weight]
                          for s in specs], dtype=np.float32)

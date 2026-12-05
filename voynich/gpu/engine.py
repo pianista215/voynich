@@ -16,7 +16,7 @@ import numpy as np
 
 from ..langmodel import ANA_SIZE, MAXU, NL, ZOB
 
-MAXTOK, MAXP, MAXCT, TPB = 64, 8, 4096, 128
+MAXTOK, MAXP, MAXCT, TPB = 64, 24, 4096, 128
 NULLSYM = 24
 WB = 255
 UNASSIGNED = 255
@@ -57,6 +57,11 @@ class JobSpec:
     # MÁS LENTA en esta GPU (mono 77 s vs 34 s, Alberti p3 390 s vs 100 s, 2026-12-05):
     # 2-4 pasadas con accesos dispersos pierden contra un recorrido secuencial. Desactivada.
     allow_inc: bool = False
+    # cifrados posicionales: clase de posición de cada token (None -> i % period),
+    # desplazamientos libres (se buscan) o fijos (p.ej. César progresivo k·clase)
+    pclass: np.ndarray | None = field(default=None, repr=False)
+    shift_free: bool = True
+    fixed_shifts: list | None = None
     init_keys: np.ndarray | None = field(default=None, repr=False)
 
 
@@ -93,7 +98,9 @@ def init_keys(spec: JobSpec, nthreads: int, uni_lang: np.ndarray) -> tuple[np.nd
             else:
                 k = rng.integers(0, NL, spec.ntok)
             keys[t, :spec.ntok] = k
-        if spec.period > 1:
+        if spec.fixed_shifts is not None:
+            shifts[t, :len(spec.fixed_shifts)] = np.asarray(spec.fixed_shifts) % NL
+        elif spec.period > 1:
             shifts[t, 1:spec.period] = rng.integers(0, NL, spec.period - 1)
     return keys, shifts
 
@@ -218,7 +225,7 @@ class Batch:
             off += len(s.ct)
         jobp = np.array([[offs[i], len(s.ct), s.ntok, self.lang_idx[s.lang], MODES[s.mode],
                           s.period, s.max_null_types, s.iters, s.nunits, SCORERS[s.scorer],
-                          int(s.allow_inc)]
+                          int(s.allow_inc), int(s.shift_free and s.fixed_shifts is None)]
                          for i, s in enumerate(specs)], dtype=np.int32)
         jobf = np.array([[s.t0, s.max_null_frac, s.kl_weight, s.multi_prob, s.kl2_weight]
                          for s in specs], dtype=np.float32)
@@ -234,6 +241,14 @@ class Batch:
                 base += len(p)
             posoff[i, MAXTOK] = base
         self.d_pos = cp.asarray(np.concatenate(pos_parts) if base else np.zeros(1, np.uint16))
+        pcs = []
+        for s in specs:
+            if s.pclass is not None:
+                assert len(s.pclass) == len(s.ct) and int(np.max(s.pclass, initial=0)) < max(s.period, 1)
+                pcs.append(np.asarray(s.pclass, dtype=np.uint8))
+            else:
+                pcs.append((np.arange(len(s.ct)) % max(s.period, 1)).astype(np.uint8))
+        self.d_pc = cp.asarray(np.concatenate(pcs))
         self.d_posoff = cp.asarray(posoff)
         self.d_ct = cp.asarray(np.concatenate(cts).astype(np.uint8))
         self.d_lm = cp.asarray(np.concatenate([m["quad"] for m in L]).astype(np.float32))
@@ -289,7 +304,11 @@ class Batch:
         d = np.load(path)
         if list(d["job_ids"]) != [s.job_id for s in self.specs]:
             return False
-        self.state = {k: self.cp.asarray(d[k]) for k in d.files if k != "job_ids"}
+        st = {k: d[k] for k in d.files if k != "job_ids"}
+        for k in ("shifts", "best_shifts"):  # checkpoints antiguos con MAXP=8
+            if st[k].shape[1] < MAXP:
+                st[k] = np.pad(st[k], ((0, 0), (0, MAXP - st[k].shape[1])))
+        self.state = {k: self.cp.asarray(v) for k, v in st.items()}
         return True
 
     # ---- ejecución ----
@@ -307,7 +326,7 @@ class Batch:
         _module().get_function("anneal")((self.nblocks,), (TPB,), (
             self.d_ct, self.d_lm, self.d_logq, self.d_logq2, self.d_units, self.d_akeys, self.d_avals,
             self.d_afloor, self.d_zob, self.d_jobp, self.d_jobf, self.d_block_job,
-            self.d_pos, self.d_posoff, st["keys"], st["shifts"], st["cur_score"], st["best_keys"], st["best_shifts"],
+            self.d_pos, self.d_posoff, self.d_pc, st["keys"], st["shifts"], st["cur_score"], st["best_keys"], st["best_shifts"],
             st["best_score"], st["rng"], st["iter_done"], np.int32(chunk)))
         self.cp.cuda.Stream.null.synchronize()
 

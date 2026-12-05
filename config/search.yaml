@@ -97,3 +97,34 @@ campaigns:
     controls: true
     control_kind: markov1
     controls_n: 3
+
+  # Fase 6: cifrados POSICIONALES caseros (idea del usuario, 2026-12-05). En el Voynich cada
+  # glifo tiene posiciones casi fijas dentro de la palabra; un cifrado que dependa de la
+  # posición lo produciría. Base: alfabeto mezclado + desplazamiento según la posición.
+  #   text:K    César progresivo en el texto (letra i desplazada K·i)
+  #   wordidx:K César progresivo por palabra (palabra j desplazada K·j)
+  #   word:free desplazamiento libre según la posición dentro de la palabra (0..6, 7+)
+  posicional:
+    pages: explore
+    schemes: [eva, glyph, glyph_i]
+    directions: [fwd, rev]
+    modes: [mono]
+    pos: ["text:1", "text:2", "text:3", "text:23", "text:22", "text:21",
+          "wordidx:1", "wordidx:2", "wordidx:3", "wordidx:23", "wordidx:22", "wordidx:21",
+          "word:free"]
+    iters: 30000
+    controls: true
+    control_kind: markov1
+
+  #   slots     un alfabeto para la letra inicial, otro para las del medio, otro para la
+  #             final (y otro para palabras de una letra): homofónico sobre glifo×posición
+  slots:
+    pages: explore
+    schemes: [eva, glyph, glyph_i]
+    directions: [fwd, rev]
+    modes: [homo]
+    pos: ["slots"]
+    iters: 40000
+    controls: true
+    control_kind: markov1
+    controls_n: 3

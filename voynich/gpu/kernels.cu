@@ -6,7 +6,10 @@
 //        0..23 letra simple · 24 NULO (separador/nulo) · 25.. unidad multiletra
 //        (dígrafos de la lengua: qu, ll, ny, lh, sch, th... o abreviaturas: -us, -rum, con-)
 //      + desplazamiento periódico opcional (Alberti / Vigenère con alfabeto mezclado):
-//        letra_final = (letra + shift[i % period]) % 24
+//        letra_final = (letra + shift[clase[i]]) % 24
+//      clase[i] la calcula el host: i % periodo (Alberti/Vigenère), posición en el texto,
+//      número de palabra, posición dentro de la palabra... (cifrados posicionales caseros).
+//      Los desplazamientos pueden ser libres (se buscan) o fijos (César progresivo k·clase).
 //    Puntuadores:
 //      scorer 0: log-prob media de cuadrigramas del texto continuo (sin espacios).
 //      scorer 1: ANAGRAMAS por palabra: cada palabra del manuscrito (separadas por la marca
@@ -22,7 +25,7 @@
 #define NQ (NL * NL * NL * NL)
 #define MAXTOK 64
 #define MAXU 64
-#define MAXP 8
+#define MAXP 24
 #define MAXCT 4096
 #define TPB 128
 #define WB 255
@@ -30,9 +33,9 @@
 #define ANA_BITS 17
 #define ANA_SIZE (1 << ANA_BITS)
 
-// jobp (int): [ct_off, ct_len, ntok, lm_idx, mode, period, max_null_types, iters_total,
-//              nunits, scorer, allow_inc]
-#define JP 11
+// jobp (int): [ct_off, ct_len, ntok, lm_idx, mode, period(=nº clases), max_null_types,
+//              iters_total, nunits, scorer, allow_inc, shift_free]
+#define JP 12
 // jobf (float): [t0, max_null_frac, kl_weight, multi_prob, kl2_weight]
 #define JF 5
 
@@ -45,6 +48,7 @@ struct Ctx {
     const float *logq;
     const float *logq2;   // log10 P(ab) conjunta de bigramas de la lengua (24x24)
     const unsigned char *units;
+    const unsigned char *pc;    // clase de posición de cada token (índice en shift)
     const unsigned long long *akeys;
     const float *avals;
     const unsigned long long *zob;
@@ -85,7 +89,7 @@ __device__ float score_text(const unsigned char *ct, int n, const unsigned char 
             const unsigned char *u = c.units + key[t] * 4;
             int len = u[0];
             if (len == 0) { nnull++; continue; }
-            int shv = (c.period > 1) ? sh[i % c.period] : 0;
+            int shv = (c.period > 1) ? sh[c.pc[i]] : 0;
             for (int k = 0; k < len; k++) {
                 int l = u[1 + k] + shv; if (l >= NL) l -= NL;
                 counts[l]++; nlet++;
@@ -117,7 +121,7 @@ __device__ float score_text(const unsigned char *ct, int n, const unsigned char 
             const unsigned char *u = c.units + key[t] * 4;
             int len = u[0];
             if (len == 0) { nnull++; continue; }
-            int shv = (c.period > 1) ? sh[i % c.period] : 0;
+            int shv = (c.period > 1) ? sh[c.pc[i]] : 0;
             for (int k = 0; k < len; k++) {
                 int l = u[1 + k] + shv; if (l >= NL) l -= NL;
                 counts[l]++; nlet++; wlen++;
@@ -259,11 +263,13 @@ extern "C" __global__ void anneal(
     const int *__restrict__ jobp, const float *__restrict__ jobf,
     const int *__restrict__ block_job,
     const unsigned short *__restrict__ pos_all, const int *__restrict__ posoff_all,
+    const unsigned char *__restrict__ pc_all,
     unsigned char *keys, unsigned char *shifts, float *cur_score,
     unsigned char *best_keys, unsigned char *best_shifts, float *best_score,
     unsigned int *rng, int *iter_done, int chunk_iters)
 {
     __shared__ unsigned char s_ct[MAXCT];
+    __shared__ unsigned char s_pc[MAXCT];
     __shared__ unsigned char s_key[TPB * MAXTOK];
     __shared__ float s_clogc[MAXCT + 2];  // c·log10(c) para las sumas de KL incrementales
     const int tid = threadIdx.x;
@@ -272,7 +278,7 @@ extern "C" __global__ void anneal(
     const int *jp = jobp + job * JP;
     const int ct_off = jp[0], n = jp[1], ntok = jp[2], lm_idx = jp[3];
     const int mode = jp[4], period = jp[5], max_null_types = jp[6], iters_total = jp[7];
-    const int nunits = jp[8], scorer = jp[9];
+    const int nunits = jp[8], scorer = jp[9], shift_free = jp[11];
     const float t0 = jobf[job * JF + 0];
     const float multi_prob = jobf[job * JF + 3];
 
@@ -291,7 +297,8 @@ extern "C" __global__ void anneal(
     c.period = period;
     c.scorer = scorer;
 
-    for (int i = tid; i < n; i += blockDim.x) s_ct[i] = ct_all[ct_off + i];
+    for (int i = tid; i < n; i += blockDim.x) { s_ct[i] = ct_all[ct_off + i]; s_pc[i] = pc_all[ct_off + i]; }
+    c.pc = s_pc;
     for (int i = tid; i < MAXCT + 2; i += blockDim.x) s_clogc[i] = i > 0 ? i * log10f((float)i) : 0.f;
     unsigned char *key = s_key + tid * MAXTOK;
     for (int i = 0; i < MAXTOK; i++) key[i] = keys[(size_t)g * MAXTOK + i];
@@ -317,7 +324,8 @@ extern "C" __global__ void anneal(
     const int keylen = (mode == 1) ? NL : ntok;
     const int nmulti = nunits - 25;
     const int end = min(it + chunk_iters, iters_total);
-    const bool inc = jp[10] && scorer == 0 && max_null_types == 0 && nunits == 25 && n >= 8;
+    const bool inc = jp[10] && scorer == 0 && max_null_types == 0 && nunits == 25 && n >= 8
+                     && period <= 1;
 
     if (inc) {
         const int *po = posoff_all + job * (MAXTOK + 1);
@@ -382,7 +390,7 @@ extern "C" __global__ void anneal(
         unsigned int r = xorshift(st);
         int kind = r % 100;
         int a = -1, b = -1, old_a = 0, old_b = 0, sk = -1, old_s = 0;
-        if (period > 1 && kind < 20) {
+        if (period > 1 && shift_free && kind < 20) {
             sk = 1 + (xorshift(st) % (period - 1));
             old_s = sh[sk];
             sh[sk] = xorshift(st) % NL;

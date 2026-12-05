@@ -114,7 +114,14 @@ results/eyeball/        galerías César y derivados; results/espacios_*.md prue
 | `multi` / `multinull` | **un glifo = varias letras**: cada lengua tiene 39 unidades (dígrafos y abreviaturas: `qu`, `ll`, `ny`, `lh`, `nh`, `sch`, `th`, `-us`, `-rum`, `con-`...) en `languages.yaml: units` + bigramas frecuentes del corpus |
 | `scorer: anagram` | **letras cambiadas de orden dentro de cada palabra** (anagrama, ordenadas, rotadas): cada palabra descifrada se busca como bolsa de letras (firma Zobrist aditiva) en el diccionario. Usa las fronteras de palabra del manuscrito (WB=255) |
 | `strategy: beam+sa` | **backtracking con poda** (beam search, Nuhn et al. 2013): asigna glifos en el orden que antes completa ventanas de 4, puntúa ramas parciales en GPU, conserva 1024 (máx. 12 hijos por rama); la mitad de las cadenas de recocido parten de sus ramas |
+| `pos: text:K` / `wordidx:K` | **cifrados posicionales caseros**: César progresivo en el texto (letra i desplazada K·i) o por palabra (palabra j desplazada K·j), sobre alfabeto mezclado; desplazamientos fijos |
+| `pos: word:free` | desplazamiento libre según la posición DENTRO de la palabra (0..6, 7+): produciría la estructura rígida por posición de los glifos del Voynich |
+| `pos: slots` | un alfabeto para letra inicial / medio / final / palabra de una letra (homofónico sobre glifo×posición) |
 | `vms eyeball` | César, Atbash, afín (a·x+b mod 24) y Vigenère con las palabras clave, sobre letras EVA: galería en `results/eyeball/<folio>.md` para revisar a ojo |
+
+El desplazamiento se generalizó: `letra = (clave[token] + shift[clase[i]]) mod 24`, con
+`clase[i]` calculada en el host (`ciphers/positional.py`; `i % periodo` para Alberti) y
+hasta 24 clases (`MAXP=24`); desplazamientos libres o fijos (`shift_free`).
 
 Tabla de unidades (kernel y CPU): `0..23` letra · `24` nulo · `25..63` multiletra
 (`[len, l0, l1, l2]`).
@@ -176,6 +183,7 @@ scripts/vms selfcite                   # ¿autocopia o lengua? variantes en lín
 scripts/vms eyeball [--folio f58r]     # galería César/Atbash/afín/Vigenère para revisar a ojo
 scripts/vms selftest --lang la --mode multi --nsym 40 --strategy beam+sa
 scripts/vms selftest --lang la --mode homo --scorer anagram
+scripts/vms selftest --lang la --mode mono --pos text:1      # posicionales: text:K | wordidx:K | word:free | slots
 ```
 
 Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
@@ -199,7 +207,8 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 10 | Verificación de hallazgos en páginas grandes | automática en `results/hallazgos/` |
 | 11 | Velocidad: puntuación incremental implementada y validada (misma puntuación) pero **más lenta** en esta GPU (mono 77 s vs 34 s; Alberti p3 390 s vs 100 s): el recorrido secuencial completo gana. Desactivada (`JobSpec.allow_inc=False`). No reintentar sin otra idea | ✅ descartado |
 | 12 | Autocopia (`vms selfcite`, `results/autocopia.md`): variantes a un glifo en líneas vecinas 11-18 % (lenguas 2-8 %), concentración en la página cerca/lejos 1,6-1,9 (lenguas ≤ 1,37); repeticiones exactas como en una lengua. Compatible con autocopia o con vocabulario propio de cada página | ✅ |
-| 13 | Campañas `alberti` (1296) y `transp` (5184) | encoladas; tras `multi` y `anagram` |
+| 13 | Cifrados posicionales (idea del usuario 2026-12-05): controles positivos César progresivo texto 100 %, por palabra 100 %, posición en palabra 100 %, alfabetos por posición 98,8 % | ✅ |
+| 14 | Cola encadenada: `multi` → `anagram` → **`posicional` (4212)** → **`slots` (540)** → `alberti` (1296) → `transp` (5184) | en curso |
 
 ## Notas de corpus
 

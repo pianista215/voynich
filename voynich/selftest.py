@@ -38,7 +38,7 @@ def _plain_units(text: str, units: list[str], use: int) -> list[str]:
 
 def positive_control(lang="la", mode="homo", nsym=30, period=1, length=2000, iters=20000,
                      blocks=8, t0=None, seed=1, verbose=True, kl_weight=None,
-                     strategy="sa", scorer="quad", multi_use=12) -> dict:
+                     strategy="sa", scorer="quad", multi_use=12, pos="none") -> dict:
     from .gpu.engine import Batch, JobSpec, beam_search
     import yaml
     cfg = yaml.safe_load((ROOT / "config" / "search.yaml").read_text())
@@ -51,7 +51,43 @@ def positive_control(lang="la", mode="homo", nsym=30, period=1, length=2000, ite
     klw = cfg["engine"]["kl_weight"] if kl_weight is None else kl_weight
     multi = mode.startswith("multi")
 
-    if scorer == "anagram":
+    pinfo = None
+    if pos != "none":
+        # cifrado posicional sobre palabras reales (las clases dependen de las palabras)
+        from .ciphers import positional
+        start = int(rng.integers(0, max(1, len(hold_words) - 800)))
+        words, tot = [], 0
+        for w in hold_words[start:]:
+            words.append(w); tot += len(w)
+            if tot >= length:
+                break
+        lens = [len(w) for w in words]
+        plain = langmodel.to_ids("".join(words))
+        truth_text = "".join(words)
+        if pos == "slots":
+            cls = np.concatenate([[3] if L == 1 else [0] + [1] * (L - 2) + [2] for L in lens])
+            perms = [rng.permutation(langmodel.NL) for _ in range(4)]
+            sym = np.array([c * langmodel.NL + perms[c][l] for c, l in zip(cls, plain)])
+            uniq, inv = np.unique(sym, return_inverse=True)
+            freq = np.bincount(inv)
+            keep = np.argsort(-freq)[:64]                     # máx. 64 símbolos
+            remap_k = -np.ones(len(uniq), dtype=int); remap_k[keep] = np.arange(len(keep))
+            ok = remap_k[inv] >= 0
+            ct = remap_k[inv][ok].astype(np.uint8)
+            truth_text = "".join(langmodel.ALPHABET[l] for l in plain[ok])
+            ntok = len(keep)
+            mode = "homo"
+        else:
+            pcls, ncls, fixed = positional.classes(lens, pos)
+            shifts = np.array(fixed) if fixed is not None else np.concatenate(
+                [[0], rng.integers(0, langmodel.NL, ncls - 1)])
+            adj = (plain.astype(int) - shifts[pcls]) % langmodel.NL
+            nsym_eff = langmodel.NL if mode == "mono" else nsym
+            ct, key_true, _ = substitution.encrypt_homophonic(adj.astype(np.uint8), nsym_eff, rng, 1)
+            ntok = nsym_eff
+            pinfo = {"period": ncls, "pclass": pcls, "fixed": fixed}
+        hp = cfg["modes_params"][mode]
+    elif scorer == "anagram":
         # palabras reales con las letras barajadas dentro de cada palabra
         start = int(rng.integers(0, max(1, len(hold_words) - 600)))
         words = [w for w in hold_words[start:start + 600]][: max(50, length // 5)]
@@ -103,6 +139,8 @@ def positive_control(lang="la", mode="homo", nsym=30, period=1, length=2000, ite
                    scorer=scorer, multi_prob=hp.get("multi_prob", 0.0) if multi else 0.0,
                    kl2_weight=cfg["engine"].get("kl2_weight", 0.0) if scorer == "quad" else 0.0,
                    nunits=int(lm["nunits"]) if multi else 25)
+    if pinfo:
+        spec.period, spec.pclass, spec.fixed_shifts = pinfo["period"], pinfo["pclass"], pinfo["fixed"]
     t = time.time()
     beam_acc = None
     if strategy == "beam+sa" and scorer == "quad":
@@ -117,7 +155,12 @@ def positive_control(lang="la", mode="homo", nsym=30, period=1, length=2000, ite
         b.step(2000)
     dt = time.time() - t
     res = b.results()[0]
-    words_out = substitution.decrypt_words(ct, res["key"], res["shifts"] or [0], period, lm["units"])
+    if pinfo:
+        shf = pinfo["fixed"] if pinfo["fixed"] is not None else res["shifts"]
+        words_out = substitution.decrypt_words(ct, res["key"], shf, pinfo["period"], lm["units"],
+                                               pinfo["pclass"])
+    else:
+        words_out = substitution.decrypt_words(ct, res["key"], res["shifts"] or [0], period, lm["units"])
     if scorer == "anagram":
         ok = sum(1 for a, w in zip(words_out, truth_words)
                  if sorted(substitution.ids_to_str(a)) == sorted(w))
@@ -139,7 +182,7 @@ def positive_control(lang="la", mode="homo", nsym=30, period=1, length=2000, ite
            "hits_best": res["hits_best"], "restarts": blocks * 128}
     if verbose:
         extra = f"  árbol solo={beam_acc*100:.1f}% ({tb:.1f}s)" if beam_acc is not None else ""
-        print(f"[{lang} {mode} {scorer} {strategy} nsym={ntok} p={period} len={length} iters={iters}] "
+        print(f"[{lang} {mode} {scorer} {strategy} pos={pos} nsym={ntok} p={period} len={length} iters={iters}] "
               f"acierto={acc*100:.1f}%{extra}  L={ev['legibility']:.3f} (real {true_leg:.3f})  "
               f"{dt:.1f}s  convergidas={res['hits_best']}/{blocks*128}")
         print("   original  :", orig[:200])

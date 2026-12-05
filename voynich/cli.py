@@ -192,7 +192,7 @@ def cmd_selfcite(a):
 def cmd_selftest(a):
     from .selftest import positive_control
     positive_control(a.lang, a.mode, a.nsym, a.period, a.length, a.iters,
-                     strategy=a.strategy, scorer=a.scorer)
+                     strategy=a.strategy, scorer=a.scorer, pos=a.pos)
 
 
 def main():
@@ -219,6 +219,7 @@ def main():
     x = s.add_parser("selftest", help="control positivo: cifra texto conocido y comprueba que se recupera")
     x.add_argument("--lang", default="la"); x.add_argument("--mode", default="homo"); x.add_argument("--nsym", type=int, default=30)
     x.add_argument("--period", type=int, default=1); x.add_argument("--length", type=int, default=2000); x.add_argument("--iters", type=int, default=20000)
+    x.add_argument("--pos", default="none", help="cifrado posicional: text:K | wordidx:K | word:free | word:K | slots")
     x.add_argument("--strategy", choices=["sa", "beam+sa"], default="sa"); x.add_argument("--scorer", choices=["quad", "anagram"], default="quad")
     x.set_defaults(f=cmd_selftest)
     a = p.parse_args()

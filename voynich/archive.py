@@ -43,7 +43,7 @@ def _spaced_reading(job, vocab, key, shifts, lm) -> str | None:
     from .langmodel import ALPHABET, NL
     from .search import pages
     from .tokenize import page_word_tokens
-    if job["transp"] != "none":
+    if job["transp"] != "none" or (job["pos"] or "none") != "none":
         return None
     words = [w.replace("?", "") for w in pages()[job["page"]].text_spaced.split()]
     idx = {t: i for i, t in enumerate(vocab)}
@@ -94,6 +94,7 @@ def _render(con, fid_row, info) -> str:
          f"| lengua | `{j['lang']}` |",
          f"| modo de cifrado | `{j['mode']}` |",
          f"| periodo (Alberti/Vigenère) | {j['period']} |",
+         f"| cifrado posicional | `{j['pos'] or 'none'}` |",
          f"| puntuador | `{j['scorer'] or 'quad'}` |",
          f"| estrategia | `{camp.get('strategy', 'sa')}` |",
          f"| iteraciones / cadenas | {j['iters']} / 1024 |",

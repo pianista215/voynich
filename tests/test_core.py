@@ -100,3 +100,22 @@ def test_eyeball_affine_includes_caesar_and_atbash():
     words = [[0, 1, 2]]
     assert _apply(words, ("affine", 1, 3)).tolist() == [3, 4, 5]
     assert _apply(words, ("affine", 23, 23)).tolist() == [23, 22, 21]
+
+
+# ---------------------------------------------------------------- cifrados posicionales
+def test_positional_classes():
+    from voynich.ciphers import positional
+    pc, n, fixed = positional.classes([2, 3], "text:2")
+    assert pc.tolist() == [0, 1, 2, 3, 4] and n == 24 and fixed[:3] == [0, 2, 4]
+    pc, n, fixed = positional.classes([2, 3], "wordidx:1")
+    assert pc.tolist() == [0, 0, 1, 1, 1] and fixed[1] == 1
+    pc, n, fixed = positional.classes([2, 9], "word:free")
+    assert pc.tolist() == [0, 1, 0, 1, 2, 3, 4, 5, 6, 7, 7] and n == 8 and fixed is None
+    assert positional.slot_tokens([["a"], ["b", "c", "d"]]) == [["a^S"], ["b^I", "c^M", "d^F"]]
+
+
+def test_decrypt_with_position_classes():
+    key = list(range(24))
+    ct = np.array([0, 0, 0], dtype=np.uint8)
+    out = substitution.decrypt(ct, key, shifts=[0, 1, 2], period=3, pclass=np.array([2, 1, 0]))
+    assert out.tolist() == [2, 1, 0]

@@ -62,6 +62,9 @@ def db() -> sqlite3.Connection:
     if "scorer" not in cols:  # migración: puntuador (quad | anagram)
         with con:
             con.execute("ALTER TABLE jobs ADD COLUMN scorer TEXT DEFAULT 'quad'")
+    if "pos" not in cols:  # migración: cifrado posicional (none | text:K | wordidx:K | word:free | slots)
+        with con:
+            con.execute("ALTER TABLE jobs ADD COLUMN pos TEXT DEFAULT 'none'")
     return con
 
 
@@ -80,40 +83,62 @@ def pages():
     return _PAGES
 
 
-def ciphertext(page: str, scheme: str, direction: str, transp: str, mode: str,
-               control: str, seed: int, scorer: str = "quad") -> tuple[np.ndarray, list[str]]:
-    """Devuelve (ids uint8, vocab). Se descartan glifos ilegibles '?'.
+def build_cipher(words: list[str], scheme: str, direction: str, transp: str, mode: str,
+                 scorer: str = "quad", pos: str = "none", vocab: list[str] | None = None):
+    """Palabras EVA -> (ct uint8, vocab, pinfo). Base común de búsqueda y verificación.
 
     scorer='anagram': se conservan las fronteras de palabra del manuscrito como WB=255
     (única excepción a "ignorar espacios": un anagrama por palabra necesita la palabra).
+    pos != 'none': cifrados posicionales (ver ciphers/positional.py); pinfo = {pclass,
+    period, fixed} con la clase de posición de cada token. Con un vocab dado (verificación)
+    se descartan los tokens que no estén en él.
     """
-    words = [w.replace("?", "") for w in pages()[page].text_spaced.split()]
-    words = [w for w in words if w]
     from collections import Counter
+    from .ciphers import positional
+    pcls = None
+    pinfo = None
     if scorer == "anagram":
         wt = page_word_tokens(words, scheme, direction)
         toks = []
         for w in wt:
             toks.extend(w)
             toks.append(None)  # frontera
-        vocab = [t for t, _ in Counter(t for t in toks if t is not None).most_common()]
+    elif pos != "none":
+        wt = page_word_tokens(words, scheme, direction)
+        if pos == "slots":
+            wt = positional.slot_tokens(wt)
+        else:
+            pcls, ncls, fixed = positional.classes([len(w) for w in wt], pos)
+            pinfo = {"period": ncls, "fixed": fixed}
+        toks = [t for w in wt for t in w]
     else:
         toks = page_tokens(words, scheme, direction)
-        vocab = [t for t, _ in Counter(toks).most_common()]
-    maxtok = langmodel.NL if mode == "mono" else 64
-    if len(vocab) > maxtok:  # tokens más raros fuera (pocas apariciones)
-        keep = set(vocab[:maxtok]) | {None}
-        toks = [t for t in toks if t in keep]
-        vocab = vocab[:maxtok]
+    if vocab is None:
+        vocab = [t for t, _ in Counter(t for t in toks if t is not None).most_common()]
+        maxtok = langmodel.NL if mode == "mono" else 64
+        vocab = vocab[:maxtok]  # tokens más raros fuera (pocas apariciones)
     idx = {t: i for i, t in enumerate(vocab)}
+    keep = np.array([t is None or t in idx for t in toks], dtype=bool)
+    toks = [t for t, k in zip(toks, keep) if k]
     idx[None] = substitution.WB
     ct = np.array([idx[t] for t in toks], dtype=np.uint8)
+    if pcls is not None:  # las clases se calcularon sobre las posiciones originales
+        pinfo["pclass"] = pcls[keep]
+    return ct, vocab, pinfo
+
+
+def ciphertext(page: str, scheme: str, direction: str, transp: str, mode: str,
+               control: str, seed: int, scorer: str = "quad", pos: str = "none"):
+    """Devuelve (ids uint8, vocab, pinfo). Se descartan glifos ilegibles '?'."""
+    words = [w.replace("?", "") for w in pages()[page].text_spaced.split()]
+    words = [w for w in words if w]
+    ct, vocab, pinfo = build_cipher(words, scheme, direction, transp, mode, scorer, pos)
     if control == "shuffle":
         ct = np.random.default_rng(seed ^ 0x5EED).permutation(ct)
     elif control.startswith("markov1"):  # markov1, markov1#2, markov1#3... (semillas distintas)
         ct = markov_surrogate(ct, len(vocab), seed ^ 0x5EED)
     ct = transposition.apply(ct, transp)
-    return ct, vocab
+    return ct, vocab, pinfo
 
 
 def markov_surrogate(ct: np.ndarray, ntok: int, seed: int) -> np.ndarray:
@@ -143,6 +168,8 @@ def job_key(d: dict) -> str:
                                       "lang", "mode", "period", "control"))
     if d.get("scorer", "quad") != "quad":  # las claves antiguas no cambian
         k += "|" + d["scorer"]
+    if d.get("pos", "none") != "none":
+        k += "|pos=" + d["pos"]
     return k
 
 
@@ -156,9 +183,11 @@ def plan_campaign(name: str) -> int:
     n = 0
     rows = []
     scorer = cfg.get("scorer", "quad")
-    for page, scheme, transp, lang, mode, period in itertools.product(
+    for page, scheme, transp, lang, mode, period, pos in itertools.product(
             page_list, cfg["schemes"], cfg.get("transps", ["none"]), langs, cfg["modes"],
-            cfg.get("periods", [1])):
+            cfg.get("periods", [1]), cfg.get("pos", ["none"])):
+        if pos == "slots" and mode == "mono":
+            continue  # los alfabetos por posición multiplican los símbolos: solo homofónico
         dirs = cfg["directions"]
         variants = [(d, "real") for d in dirs]
         if cfg.get("controls", True):
@@ -170,16 +199,16 @@ def plan_campaign(name: str) -> int:
                 variants.append(("fwd", f"{kind}#{i}"))
         for direction, control in variants:
             d = dict(campaign=name, page=page, scheme=scheme, direction=direction, transp=transp,
-                     lang=lang, mode=mode, period=period, control=control, scorer=scorer)
+                     lang=lang, mode=mode, period=period, control=control, scorer=scorer, pos=pos)
             k = job_key(d)
             seed = int(hashlib.sha1(k.encode()).hexdigest()[:8], 16)
             rows.append((name, k, page, scheme, direction, transp, lang, mode, period, control,
-                         cfg["iters"], seed, scorer))
+                         cfg["iters"], seed, scorer, pos))
     with con:
         for r in rows:
             cur = con.execute(
                 "INSERT OR IGNORE INTO jobs(campaign,jkey,page,scheme,direction,transp,lang,mode,"
-                "period,control,iters,seed,scorer) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", r)
+                "period,control,iters,seed,scorer,pos) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", r)
             n += cur.rowcount
     return n
 
@@ -206,8 +235,9 @@ def _specs_for(rows, lms, cfg):
     specs, meta = [], {}
     for r in rows:
         scorer = r["scorer"] or "quad"
-        ct, vocab = ciphertext(r["page"], r["scheme"], r["direction"], r["transp"], r["mode"],
-                               r["control"], r["seed"], scorer)
+        pos = r["pos"] or "none"
+        ct, vocab, pinfo = ciphertext(r["page"], r["scheme"], r["direction"], r["transp"],
+                                      r["mode"], r["control"], r["seed"], scorer, pos)
         hp = cfg["modes_params"][r["mode"]]
         multi = r["mode"].startswith("multi")
         specs.append(JobSpec(job_id=r["id"], ct=ct, ntok=len(vocab), lang=r["lang"], mode=r["mode"],
@@ -218,7 +248,11 @@ def _specs_for(rows, lms, cfg):
                              kl2_weight=_kl2(cfg, r["campaign"]),
                              multi_prob=hp.get("multi_prob", 0.0) if multi else 0.0,
                              nunits=int(lms[r["lang"]]["nunits"]) if multi else 25))
-        meta[r["id"]] = (ct, vocab)
+        if pinfo:
+            specs[-1].period = pinfo["period"]
+            specs[-1].pclass = pinfo["pclass"]
+            specs[-1].fixed_shifts = pinfo["fixed"]
+        meta[r["id"]] = (ct, vocab, pinfo)
     return specs, meta
 
 
@@ -315,10 +349,12 @@ def _store_results(con, results, meta, lms, rows, kl_weight=0.0, cfg=None):
     with con:
         for res in results:
             r = by_id[res["job_id"]]
-            ct, vocab = meta[res["job_id"]]
+            ct, vocab, pinfo = meta[res["job_id"]]
             lm = lms[r["lang"]]
-            words = substitution.decrypt_words(ct, res["key"], res["shifts"] or [0], r["period"],
-                                               lm["units"])
+            per = pinfo["period"] if pinfo else r["period"]
+            shifts = res["shifts"] if not pinfo else _job_shifts(res, pinfo)
+            words = substitution.decrypt_words(ct, res["key"], shifts or [0], per, lm["units"],
+                                               pinfo["pclass"] if pinfo else None)
             if (r["scorer"] or "quad") == "anagram":
                 ev = scoring.evaluate_anagram(words, lm, kl_weight)
                 text = " ".join(substitution.ids_to_str(w) for w in words)
@@ -331,11 +367,18 @@ def _store_results(con, results, meta, lms, rows, kl_weight=0.0, cfg=None):
                 (res["job_id"], res["best_total"], ev["mean_quad"], ev["legibility"],
                  res["restart_mean"], res["restart_sd"], res["hits_best"], len(vocab), len(ct),
                  ev["kl"],
-                 json.dumps(res["key"]), json.dumps(res["shifts"]), json.dumps(vocab),
+                 json.dumps(res["key"]), json.dumps(shifts), json.dumps(vocab),
                  text, json.dumps(ev["words"]), ev["word_z"],
                  ev["long_hits"]))
             con.execute("UPDATE jobs SET status='done', finished=? WHERE id=?",
                         (time.time(), res["job_id"]))
+
+
+def _job_shifts(res: dict, pinfo: dict) -> list:
+    """Desplazamientos reales de un trabajo posicional (results() solo trae `period` de ellos)."""
+    if pinfo["fixed"] is not None:
+        return list(pinfo["fixed"])
+    return res["shifts"]
 
 
 def evaluate_findings(con, cfg):
@@ -425,6 +468,15 @@ def verify(job_id: int, folios: list[str] | None = None) -> list[dict]:
             ev = scoring.evaluate_anagram(dw, lm, klw)
             sample = " ".join(substitution.ids_to_str(w) for w in dw)[:200]
             cov = (ct != substitution.WB).sum() / max(1, ntoks_all)
+        elif (j["pos"] or "none") != "none":
+            ct, _, pinfo = build_cipher(words, j["scheme"], j["direction"], j["transp"], j["mode"],
+                                        scorer, j["pos"], vocab=vocab)
+            per = pinfo["period"] if pinfo else j["period"]
+            plain = substitution.decrypt(ct, key, shifts, per, lm["units"],
+                                         pinfo["pclass"] if pinfo else None)
+            ev = scoring.evaluate(plain, lm, klw, _kl2(load_cfg("search"), j["campaign"]))
+            sample = substitution.ids_to_str(plain[:200])
+            cov = len(ct) / max(1, sum(len(w) for w in page_word_tokens(words, j["scheme"], j["direction"])))
         else:
             toks = page_tokens(words, j["scheme"], j["direction"])
             ct = np.array([idx[t] for t in toks if t in idx], dtype=np.uint8)

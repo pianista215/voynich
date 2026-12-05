@@ -15,13 +15,15 @@ NULLSYM = 24
 WB = 255  # frontera de palabra en el cifrado (solo puntuador de anagramas)
 
 
-def decrypt(ct: np.ndarray, key, shifts=(0,), period: int = 1, units=None) -> np.ndarray:
-    """Texto en claro continuo (ids de letra). units: tabla (MAXU,4) [len,l0,l1,l2] o None."""
-    words = decrypt_words(ct, key, shifts, period, units)
+def decrypt(ct: np.ndarray, key, shifts=(0,), period: int = 1, units=None, pclass=None) -> np.ndarray:
+    """Texto en claro continuo (ids de letra). units: tabla (MAXU,4) [len,l0,l1,l2] o None.
+    pclass: clase de posición de cada token (índice en shifts); None -> i % period."""
+    words = decrypt_words(ct, key, shifts, period, units, pclass)
     return np.array([l for w in words for l in w], dtype=np.uint8)
 
 
-def decrypt_words(ct: np.ndarray, key, shifts=(0,), period: int = 1, units=None) -> list[list[int]]:
+def decrypt_words(ct: np.ndarray, key, shifts=(0,), period: int = 1, units=None,
+                  pclass=None) -> list[list[int]]:
     """Igual que decrypt pero respetando las fronteras WB (una lista de letras por palabra).
     Sin fronteras en el cifrado devuelve una sola 'palabra'."""
     key = np.asarray(key, dtype=np.int64)
@@ -36,7 +38,10 @@ def decrypt_words(ct: np.ndarray, key, shifts=(0,), period: int = 1, units=None)
             cur = []
             continue
         u = units[key[t]]
-        shv = int(shifts[i % period]) if period > 1 else 0
+        if period > 1:
+            shv = int(shifts[pclass[i]] if pclass is not None else shifts[i % period])
+        else:
+            shv = 0
         for k in range(int(u[0])):
             cur.append((int(u[1 + k]) + shv) % NL)
     if cur:

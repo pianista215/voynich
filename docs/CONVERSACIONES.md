@@ -200,3 +200,8 @@ manifiesto).
   Hecho: guardián térmico de CPU (pausa 82 °C / reanuda 72 °C), vigía independiente con parada de
   emergencia (CPU 88 / GPU 80 / NVMe 70 °C) y comprobaciones de sincronización cada 5 min. La GPU
   conserva su perfil conservador (60 %, 72/62 °C, 250 W).
+- Usuario: "Y que no se pierdan posibilidades... me reiría si justo saltamos la solución buena por no
+  procesarla". Auditoría (`scripts/auditoria.py`): sin huecos de proceso (0 pendientes sin modelo,
+  0 'done' sin resultado, 0 NaN, 0 reales sin control). Hueco de cobertura: `la_rit` faltaba en 7
+  campañas planificadas antes de añadirla → replanificadas. 27 "casi hallazgos" listados para revisión
+  manual (casi todos de `explore`, ya revisados: bucles de sílabas).

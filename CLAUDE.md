@@ -258,6 +258,14 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
   sincronización (trabajos 'running' sin proceso vivo, > 1 lote por trabajador, 'done' sin resultado).
   Parada nocturna: cadenas `cola.sh` (GPU y CPU) → SIGINT a los dos `vms search` → `autosave.sh` y
   `vigia.py` → refind/export → commit + push. Comprobar después que no queda nada 'running' sin checkpoint.
+- **No perder posibilidades** (petición del usuario): `.venv/bin/python scripts/auditoria.py` →
+  `results/auditoria.md`: pendientes sin modelo de lengua, estados incoherentes, reales sin control,
+  cobertura de lenguas por campaña y "casi hallazgos" (≥ mitad de un umbral) para revisión manual.
+  Ejecutarla al parar cada noche y tras añadir lenguas/campañas. **Al añadir una lengua, replanificar
+  TODAS las campañas** (`vms plan <c>`, `vms pum scan`: INSERT OR IGNORE, solo entra lo nuevo).
+  2026-12-05: `la_rit` faltaba en 7 campañas → replanificadas (+3472 trabajos; `pum` además añade
+  candidatos nuevos porque la huella media de las lenguas cambió con `la_rit`). Los 192 de
+  `explore` (la_rit) NO están en las colas en marcha: lanzar `scripts/cola.sh explore` al acabar.
 - Para reordenar una cadena encadenada en segundo plano: matar PRIMERO el bash de la cadena y
   después su `tail --pid` (si se mata solo el `tail`, la cadena lanza la siguiente campaña en
   paralelo).

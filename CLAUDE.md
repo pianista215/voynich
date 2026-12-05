@@ -250,6 +250,14 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
   uno tiene su checkpoint (`batch.npz` / `batch_cpu.npz`), así que pueden recorrer la MISMA lista.
   Los commits de `cola.sh`/`autosave.sh` van serializados con `flock state/git.lock`.
   Nunca dos trabajadores del MISMO tipo a la vez. Al parar por la noche: parar los dos.
+- **Temperaturas (petición del usuario: "no quedarme sin PC")**: el trabajador CPU tiene su guardián
+  (`config/search.yaml: cpu_safety`, Ryzen 9 5900X Tjmax 90 °C: pausa a 82 °C, reanuda a 72 °C; a plena
+  carga ronda 73-74 °C). Además `scripts/vigia.py` (segundo plano) registra CPU/GPU/NVMe en
+  `state/temps.log` y, con 3 lecturas seguidas ≥ CPU 88 / GPU 80 / NVMe 70 °C, mata las cadenas y
+  hace SIGINT a las búsquedas (checkpoint) dejando `state/EMERGENCIA`. También anota avisos de
+  sincronización (trabajos 'running' sin proceso vivo, > 1 lote por trabajador, 'done' sin resultado).
+  Parada nocturna: cadenas `cola.sh` (GPU y CPU) → SIGINT a los dos `vms search` → `autosave.sh` y
+  `vigia.py` → refind/export → commit + push. Comprobar después que no queda nada 'running' sin checkpoint.
 - Para reordenar una cadena encadenada en segundo plano: matar PRIMERO el bash de la cadena y
   después su `tail --pid` (si se mata solo el `tail`, la cadena lanza la siguiente campaña en
   paralelo).

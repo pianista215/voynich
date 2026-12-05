@@ -195,3 +195,8 @@ manifiesto).
   Respuesta: la VRAM sobra (la tabla ocupa 1,3 MB de 12 GB); más RAM no ayudaría. Decisión: trabajador
   CPU con el mismo kernel, en paralelo con la GPU sobre la misma cola (reserva atómica). +~45 % de ritmo.
 - Estimación previa de lo pendiente (~37 h solo GPU, ~12,5 h lo prioritario) baja en proporción (~25 h).
+- Usuario: "Vigila las temperaturas... una cosa es descubrir el Voynich y otra quedarme sin PC para
+  siempre. Que no se estorben entre ellos los trabajos ni se queden pendientes por mala sincronización."
+  Hecho: guardián térmico de CPU (pausa 82 °C / reanuda 72 °C), vigía independiente con parada de
+  emergencia (CPU 88 / GPU 80 / NVMe 70 °C) y comprobaciones de sincronización cada 5 min. La GPU
+  conserva su perfil conservador (60 %, 72/62 °C, 250 W).

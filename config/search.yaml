@@ -17,6 +17,12 @@ gpu_safety:
   max_power_w: 250    # si se supera de forma sostenida, se reduce el ciclo de trabajo
   blind_duty_cycle: 0.5  # si no se puede leer la temperatura (NVML caído), ir aún más suave
 
+cpu_safety:           # trabajador CPU (Ryzen 9 5900X, Tjmax 90 °C; a plena carga ronda 73 °C)
+  duty_cycle: 1.0
+  max_temp: 82        # °C (Tctl): pausa con checkpoint...
+  resume_temp: 72     # ...y reanuda al bajar de aquí
+  blind_duty_cycle: 0.5
+
 modes_params:
   mono:     {t0: 8.0}                                         # biyectivo
   homo:     {t0: 8.0}                                         # homofónico

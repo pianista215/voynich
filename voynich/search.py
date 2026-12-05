@@ -314,15 +314,6 @@ def load_lms(langs) -> dict:
     return out
 
 
-class _NoGuard:
-    """Trabajador CPU: sin guardián térmico de la GPU."""
-    def after_launch(self, dt, stop):
-        return False
-
-    def status(self):
-        return "cpu"
-
-
 def run(campaign: str | None = None, max_batches: int | None = None):
     from .gpu.engine import Batch, cpu_backend
     cfg = load_cfg("search")
@@ -336,7 +327,8 @@ def run(campaign: str | None = None, max_batches: int | None = None):
     stop = Stopper()
     lms_cache: dict = {}
     if worker == "cpu":
-        guard = _NoGuard()
+        from .gpu.safety import CpuGuard
+        guard = CpuGuard(cfg.get("cpu_safety"))
     else:
         from .gpu.safety import GpuGuard
         guard = GpuGuard(cfg.get("gpu_safety"))

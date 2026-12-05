@@ -73,3 +73,52 @@ class GpuGuard:
                     break
             return True
         return False
+
+
+def cpu_temp() -> int | None:
+    """Temperatura de la CPU (°C) por hwmon, sin sudo: k10temp Tctl (AMD) o coretemp (Intel)."""
+    from pathlib import Path
+    for h in Path("/sys/class/hwmon").glob("hwmon*"):
+        try:
+            name = (h / "name").read_text().strip()
+            if name in ("k10temp", "coretemp", "zenpower"):
+                return int((h / "temp1_input").read_text()) // 1000
+        except OSError:
+            continue
+    return None
+
+
+class CpuGuard:
+    """Guardián térmico del trabajador CPU (5900X: Tjmax 90 °C). Mismo protocolo que GpuGuard:
+    a max_temp se pausa (con checkpoint) hasta bajar a resume_temp. Si no hay lectura, va al
+    ciclo de trabajo de seguridad."""
+
+    def __init__(self, cfg: dict | None):
+        cfg = cfg or {}
+        self.duty = float(cfg.get("duty_cycle", 1.0))
+        self.max_temp = int(cfg.get("max_temp", 85))
+        self.resume_temp = int(cfg.get("resume_temp", self.max_temp - 10))
+        if cpu_temp() is None:
+            self.duty = min(self.duty, float(cfg.get("blind_duty_cycle", 0.5)))
+            print(f"[cpu-guard] sin lectura de temperatura: ciclo de trabajo {self.duty:.2f}")
+
+    def status(self) -> str:
+        t = cpu_temp()
+        return f"cpu {t}°C" if t is not None else "cpu"
+
+    def after_launch(self, launch_seconds: float, stop) -> bool:
+        if self.duty < 1.0:
+            end = time.time() + launch_seconds * (1.0 - self.duty) / self.duty
+            while not stop() and time.time() < end:
+                time.sleep(0.1)
+        t = cpu_temp()
+        if t is None or t < self.max_temp:
+            return False
+        print(f"\n[cpu-guard] {t}°C >= {self.max_temp}°C: pausa hasta {self.resume_temp}°C")
+        while not stop():
+            time.sleep(2)
+            t = cpu_temp()
+            if t is None or t <= self.resume_temp:
+                print(f"[cpu-guard] {t}°C: reanudando")
+                break
+        return True

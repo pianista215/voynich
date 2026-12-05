@@ -36,10 +36,56 @@ def block_reverse(ct: np.ndarray, b: int) -> np.ndarray:
     return np.concatenate([head, ct[n:]])
 
 
+# ---------------------------------------------------------------- familias "todo o nada"
+# (la parte estructural no da pistas parciales: se enumeran todas y se evalúan con una
+# medida invariante a la sustitución; ver voynich/pum.py)
+
+def keyed_columnar_order(n: int, perm) -> np.ndarray:
+    """Posición en claro de cada símbolo del cifrado: se escribió por filas de ancho W y se
+    leyeron las columnas en el orden `perm` (la palabra clave)."""
+    W = len(perm)
+    return np.concatenate([np.arange(c, n, W) for c in perm])
+
+
+def keyed_columnar_decode(ct: np.ndarray, perm) -> np.ndarray:
+    out = np.empty_like(ct)
+    out[keyed_columnar_order(len(ct), perm)] = ct
+    return out
+
+
+def decimation_decode(ct: np.ndarray, k: int) -> np.ndarray:
+    """Se escribió tomando cada k-ésimo símbolo (k coprimo con n): c[j] = p[(j·k) mod n]."""
+    n = len(ct)
+    out = np.empty_like(ct)
+    out[(np.arange(n) * k) % n] = ct
+    return out
+
+
+def snake_decode(ct: np.ndarray, w: int) -> np.ndarray:
+    """Bustrófedon: filas de ancho w, las impares escritas al revés."""
+    n = len(ct) - len(ct) % w
+    m = ct[:n].reshape(-1, w).copy()
+    m[1::2] = m[1::2, ::-1]
+    return np.concatenate([m.reshape(-1), ct[n:]])
+
+
+def nth_drop(ct: np.ndarray, k: int, r: int) -> np.ndarray:
+    """Nulos en posiciones fijas: se eliminan los símbolos j con j % k == r."""
+    return ct[np.arange(len(ct)) % k != r]
+
+
 def apply(ct: np.ndarray, spec: str) -> np.ndarray:
-    """spec: 'none' | 'rail:K' | 'col:W' | 'brev:B'"""
-    if spec == "none":
+    """spec: 'none' | 'rail:K' | 'col:W' | 'brev:B' | 'ckey:0213...' (columnar con clave) |
+    'dec:K' (decimación) | 'snake:W' (bustrófedon) | 'nth:K:R' (nulos en posiciones fijas).
+    ('wdrop:first|last' se aplica sobre las palabras en search.build_cipher.)"""
+    if spec == "none" or spec.startswith("wdrop"):
         return ct
-    kind, arg = spec.split(":")
+    kind, _, arg = spec.partition(":")
+    if kind == "ckey":
+        return keyed_columnar_decode(ct, [int(c, 36) for c in arg])
+    if kind == "nth":
+        k, r = arg.split(":")
+        return nth_drop(ct, int(k), int(r))
     k = int(arg)
-    return {"rail": rail_fence_decode, "col": columnar_decode, "brev": block_reverse}[kind](ct, k)
+    return {"rail": rail_fence_decode, "col": columnar_decode, "brev": block_reverse,
+            "dec": decimation_decode, "snake": snake_decode}[kind](ct, k)

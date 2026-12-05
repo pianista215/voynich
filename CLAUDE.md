@@ -126,6 +126,8 @@ docs/BITACORA.md        bitácora de experimentos (leer antes de proponer algo "
 | `pos: text:K` / `wordidx:K` | **cifrados posicionales caseros**: César progresivo en el texto (letra i desplazada K·i) o por palabra (palabra j desplazada K·j), sobre alfabeto mezclado; desplazamientos fijos |
 | `pos: word:free` | desplazamiento libre según la posición DENTRO de la palabra (0..6, 7+): produciría la estructura rígida por posición de los glifos del Voynich |
 | `pos: slots` | un alfabeto para letra inicial / medio / final / palabra de una letra (homofónico sobre glifo×posición) |
+| `transp: ckey:/dec:/snake:/nth:/wdrop:` | **"todo o nada"**: columnar con palabra clave, decimación, bustrófedon, nulos en posiciones fijas, primer/último glifo nulo (se enumeran enteros con `vms pum scan`) |
+| esquema `apr_*` | agrupación verbosa aprendida (`config/learned_schemes.yaml`): operaciones merge/drop por palabra |
 | `vms eyeball` | César, Atbash, afín (a·x+b mod 24) y Vigenère con las palabras clave, sobre letras EVA: galería en `results/eyeball/<folio>.md` para revisar a ojo |
 
 El desplazamiento se generalizó: `letra = (clave[token] + shift[clase[i]]) mod 24`, con
@@ -191,6 +193,8 @@ scripts/vms spaces [--section A|B]     # ¿qué glifo funciona como espacio?
 scripts/vms selfcite                   # ¿autocopia o lengua? variantes en líneas vecinas
 scripts/vms spaces --faltan            # espacios originales + glifo separador extra / conjunción pegada
 scripts/vms export                     # CSV por campaña + manifiesto de datos (versionables)
+scripts/vms pum learn [--section A|B]  # aprende una agrupación verbosa (-> config/learned_schemes.yaml)
+scripts/vms pum scan                   # "todo o nada": enumera familias y encola la campaña pum
 scripts/vms eyeball [--folio f58r]     # galería César/Atbash/afín/Vigenère para revisar a ojo
 scripts/vms selftest --lang la --mode multi --nsym 40 --strategy beam+sa
 scripts/vms selftest --lang la --mode homo --scorer anagram
@@ -221,7 +225,18 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 13 | Cifrados posicionales (idea del usuario 2026-12-05): controles positivos César progresivo texto 100 %, por palabra 100 %, posición en palabra 100 %, alfabetos por posición 98,8 % | ✅ |
 | 14 | `vms spaces --faltan`: con `ch` como espacio extra las longitudes parecen de lengua (0,026) pero la repetición no baja; `s`, `t`, `k` tienen perfil de conjunción pegada | ✅ |
 | 15 | Cribs de conjunción (`s`/`t`/`k` = et/e/y/and/und congelado en la clave): campañas `cribs` (660) y `cribs_anagram` (528) | encoladas |
-| 16 | Cola encadenada: `multi` → `anagram` → **`cribs`** → **`cribs_anagram`** → `posicional` (4212) → `slots` (540) → `alberti` (1296) → `transp` (5184); tras cada una `refind` + `export` | en curso |
+| 16 | Perfil de entropía (`results/entropia.md`): los "todo o nada" sencillos aplanan el texto; el Voynich es más predecible que una lengua → descartados como capa única; encaja con verboso | ✅ |
+| 17 | Agrupación verbosa aprendida `apr_todo` (`vms pum learn`): nulos a/h/i/e + fusiones qo/ol/or/ok; campaña `aprendido` (720) | encolada |
+| 18 | "Todo o nada" de álgebra sencilla (`vms pum scan`): enumeración exhaustiva por página; la huella no discrimina (exceso de orden); 3 mejores por familia → campaña `pum` (5760) | encolada |
+| 19 | Cola: `multi` → `anagram` → `cribs` → `cribs_anagram` → `aprendido` → `pum` → `posicional` (word:free) → `slots` → `alberti` → `transp` → `posicional_progresivo` (3888, al final por E19); tras cada una `refind` + `export` | en curso |
+
+## Operativa de la cola (importante)
+
+- Nunca dos `vms search` a la vez (comparten `state/ckpt/batch.npz`).
+- Para reordenar una cadena encadenada en segundo plano: matar PRIMERO el bash de la cadena y
+  después su `tail --pid` (si se mata solo el `tail`, la cadena lanza la siguiente campaña en
+  paralelo).
+- Mover trabajos de campaña en la DB: actualizar `campaign` y el prefijo de `jkey` a la vez.
 
 ## Notas de corpus
 

@@ -155,6 +155,29 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   encaja con un cifrado **verboso**; ninguna de nuestras 4 agrupaciones llega al perfil de
   lengua (máx. `verbose` 1,02), así que la agrupación correcta, si existe, está por encontrar.
 
+### E20 · Agrupación verbosa aprendida (2026-12-05) · `results/agrupacion_aprendida.md`, `config/learned_schemes.yaml`
+- Fusiones sucesivas de pares de glifos y/o glifos declarados nulos, eligiendo en cada paso lo
+  que más acerca la huella invariante (d12 = h1-h2, d23 = h2-h3) a la de las lenguas a la misma
+  longitud. Reproducir: `scripts/vms pum learn` (~5 min, CPU).
+- Resultado (todo el manuscrito): D 1,10 → 0,10 en 23 pasos. Los 4 primeros declaran NULOS
+  `a`, `h`, `i`, `e` (relleno predecible: minims, la `h` de ch/sh, la `e` de ee); luego fusiona
+  `qo`, `ol`, `or`, `ok`... Esquema `apr_todo`: `qokeedy` → `qok d y`, `daiin` → `dn`.
+- **No es prueba** (quitar glifos predecibles reduce la predictibilidad casi por definición):
+  es una agrupación candidata. Examen real: campaña `aprendido` (720 trabajos, GPU, 3 controles).
+
+### E21 · Cifrados de "todo o nada" de álgebra sencilla (2026-12-05) · `results/pum/`, `voynich/pum.py`
+- Petición del usuario: cubrir los cifrados en los que no sabes si te acercas hasta que aciertas
+  la parte estructural ("pum"). Familias enumeradas ENTERAS por página: columnar con palabra
+  clave (anchos 2-8, ~47.000 claves), decimación, bustrófedon, rail fence, columnar, nulos en
+  posiciones fijas, primer/último glifo de palabra nulo. Reproducir: `scripts/vms pum scan` (1 min).
+- La huella invariante **no discrimina en el Voynich**: el texto de partida tiene EXCESO de orden
+  (D identidad 1,26-1,61) y casi cualquier desorden lo acerca a una lengua por casualidad (p.ej.
+  quitar 1 de cada 2-3 glifos: D 0,01-0,27). La prueba "pum" solo puede darla la sustitución:
+  los 3 mejores candidatos de cada familia × página × tokenización (eva, glyph) × 9 lenguas ×
+  mono/homo → campaña `pum` (5760 trabajos con controles).
+- Cola reordenada: el César progresivo (texto/palabra), descartado por E19, pasa al final como
+  `posicional_progresivo` (3888 trabajos movidos en la DB, mismas claves).
+
 ---
 
 ## Trampas conocidas (no volver a caer)
@@ -170,6 +193,7 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
 | umbrales absolutos de legibilidad | todo homofónico llega a ~1 | siempre frente al control |
 | matar el `tail` de una cadena encadenada | arranca la siguiente campaña en paralelo (comparten checkpoint) | matar primero el bash de la cadena |
 | emparejar controles sin `pos`/`crib` | controles de otro esquema | `evaluate_findings` empareja todos los campos |
+| huella invariante como prueba "pum" en el Voynich | casi cualquier desorden "parece lengua" (exceso de orden de partida) | usarla solo para preseleccionar; decide la sustitución con controles |
 
 ## Descartado (con motivo)
 
@@ -185,8 +209,11 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
 - **Inferir la agrupación verbosa** (qué secuencias de glifos son UNA letra) maximizando que el
   perfil h1/h2 y las longitudes de palabra se parezcan a los de una lengua; después resolver la
   sustitución sobre esa agrupación (E19).
-- Resultados de `multi`, `anagram`, `cribs`, `cribs_anagram`, `posicional`, `slots`,
-  `alberti`, `transp` (en cola, por ese orden).
+- Resultados de la cola (en este orden): `multi`, `anagram`, `cribs`, `cribs_anagram`,
+  `aprendido`, `pum`, `posicional` (word:free), `slots`, `alberti`, `transp`,
+  `posicional_progresivo`.
+- Aprender agrupaciones por sección (`scripts/vms pum learn --section A|B`): Currier A y B
+  podrían ser "dialectos" distintos del mismo sistema.
 - Autoclave (desplazamiento según la letra anterior; Bellaso/Cardano, s. XVI).
 - Desplazamiento por número de línea (casi gratis con las clases de posición).
 - Combinar `ch` como espacio extra con el puntuador de anagramas.

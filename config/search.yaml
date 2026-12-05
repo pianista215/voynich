@@ -109,9 +109,21 @@ campaigns:
     schemes: [eva, glyph, glyph_i]
     directions: [fwd, rev]
     modes: [mono]
+    pos: ["word:free"]
+    iters: 30000
+    controls: true
+    control_kind: markov1
+
+  # César progresivo (texto / por palabra): la medida de entropía (results/entropia.md) lo
+  # descarta como capa única (aplana el texto: h1-h2 0,06 frente a 1,50 del Voynich). Se
+  # mantiene, pero AL FINAL de la cola (decisión 2026-12-05).
+  posicional_progresivo:
+    pages: explore
+    schemes: [eva, glyph, glyph_i]
+    directions: [fwd, rev]
+    modes: [mono]
     pos: ["text:1", "text:2", "text:3", "text:23", "text:22", "text:21",
-          "wordidx:1", "wordidx:2", "wordidx:3", "wordidx:23", "wordidx:22", "wordidx:21",
-          "word:free"]
+          "wordidx:1", "wordidx:2", "wordidx:3", "wordidx:23", "wordidx:22", "wordidx:21"]
     iters: 30000
     controls: true
     control_kind: markov1
@@ -155,6 +167,33 @@ campaigns:
     modes: [homo]
     crib_glyphs: [s, t, k]
     iters: 20000
+    controls: true
+    control_kind: markov1
+    controls_n: 3
+
+  # Fase 8: "TODO O NADA" (2026-12-05). Cifrados cuya parte estructural no da pistas
+  # parciales: se ENUMERAN ENTEROS con una huella invariante a la sustitución (voynich/pum.py)
+  # y los 3 mejores de cada familia (columnar con clave hasta ancho 8, decimación,
+  # bustrófedon, rail fence, columnar, nulos en posiciones fijas, primer/último glifo nulo) se
+  # resuelven aquí en GPU. Planificar con `scripts/vms pum scan` (no con `vms plan`).
+  pum:
+    schemes: [eva, glyph]
+    directions: [fwd]
+    modes: [mono, homo]
+    iters: 20000
+    strategy: beam+sa
+    controls: true
+    control_kind: markov1
+
+  # Agrupación verbosa APRENDIDA (config/learned_schemes.yaml, results/agrupacion_aprendida.md):
+  # si la agrupación es la buena, la sustitución debería leerse ("pum").
+  aprendido:
+    pages: explore
+    schemes: [apr_todo]
+    directions: [fwd, rev]
+    modes: [mono, homo, homonull, multi]
+    iters: 20000
+    strategy: beam+sa
     controls: true
     control_kind: markov1
     controls_n: 3

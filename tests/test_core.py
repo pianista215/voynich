@@ -132,3 +132,21 @@ def test_clitic_resegmentation_for_cribs():
         else:
             cur.append(t)
     assert words == ["s", "ol", "dar", "ol", "s"]
+
+
+# ---------------------------------------------------------------- "todo o nada"
+def test_all_or_nothing_transforms_roundtrip():
+    from voynich.ciphers import transposition as T
+    p = np.arange(37, dtype=np.uint8)
+    perm = [3, 0, 2, 1]
+    assert (T.keyed_columnar_decode(p[T.keyed_columnar_order(37, perm)], perm) == p).all()
+    k = 5
+    assert (T.decimation_decode(p[(np.arange(37) * k) % 37], k) == p).all()
+    assert (T.apply(T.snake_decode(p, 6), "snake:6") == p).all()
+    assert len(T.apply(p, "nth:3:0")) == 37 - 13
+
+
+def test_learned_scheme_tokenization():
+    from voynich.tokenize import _apply_learned
+    ops = [["drop", "e"], ["merge", "q", "o"], ["merge", "qo", "k"]]
+    assert _apply_learned("qokeedy", ops) == ["qok", "d", "y"]

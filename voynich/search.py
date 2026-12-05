@@ -124,6 +124,11 @@ def build_cipher(words: list[str], scheme: str, direction: str, transp: str, mod
             pcls, ncls, fixed = positional.classes([len(w) for w in wt], pos)
             pinfo = {"period": ncls, "fixed": fixed}
         toks = [t for w in wt for t in w]
+    elif transp.startswith("wdrop:"):  # nulo posicional: primer/último glifo de cada palabra
+        wt = page_word_tokens(words, scheme, direction)
+        which = transp.split(":")[1]
+        wt = [w[1:] if which == "first" else w[:-1] for w in wt if len(w) > 1]
+        toks = [t for w in wt for t in w]
     else:
         toks = page_tokens(words, scheme, direction)
     if vocab is None:

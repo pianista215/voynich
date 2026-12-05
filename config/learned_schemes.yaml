@@ -1,0 +1,73 @@
+apr_todo:
+  origen: 'learn_grouping(section=None), 2026-12-05: fusiones/nulos que acercan la
+    huella invariante (d12,d23) a la de las lenguas; ver results/agrupacion_aprendida.md'
+  ops:
+  - - drop
+    - a
+  - - drop
+    - h
+  - - drop
+    - i
+  - - drop
+    - e
+  - - merge
+    - q
+    - o
+  - - merge
+    - o
+    - l
+  - - merge
+    - s
+    - o
+  - - merge
+    - o
+    - r
+  - - merge
+    - qo
+    - t
+  - - merge
+    - s
+    - ol
+  - - merge
+    - p
+    - c
+  - - merge
+    - t
+    - ol
+  - - merge
+    - o
+    - t
+  - - merge
+    - c
+    - or
+  - - merge
+    - c
+    - ol
+  - - merge
+    - so
+    - r
+  - - merge
+    - s
+    - n
+  - - merge
+    - k
+    - n
+  - - merge
+    - qo
+    - k
+  - - merge
+    - s
+    - y
+  - - merge
+    - d
+    - n
+  - - merge
+    - o
+    - k
+  - - merge
+    - o
+    - d
+  D_final: 0.09648538799093415
+  target:
+  - 0.570876612903214
+  - 0.4324370094915558

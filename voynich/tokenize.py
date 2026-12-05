@@ -23,7 +23,41 @@ SCHEMES: dict[str, list[str]] = {
 }
 
 
+_LEARNED = None
+
+
+def learned_schemes() -> dict:
+    """Agrupaciones aprendidas (config/learned_schemes.yaml): lista ordenada de operaciones
+    ['merge', a, b] / ['drop', t] aplicadas dentro de cada palabra (ver voynich/pum.py)."""
+    global _LEARNED
+    if _LEARNED is None:
+        from pathlib import Path
+        import yaml
+        f = Path(__file__).resolve().parent.parent / "config" / "learned_schemes.yaml"
+        _LEARNED = yaml.safe_load(f.read_text()) if f.exists() else {}
+    return _LEARNED
+
+
+def _apply_learned(word: str, ops: list) -> list[str]:
+    w = list(word)
+    for op in ops:
+        if op[0] == "drop":
+            w = [x for x in w if x != op[1]]
+        else:
+            a, b = op[1], op[2]
+            r, i = [], 0
+            while i < len(w):
+                if i + 1 < len(w) and w[i] == a and w[i + 1] == b:
+                    r.append(a + b); i += 2
+                else:
+                    r.append(w[i]); i += 1
+            w = r
+    return w
+
+
 def tokenize(text: str, scheme: str) -> list[str]:
+    if scheme not in SCHEMES and scheme in learned_schemes():
+        return _apply_learned(text, learned_schemes()[scheme]["ops"])
     units = sorted(SCHEMES[scheme], key=len, reverse=True)
     out, i, n = [], 0, len(text)
     while i < n:
@@ -58,6 +92,12 @@ def page_tokens(words: list[str], scheme: str, direction: str) -> list[str]:
     rev      -> secuencia de tokens de la página invertida (derecha->izquierda)
     wordrev  -> cada palabra invertida, orden de palabras normal
     """
+    if scheme not in SCHEMES:  # agrupación aprendida: se aplica palabra a palabra
+        toks = [t for w in words for t in tokenize(w, scheme)]
+        if direction == "fwd":
+            return toks
+        if direction == "rev":
+            return toks[::-1]
     if direction == "fwd":
         return tokenize("".join(words), scheme)
     if direction == "rev":

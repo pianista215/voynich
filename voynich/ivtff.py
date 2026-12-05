@@ -28,6 +28,8 @@ class Page:
     folio: str
     vars: dict = field(default_factory=dict)
     lines: list[str] = field(default_factory=list)  # texto EVA con '.' como espacio
+    # (tipo, texto) por línea: tipo = P párrafo, L etiqueta, C circular, R radial
+    items: list[tuple[str, str]] = field(default_factory=list)
 
     @property
     def text_spaced(self) -> str:
@@ -76,6 +78,8 @@ def parse(path: str | Path, alt_index: int = 0) -> dict[str, Page]:
                 txt = clean_line(m.group(4), alt_index)
                 if txt:
                     page.lines.append(txt)
+                    code = m.group(3)
+                    page.items.append((code[1] if len(code) > 1 else "?", txt))
                 continue
             m = PAGE_RE.match(raw)
             if m:

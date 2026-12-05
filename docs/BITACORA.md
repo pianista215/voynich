@@ -193,6 +193,14 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   {fwd, rev} × {homo, homonull, multi} × 9 lenguas, árbol + recocido, 2 controles → campaña
   `brutal` (5616 trabajos), detrás de `aprendido` en la cola.
 
+### E24 · Etiquetas frente al texto de su página (2026-12-05) · `results/etiquetas.md`
+- ¿El nombre junto a cada figura aparece en el texto de su página? 981 etiquetas (≥4 glifos):
+  10,4 % en su página frente a 7,8 % en páginas comparables (1,3×, z ≈ 2,9), casi todo por la
+  sección cosmológica (1,9×). Relación débil: no hay prueba de texto descriptivo de las figuras;
+  compatible con algo de vocabulario temático o copia local, y con la idea del usuario de que lo
+  dibujado puede no ser el tema.
+- (El parser IVTFF ahora conserva el tipo de cada línea en `Page.items`: P, L, C, R.)
+
 ---
 
 ## Trampas conocidas (no volver a caer)
@@ -229,9 +237,8 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   `posicional_progresivo`.
 - **Conjuros / letanías**: un texto en claro de fórmulas repetidas explicaría la repetición y
   las variantes; entrenar un modelo con letanías y ensalmos de la época y comparar perfiles.
-- **Contenido real vs. generación por procedimiento**: ¿las etiquetas de cada figura aparecen
-  en el texto de su misma página por encima del azar? ¿el vocabulario temático sigue a los
-  dibujos más allá de la autocopia local? (sin GPU)
+- ¿El vocabulario temático sigue a los dibujos más allá de la autocopia local? (sin GPU; la
+  prueba de etiquetas ya está hecha: E24)
 - Aprender agrupaciones por sección (`scripts/vms pum learn --section A|B`): Currier A y B
   podrían ser "dialectos" distintos del mismo sistema.
 - Autoclave (desplazamiento según la letra anterior; Bellaso/Cardano, s. XVI).

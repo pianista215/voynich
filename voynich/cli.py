@@ -182,6 +182,13 @@ def cmd_spaces(a):
     print(f"Guardado en {out}")
 
 
+def cmd_selfcite(a):
+    from .selfcite import run
+    md = run()
+    (ROOT / "results" / "autocopia.md").write_text(md)
+    print(md)
+
+
 def cmd_selftest(a):
     from .selftest import positive_control
     positive_control(a.lang, a.mode, a.nsym, a.period, a.length, a.iters,
@@ -207,6 +214,8 @@ def main():
     x.add_argument("--folio", nargs="*"); x.add_argument("--lang", nargs="*"); x.add_argument("--top", type=int, default=12); x.set_defaults(f=cmd_eyeball)
     x = s.add_parser("spaces", help="¿qué glifo funciona como espacio? (ignora los espacios originales)")
     x.add_argument("--scheme", default="glyph"); x.add_argument("--section", choices=["A", "B"]); x.set_defaults(f=cmd_spaces)
+    x = s.add_parser("selfcite", help="¿autocopia (Timm & Schinner) o lengua? variantes en líneas vecinas")
+    x.set_defaults(f=cmd_selfcite)
     x = s.add_parser("selftest", help="control positivo: cifra texto conocido y comprueba que se recupera")
     x.add_argument("--lang", default="la"); x.add_argument("--mode", default="homo"); x.add_argument("--nsym", type=int, default=30)
     x.add_argument("--period", type=int, default=1); x.add_argument("--length", type=int, default=2000); x.add_argument("--iters", type=int, default=20000)

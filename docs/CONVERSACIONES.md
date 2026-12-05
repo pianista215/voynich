@@ -205,3 +205,11 @@ manifiesto).
   0 'done' sin resultado, 0 NaN, 0 reales sin control). Hueco de cobertura: `la_rit` faltaba en 7
   campañas planificadas antes de añadirla → replanificadas. 27 "casi hallazgos" listados para revisión
   manual (casi todos de `explore`, ya revisados: bucles de sílabas).
+
+## 2026-12-06 00:40 · Parada para apagar el PC
+- Parada ordenada: cadenas GPU y CPU → SIGINT con checkpoint (`state/ckpt/batch.npz` lote 23725-23740 al
+  83 %, `batch_cpu.npz` lote 23693-23708 al 90 %) → autosave y vigía → refind/export/auditoría (0 problemas).
+- Estado: aprendido 800/800, brutal 704/6240, resto pendiente. Hallazgos vigentes: ninguno nuevo.
+- **Para reanudar**: `scripts/cola.sh brutal slots posicional cribs_anagram multi anagram alberti transp pum
+  posicional_progresivo explore`; esperar a que la GPU retome su lote; después
+  `WORKER=cpu THREADS=22 scripts/cola.sh <misma lista>`; `scripts/autosave.sh`; `.venv/bin/python scripts/vigia.py`.

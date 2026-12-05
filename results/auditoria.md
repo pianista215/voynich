@@ -1,4 +1,4 @@
-# Auditoría de cobertura (2026-12-05 23:28)
+# Auditoría de cobertura (2026-12-06 00:39)
 
 ## 1. Pendientes sin modelo de lengua
 - ninguno ✅
@@ -12,21 +12,21 @@
 - ninguno ✅
 
 ## 4. Cobertura de lenguas por campaña
-- alberti: faltan la_rit
-- anagram: faltan la_rit
+- alberti: todas ✅
+- anagram: todas ✅
 - aprendido: todas ✅
 - brutal: todas ✅
 - cribs: todas ✅
 - cribs_anagram: todas ✅
-- explore: faltan la_rit
-- multi: faltan la_rit
+- explore: todas ✅
+- multi: todas ✅
 - posicional: todas ✅
-- posicional_progresivo: faltan la_rit
-- pum: faltan la_rit
+- posicional_progresivo: todas ✅
+- pum: todas ✅
 - slots: todas ✅
-- transp: faltan la_rit
+- transp: todas ✅
 
-## 5. Casi hallazgos (≥ mitad de un umbral, word_z ≥ 1): 27
+## 5. Casi hallazgos (≥ mitad de un umbral, word_z ≥ 1): 30
 Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbral.
 
 | job | campaña | página | esquema | dir | lengua | modo | pos/crib | ΔL | Δwz | wz | largas | inicio |
@@ -51,10 +51,13 @@ Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbr
 | #461 | explore | f58v | eva | fwd | osp_xv | homo p1 | none/none | +0.044 | +2.2 | 1.4 | 2 | `mantrauaroacesseacessearapenoocesocenacenacendessedessasarressemessola` |
 | #843 | explore | f58v | verbose | wordrev | enm | mono p1 | none/none | +0.032 | +2.3 | 1.0 | 2 | `losaenimknmknstznadkstkstknmytknbycmabospntorfmpnhenbordctsectynogorse` |
 | #1521 | explore | f111r | glyph_i | fwd | la | homonull p1 | none/none | +0.011 | +2.4 | 1.8 | 2 | `tuesuteruerenncuicuitauitesuauituieruiareresuiateruitaetiaetiameesuita` |
+| #23654 | brutal | f86v5 | glyph | rev | la | homo p1 | none/none | +0.039 | +2.1 | 2.7 | 5 | `amaliaeetinamesamietaessetaaenteraamisuaestaaneeraessemiuirbeeetiamiee` |
 | #1002 | explore | f105r | glyph | rev | osp_xv | homo p1 | none/none | +0.035 | +2.0 | 1.4 | 5 | `atolediolediiosendiielediioleaselacoledoseeledolerselasentedolediiosel` |
 | #1089 | explore | f105r | glyph_i | fwd | la | homonull p1 | none/none | +0.000 | +2.3 | 4.2 | 3 | `erterulametiameteratuiiaseresseruitaereretatuisaiauiareretutameteruise` |
 | #379 | explore | f58r | verbose | wordrev | gp | homo p1 | none/none | +0.010 | +2.2 | 2.3 | 3 | `enamosasmauaseesaosmasaouaesaerderaurealeosoesesesaesaenasorasonaderee` |
 | #859 | explore | f58v | verbose | wordrev | gmh | homo p1 | none/none | +0.005 | +2.2 | 2.3 | 2 | `teneeieneineinsaienensenseineseireingerenniseinnnideireinisneiseierein` |
+| #23378 | brutal | f76r | apr_todo | rev | gp | homo p1 | none/none | +0.016 | +2.0 | 4.3 | 3 | `enoiedenouerianteusscaentiaaaiireaeuensuunsensuantaarensianaensatenone` |
+| #23502 | brutal | f85r1 | glyph | rev | gl_pt_xv | homonull p1 | none/none | +0.011 | +2.0 | 1.3 | 4 | `osedeuedeosecueraseralraradeodaramenosedenosemuseereremenoamosaoosmuer` |
 | #17046 | aprendido | f105r | apr_todo | rev | gmh | mono p1 | none/none | +0.091 | +1.0 | 1.3 | 0 | `esdudoifdmdengekdurdungenizudodegenefxleczfftsbzudstunubencluwencektsu` |
 | #15728 | cribs | f105r | glyph | rev | osp_xv | homo p1 | none/t=e | +0.077 | +0.5 | 1.1 | 3 | `ecoearloeaellonsurllaeaelloeaenseedoearonasearoeadnseensucaroeaellonse` |
 | #15843 | cribs | f111r | glyph | rev | la | homo p1 | none/k=et | +0.096 | +0.3 | 1.3 | 4 | `raetentateraetermtaunttacumtatntauiounttaeterisireranttauntaetissetiiu` |

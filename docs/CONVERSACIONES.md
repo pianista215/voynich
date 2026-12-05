@@ -132,6 +132,19 @@ con espacios también la cumplen). Los cifrados que conservan la identidad de la
 mantienen exacta; los progresivos/polialfabéticos la rompen. El Voynich la cumple con un
 vocabulario de tamaño de lengua → compatible con sistemas que conservan la palabra.
 
+## 2026-12-05 · ¿Demasiado caro para ser un invento?
+
+**Usuario:** hacer un códice en 1400-1500 era carísimo (vitela, conocimientos, varias personas,
+inventar el código): como pintar un Goya para hacer una estupidez.
+**Respuesta:** argumento sólido (vitela datada 1404-1438; cinco manos según Lisa Fagin Davis,
+2020; escritura fluida y practicada), pero no cierra el caso: "sin sentido" no equivale a broma
+(texto ritual/mágico), y la inversión también encaja con un fraude para vender caro (Han van
+Meegeren; según la carta de Marci, Rodolfo II habría pagado 600 ducados, aunque la datación es
+casi dos siglos anterior). Las medidas propias (vocabulario de tamaño de lengua, Zipf,
+vocabulario propio de cada página) junto a las rarezas (exceso de predictibilidad, repetición,
+variantes) apuntan más a contenido real en un sistema poco habitual (verboso / notación propia)
+que a una broma: es la hipótesis que se persigue.
+
 ## 2026-12-05 · Persistencia final
 
 **Usuario:** cuando acabes, guardar todo lo hablado en el proyecto, commitear y pushear.

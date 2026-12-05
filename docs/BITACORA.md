@@ -143,6 +143,18 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   Campañas `cribs` (660, texto continuo, árbol + recocido) y `cribs_anagram` (528, anagramas
   con la conjunción separada de la palabra). Comprobado que el crib queda fijo tras la búsqueda.
 
+### E19 · ¿Cifrado de "todo o nada"? Perfil de entropía por familia (2026-12-05) · `results/entropia.md`
+- Pregunta del usuario: ¿y si el cifrado no da pistas parciales y solo sale con la clave exacta?
+  Nuestros métodos (recocido, árbol) necesitan que media clave dé medio texto; con la parte
+  "estructural" de la clave (periodo, K, transposición) se enumera todo.
+- Medida invariante a la sustitución: h1-h2 (cuánto predice un símbolo al siguiente). Latín
+  0,45; transposición 0,01; Vigenère 0,27; César progresivo 0,06; autoclave 0,21;
+  **Voynich 1,50**; verboso simulado 1,63; Polybius 1,20.
+- **Conclusión**: los "todo o nada" sencillos aplanan el texto y el Voynich es más predecible
+  que cualquier lengua → descartados como capa única (incluido el César progresivo). El perfil
+  encaja con un cifrado **verboso**; ninguna de nuestras 4 agrupaciones llega al perfil de
+  lengua (máx. `verbose` 1,02), así que la agrupación correcta, si existe, está por encontrar.
+
 ---
 
 ## Trampas conocidas (no volver a caer)
@@ -161,6 +173,8 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
 
 ## Descartado (con motivo)
 
+- Transposición, Vigenère/Alberti, César progresivo (texto/palabra) y autoclave como capa
+  única: aplanan la entropía y el Voynich es más predecible que una lengua (E19).
 - Sustitución mono/homofónica/nulos de las 9 lenguas sobre las 4 páginas (E5).
 - César, Atbash, afines, Vigenère con palabras clave sobre EVA (E10).
 - Un glifo como sustituto de los espacios (E11).
@@ -168,6 +182,9 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
 
 ## Pendiente / ideas
 
+- **Inferir la agrupación verbosa** (qué secuencias de glifos son UNA letra) maximizando que el
+  perfil h1/h2 y las longitudes de palabra se parezcan a los de una lengua; después resolver la
+  sustitución sobre esa agrupación (E19).
 - Resultados de `multi`, `anagram`, `cribs`, `cribs_anagram`, `posicional`, `slots`,
   `alberti`, `transp` (en cola, por ese orden).
 - Autoclave (desplazamiento según la letra anterior; Bellaso/Cardano, s. XVI).

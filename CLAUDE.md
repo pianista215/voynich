@@ -195,8 +195,7 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 8 | Campaña `explore` (1728 trabajos) | ✅ 2026-12-03. 1 hallazgo (#1242, gp) **descartado** en la verificación por sobreajuste; sin señal. Ver `results/verificaciones.md` |
 | 8b | Controles positivos nuevos: árbol solo mono 100 % (0,3 s); multi sa 90 %, multi beam+sa 96 %; anagrama mono/homo 100 % | ✅ |
 | 8c | Galería César y derivados (`vms eyeball`, 5814 candidatos/página): nada destaca (mejor z ≈ 3, lo esperable por azar) | ✅ |
-| 9 | Campañas `multi` (1080 con 3 controles) y `anagram` (1296) | **PAUSADAS el 2026-12-03 23:09 con checkpoint**: multi 288 hechos (+16 en el lote guardado), anagram 592. 0 hallazgos vigentes (10 archivados y descartados). Retomar: `scripts/vms search --campaign multi` y después `scripts/vms search --campaign anagram` (~3 h al 50 %) |
-| 9b | Campañas `alberti`, `transp` | pendiente |
+| 9 | Campañas `multi` (1080 con 3 controles) y `anagram` (1296) | en curso desde 2026-12-05 (reanudadas tras reiniciar; temperatura legible de nuevo). 0 hallazgos vigentes (10 archivados y descartados) |
 | 10 | Verificación de hallazgos en páginas grandes | automática en `results/hallazgos/` |
 | 11 | Velocidad: puntuación incremental implementada y validada (misma puntuación) pero **más lenta** en esta GPU (mono 77 s vs 34 s; Alberti p3 390 s vs 100 s): el recorrido secuencial completo gana. Desactivada (`JobSpec.allow_inc=False`). No reintentar sin otra idea | ✅ descartado |
 | 12 | Autocopia (`vms selfcite`, `results/autocopia.md`): variantes a un glifo en líneas vecinas 11-18 % (lenguas 2-8 %), concentración en la página cerca/lejos 1,6-1,9 (lenguas ≤ 1,37); repeticiones exactas como en una lengua. Compatible con autocopia o con vocabulario propio de cada página | ✅ |

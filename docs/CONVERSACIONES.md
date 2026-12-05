@@ -1,0 +1,122 @@
+# Conversaciones de diseño (resumen)
+
+Lo que se ha discutido con el usuario: hipótesis planteadas, respuestas, decisiones y su
+porqué. Complementa a `docs/BITACORA.md` (experimentos y resultados) y a `CLAUDE.md`
+(decisiones vigentes y estado). Si una idea "nueva" ya está aquí, mirar su resultado en la
+bitácora antes de repetirla.
+
+---
+
+## 2026-11-30 · Planteamiento inicial
+
+**Usuario:** intentar descifrar el Voynich con un plan en fases, ejecutable en local y
+reanudable en cualquier momento; lenguas candidatas de 1400-1500 (castellano, catalán,
+galaico, italiano, inglés, alemán antiguos, latín); 20-30 palabras comunes por lengua;
+algoritmos de cifrado de la época; considerar palabras escritas del revés; sospecha de que
+algunos caracteres representan espacios → ignorar los espacios del manuscrito y tratar cada
+página como una cadena continua; usar 3-4 páginas poco comunes; guardar algoritmo + clave si
+la "legibilidad" mejora; usar CUDA (3080 Ti) y poder retomar.
+
+**Decisiones:**
+- Páginas: el usuario descartó f1r y f116v ("todo el mundo las ha probado") y pidió páginas
+  "sosas" de en medio; si algo sale, probarlo después en las grandes → f58r, f58v, f105r, f111r
+  y verificación con la misma clave en páginas de otras secciones.
+- Lenguas: añadir español antiguo además de castellano medieval; castellano y galaicoportugués
+  coexistían → 9 modelos (latín, castellano s. XIII-XIV, español s. XV, catalán,
+  galaicoportugués, gallego/portugués s. XV, italiano, inglés medio, alemán).
+- "Inglés antiguo" en 1400-1500 es inglés medio; "galaico antiguo" = galaicoportugués.
+- Advertencia dada desde el principio: la entropía del Voynich es demasiado baja para una
+  sustitución simple de una lengua europea (literatura); por eso la agrupación de glifos es un
+  eje de búsqueda.
+- Venv: en el repo (había espacio); si falta, en `/media/pianista/Disco Viejo/ai`.
+
+## 2026-11-30 · GPU
+
+**Usuario:** perfil conservador, la tarjeta tiene 5 años.
+**Decisión:** ciclo de trabajo 60 %, pausa a 72 °C, reanuda a 62 °C, tope blando 250 W (sin
+sudo); tope duro opcional con `sudo nvidia-smi -pl 250`. Más tarde (2026-12-05) el usuario dijo
+"da igual la temperatura, sigue adelante con todo": se interpretó como seguir con el trabajo,
+**manteniendo** el perfil (no se subió sin preguntar).
+
+## 2026-12-03 · Variantes pedidas
+
+**Usuario:** añadir letras cambiadas de orden; que un glifo pueda ser más de una letra (según
+las posibilidades de cada lengua); que todo sea backtracking y no fuerza bruta absoluta; César y
+derivados se pueden revisar "a ojo".
+**Respuesta/decisiones:** anagramas por palabra (bolsa de letras); unidades multiletra por
+lengua (dígrafos y abreviaturas medievales); árbol con poda (beam search) + recocido; galería
+`vms eyeball` para César, Atbash, afines y Vigenère con palabras clave.
+
+## 2026-12-03 · Conjunciones y palabras cortas
+
+**Usuario:** ¿buscar cercanía de palabras cortas hacia las largas? Las cortas podrían ser
+conjunciones; o el final de una palabra podría ser la conjunción "en espejo".
+**Respuesta:** ataque por cribs (palabras probables). Paso 1 estadístico (¿qué palabras cortas se
+comportan como conjunciones?), paso 2 fijarlas en la clave. Se advirtió de la explicación rival
+de autocopia (Timm & Schinner 2020).
+
+**Usuario:** "claro, es que no hay conjunciones; ¿cómo las habrías ocultado tú? En la época no
+habría claves complicadas. ¿Y si hay un carácter que hace de espacio?"
+**Respuesta:** en el s. XV se omitían, se escribían con un signo propio (nomencladores, nota
+tironiana ⁊ = et) o se pegaban a la palabra (-que). Medido: ningún glifo sustituye bien a los
+espacios; la repetición está en la secuencia de glifos; los espacios originales son la
+segmentación más parecida a una lengua (`results/espacios_glyph.md`).
+
+## 2026-12-03 · Hallazgos y persistencia
+
+**Usuario:** guardar los hallazgos en un fichero con su transcripción y cómo se llegó a ellos.
+**Decisión:** archivo permanente `results/hallazgos/` (nunca se borra; veredictos manuales).
+
+## 2026-12-03 · Velocidad
+
+**Usuario:** ¿qué pinta tiene la velocidad?
+**Respuesta:** explore ~1.570 trabajos/h; multi ~370/h; propuesta de puntuación incremental.
+(2026-12-05: implementada, validada y resultó MÁS lenta → desactivada.)
+
+## 2026-12-05 · Autocopia
+
+Medido (`results/autocopia.md`): variantes a un glifo concentradas en la misma página por encima
+de cualquier lengua; compatible con autocopia o con vocabulario propio de cada página.
+
+## 2026-12-05 · Algoritmos "sencillos pero no estándar"
+
+**Usuario:** si nadie lo encontró, no sería uno de los ultra usados; podría ser sencillo pero no
+estándar, p.ej. un César donde cada letra usa además su posición (la primera con X, la siguiente
+con X+1...).
+**Respuesta/decisiones:** familia de cifrados posicionales caseros: César progresivo en el texto
+(idea del usuario), por palabra, desplazamiento según la posición dentro de la palabra y
+alfabetos por posición (inicial/medio/final). Motivación: en el Voynich cada glifo tiene
+posiciones casi fijas en la palabra. Controles positivos 100/100/100/98,8 %.
+
+## 2026-12-05 · ¿Faltan espacios?
+
+**Usuario:** ¿cómo lo atacarías usando los espacios? ¿No parece que faltan espacios? ¿Hay algún
+carácter que dé huecos de 1-2 letras con sentido, tipo conjunciones (et / y)?
+**Respuesta (medido, `results/espacios_faltan.md`):** con `ch` como espacio extra las
+longitudes de palabra pasan a ser las de una lengua, pero la repetición no baja. `s`, `t` y `k`
+tienen el perfil estadístico de una conjunción pegada (frecuencia 3-6 %, vecinos variados);
+`o` e `y` no. → campañas de cribs (`s`/`t`/`k` = et/e/y/and/und congelado en la clave).
+
+**Usuario:** añadirlo a la cola y persistir todo para no volver sobre nuestros pasos y poder
+replicar. → `docs/BITACORA.md`, exportación CSV por campaña, manifiesto de datos con sha256.
+
+## 2026-12-05 · Cifrados de "todo o nada"
+
+**Usuario:** ¿y si es un algoritmo que no da pistas, y cuando das con la clave, "pum", sale?
+Tenerlos en cuenta, pero con un carácter algebraico no muy complejo; añadir esa clase a la cola.
+**Respuesta (medido, `results/entropia.md`):** la clave se separa en parte estructural (pocas
+opciones: se enumeran todas) y sustitución (con pistas: recocido). Los "todo o nada" sencillos
+(transposición, Vigenère/Alberti, César progresivo, autoclave) aplanan el texto, y el Voynich es
+lo contrario, más predecible que cualquier lengua (h1-h2 = 1,50 frente a 0,45): quedan
+descartados como capa única. El perfil coincide con un cifrado verboso (1,63), cuya agrupación
+de glifos es también un "todo o nada" → agrupación aprendida (`apr_todo`) y enumeración
+exhaustiva de transposiciones con clave, decimación, bustrófedon y nulos posicionales (campañas
+`aprendido` y `pum`). La huella invariante no discrimina en el Voynich (exceso de orden de
+partida), así que la prueba la da la sustitución con controles.
+**Decisión:** el César progresivo pasa al final de la cola.
+
+## 2026-12-05 · Persistencia final
+
+**Usuario:** cuando acabes, guardar todo lo hablado en el proyecto, commitear y pushear.
+→ este documento + commit/push automático al terminar la cola (resultados, hallazgos, CSV,
+manifiesto).

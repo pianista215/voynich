@@ -4,7 +4,8 @@ Guía persistente del proyecto. **Léela entera antes de tocar nada**: aquí est
 las decisiones tomadas (y por qué) y el estado de cada fase. Actualiza la tabla de estado
 al terminar cada paso.
 
-**Bitácora: `docs/BITACORA.md`** — cada experimento con su pregunta, método, comando,
+**Conversaciones de diseño: `docs/CONVERSACIONES.md`** (hipótesis del usuario, respuestas y
+decisiones). **Bitácora: `docs/BITACORA.md`** — cada experimento con su pregunta, método, comando,
 resultado, conclusión y commit, más las trampas conocidas y lo descartado. **Todo
 experimento nuevo se registra allí** (petición del usuario: no volver sobre nuestros pasos y
 poder replicar). Tras cada campaña: `scripts/vms refind && scripts/vms export` (CSV por

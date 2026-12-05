@@ -178,6 +178,15 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
 - Cola reordenada: el César progresivo (texto/palabra), descartado por E19, pasa al final como
   `posicional_progresivo` (3888 trabajos movidos en la DB, mismas claves).
 
+### E22 · Ley de Zipf por familia de cifrado (2026-12-05) · `results/zipf.md`
+- Pregunta del usuario: si fuera inventado, ¿cómo cumple Zipf? ¿Hay cifrados que la conserven?
+- Zipf es barato: letras y espacios al azar ya dan pendiente −1,02 → no prueba que haya lengua.
+- Discrimina familias: conservan Zipf exacto los cifrados que mantienen la identidad de la
+  palabra (simple, verboso, posición dentro de la palabra: −0,85, 57 % hapax); lo rompen los
+  que cambian la misma palabra en cada aparición (César progresivo −0,68, Vigenère −0,70,
+  vocabulario ×2-3). Voynich: −0,93, 71 % hapax, 8.544 tipos (latín 7.698) → compatible con
+  sistemas que conservan la palabra; segundo argumento contra progresivos/polialfabéticos.
+
 ---
 
 ## Trampas conocidas (no volver a caer)

@@ -115,6 +115,23 @@ exhaustiva de transposiciones con clave, decimación, bustrófedon y nulos posic
 partida), así que la prueba la da la sustitución con controles.
 **Decisión:** el César progresivo pasa al final de la cola.
 
+## 2026-12-05 · Cómputo frente a intentos pasados
+
+**Usuario:** la 3080 Ti tiene mucha más capacidad que muchos intentos pasados (incluida la NSA).
+**Respuesta:** cierto (Friedman: tabuladoras IBM; `explore` ya probó ~35.000 millones de claves
+completas), pero el cuello de botella es la hipótesis y la puntuación, no la velocidad. Lo que
+aporta la GPU es descartar con rigor y a escala; el siguiente uso con más potencial sería
+explorar millones de agrupaciones verbosas candidatas con varios puntos de partida.
+
+## 2026-12-05 · Zipf
+
+**Usuario:** si fuera inventado, ¿cómo cumple la ley de Zipf? ¿Hay cifrados que la mantienen?
+¿Podría ser casualidad?
+**Respuesta (medido, `results/zipf.md`):** no es casualidad, pero Zipf es barato (letras al azar
+con espacios también la cumplen). Los cifrados que conservan la identidad de la palabra la
+mantienen exacta; los progresivos/polialfabéticos la rompen. El Voynich la cumple con un
+vocabulario de tamaño de lengua → compatible con sistemas que conservan la palabra.
+
 ## 2026-12-05 · Persistencia final
 
 **Usuario:** cuando acabes, guardar todo lo hablado en el proyecto, commitear y pushear.

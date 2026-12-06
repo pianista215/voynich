@@ -213,3 +213,12 @@ manifiesto).
 - **Para reanudar**: `scripts/cola.sh brutal slots posicional cribs_anagram multi anagram alberti transp pum
   posicional_progresivo explore`; esperar a que la GPU retome su lote; después
   `WORKER=cpu THREADS=22 scripts/cola.sh <misma lista>`; `scripts/autosave.sh`; `.venv/bin/python scripts/vigia.py`.
+
+## 2026-12-06 · Anillos tipo César que giran por palabra (hasta 4)
+- Usuario: anillo con glifos por un lado y abc…z+espacio por el otro, que gira una vez por palabra; con
+  varios anillos sería intratable; explicaría "25 símbolos con derivaciones elegantes". Pide explorarlo
+  con hasta 4 anillos y pensar el mejor ataque.
+- Respuesta (E28): la clave inicial no es el problema (se absorbe en el orden del anillo exterior); lo
+  delator es que girar por palabra DISPERSA cada palabra en 24-25 formas. Simulado 1-4 anillos: el texto
+  pierde casi toda repetición; el Voynich repite como una lengua → descartado por palabra, línea, párrafo
+  y glifo-disparador. Por página y "derivaciones" ya están cubiertos (sustitución por página / homofónico).

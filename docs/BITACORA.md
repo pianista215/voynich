@@ -240,6 +240,21 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
 - Arreglo: índice `jobs_ctl(campaign, page, lang, mode, scheme, period, control)` → 0,03 s. Sin reiniciar.
   Tras el arreglo la GPU solo descansa lo que marca su ciclo de trabajo (60 %).
 
+### E28 · Hipótesis de los anillos (idea del usuario, 2026-12-06) · `results/anillos.md`
+- **Pregunta**: ¿disco tipo César (glifos fuera, abc… + espacio dentro) que gira un paso por palabra, con
+  hasta 4 anillos? Clave = posición inicial; parece intratable por combinatoria.
+- **Método** (CPU, segundos, antes de gastar GPU): simular el cifrado con 1-4 anillos (interior ordenado o
+  mezclado, con/sin variantes homofónicas, con/sin espacio en el anillo) sobre latín y castellano s. XV y
+  medir repetición de palabras (rep1, rep≤5), concentración (top10), TTR y Kasiski por palabras (periodo 25).
+  Luego variantes de giro lento: por línea, por párrafo (`<%>`) y disparado por cada glifo.
+  `scripts/analisis/anillos.py`, `anillos_lineas.py`, `anillos_parrafos.py`, `anillos_disparo.py`.
+- **Resultado**: Voynich rep≤5 3,3 %, top10 18 %, TTR 0,63; lenguas 6-8 %, 25-34 %, 0,54-0,59; anillos por
+  palabra 0,0-0,3 %, 2-7 %, 0,89-1,00 (cualquier nº de anillos). Línea siguiente 5,3 % (sin desplome);
+  cruzar párrafo 4,7 % vs 5,8 %; ningún glifo-disparador (cociente mínimo 0,50, haría falta ≈ 0).
+- **Conclusión**: descartado como capa única a cualquier granularidad más fina que la página. Por página =
+  sustitución por página (ya cubierta). "Derivaciones elegantes" (el giro elige grafía, no letra) =
+  homofónico (`homo`, ya en todas las campañas). No se lanza campaña GPU específica.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

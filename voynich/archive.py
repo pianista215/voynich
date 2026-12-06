@@ -120,7 +120,8 @@ def _render(con, fid_row, info) -> str:
     t = r["plaintext"]
     L += [t[i:i + 100] for i in range(0, len(t), 100)]
     L += ["```", ""]
-    sp = _spaced_reading(j, vocab, key, shifts, lm)
+    ring = (j["scorer"] or "quad") == "ring"
+    sp = None if ring else _spaced_reading(j, vocab, key, shifts, lm)
     if sp:
         L += ["## Texto descifrado con los espacios del manuscrito", "", "```"]
         L += [sp[i:i + 100] for i in range(0, len(sp), 100)]
@@ -135,6 +136,8 @@ def _render(con, fid_row, info) -> str:
             (j["campaign"], j["page"], j["scheme"], j["transp"], j["lang"], j["mode"],
              j["period"], j["scorer"], j["pos"], j["crib"], jid)).fetchall():
         L.append(f"- #{c['id']} {c['control']} {c['direction']}: L={c['legibility']:.3f} · `{c['plaintext'][:120]}`")
+    if ring:  # anillos: la clave son posiciones en el anillo + parámetros (k, desfases); sin verify
+        info.setdefault("verify", [{"error": "verificación no implementada para anillos (rings.py)"}])
     if "verify" not in info:
         try:
             info["verify"] = [{k: v[k] for k in ("folio", "coverage", "legibility", "word_z", "sample")}
@@ -157,7 +160,8 @@ def _render(con, fid_row, info) -> str:
           f"- Re-ejecutar la búsqueda (misma semilla → mismo resultado): poner el trabajo {jid} en "
           "`pending` en `state/search.db` y `scripts/vms search`.", "",
           "```json", json.dumps({"job": dict(j), "vocab": vocab, "key_units": key,
-                                 "key_readable": {g: ustr[key[i]] for i, g in enumerate(vocab)
+                                 "key_readable": {g: (ustr[key[i]] if isinstance(key[i], int) and 0 <= key[i] < len(ustr)
+                                                      else key[i]) for i, g in enumerate(vocab)
                                                   if i < len(key)},
                                  "shifts": shifts}, ensure_ascii=False, indent=1), "```", ""]
     return "\n".join(L)

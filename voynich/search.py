@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS findings(
 
 def db() -> sqlite3.Connection:
     STATE.mkdir(exist_ok=True)
-    con = sqlite3.connect(DB, timeout=30)
+    con = sqlite3.connect(DB, timeout=120)  # dos trabajadores + refind/export: margen amplio (E34)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
     cols = {r[1] for r in con.execute("PRAGMA table_info(jobs)")}
@@ -494,7 +494,7 @@ def evaluate_findings(con, cfg):
                AND IFNULL(c.pos,'none')=IFNULL(j.pos,'none')
                AND IFNULL(c.crib,'none')=IFNULL(j.crib,'none')"""
     q = f"""
-    SELECT j.id, r.legibility, r.word_z, r.long_hits,
+    SELECT j.id, r.legibility, r.word_z, r.long_hits, length(r.plaintext) AS plain_len,
       (SELECT MAX(rc.legibility) FROM jobs c JOIN results rc ON rc.job_id=c.id WHERE {ctl_cond}) AS ctl,
       (SELECT MAX(rc.word_z) FROM jobs c JOIN results rc ON rc.job_id=c.id WHERE {ctl_cond}) AS ctl_wz
     FROM jobs j JOIN results r ON r.job_id=j.id
@@ -507,6 +507,12 @@ def evaluate_findings(con, cfg):
             # un texto auténtico de ~2000 letras SIEMPRE tiene word_z >= 2,4 en las 9 lenguas;
             # los bucles de sílabas ("serasera...") dan word_z negativo aunque puntúen alto
             if row["word_z"] < th.get("min_word_z_any", 2.0):
+                continue
+            # cordura: mejor que letras al azar y con texto suficiente (anillos con espacio cifrado:
+            # legibilidad negativa "mejor" que un control aún peor, sobre 33 letras descifradas)
+            if row["legibility"] <= th.get("min_legibility_abs", 0.0):
+                continue
+            if row["plain_len"] is not None and row["plain_len"] < th.get("min_plain_len", 200):
                 continue
             reasons = []
             delta = row["legibility"] - ctl

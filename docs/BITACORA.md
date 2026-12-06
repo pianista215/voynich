@@ -332,6 +332,18 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   con 7 → una clave corta NO es indicio por sí sola; solo si aparece más en reales que en controles o si
   tiene ≥ 6 letras. Se aplicará a `alberti` al terminar.
 
+### E34 · Caída en cadena por los hallazgos de anillos (2026-12-06)
+- `anillos_espacio` produjo 7 "hallazgos" con legibilidad NEGATIVA (−0,34…−0,98) "mejor" que un control aún
+  peor (−1,04), sobre 33-90 letras descifradas de toda una página: artefactos. Al archivarlos,
+  `archive._render` falló (la clave de anillos son posiciones con 255 = sin asignar) → `vms search` se caía
+  en `evaluate_findings` y la cadena SALTABA EN SILENCIO a la siguiente campaña (`anillos_espacio`,
+  `anillos` y `cribs_anagram` quedaron a medias; ningún resultado perdido).
+- Arreglos: criterios de cordura en `findings` (`min_legibility_abs: 0.0`, `min_plain_len: 200`);
+  `archive` tolera claves de anillos (sin lectura con espacios ni verify); vigía avisa de Tracebacks en
+  `state/search_*.log` recientes; timeout SQLite 30 → 120 s (un "database is locked" antiguo en
+  `aprendido` al crear el índice E27). Cadenas relanzadas con lo pendiente primero.
+- Lección: TODO criterio relativo necesita un suelo de cordura; y una cadena no debe avanzar en silencio.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

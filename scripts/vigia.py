@@ -95,6 +95,11 @@ def sync_check():
             msgs.append(f"{w} tiene {nk} trabajos 'running' (> 1 lote)")
         if n - nk > 128:
             msgs.append(f"{w} tiene {n - nk} trabajos de anillos 'running' (> 128)")
+    # una búsqueda que se cae deja un Traceback en su log y la cadena salta EN SILENCIO a la siguiente
+    # campaña (E34): avisar de los logs recientes con errores
+    for f in (ROOT / "state").glob("search_*.log"):
+        if time.time() - f.stat().st_mtime < 600 and "Traceback" in f.read_text(errors="ignore")[-20000:]:
+            msgs.append(f"{f.name} termina con un error (Traceback): la campaña pudo quedar a medias")
     dup = con.execute("SELECT count(*) FROM jobs j WHERE status='done' AND NOT EXISTS "
                       "(SELECT 1 FROM results r WHERE r.job_id=j.id)").fetchone()[0]
     if dup:

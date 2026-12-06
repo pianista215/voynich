@@ -7,15 +7,15 @@ Ver también `results/verificaciones.md` (análisis manual de cada caso).
 |---|---|---|---|---|---|---|
 | 1242 | activo | descartado | [1242_gp_f105r.md](1242_gp_f105r.md) | palabras z=4.6 (+5.2 sobre control, 3 largas) | 2026-12-03 22:17 |  |
 | 13625 | activo |  | [13625_gl_pt_xv_f105r.md](13625_gl_pt_xv_f105r.md) | legibilidad +0.266 sobre control | 2026-12-06 15:02 |  |
-| 34685 | activo |  | [34685_osp_xv_f105r.md](34685_osp_xv_f105r.md) | legibilidad +0.215 sobre control | 2026-12-06 12:01 |  |
-| 34702 | activo |  | [34702_osp_xv_f105r.md](34702_osp_xv_f105r.md) | legibilidad +0.533 sobre control | 2026-12-06 12:01 |  |
-| 35958 | activo |  | [35958_ca_f111r.md](35958_ca_f111r.md) | legibilidad +0.153 sobre control | 2026-12-06 12:06 |  |
-| 57437 | activo |  | [57437_gp_f58r.md](57437_gp_f58r.md) | legibilidad +0.206 sobre control | 2026-12-06 12:09 |  |
-| 60314 | activo |  | [60314_gp_f58v.md](60314_gp_f58v.md) | legibilidad +0.229 sobre control | 2026-12-06 14:06 |  |
-| 60801 | activo |  | [60801_la_rit_f58v.md](60801_la_rit_f58v.md) | legibilidad +0.215 sobre control | 2026-12-06 14:08 |  |
-| 62197 | activo |  | [62197_gp_f105r.md](62197_gp_f105r.md) | legibilidad +0.234 sobre control | 2026-12-06 14:14 |  |
-| 64001 | activo |  | [64001_osp_xv_f111r.md](64001_osp_xv_f111r.md) | legibilidad +0.336 sobre control | 2026-12-06 14:22 |  |
-| 72729 | activo |  | [72729_fr_f111r.md](72729_fr_f111r.md) | legibilidad +0.164 sobre control | 2026-12-06 12:49 |  |
+| 34685 | activo | descartado | [34685_osp_xv_f105r.md](34685_osp_xv_f105r.md) | legibilidad +0.215 sobre control | 2026-12-06 12:01 |  |
+| 34702 | activo | descartado | [34702_osp_xv_f105r.md](34702_osp_xv_f105r.md) | legibilidad +0.533 sobre control | 2026-12-06 12:01 |  |
+| 35958 | activo | descartado | [35958_ca_f111r.md](35958_ca_f111r.md) | legibilidad +0.153 sobre control | 2026-12-06 12:06 |  |
+| 57437 | activo | descartado | [57437_gp_f58r.md](57437_gp_f58r.md) | legibilidad +0.206 sobre control | 2026-12-06 12:09 |  |
+| 60314 | activo | descartado | [60314_gp_f58v.md](60314_gp_f58v.md) | legibilidad +0.229 sobre control | 2026-12-06 14:06 |  |
+| 60801 | activo | descartado | [60801_la_rit_f58v.md](60801_la_rit_f58v.md) | legibilidad +0.215 sobre control | 2026-12-06 14:08 |  |
+| 62197 | activo | descartado | [62197_gp_f105r.md](62197_gp_f105r.md) | legibilidad +0.234 sobre control | 2026-12-06 14:14 |  |
+| 64001 | activo | descartado | [64001_osp_xv_f111r.md](64001_osp_xv_f111r.md) | legibilidad +0.336 sobre control | 2026-12-06 14:22 |  |
+| 72729 | activo | descartado | [72729_fr_f111r.md](72729_fr_f111r.md) | legibilidad +0.164 sobre control | 2026-12-06 12:49 |  |
 | 1730 | retirado | descartado | [1730_la_f58r.md](1730_la_f58r.md) | legibilidad +0.159 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1814 | retirado | descartado | [1814_gl_pt_xv_f58r.md](1814_gl_pt_xv_f58r.md) | legibilidad +0.528 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1817 | retirado | descartado | [1817_gl_pt_xv_f58r.md](1817_gl_pt_xv_f58r.md) | legibilidad +0.514 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |

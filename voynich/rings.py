@@ -416,7 +416,7 @@ def run(campaign: str, threads: int = 22, stop=None):
                     break
             continue
         con.execute("BEGIN IMMEDIATE")
-        rows = con.execute("SELECT * FROM jobs WHERE status='pending' AND campaign=? ORDER BY id LIMIT ?",
+        rows = con.execute("SELECT * FROM jobs WHERE status='pending' AND campaign=? ORDER BY (control LIKE 'wshuf%') DESC, id LIMIT ?",
                            (campaign, threads * 4)).fetchall()
         con.executemany("UPDATE jobs SET status='running', worker='cpu', started=? WHERE id=?",
                         [(time.time(), r["id"]) for r in rows])

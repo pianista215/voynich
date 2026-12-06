@@ -277,6 +277,29 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   (−1165…−1200) que en sus controles markov1 (−1085…−1147); legibilidad negativa en todos. Coherente con E28.
 - **Campañas**: `anillos` (explore, 3200) y `anillos_brutal` (26 páginas, 20800), al final de la cola CPU.
 
+### E30 · Anillo con ESPACIO cifrado y huecos falsos; giro cada M palabras (2026-12-06)
+- **Pregunta** (usuario): ¿cómo se descifra si el espacio está en el anillo? Respuesta: el lector va glifo a
+  glifo y gira al leer el glifo-espacio (que cambia en cada palabra). Si además dejara hueco visible, el
+  último glifo de cada palabra rotaría por todos; en el Voynich el 92 % de las palabras acaban en 5 glifos
+  (y 40 %, n 18 %, r 16 %, l 14 %, o 3 %) → con hueco visible, descartado. Queda: espacio cifrado y huecos
+  falsos (la sospecha original del usuario). Añadido también "gira cada M palabras" (Alberti: cada 3-4).
+- **Método** (`rings.stream_attack`): (1) FASE 1 sin conocer k/anillos/M: dentro de una palabra todos los
+  glifos llevan el mismo giro → cada ventana de 4 glifos se puntúa por su PATRÓN DE DIFERENCIAS de posición
+  en el anillo, D[d1,d2,d3] = log10 Σ_s P4(s, s+d1, …) (cuadrigramas con espacio, `data/lang/*/quad25.npy`).
+  Árbol con poda (glifos por frecuencia, 2000 ramas) + recocido (T0 40, 12 arranques, 8 desde el árbol).
+  (2) FASE 2: con el anillo, prueba los 25 giros globales y resuelve paso, desfases y segmentación con el
+  beam por posición (estilo Viterbi) y el diccionario.
+- **Trampas encontradas**: tope global de candidatos que impedía probar palabras > 4 letras (4 % → 100 %);
+  `restype` de ctypes sin declarar (las puntuaciones float llegaban como int basura); "mejor giro" (max)
+  en vez de patrón de diferencias (suma): paisaje accidentado, el recocido no bajaba de −5,15 (verdad −4,36);
+  temperatura demasiado baja (T0 2 → 40); fase 2 premiaba ramas paradas en p = 0 (penalizar lo no leído).
+- **Controles positivos**: fase 1 recupera el anillo entero en 8/10 textos (la, la_rit, osp_xv, osp_med,
+  gmh, it, ca, enm sí; un osp_xv y un gp no: la verdad puntúa mejor pero ni un haz de 10000 la alcanza).
+  Ataque completo 100 % con n = 1-4 alt, odo, cada 2-3 palabras cuando la fase 1 acierta. ~4-10 s/página.
+  Modo palabras con `alt:eM`: 100 % (cada 3).
+- **Voynich (humo, f105r, la_rit)**: espacio cifrado → tiras larguísimas sin espacios; cada 3 palabras →
+  "tuum ita … aqua …" entre galimatías. Campañas: `anillos` +7680 (alt:e2/e3/e4), `anillos_espacio` 2880.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

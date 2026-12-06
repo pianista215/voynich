@@ -221,6 +221,7 @@ campaigns:
   # palabra; 1-4 anillos alternos (pos alt, period = nº de anillos) o cuentakilómetros (pos odo, 2).
   # Backtracking por palabras guiado por diccionario (voynich/rings.py, cpu/rings.cpp). Solo CPU.
   # La estadística de repetición lo desfavorece (E28), pero se prueba al final de la cola.
+  # pos: alt | odo | alt:eM (gira cada M palabras: Alberti proponía cambiar cada 3-4 palabras)
   anillos:
     strategy: rings
     scorer: ring
@@ -229,7 +230,7 @@ campaigns:
     directions: [fwd, rev]
     modes: [mono, homo]
     periods: [1, 2, 3, 4]
-    pos: [alt, odo]
+    pos: [alt, odo, "alt:e2", "alt:e3", "alt:e4"]
     iters: 4096          # anchura del haz (beam)
     beam: 4096
     per_parent: 16
@@ -252,6 +253,25 @@ campaigns:
     per_parent: 16
     skip_pen: 5.0
     max_words: 250
+    controls: true
+    control_kind: markov1
+    controls_n: 2
+  # Anillo de 25 casillas con ESPACIO cifrado (abc…z + espacio) y huecos del manuscrito FALSOS: se
+  # descifra glifo a glifo girando al leer el glifo-espacio. Ataque en dos fases (rings.stream_attack):
+  # 1) anillo exterior por árbol con poda + recocido sobre una puntuación invariante al giro (patrones
+  # de diferencias de cuadrigramas con espacio); 2) giro global, paso, desfases y segmentación.
+  # Controles positivos: ~80 % de los textos se recuperan al 100 % (fase 1 falla en ~1 de cada 5).
+  anillos_espacio:
+    strategy: rings
+    scorer: ring
+    pages: explore
+    schemes: [glyph, eva]
+    directions: [fwd, rev]
+    modes: [mono]
+    periods: [1, 2, 3, 4]
+    pos: ["esp:alt", "esp:odo", "esp:alt:e3"]
+    iters: 100000
+    max_glyphs: 1500
     controls: true
     control_kind: markov1
     controls_n: 2

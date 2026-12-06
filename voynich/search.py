@@ -216,7 +216,7 @@ def plan_campaign(name: str) -> int:
             cfg.get("periods", [1]), cfg.get("pos", ["none"])):
         if pos == "slots" and mode == "mono":
             continue
-        if scorer == "ring" and pos == "odo" and period != 2:
+        if scorer == "ring" and "odo" in pos.split(":") and period != 2:
             continue  # cuentakilómetros: en una página solo se mueve el 2º anillo  # los alfabetos por posición multiplican los símbolos: solo homofónico
         cribs = ["none"]
         if cfg.get("crib_glyphs"):  # crib: cada glifo candidato = cada conjunción de la lengua

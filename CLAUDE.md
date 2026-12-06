@@ -131,7 +131,7 @@ docs/BITACORA.md        bitácora de experimentos (leer antes de proponer algo "
 | `pos: slots` | un alfabeto para letra inicial / medio / final / palabra de una letra (homofónico sobre glifo×posición) |
 | `transp: ckey:/dec:/snake:/nth:/wdrop:` | **"todo o nada"**: columnar con palabra clave, decimación, bustrófedon, nulos en posiciones fijas, primer/último glifo nulo (se enumeran enteros con `vms pum scan`) |
 | esquema `apr_*` | agrupación verbosa aprendida (`config/learned_schemes.yaml`): operaciones merge/drop por palabra |
-| `strategy: rings` | **anillos** (idea del usuario): César con alfabeto interior ORDENADO que gira k pasos por palabra; 1-4 anillos alternos (`pos: alt`, `period` = nº de anillos) o cuentakilómetros (`pos: odo`); `mono`/`homo` (derivaciones). Backtracking por palabras con poda guiado por diccionario (`voynich/rings.py`, `voynich/cpu/rings.cpp`), solo CPU; k, desfases y k2 se ramifican dentro del árbol |
+| `strategy: rings` | **anillos** (idea del usuario): César con alfabeto interior ORDENADO que gira k pasos por palabra; 1-4 anillos alternos (`pos: alt`, `period` = nº de anillos) o cuentakilómetros (`pos: odo`); `alt:eM` gira cada M palabras (Alberti: cada 3-4); `mono`/`homo` (derivaciones). Backtracking por palabras con poda guiado por diccionario (`voynich/rings.py`, `voynich/cpu/rings.cpp`), solo CPU; k, desfases y k2 se ramifican dentro del árbol. `pos: esp:…` = anillo de 25 con ESPACIO cifrado y huecos del manuscrito falsos (`rings.stream_attack`, dos fases) |
 | `vms eyeball` | César, Atbash, afín (a·x+b mod 24) y Vigenère con las palabras clave, sobre letras EVA: galería en `results/eyeball/<folio>.md` para revisar a ojo |
 
 El desplazamiento se generalizó: `letra = (clave[token] + shift[clase[i]]) mod 24`, con
@@ -204,6 +204,7 @@ scripts/vms selftest --lang la --mode multi --nsym 40 --strategy beam+sa
 scripts/vms selftest --lang la --mode homo --scorer anagram
 scripts/vms selftest --lang la --mode mono --pos text:1      # posicionales: text:K | wordidx:K | word:free | slots
 .venv/bin/python -c "from voynich import rings; rings.selftest('la_rit', 4)"   # anillos: control positivo
+.venv/bin/python -c "from voynich import rings; rings.stream_selftest('la', 2)"  # anillos con espacio cifrado
 ```
 
 Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
@@ -235,7 +236,7 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 18 | "Todo o nada" de álgebra sencilla (`vms pum scan`): enumeración exhaustiva por página; la huella no discrimina (exceso de orden); 3 mejores por familia → campaña `pum` (5760) | encolada |
 | 19 | Campaña **`brutal`** (decisión del usuario: atacar a fondo las páginas poco estudiadas): 26 páginas Currier B (`pages.yaml: sosas_ampliadas`) × glyph/apr_todo × fwd/rev × homo/homonull/multi × 9 lenguas, 2 controles (5616) | encolada |
 | 21 | Trabajador CPU (E26): mismo kernel con g++/OpenMP, controles positivos en CPU homo 100 %, multi beam+sa 96 % (igual que GPU). Corre a la vez que la GPU sobre la misma cola (+~45 % de ritmo) | ✅ en marcha |
-| 22 | Anillos (E28-E29): estadística en contra (repetición), pero solver por diccionario implementado; controles positivos 100 % (1-4 anillos alt, odo; la, la_rit, osp_xv; ~2 s/página). Campañas `anillos` (3200) y `anillos_brutal` (20800) al FINAL de la cola de la CPU (programador en segundo plano que espera a que acabe la cadena CPU y no arranca si hay `state/EMERGENCIA`) | encoladas |
+| 22 | Anillos (E28-E30): estadística en contra (repetición), pero solvers implementados. Espacios = orden de girar: backtracking por diccionario, controles 100 % (1-4 anillos alt, odo, cada 1-4 palabras). Espacio CIFRADO con huecos falsos (anillo de 25): ataque en dos fases (anillo por puntuación invariante al giro + árbol/recocido; después paso/desfases), ~80 % de controles al 100 %. Campañas `anillos` (10880), `anillos_espacio` (2880), `anillos_brutal` (20800) al FINAL de la cola CPU (programador que espera a la cadena CPU y no arranca si hay `state/EMERGENCIA`) | encoladas |
 | 20 | Cola repriorizada (2026-12-05, criterio: lo que más apoyan los datos primero): `cribs` → `aprendido` → `brutal` → `slots` → `posicional` → `cribs_anagram` → resto de `multi` y `anagram` → `alberti` → `transp` → `pum` → `posicional_progresivo`. Lanzada con `scripts/cola.sh ...` (commit + push tras cada campaña) + `scripts/autosave.sh` (commit + push horario) | en curso |
 
 ## Operativa de la cola (importante)

@@ -163,3 +163,17 @@ def test_rings_roundtrip():
         key = np.full(rings.MAXG, 255, np.uint8)
         key[:24] = pos
         assert rings.decrypt(ct, key, prm, n, odo) == [[int(x) for x in w] for w in plain]
+
+
+def test_rings_stream_roundtrip():
+    """Anillos con ESPACIO cifrado (E30): cifrar y descifrar con la clave real devuelve el claro."""
+    import numpy as np
+    from voynich import rings
+    rng = np.random.default_rng(2)
+    plain = [list(map(int, rng.integers(0, 24, size=int(rng.integers(1, 9))))) for _ in range(60)]
+    for n, odo, every in ((1, False, 1), (3, False, 1), (2, True, 1), (1, False, 3)):
+        ct, pos, prm = rings.stream_encrypt(plain, rng, n, odo, every)
+        key = np.full(rings.MAXG, 255, np.uint8)
+        key[:25] = pos
+        assert rings.stream_decrypt(ct, key, prm, n, odo, every) == plain
+    assert rings.parse_pos("esp:odo:e2") == (True, True, 2) and rings.parse_pos("alt") == (False, False, 1)

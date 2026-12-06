@@ -234,3 +234,12 @@ manifiesto).
   Intentaría hacer backtrack." Hecho (E29): solver de backtracking por diccionario, controles positivos
   100 % con 1-4 anillos; campañas `anillos` y `anillos_brutal` al final de la cola de la CPU. Piloto: el
   texto real encaja PEOR que sus controles.
+
+## 2026-12-06 · ¿Cómo se descifra con espacios? / dispositivos de la época
+- Usuario: "no veo claro cómo descifras si hay espacios". Explicado: (1) espacios visibles = orden de
+  girar (lo implementado); (2) espacio en el anillo: se gira al leer el glifo-espacio, que cambia cada
+  palabra; con hueco visible el último glifo rotaría (el Voynich acaba el 92 % de palabras en 5 glifos →
+  descartado); sin hueco visible (huecos falsos) queda abierto → añadido a la cola (E30).
+- Usuario: "Añádelo a la cola. ¿Había dispositivos de cifrado en esa época?" → disco de Alberti (h. 1467):
+  exactamente un anillo que gira; Alberti proponía cambiar de posición cada pocas palabras → añadida la
+  variante "gira cada M palabras" (alt:e2/e3/e4).

@@ -88,8 +88,13 @@ def sync_check():
                         "COALESCE(worker,'gpu')=?", (w,)).fetchone()[0]
         if n and not search[w]:
             msgs.append(f"{n} trabajos 'running' de {w} sin proceso vivo (se recuperan al relanzar {w})")
-        if n > 16:
-            msgs.append(f"{w} tiene {n} trabajos 'running' (> 1 lote)")
+        # GPU/CPU con el kernel: 1 lote = 16; anillos (scorer 'ring', solo CPU): 4 por hilo (≤ 128)
+        nk = con.execute("SELECT count(*) FROM jobs WHERE status='running' AND COALESCE(worker,'gpu')=? "
+                         "AND IFNULL(scorer,'quad')!='ring'", (w,)).fetchone()[0]
+        if nk > 16:
+            msgs.append(f"{w} tiene {nk} trabajos 'running' (> 1 lote)")
+        if n - nk > 128:
+            msgs.append(f"{w} tiene {n - nk} trabajos de anillos 'running' (> 128)")
     dup = con.execute("SELECT count(*) FROM jobs j WHERE status='done' AND NOT EXISTS "
                       "(SELECT 1 FROM results r WHERE r.job_id=j.id)").fetchone()[0]
     if dup:

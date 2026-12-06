@@ -92,3 +92,20 @@ la_rit:
   words: [et, in, ora, pro, nobis, sancte, sancta, domine, deus, christe, eleison, kyrie, miserere, libera, nos, te, rogamus, audi, per, omnes, qui, dominum, nostrum, amen, spiritus, benedic, hanc, creaturam, aquae, filii]
   units: [qu, us, um, rum, bus, que, con, per, pro, ur, is, er, et, en, in, it, es, am, nt, ti, tur, ae, ius, ent, ter, st]
   conj: [et]   # conjunción copulativa más frecuente del corpus (cribs)
+
+fr:
+  name: Francés medio (s. XIV-XV)
+  # Añadido 2026-12-06 (usuario). Apóstrofes: la normalización los trata como separador (l'ame -> l ame);
+  # como los espacios se ignoran, en el texto continuo queda "lame". Le Ménagier de Paris (h. 1393) es un
+  # tratado doméstico con RECETAS y remedios: el registro más parecido a la sección de recetas.
+  sources:
+    # transcluidos desde el espacio "Page" (ns 104 en fr.wikisource). Ojo: las ediciones del s. XIX
+    # traen introducción y notas en francés moderno (contaminación tolerable, como en otras lenguas)
+    - {type: wikisource, name: menagier1_p, lang: fr, ns: 104, prefix: "Le ménagier de Paris, traité de morale et d'économie domestique composé vers 1393, tome 1.pdf/"}
+    - {type: wikisource, name: menagier2_p, lang: fr, ns: 104, prefix: "Le ménagier de Paris, traité de morale et d'économie domestique composé vers 1393, tome 2.pdf/"}
+    - {type: wikisource, name: froissart_p, lang: fr, ns: 104, prefix: "Froissart - Les Chroniques de Sire Jean Froissart, revues par Buchon, Tome II, 1835.djvu/", max_pages: 300}
+    - {type: wikisource, name: tour_landry, lang: fr, ns: 104, prefix: "Livre du Chevalier de La Tour Landry.djvu/"}
+  words: [de, la, le, et, que, les, en, il, qui, ne, des, se, du, pour, par, son, au, plus, si, sa, ce, dieu, tout, comme, bien, grant, eaue, herbe, fait, mais]
+  units: [qu, ch, ou, oi, ai, au, eu, an, en, "on", es, er, re, nt, ent, gn, ill, ss, ll, que, les, de, le, ur]
+  conj: [et]   # conjunción copulativa (cribs)
+

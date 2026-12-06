@@ -359,6 +359,19 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   por `CpuGuard`. Añadido el mismo protocolo (pausa a `cpu_safety.max_temp`, reanuda a `resume_temp`)
   antes de cada tanda de 88 trabajos (~25 s). Pico puntual: 79 °C un minuto después. Cadena CPU relanzada.
 
+### E37 · Francés medio (`fr`) (sugerencia del usuario, 2026-12-06)
+- Lengua de cultura (corte, medicina, alquimia) en 1400-1500; faltaba. Apóstrofes: `normalize_words` los
+  trata como separador (`l'ame` → `l ame`); como los espacios se ignoran, en el texto continuo da `lame`.
+- Corpus (fr.wikisource, transcluido desde "Page", ns 104): Le Ménagier de Paris t. 1 (h. 1393, tratado
+  doméstico con recetas; el t. 2 no está transcrito), Froissart (Buchon 1835, 300 págs) y Livre du Chevalier
+  de La Tour Landry (1371-72). Villon descartado: la edición es sobre todo comentario moderno. 477.090
+  palabras, 2.040.804 letras; techo −4,243, suelo −6,479. Palabras clave fuera del top-300: eaue, herbe.
+- Trampas: (1) primera descarga vacía (transclusión) → ns 104; (2) la caché de `fetch` se identifica por el
+  NOMBRE de la fuente: para re-descargar sin borrar, renombrar la fuente (los ficheros vacíos antiguos
+  quedan en data/raw/corpus/fr/, sin uso).
+- Replanificadas todas las campañas (+7772 trabajos, de ellos 316 candidatos nuevos de `pum` para otras
+  lenguas); cola reordenada por duración (los restos en francés de campañas acabadas van primero).
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

@@ -41,7 +41,9 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    (`enm`; "inglés antiguo" en 1400-1500 es inglés medio), alemán medio/temprano nuevo
    alto alemán (`gmh`). 20-30 palabras clave por lengua en `config/languages.yaml`.
    Añadido 2026-12-05: **latín ritual** (`la_rit`: letanías, exorcismos, bendiciones) por la
-   hipótesis del "conjuro" del usuario (E25).
+   hipótesis del "conjuro" del usuario (E25). Añadido 2026-12-06: **francés medio** (`fr`: Le Ménagier
+   de Paris h. 1393 —recetas y remedios—, Froissart, Chevalier de La Tour Landry; 2,0 M letras; los
+   apóstrofes se tratan como separador, `l'ame` → `lame` en el texto continuo) (E37).
 7. **Venvs**: el `.venv` (2,9 GB) está en el repo porque el disco del home tiene espacio
    (64 GB libres). Si falta espacio, moverlo a `/media/pianista/Disco Viejo/ai`
    (NTFS + espacio en la ruta: usar symlink).
@@ -239,6 +241,7 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 22 | Anillos (E28-E30): estadística en contra (repetición), pero solvers implementados. Espacios = orden de girar: backtracking por diccionario, controles 100 % (1-4 anillos alt, odo, cada 1-4 palabras). Espacio CIFRADO con huecos falsos (anillo de 25): ataque en dos fases (anillo por puntuación invariante al giro + árbol/recocido; después paso/desfases), ~80 % de controles al 100 %. Campañas `anillos` (10880), `anillos_espacio` (2880), `anillos_brutal` (20800) al FINAL de la cola CPU (programador que espera a la cadena CPU y no arranca si hay `state/EMERGENCIA`) | encoladas |
 | 23 | **Clave común** (pregunta del usuario 2026-12-06): hasta ahora una clave POR PÁGINA. Campaña `comun` (1440): una sola clave para páginas virtuales (`pages.yaml: combos`, líneas intercaladas de 8-22 páginas, ~4000 glifos): `C_recetas1`, `C_recetas2` (validación cruzada) y `C_farmaciaA`; verbose/apr_todo/glyph_i/glyph × homo/homonull/mono. Cola: `brutal` → `comun` → resto | encolada |
 | 24 | Cola reordenada por duración (2026-12-06): explore(la_rit) → anillos_espacio → anillos → cribs_anagram → posicional → anillos_brutal → multi → anagram → slots → comun → alberti → posicional_progresivo → transp → brutal (resto) → pum | en curso |
+| 25 | Francés medio `fr` (E37): corpus desde el espacio "Page" (ns 104) de fr.wikisource; todas las campañas replanificadas (+7772 trabajos); cola reordenada por duración | en curso |
 | 20 | Cola repriorizada (2026-12-05, criterio: lo que más apoyan los datos primero): `cribs` → `aprendido` → `brutal` → `slots` → `posicional` → `cribs_anagram` → resto de `multi` y `anagram` → `alberti` → `transp` → `pum` → `posicional_progresivo`. Lanzada con `scripts/cola.sh ...` (commit + push tras cada campaña) + `scripts/autosave.sh` (commit + push horario) | en curso |
 
 ## Operativa de la cola (importante)

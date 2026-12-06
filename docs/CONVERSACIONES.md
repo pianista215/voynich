@@ -266,3 +266,8 @@ manifiesto).
 - Usuario: "Tampoco seas muy duro con la legibilidad: a ver si estamos cerca, nosotros lo veríamos y el
   algoritmo lo tira". Aclarado: nada se descarta (todo guardado); añadida la galería de revisión humana
   por campaña (E35) con cobertura de palabras reales y texto troceado en MAYÚSCULAS para leerlo a ojo.
+
+## 2026-12-06 · Francés
+- Usuario: "no hemos tenido en cuenta el francés; los apóstrofes pegan poco con el sistema pero igual
+  deberíamos añadirlo". Añadido `fr` (E37): los apóstrofes no son problema (se ignoran como los espacios).
+  Corpus con Le Ménagier de Paris (recetas, h. 1393). Todas las campañas replanificadas y cola reordenada.

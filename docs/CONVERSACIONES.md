@@ -263,3 +263,6 @@ manifiesto).
   par). Lectura de la clave en `alberti` añadida al resumen automático; por azar las claves de ≤ 5 letras
   casi siempre "son" alguna palabra, así que solo cuentan comparadas con los controles o si son largas.
   No hay campaña GPU nueva: el orden de la cola no cambia.
+- Usuario: "Tampoco seas muy duro con la legibilidad: a ver si estamos cerca, nosotros lo veríamos y el
+  algoritmo lo tira". Aclarado: nada se descarta (todo guardado); añadida la galería de revisión humana
+  por campaña (E35) con cobertura de palabras reales y texto troceado en MAYÚSCULAS para leerlo a ojo.

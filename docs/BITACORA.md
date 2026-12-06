@@ -344,6 +344,16 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   `aprendido` al crear el índice E27). Cadenas relanzadas con lo pendiente primero.
 - Lección: TODO criterio relativo necesita un suelo de cordura; y una cadena no debe avanzar en silencio.
 
+### E35 · Galería de revisión humana (petición del usuario, 2026-12-06) · `results/revision/`
+- Preocupación del usuario: que un descifrado CERCANO (legible a medias) quede fuera por los umbrales.
+  Nada se borra (todo está en la DB y en `results/campanas/*.csv`); los criterios solo marcan "hallazgos".
+- Nuevo criterio pensado para el ojo, independiente de los cuadrigramas: COBERTURA = % de letras que se
+  trocean en palabras reales de ≥ 4 letras de la lengua (programación dinámica, léxico de 20.000 formas),
+  frente a sus controles. Calibración: latín real 87 %, letras barajadas 8 %, latín con 30 % de letras
+  erróneas 21 % (un descifrado a medias SÍ destaca). `scripts/analisis/revision.py <campaña>`.
+- Resultado (7 campañas): Δcob medio entre −2,8 y +2,5 pt; los mejores son bucles de palabras frecuentes
+  ("QUER AQUE QUERA…", "NONO NONO", "EINN EINN", "UNDE ALLEN"), no frases. Se revisará cada campaña al acabar.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

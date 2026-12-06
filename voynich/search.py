@@ -178,6 +178,10 @@ def ciphertext(page: str, scheme: str, direction: str, transp: str, mode: str,
     words = [w.replace("?", "") for w in pages()[page].text_spaced.split()]
     words = [w for w in words if w]
     clitic = crib.split("=")[0] if crib != "none" else None
+    if control.startswith("wshuf"):
+        # control "palabras barajadas" (E38): mismas palabras del Voynich (misma repetición de palabras
+        # enteras) en orden aleatorio. Justo para los anillos: un giro real se rompe al desordenar.
+        words = list(np.random.default_rng(seed ^ 0x5EED).permutation(words))
     ct, vocab, pinfo = build_cipher(words, scheme, direction, transp, mode, scorer, pos,
                                     clitic=clitic)
     if control == "shuffle":
@@ -260,12 +264,13 @@ def _plan_variants(rows, cfg, name, page, scheme, transp, lang, mode, period, po
     dirs = cfg["directions"]
     variants = [(d, "real") for d in dirs]
     if cfg.get("controls", True):
-        kind = cfg.get("control_kind", "markov1")
-        variants.append(("fwd", kind))
         # varios controles: con paisajes accidentados (multiletra) uno solo mide la suerte
-        # del optimizador, no la señal. Se compara con el MEJOR de ellos.
-        for i in range(2, int(cfg.get("controls_n", 1)) + 1):
-            variants.append(("fwd", f"{kind}#{i}"))
+        # del optimizador, no la señal. Se compara con el MEJOR de ellos. `extra_controls`
+        # añade otros tipos (p.ej. wshuf en los anillos, E38).
+        for kind in [cfg.get("control_kind", "markov1")] + list(cfg.get("extra_controls", [])):
+            variants.append(("fwd", kind))
+            for i in range(2, int(cfg.get("controls_n", 1)) + 1):
+                variants.append(("fwd", f"{kind}#{i}"))
     for direction, control in variants:
         d = dict(campaign=name, page=page, scheme=scheme, direction=direction, transp=transp,
                  lang=lang, mode=mode, period=period, control=control, scorer=scorer, pos=pos,

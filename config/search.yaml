@@ -254,6 +254,7 @@ campaigns:
     max_words: 250
     controls: true
     control_kind: markov1
+    extra_controls: [wshuf]   # palabras barajadas (E38)
     controls_n: 2
   anillos_brutal:
     strategy: rings
@@ -271,6 +272,7 @@ campaigns:
     max_words: 250
     controls: true
     control_kind: markov1
+    extra_controls: [wshuf]   # palabras barajadas (E38)
     controls_n: 2
   # Anillo de 25 casillas con ESPACIO cifrado (abc…z + espacio) y huecos del manuscrito FALSOS: se
   # descifra glifo a glifo girando al leer el glifo-espacio. Ataque en dos fases (rings.stream_attack):
@@ -290,6 +292,7 @@ campaigns:
     max_glyphs: 1500
     controls: true
     control_kind: markov1
+    extra_controls: [wshuf]   # palabras barajadas (E38)
     controls_n: 2
 
   # Francés de las campañas A MEDIO procesar al añadir `fr` (2026-12-06, petición del usuario: pasar por
@@ -385,6 +388,7 @@ campaigns:
     max_words: 250
     controls: true
     control_kind: markov1
+    extra_controls: [wshuf]   # palabras barajadas (E38)
     controls_n: 2
     langs:
     - fr

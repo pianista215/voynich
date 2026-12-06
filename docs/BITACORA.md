@@ -378,6 +378,19 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   (cribs_anagram, anillos_espacio, cribs, aprendido, explore) → posicional_fr, anillos_fr, anagram_fr,
   multi_fr, brutal_fr (~1,3 h en total) → resto por duración.
 
+### E38 · Balance del francés y control "palabras barajadas" para los anillos (2026-12-06)
+- **Francés en lo ya procesado** (ΔL medio fr / resto, puesto del francés): posicional +0,103 / +0,031
+  (1.º de 10; 10 de 24 con ΔL ≥ 0,15 pero NINGUNO con word_z ≥ 2), brutal −0,001 / −0,010 (1.º),
+  anagram −0,039 / −0,042 (3.º), anillos −0,170 / −0,138 (9.º), multi −0,039 / +0,004 (10.º). Mejores de
+  brutal_fr: "… TAILLEUR … TUEE … AILES … TUES …" (sopa de terminaciones). El francés tiende a quedar
+  arriba en homofónico/posicional (ortografía con mucha `e` y terminaciones repetidas), sin palabras.
+- **7 "hallazgos" de anillos (modo palabra)**: bucles del diccionario ("ALLI … ALLI …", "CELLE CELLE",
+  "RARA RARA", "TANT QUANT TANTA"). Causa: el solver fuerza palabras del diccionario y el Voynich REPITE
+  palabras enteras; el control markov1 (glifo a glifo) no repite palabras → control injusto para este
+  método. Nuevo control `wshuf` (mismas palabras del Voynich en orden aleatorio; `extra_controls` en las
+  campañas de anillos, +19008 trabajos): un giro real se rompe al desordenar; la mera repetición no.
+  Los hallazgos de anillos quedan pendientes de superar también a `wshuf`.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

@@ -6,12 +6,6 @@ Ver también `results/verificaciones.md` (análisis manual de cada caso).
 | # | estado | veredicto | fichero | motivo | primera vez | retirado |
 |---|---|---|---|---|---|---|
 | 1242 | activo | descartado | [1242_gp_f105r.md](1242_gp_f105r.md) | palabras z=4.6 (+5.2 sobre control, 3 largas) | 2026-12-03 22:17 |  |
-| 65113 | activo |  | [65113_osp_xv_f58r.md](65113_osp_xv_f58r.md) | legibilidad +0.247 sobre control | 2026-12-06 11:30 |  |
-| 65125 | activo |  | [65125_osp_xv_f58r.md](65125_osp_xv_f58r.md) | legibilidad +0.422 sobre control | 2026-12-06 11:31 |  |
-| 65133 | activo |  | [65133_osp_xv_f58r.md](65133_osp_xv_f58r.md) | legibilidad +0.612 sobre control | 2026-12-06 11:31 |  |
-| 65310 | activo |  | [65310_enm_f58r.md](65310_enm_f58r.md) | legibilidad +0.339 sobre control | 2026-12-06 11:32 |  |
-| 65318 | activo |  | [65318_enm_f58r.md](65318_enm_f58r.md) | legibilidad +0.702 sobre control | 2026-12-06 11:32 |  |
-| 65326 | activo |  | [65326_enm_f58r.md](65326_enm_f58r.md) | legibilidad +0.522 sobre control | 2026-12-06 11:32 |  |
 | 1730 | retirado | descartado | [1730_la_f58r.md](1730_la_f58r.md) | legibilidad +0.159 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1814 | retirado | descartado | [1814_gl_pt_xv_f58r.md](1814_gl_pt_xv_f58r.md) | legibilidad +0.528 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1817 | retirado | descartado | [1817_gl_pt_xv_f58r.md](1817_gl_pt_xv_f58r.md) | legibilidad +0.514 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
@@ -21,3 +15,9 @@ Ver también `results/verificaciones.md` (análisis manual de cada caso).
 | 1895 | retirado | descartado | [1895_la_f58v.md](1895_la_f58v.md) | legibilidad +0.207 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1921 | retirado | descartado | [1921_gl_pt_xv_f58v.md](1921_gl_pt_xv_f58v.md) | legibilidad +0.360 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1924 | retirado | descartado | [1924_gl_pt_xv_f58v.md](1924_gl_pt_xv_f58v.md) | legibilidad +0.357 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
+| 65113 | retirado |  | [65113_osp_xv_f58r.md](65113_osp_xv_f58r.md) | legibilidad +0.247 sobre control | 2026-12-06 11:30 | 2026-12-06 11:41 |
+| 65125 | retirado |  | [65125_osp_xv_f58r.md](65125_osp_xv_f58r.md) | legibilidad +0.422 sobre control | 2026-12-06 11:31 | 2026-12-06 11:41 |
+| 65133 | retirado |  | [65133_osp_xv_f58r.md](65133_osp_xv_f58r.md) | legibilidad +0.612 sobre control | 2026-12-06 11:31 | 2026-12-06 11:41 |
+| 65310 | retirado |  | [65310_enm_f58r.md](65310_enm_f58r.md) | legibilidad +0.339 sobre control | 2026-12-06 11:32 | 2026-12-06 11:41 |
+| 65318 | retirado |  | [65318_enm_f58r.md](65318_enm_f58r.md) | legibilidad +0.702 sobre control | 2026-12-06 11:32 | 2026-12-06 11:41 |
+| 65326 | retirado |  | [65326_enm_f58r.md](65326_enm_f58r.md) | legibilidad +0.522 sobre control | 2026-12-06 11:32 | 2026-12-06 11:41 |

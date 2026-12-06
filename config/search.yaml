@@ -36,6 +36,8 @@ findings:                     # SIEMPRE relativos al control Markov (nunca absol
   min_word_z_vs_control: 4.0  # word_z real - word_z del control, y además...
   min_word_z: 3.0             # ...el propio word_z debe ser significativo frente al azar, y...
   min_long_hits: 3            # ...al menos 3 palabras clave DISTINTAS de >=4 letras
+  min_legibility_abs: 0.0     # cordura: mejor que letras barajadas (E34: anillos con L negativa)
+  min_plain_len: 200          # cordura: al menos 200 letras descifradas (E34: 33 letras de una página)
 
 campaigns:
   # Fase 1: sustitución (mono/homofónica/nulos) x tokenización x dirección x lengua

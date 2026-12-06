@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-06T11:55:11+01:00",
- "commit": "4b1c8ae0ed05b550ff29fb98375f445d1d4af1fe",
+ "generado": "2026-12-06T12:15:07+01:00",
+ "commit": "a6d7448e2fd76fe160e17658ad610104ddc64243",
  "python": "3.10.12",
  "numpy": "2.2.6",
  "cupy": "14.2.0",
@@ -35,6 +35,36 @@
    "chaucer4.txt": {
     "sha256": "51baf8efd2f5bc1a961035fa5bcdd765265636cad5d7b73d4ed0426f66880b35",
     "bytes": 1483694
+   }
+  },
+  "fr": {
+   "froissart.txt": {
+    "sha256": "7a4df3d3ed16622730d891c8ad8ea3c3114b2dd562229d16174714cb58c2e9db",
+    "bytes": 756
+   },
+   "froissart_p.txt": {
+    "sha256": "5ff8fa6e74850e3ededb494d38fedf2c5c2d961850b19b0727d93005291783aa",
+    "bytes": 1332692
+   },
+   "menagier1.txt": {
+    "sha256": "8b29abad966ac1a437279def52ee902375f66d0164ca7f63242ae1d557546538",
+    "bytes": 43
+   },
+   "menagier1_p.txt": {
+    "sha256": "94929bf3e0823a586547a1c61896144884cd7b13aa0b86d1cb9495d81f89da3f",
+    "bytes": 511126
+   },
+   "menagier2.txt": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+   },
+   "menagier2_p.txt": {
+    "sha256": "489f4791e0d32588a605be5fe60e027fcac3c6c022d4e0c7ce67b3b0d2ed5aa7",
+    "bytes": 602
+   },
+   "villon.txt": {
+    "sha256": "9a25e9f9b9bb9d8008806bb907ab2b86e36e7d6b61f8cb17f8c49574cc3f932d",
+    "bytes": 47
    }
   },
   "gl_pt_xv": {

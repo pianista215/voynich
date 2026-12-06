@@ -6,6 +6,11 @@ Ver también `results/verificaciones.md` (análisis manual de cada caso).
 | # | estado | veredicto | fichero | motivo | primera vez | retirado |
 |---|---|---|---|---|---|---|
 | 1242 | activo | descartado | [1242_gp_f105r.md](1242_gp_f105r.md) | palabras z=4.6 (+5.2 sobre control, 3 largas) | 2026-12-03 22:17 |  |
+| 34685 | activo |  | [34685_osp_xv_f105r.md](34685_osp_xv_f105r.md) | legibilidad +0.826 sobre control | 2026-12-06 12:01 |  |
+| 34702 | activo |  | [34702_osp_xv_f105r.md](34702_osp_xv_f105r.md) | legibilidad +0.666 sobre control | 2026-12-06 12:01 |  |
+| 34838 | activo |  | [34838_gl_pt_xv_f105r.md](34838_gl_pt_xv_f105r.md) | legibilidad +0.363 sobre control | 2026-12-06 12:01 |  |
+| 35958 | activo |  | [35958_ca_f111r.md](35958_ca_f111r.md) | legibilidad +0.181 sobre control | 2026-12-06 12:06 |  |
+| 57437 | activo |  | [57437_gp_f58r.md](57437_gp_f58r.md) | legibilidad +0.206 sobre control | 2026-12-06 12:09 |  |
 | 1730 | retirado | descartado | [1730_la_f58r.md](1730_la_f58r.md) | legibilidad +0.159 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1814 | retirado | descartado | [1814_gl_pt_xv_f58r.md](1814_gl_pt_xv_f58r.md) | legibilidad +0.528 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1817 | retirado | descartado | [1817_gl_pt_xv_f58r.md](1817_gl_pt_xv_f58r.md) | legibilidad +0.514 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |

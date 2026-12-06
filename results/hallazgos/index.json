@@ -2,7 +2,7 @@
  "1242": {
   "first_seen": "2026-12-03 22:17",
   "status": "activo",
-  "last_seen": "2026-12-06 14:34",
+  "last_seen": "2026-12-06 15:02",
   "reason": "palabras z=4.6 (+5.2 sobre control, 3 largas)",
   "file": "1242_gp_f105r.md",
   "verify": [
@@ -699,8 +699,8 @@
  "34685": {
   "first_seen": "2026-12-06 12:01",
   "status": "activo",
-  "last_seen": "2026-12-06 14:34",
-  "reason": "legibilidad +0.826 sobre control",
+  "last_seen": "2026-12-06 15:02",
+  "reason": "legibilidad +0.215 sobre control",
   "file": "34685_osp_xv_f105r.md",
   "verify": [
    {
@@ -711,8 +711,8 @@
  "34702": {
   "first_seen": "2026-12-06 12:01",
   "status": "activo",
-  "last_seen": "2026-12-06 14:34",
-  "reason": "legibilidad +0.666 sobre control",
+  "last_seen": "2026-12-06 15:02",
+  "reason": "legibilidad +0.533 sobre control",
   "file": "34702_osp_xv_f105r.md",
   "verify": [
    {
@@ -722,21 +722,22 @@
  },
  "34838": {
   "first_seen": "2026-12-06 12:01",
-  "status": "activo",
-  "last_seen": "2026-12-06 14:34",
+  "status": "retirado",
+  "last_seen": "2026-12-06 14:48",
   "reason": "legibilidad +0.363 sobre control",
   "file": "34838_gl_pt_xv_f105r.md",
   "verify": [
    {
     "error": "verificación no implementada para anillos (rings.py)"
    }
-  ]
+  ],
+  "retired": "2026-12-06 14:49"
  },
  "35958": {
   "first_seen": "2026-12-06 12:06",
   "status": "activo",
-  "last_seen": "2026-12-06 14:34",
-  "reason": "legibilidad +0.181 sobre control",
+  "last_seen": "2026-12-06 15:02",
+  "reason": "legibilidad +0.153 sobre control",
   "file": "35958_ca_f111r.md",
   "verify": [
    {
@@ -747,7 +748,7 @@
  "57437": {
   "first_seen": "2026-12-06 12:09",
   "status": "activo",
-  "last_seen": "2026-12-06 14:34",
+  "last_seen": "2026-12-06 15:02",
   "reason": "legibilidad +0.206 sobre control",
   "file": "57437_gp_f58r.md",
   "verify": [
@@ -758,20 +759,21 @@
  },
  "59229": {
   "first_seen": "2026-12-06 12:16",
-  "status": "activo",
-  "last_seen": "2026-12-06 14:34",
+  "status": "retirado",
+  "last_seen": "2026-12-06 14:40",
   "reason": "legibilidad +0.207 sobre control",
   "file": "59229_ca_f58v.md",
   "verify": [
    {
     "error": "verificación no implementada para anillos (rings.py)"
    }
-  ]
+  ],
+  "retired": "2026-12-06 14:41"
  },
  "72729": {
   "first_seen": "2026-12-06 12:49",
   "status": "activo",
-  "last_seen": "2026-12-06 14:34",
+  "last_seen": "2026-12-06 15:02",
   "reason": "legibilidad +0.164 sobre control",
   "file": "72729_fr_f111r.md",
   "verify": [
@@ -783,8 +785,8 @@
  "60314": {
   "first_seen": "2026-12-06 14:06",
   "status": "activo",
-  "last_seen": "2026-12-06 14:34",
-  "reason": "legibilidad +0.584 sobre control",
+  "last_seen": "2026-12-06 15:02",
+  "reason": "legibilidad +0.229 sobre control",
   "file": "60314_gp_f58v.md",
   "verify": [
    {
@@ -795,7 +797,7 @@
  "60801": {
   "first_seen": "2026-12-06 14:08",
   "status": "activo",
-  "last_seen": "2026-12-06 14:34",
+  "last_seen": "2026-12-06 15:02",
   "reason": "legibilidad +0.215 sobre control",
   "file": "60801_la_rit_f58v.md",
   "verify": [
@@ -806,21 +808,22 @@
  },
  "62006": {
   "first_seen": "2026-12-06 14:14",
-  "status": "activo",
-  "last_seen": "2026-12-06 14:34",
+  "status": "retirado",
+  "last_seen": "2026-12-06 14:50",
   "reason": "legibilidad +0.462 sobre control",
   "file": "62006_osp_xv_f105r.md",
   "verify": [
    {
     "error": "verificación no implementada para anillos (rings.py)"
    }
-  ]
+  ],
+  "retired": "2026-12-06 14:51"
  },
  "62197": {
   "first_seen": "2026-12-06 14:14",
   "status": "activo",
-  "last_seen": "2026-12-06 14:34",
-  "reason": "legibilidad +0.260 sobre control",
+  "last_seen": "2026-12-06 15:02",
+  "reason": "legibilidad +0.234 sobre control",
   "file": "62197_gp_f105r.md",
   "verify": [
    {
@@ -831,12 +834,70 @@
  "64001": {
   "first_seen": "2026-12-06 14:22",
   "status": "activo",
-  "last_seen": "2026-12-06 14:34",
+  "last_seen": "2026-12-06 15:02",
   "reason": "legibilidad +0.336 sobre control",
   "file": "64001_osp_xv_f111r.md",
   "verify": [
    {
     "error": "verificación no implementada para anillos (rings.py)"
+   }
+  ]
+ },
+ "13625": {
+  "first_seen": "2026-12-06 15:02",
+  "status": "activo",
+  "last_seen": "2026-12-06 15:02",
+  "reason": "legibilidad +0.266 sobre control",
+  "file": "13625_gl_pt_xv_f105r.md",
+  "verify": [
+   {
+    "folio": "f2r",
+    "coverage": 0.9368131868131868,
+    "legibility": -0.9248743473639501,
+    "word_z": 0.26968388322761816,
+    "sample": "eouecacoetqentoreaneisqslaogesqnetantogonodeqdedenenaesedeweiltogmewsoldemorenaoronqtoatogaeaseaforesalaeltomeneseuaegccozoresqaenegeresqeaseueilaesslumrermccozeilmezsqormiaelueeutolorqsoraenqfozewdel"
+   },
+   {
+    "folio": "f26r",
+    "coverage": 0.9772079772079773,
+    "legibility": -0.4413556557592552,
+    "word_z": 1.8024864418076296,
+    "sample": "aoteqrmbouealtoogalesaneriseenisqqzrshewneraseernreleanteraseueriseueratqmmtfhdoriteceriseueraltordogeranmozenhqraurclfoguragndysaldoreraseusnderaseueranpeaeraseueriseuysbtorqnuerierieraltogermounoret"
+   },
+   {
+    "folio": "f75r",
+    "coverage": 0.9674229203025014,
+    "legibility": 0.08117350514125275,
+    "word_z": 0.8759864809632637,
+    "sample": "eorermogsogetnqcporumegeanqemoreriseaogdemeeranaeteeraloreraseuaealeraseueaseutoseerateerateuerateeteaepogeraseeaseuewleralgerdorntomenotedoteermeseerateeraseueraseogeranrermedotedosnoseuermedosaneral"
+   },
+   {
+    "folio": "f78r",
+    "coverage": 0.9755501222493888,
+    "legibility": 0.2205483113486266,
+    "word_z": -1.2386174212510124,
+    "sample": "aoposeepepeqwnsfqpufemoranzehcemwdordortoseueranderanmemotesemodetohnoreroseuerandornosqaeftoseueralaeueralerisaeratetoseutoteuerantoaeeritetodogemetoxltouaeaogedeowtogmeuerasqrhoneranmeranteceaeuitet"
+   },
+   {
+    "folio": "f103r",
+    "coverage": 0.9757067137809188,
+    "legibility": 0.1725192418466522,
+    "word_z": 0.8455615800463449,
+    "sample": "eteueaseueranpozeaiteueilretemeranmeiseueiseueraneiseuerltoseueraseuealgegmotetosmeandeuendaneteueiseuerisaeueiteaorandtogeanealeitantogoteueinoseueiseeiseueaneinaeuealaeilgnoogaimeseueraleriseuaealei"
+   },
+   {
+    "folio": "f113r",
+    "coverage": 0.9848417298261257,
+    "legibility": 0.22507141321331528,
+    "word_z": 0.761050046818924,
+    "sample": "epoemaomosetoseereboaosmetoseuaeisqeritetoseereisecereinoteeantosmueineiseerantaootetodsnmeansmeaiseeaismeiseueinssaneainogunmopewantosaeaseuensmeasewnealtoseuelpeposntnopetoseuosedouansaaorantoseueri"
+   },
+   {
+    "folio": "f88r",
+    "coverage": 0.9839228295819936,
+    "legibility": 0.018839602242099726,
+    "word_z": 0.5027716024549007,
+    "sample": "neandeasaecaeraendoandoraoheentandeaseuaeaneateandeaneaisqaoraendensaeseuerenaeanaeseueandesegmododoaldeueaweanaenaeandosqaormetodeeinaenaeseuaeseuaenaeseuermeseoermedaeeismeesealdoiedsrmohenodeteaorq"
    }
   ]
  }

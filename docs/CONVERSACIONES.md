@@ -243,3 +243,12 @@ manifiesto).
 - Usuario: "Añádelo a la cola. ¿Había dispositivos de cifrado en esa época?" → disco de Alberti (h. 1467):
   exactamente un anillo que gira; Alberti proponía cambiar de posición cada pocas palabras → añadida la
   variante "gira cada M palabras" (alt:e2/e3/e4).
+
+## 2026-12-06 · Verboso y homofónico; clave común para todo el manuscrito
+- Explicados verboso (grupo de glifos = 1 letra) y homofónico (varios glifos = la misma letra).
+- Usuario: "¿la homofonía sería igual que el anillo?" → No, es lo contrario: homofonía = varios símbolos
+  para UNA letra fija (descifrado inmediato con la tabla); anillo = UN símbolo con varias letras según la
+  posición (polialfabético).
+- Usuario: "lo de que varios símbolos sean una letra pero común para todo el manuscrito, ¿lo hemos
+  atacado? Añádelo si no". Hueco real: siempre una clave por página. Añadida la campaña `comun` (E32) con
+  una clave para grupos de 8-22 páginas, priorizada justo detrás de `brutal`.

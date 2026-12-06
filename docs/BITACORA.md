@@ -306,6 +306,17 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   sílabas multiletra. Lección: en multiletra, que la legibilidad aguante en otras páginas Currier B NO basta
   (comparten estadística); el criterio de palabras distintas (word_z ≥ 2) es el que separa.
 
+### E32 · Clave común a un grupo de páginas (2026-12-06) · campaña `comun`
+- **Pregunta** (usuario): "varios símbolos = una letra, pero igual para todo el manuscrito, ¿lo hemos
+  atacado?". Los grupos fijos (verbose, apr_todo) sí; pero cada página se resolvía con SU clave y solo
+  después se comprobaba en otras (`verify`). Nunca se había optimizado UNA clave para muchas páginas.
+- **Método**: páginas virtuales (`search._add_combos`, `pages.yaml: combos`): líneas intercaladas de todas
+  las páginas del grupo hasta ~4000 glifos (el motor admite 4096 símbolos). Grupos: C_recetas1
+  (f103r-f106v), C_recetas2 (f107r-f116r, muestra independiente para validación cruzada), C_farmaciaA
+  (farmacia + f58r/v). Esquemas verbose/apr_todo/glyph_i/glyph (1930-4062 símbolos), modos homo/homonull/
+  mono, 10 lenguas, fwd/rev, 2 controles, 40000 iteraciones, beam+sa. 1440 trabajos, tras `brutal`.
+- Señal esperada si fuera real: la misma lengua y claves parecidas en C_recetas1 y C_recetas2.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

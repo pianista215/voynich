@@ -87,7 +87,29 @@ def pages():
     global _PAGES
     if _PAGES is None:
         _PAGES = parse(TRANSCRIPTION)
+        _add_combos(_PAGES)
     return _PAGES
+
+
+def _add_combos(P: dict, max_glyphs: int = 4000):
+    """Páginas VIRTUALES (config/pages.yaml: combos) para buscar UNA CLAVE COMÚN a un grupo de
+    páginas: líneas intercaladas de todas ellas (línea 1 de cada página, luego la 2...) hasta
+    `max_glyphs` glifos (el motor admite 4096 símbolos por trabajo). Así la misma clave tiene que
+    valer a la vez para todo el grupo, no para una página (petición del usuario, 2026-12-06)."""
+    from .ivtff import Page
+    combos = load_cfg("pages").get("combos") or {}
+    for name, folios in combos.items():
+        src = [P[f] for f in folios if f in P]
+        out, items, n, i = [], [], 0, 0
+        while n < max_glyphs and any(i < len(p.lines) for p in src):
+            for p in src:
+                if i < len(p.lines) and n < max_glyphs:
+                    ln = p.lines[i]
+                    out.append(ln); items.append(("P", ln))
+                    n += len(ln.replace(".", "").replace(",", ""))
+            i += 1
+        pg = Page(name, {"L": src[0].currier if src else "?", "I": "combo"}, out, items)
+        P[name] = pg
 
 
 def build_cipher(words: list[str], scheme: str, direction: str, transp: str, mode: str,

@@ -217,6 +217,20 @@ campaigns:
     control_kind: markov1
     controls_n: 2
 
+  # CLAVE COMÚN a un grupo de páginas (pregunta del usuario, 2026-12-06): hasta ahora cada página tenía
+  # su propia clave. Aquí UNA clave para líneas intercaladas de 8-22 páginas (pages.yaml: combos):
+  # mucho más difícil "inventar" lengua. Verboso/aprendido + homofónico = la hipótesis más apoyada.
+  comun:
+    pages: comun
+    schemes: [verbose, apr_todo, glyph_i, glyph]
+    directions: [fwd, rev]
+    modes: [homo, homonull, mono]
+    iters: 40000
+    strategy: beam+sa
+    controls: true
+    control_kind: markov1
+    controls_n: 2
+
   # ANILLOS (idea del usuario, 2026-12-06): César con alfabeto interior ordenado que gira k pasos por
   # palabra; 1-4 anillos alternos (pos alt, period = nº de anillos) o cuentakilómetros (pos odo, 2).
   # Backtracking por palabras guiado por diccionario (voynich/rings.py, cpu/rings.cpp). Solo CPU.

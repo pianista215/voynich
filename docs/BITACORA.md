@@ -254,6 +254,9 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
 - **Conclusión**: descartado como capa única a cualquier granularidad más fina que la página. Por página =
   sustitución por página (ya cubierta). "Derivaciones elegantes" (el giro elige grafía, no letra) =
   homofónico (`homo`, ya en todas las campañas). No se lanza campaña GPU específica.
+- **Coincidencias por giro** (pregunta del usuario: ¿palabras parecidas porque "encajan" tras girar 1-3
+  pasos?): `anillos_parecidas.py`. Pares cercanos que son rotación exacta en el claro 0-0,03 %; cifrado con
+  anillos: idénticas ≤ 0,25 % y variantes a 1 glifo 0,8-4,2 %, frente a 3,3 % y 12,2 % del Voynich.
 
 ## Trampas conocidas (no volver a caer)
 

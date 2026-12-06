@@ -132,3 +132,23 @@ Con un disparador real el cociente sería ≈ 0. El mínimo es 0,50 (p, inicio d
 - Giro por PÁGINA = una sustitución fija por página → ya lo cubren todas las campañas (cada página se resuelve con su propia clave).
 - Variante de las "derivaciones elegantes" (25 símbolos base; el giro solo elige la grafía/variante, no la letra) = **homofónico**: el modo `homo` lo resuelve sea cual sea la regla de elección de variante (campañas brutal, aprendido, cribs...). El top10 del Voynich (18 %) por debajo de las lenguas (25-35 %) es compatible con algo de homofonía.
 - Ataque si hiciera falta: enumerar paso k (1-24) y nº de anillos n (1-4), clases = índice de palabra, recocido sobre el anillo exterior σ y los n interiores (`pos: wordidx:K` ya cubre 1 anillo con alfabeto mezclado: control positivo 100 %; campaña `posicional_progresivo` en cola).
+
+### ¿Parecidas o idénticas por casualidad tras girar? (pregunta del usuario, 2026-12-06)
+```
+Voynich (30 págs)        idénticas  3.26 %   variante a 1 glifo 12.21 %
+la      en claro          idénticas  6.35 %   variante a 1 glifo  3.80 %   pares 'rotación exacta' en el claro 0.0000 %
+la      1 anillo(s) ord   idénticas  0.00 %   variante a 1 glifo  2.05 %
+la      1 anillo(s) mez   idénticas  0.00 %   variante a 1 glifo  0.84 %
+la      2 anillo(s) ord   idénticas  0.00 %   variante a 1 glifo  1.84 %
+la      2 anillo(s) mez   idénticas  0.00 %   variante a 1 glifo  1.50 %
+la      4 anillo(s) ord   idénticas  0.00 %   variante a 1 glifo  1.38 %
+la      4 anillo(s) mez   idénticas  0.00 %   variante a 1 glifo  1.75 %
+osp_xv  en claro          idénticas  5.93 %   variante a 1 glifo 10.99 %   pares 'rotación exacta' en el claro 0.0308 %
+osp_xv  1 anillo(s) ord   idénticas  0.25 %   variante a 1 glifo  3.84 %
+osp_xv  1 anillo(s) mez   idénticas  0.17 %   variante a 1 glifo  3.51 %
+osp_xv  2 anillo(s) ord   idénticas  0.13 %   variante a 1 glifo  3.59 %
+osp_xv  2 anillo(s) mez   idénticas  0.04 %   variante a 1 glifo  3.84 %
+osp_xv  4 anillo(s) ord   idénticas  0.04 %   variante a 1 glifo  4.09 %
+osp_xv  4 anillo(s) mez   idénticas  0.08 %   variante a 1 glifo  4.18 %
+```
+Las coincidencias por giro existen pero son rarísimas: en el claro, pares de palabras cercanas que sean rotación exacta una de otra 0-0,03 %. Con anillos: idénticas ≤ 0,25 % (Voynich 3,3 %, ×13-80) y variantes a 1 glifo 0,8-4,2 % (Voynich 12,2 %, ×3-15). La casualidad no alcanza para explicar el Voynich.

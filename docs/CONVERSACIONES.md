@@ -222,3 +222,6 @@ manifiesto).
   delator es que girar por palabra DISPERSA cada palabra en 24-25 formas. Simulado 1-4 anillos: el texto
   pierde casi toda repetición; el Voynich repite como una lengua → descartado por palabra, línea, párrafo
   y glifo-disparador. Por página y "derivaciones" ya están cubiertos (sustitución por página / homofónico).
+- Usuario: "¿Y no podría darse la casualidad de que dos palabras sean parecidas porque justo transpongan
+  tras girar el anillo una o tres veces?" Medido: sí ocurre, pero 13-80 veces menos (idénticas) y 3-15
+  veces menos (a 1 glifo) de lo que se ve en el Voynich. No basta.

@@ -271,3 +271,14 @@ manifiesto).
 - Usuario: "no hemos tenido en cuenta el francés; los apóstrofes pegan poco con el sistema pero igual
   deberíamos añadirlo". Añadido `fr` (E37): los apóstrofes no son problema (se ignoran como los espacios).
   Corpus con Le Ménagier de Paris (recetas, h. 1393). Todas las campañas replanificadas y cola reordenada.
+
+## 2026-12-06 16:25 · Parada para apagar el PC
+- Parada ordenada: cadenas GPU y CPU → SIGINT con checkpoint (`batch.npz` y `batch_cpu.npz`, ambos lotes de
+  controles `lshuf` de `posicional` al ~50 %) → autosave y vigía → refind/export/auditoría.
+- Pendiente de veredicto: ¿la ventaja de `posicional` (+0,043 frente al mejor control, 65 %, todas las
+  lenguas) cae frente a `lshuf` (barajar dentro de cada línea)? (E39)
+- **Para reanudar** (orden por duración; los lotes a medias se retoman en la primera campaña):
+  `scripts/cola.sh posicional multi anagram slots comun alberti posicional_progresivo transp brutal pum`;
+  esperar a que la GPU retome; `WORKER=cpu THREADS=22 scripts/cola.sh posicional anillos_brutal multi
+  anagram slots comun alberti posicional_progresivo transp brutal pum`; `scripts/autosave.sh`;
+  `.venv/bin/python scripts/vigia.py`.

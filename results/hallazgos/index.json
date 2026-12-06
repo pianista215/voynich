@@ -2,7 +2,7 @@
  "1242": {
   "first_seen": "2026-12-03 22:17",
   "status": "activo",
-  "last_seen": "2026-12-06 14:03",
+  "last_seen": "2026-12-06 14:15",
   "reason": "palabras z=4.6 (+5.2 sobre control, 3 largas)",
   "file": "1242_gp_f105r.md",
   "verify": [
@@ -699,7 +699,7 @@
  "34685": {
   "first_seen": "2026-12-06 12:01",
   "status": "activo",
-  "last_seen": "2026-12-06 14:03",
+  "last_seen": "2026-12-06 14:15",
   "reason": "legibilidad +0.826 sobre control",
   "file": "34685_osp_xv_f105r.md",
   "verify": [
@@ -711,7 +711,7 @@
  "34702": {
   "first_seen": "2026-12-06 12:01",
   "status": "activo",
-  "last_seen": "2026-12-06 14:03",
+  "last_seen": "2026-12-06 14:15",
   "reason": "legibilidad +0.666 sobre control",
   "file": "34702_osp_xv_f105r.md",
   "verify": [
@@ -723,7 +723,7 @@
  "34838": {
   "first_seen": "2026-12-06 12:01",
   "status": "activo",
-  "last_seen": "2026-12-06 14:03",
+  "last_seen": "2026-12-06 14:15",
   "reason": "legibilidad +0.363 sobre control",
   "file": "34838_gl_pt_xv_f105r.md",
   "verify": [
@@ -735,7 +735,7 @@
  "35958": {
   "first_seen": "2026-12-06 12:06",
   "status": "activo",
-  "last_seen": "2026-12-06 14:03",
+  "last_seen": "2026-12-06 14:15",
   "reason": "legibilidad +0.181 sobre control",
   "file": "35958_ca_f111r.md",
   "verify": [
@@ -747,7 +747,7 @@
  "57437": {
   "first_seen": "2026-12-06 12:09",
   "status": "activo",
-  "last_seen": "2026-12-06 14:03",
+  "last_seen": "2026-12-06 14:15",
   "reason": "legibilidad +0.206 sobre control",
   "file": "57437_gp_f58r.md",
   "verify": [
@@ -759,7 +759,7 @@
  "59229": {
   "first_seen": "2026-12-06 12:16",
   "status": "activo",
-  "last_seen": "2026-12-06 14:03",
+  "last_seen": "2026-12-06 14:15",
   "reason": "legibilidad +0.207 sobre control",
   "file": "59229_ca_f58v.md",
   "verify": [
@@ -771,9 +771,57 @@
  "72729": {
   "first_seen": "2026-12-06 12:49",
   "status": "activo",
-  "last_seen": "2026-12-06 14:03",
+  "last_seen": "2026-12-06 14:15",
   "reason": "legibilidad +0.404 sobre control",
   "file": "72729_fr_f111r.md",
+  "verify": [
+   {
+    "error": "verificación no implementada para anillos (rings.py)"
+   }
+  ]
+ },
+ "60314": {
+  "first_seen": "2026-12-06 14:06",
+  "status": "activo",
+  "last_seen": "2026-12-06 14:15",
+  "reason": "legibilidad +0.584 sobre control",
+  "file": "60314_gp_f58v.md",
+  "verify": [
+   {
+    "error": "verificación no implementada para anillos (rings.py)"
+   }
+  ]
+ },
+ "60801": {
+  "first_seen": "2026-12-06 14:08",
+  "status": "activo",
+  "last_seen": "2026-12-06 14:15",
+  "reason": "legibilidad +0.215 sobre control",
+  "file": "60801_la_rit_f58v.md",
+  "verify": [
+   {
+    "error": "verificación no implementada para anillos (rings.py)"
+   }
+  ]
+ },
+ "62006": {
+  "first_seen": "2026-12-06 14:14",
+  "status": "activo",
+  "last_seen": "2026-12-06 14:15",
+  "reason": "legibilidad +0.462 sobre control",
+  "file": "62006_osp_xv_f105r.md",
+  "verify": [
+   {
+    "error": "verificación no implementada para anillos (rings.py)"
+   }
+  ]
+ },
+ "62197": {
+  "first_seen": "2026-12-06 14:14",
+  "status": "activo",
+  "last_seen": "2026-12-06 14:15",
+  "reason": "legibilidad +0.260 sobre control",
+  "file": "62197_gp_f105r.md",
   "verify": [
    {
     "error": "verificación no implementada para anillos (rings.py)"

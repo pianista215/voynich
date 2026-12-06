@@ -317,6 +317,21 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   mono, 10 lenguas, fwd/rev, 2 controles, 40000 iteraciones, beam+sa. 1440 trabajos, tras `brutal`.
 - Señal esperada si fuera real: la misma lengua y claves parecidas en C_recetas1 y C_recetas2.
 
+### E33 · Claves-palabra ("amor", "deus"…) y cuadrado de Polibio (idea del usuario, 2026-12-06)
+- **Algoritmos de la época con palabra clave**: alfabeto mezclado por clave (caso particular de mono/homo;
+  inútil como atajo sin saber el orden del "alfabeto" de glifos), polialfabético con clave (Bellaso 1553;
+  cubierto por `alberti`, desplazamientos libres, periodos 2-7), columnar con clave (cubierto por `pum`:
+  todas las permutaciones 2-8) y Polibio con clave.
+- **Polibio** (`scripts/analisis/polibio.py`, `results/polibio.md`): cada letra = par fila/columna. Voynich:
+  50 % de palabras de longitud par (Polibio: 100 %), 212-339 tipos de par (Polibio: 22-25 incluso con el
+  desfase equivocado), h1 5,5-6,2 bits (letras 3,9). **Descartado**; no cabría además en el motor (64 símbolos).
+- **¿La clave hallada es una palabra?** (`scripts/analisis/claves_periodicas.py`, automático en
+  `resumen_campana.py` para period > 1): desplazamientos → letras con 24 giros × 2 sentidos × rotaciones
+  contra 64.955 formas de 2-7 letras. Control positivo: recupera amor/deus/dios/maria. **Azar**: una clave
+  aleatoria coincide con alguna palabra el 97-100 % de las veces con 2-4 letras, 33 % con 5, 2 % con 6, 0 %
+  con 7 → una clave corta NO es indicio por sí sola; solo si aparece más en reales que en controles o si
+  tiene ≥ 6 letras. Se aplicará a `alberti` al terminar.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

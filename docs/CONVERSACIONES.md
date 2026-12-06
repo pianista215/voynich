@@ -255,3 +255,11 @@ manifiesto).
 - Usuario: "ordena los trabajos por su finalización: si algo se comprueba en 30 minutos y otra cosa
   necesita 7 días, deja el de 7 días al final". Medidos s/trabajo por campaña y trabajador; nuevo orden de
   ~5 min (explore la_rit) a ~7 h (pum). `brutal` (resto ~5,5 h) pasa casi al final por esta regla.
+
+## 2026-12-06 · Claves cortas ("amor", "deus", "dios") y Polibio
+- Usuario: algoritmos sencillos de la época con palabra clave corta (≤ 5-6 letras). Respuesta: alfabeto por
+  clave, Vigenère/Bellaso con clave, columnar con clave (todos ya cubiertos) y Polibio (hueco).
+- "Adelante, mételos": Polibio probado en CPU y descartado (E33: 50 % palabras pares, cientos de tipos de
+  par). Lectura de la clave en `alberti` añadida al resumen automático; por azar las claves de ≤ 5 letras
+  casi siempre "son" alguna palabra, así que solo cuentan comparadas con los controles o si son largas.
+  No hay campaña GPU nueva: el orden de la cola no cambia.

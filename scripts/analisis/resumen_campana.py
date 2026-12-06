@@ -77,6 +77,13 @@ def resumen(camp: str) -> str:
 
 for c in sys.argv[1:]:
     txt = resumen(c)
+    # polialfabéticos (period > 1): ¿la clave encontrada es una palabra? (claves_periodicas.py)
+    if con.execute("SELECT 1 FROM jobs WHERE campaign=? AND period > 1 AND status='done' "
+                   "AND IFNULL(scorer,'quad')!='ring' LIMIT 1", (c,)).fetchone():
+        import subprocess
+        subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "analisis" / "claves_periodicas.py"), c],
+                       capture_output=True)
+        txt += "\n\n" + (ROOT / "results" / f"claves_{c}.md").read_text()
     (ROOT / "results" / f"resumen_{c}.md").write_text(txt + "\n")
     print(txt)
     print()

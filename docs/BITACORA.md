@@ -371,6 +371,12 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   quedan en data/raw/corpus/fr/, sin uso).
 - Replanificadas todas las campañas (+7772 trabajos, de ellos 316 candidatos nuevos de `pum` para otras
   lenguas); cola reordenada por duración (los restos en francés de campañas acabadas van primero).
+- Petición del usuario: pasar por el francés lo YA procesado cuanto antes. Las campañas a medio procesar
+  (posicional, multi, anagram, anillos, brutal) cogían el francés al final (orden por id) → sus trabajos `fr`
+  pendientes se movieron a campañas gemelas `<c>_fr` (misma configuración, `langs: [fr]`; campaign + prefijo
+  de jkey). `plan_campaign` salta `fr` en una campaña si existe su `<c>_fr` (sin duplicados). Orden: rápidas
+  (cribs_anagram, anillos_espacio, cribs, aprendido, explore) → posicional_fr, anillos_fr, anagram_fr,
+  multi_fr, brutal_fr (~1,3 h en total) → resto por duración.
 
 ## Trampas conocidas (no volver a caer)
 

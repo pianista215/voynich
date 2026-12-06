@@ -228,6 +228,8 @@ def plan_campaign(name: str) -> int:
     pg = load_cfg("pages")[cfg.get("pages", "explore")]
     page_list = [p["folio"] if isinstance(p, dict) else p for p in pg]
     langs = cfg.get("langs") or list(load_cfg("languages").keys())
+    if f"{name}_fr" in load_cfg("search")["campaigns"]:  # su francés vive en la campaña <name>_fr (E37)
+        langs = [l for l in langs if l != "fr"]
     con = db()
     n = 0
     rows = []

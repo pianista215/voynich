@@ -252,3 +252,6 @@ manifiesto).
 - Usuario: "lo de que varios símbolos sean una letra pero común para todo el manuscrito, ¿lo hemos
   atacado? Añádelo si no". Hueco real: siempre una clave por página. Añadida la campaña `comun` (E32) con
   una clave para grupos de 8-22 páginas, priorizada justo detrás de `brutal`.
+- Usuario: "ordena los trabajos por su finalización: si algo se comprueba en 30 minutos y otra cosa
+  necesita 7 días, deja el de 7 días al final". Medidos s/trabajo por campaña y trabajador; nuevo orden de
+  ~5 min (explore la_rit) a ~7 h (pum). `brutal` (resto ~5,5 h) pasa casi al final por esta regla.

@@ -238,6 +238,7 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 21 | Trabajador CPU (E26): mismo kernel con g++/OpenMP, controles positivos en CPU homo 100 %, multi beam+sa 96 % (igual que GPU). Corre a la vez que la GPU sobre la misma cola (+~45 % de ritmo) | ✅ en marcha |
 | 22 | Anillos (E28-E30): estadística en contra (repetición), pero solvers implementados. Espacios = orden de girar: backtracking por diccionario, controles 100 % (1-4 anillos alt, odo, cada 1-4 palabras). Espacio CIFRADO con huecos falsos (anillo de 25): ataque en dos fases (anillo por puntuación invariante al giro + árbol/recocido; después paso/desfases), ~80 % de controles al 100 %. Campañas `anillos` (10880), `anillos_espacio` (2880), `anillos_brutal` (20800) al FINAL de la cola CPU (programador que espera a la cadena CPU y no arranca si hay `state/EMERGENCIA`) | encoladas |
 | 23 | **Clave común** (pregunta del usuario 2026-12-06): hasta ahora una clave POR PÁGINA. Campaña `comun` (1440): una sola clave para páginas virtuales (`pages.yaml: combos`, líneas intercaladas de 8-22 páginas, ~4000 glifos): `C_recetas1`, `C_recetas2` (validación cruzada) y `C_farmaciaA`; verbose/apr_todo/glyph_i/glyph × homo/homonull/mono. Cola: `brutal` → `comun` → resto | encolada |
+| 24 | Cola reordenada por duración (2026-12-06): explore(la_rit) → anillos_espacio → anillos → cribs_anagram → posicional → anillos_brutal → multi → anagram → slots → comun → alberti → posicional_progresivo → transp → brutal (resto) → pum | en curso |
 | 20 | Cola repriorizada (2026-12-05, criterio: lo que más apoyan los datos primero): `cribs` → `aprendido` → `brutal` → `slots` → `posicional` → `cribs_anagram` → resto de `multi` y `anagram` → `alberti` → `transp` → `pum` → `posicional_progresivo`. Lanzada con `scripts/cola.sh ...` (commit + push tras cada campaña) + `scripts/autosave.sh` (commit + push horario) | en curso |
 
 ## Operativa de la cola (importante)
@@ -247,6 +248,12 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
   tras cada campaña) y `scripts/autosave.sh` (commit + push cada hora). El usuario avisa
   cuando quiere parar por la noche: SIGINT al python de `vms search` (checkpoint), matar
   `cola.sh` y `autosave.sh` por PID, commit + push.
+- **Orden de la cola = duración estimada, la más corta primero** (decisión del usuario 2026-12-06: "si algo
+  se comprueba en 30 minutos y otra cosa necesita 7 días, deja el de 7 días al final"). Estimar con los
+  s/trabajo medidos en la DB (lotes: max(finished) − started) por campaña y trabajador; la CPU suma ~37 %.
+  Las campañas solo-CPU (anillos) van en la misma lista: el trabajador GPU las salta. Al añadir campañas,
+  reordenar (parar cadenas → SIGINT con checkpoint → relanzar con el nuevo orden; los lotes a medias se
+  retoman en la primera campaña de la lista, sea cual sea).
 - **Dos trabajadores a la vez (desde 2026-12-05): GPU y CPU.** El trabajador CPU ejecuta el MISMO
   kernel (`voynich/gpu/kernels.cu`) compilado con g++/OpenMP (`voynich/cpu/`: `cuda_shim.h`,
   `kernels_cpu.cpp`, `backend.py`; se compila solo en `state/build/` cuando cambia el kernel).

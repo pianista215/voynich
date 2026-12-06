@@ -444,3 +444,63 @@ def run(campaign: str, threads: int = 22, stop=None):
                 con.execute("UPDATE jobs SET status='done', finished=? WHERE id=?", (time.time(), r["id"]))
         evaluate_findings(con, cfg_all)
         print(f"  {len(rows)} trabajos en {time.time()-t:.1f}s", flush=True)
+
+
+# ---------------------------------------------------------------- verificación (misma clave, otras páginas)
+def verify(job_id: int, folios: list[str] | None = None, n_ctl: int = 3) -> list[dict]:
+    """La MISMA clave de anillos (posiciones de los glifos, k, desfases, k2) en otras páginas. Se
+    desconoce en qué posición estaba el disco al empezar cada página: se prueban todos los arranques
+    (giro global c × fase de anillo × fase de grupo) y se queda el mejor. Para que sea justo, lo mismo
+    sobre `n_ctl` versiones con las palabras barajadas de esa página. Un disco real aguanta fuera de su
+    página (real ≫ barajado); un artefacto no."""
+    import json as _json
+    from .search import db, load_cfg, load_lms, ciphertext
+    con = db()
+    r = con.execute("SELECT j.*, r.key_json, r.shifts_json, r.vocab_json FROM jobs j JOIN results r "
+                    "ON r.job_id=j.id WHERE j.id=?", (job_id,)).fetchone()
+    stream, odo, every = parse_pos(r["pos"])
+    if stream:
+        raise ValueError("verificación de anillos con espacio cifrado no implementada")
+    nrings = int(r["period"])
+    vocab = _json.loads(r["vocab_json"])
+    key_l = _json.loads(r["key_json"])
+    prm = _json.loads(r["shifts_json"])
+    gpos = {g: p for g, p in zip(vocab, key_l) if p != 255}  # glifo (texto) -> posición
+    lm = load_lms([r["lang"]])[r["lang"]]
+    kl = load_cfg("search")["engine"]["kl_weight"]
+    folios = folios or [p["folio"] if isinstance(p, dict) else p for p in load_cfg("pages")["verify"]]
+
+    def best_over_starts(words_ids, vocab_t):
+        tr = [gpos.get(g) for g in vocab_t]
+        best = (-9.0, 0.0, "")
+        for c in range(NL):
+            for r0 in range(max(1, nrings)):
+                for e0 in range(every):
+                    q0 = r0 * every + e0  # la página empieza a mitad de grupo / en otro anillo
+                    letters = []
+                    for j, w in enumerate(words_ids):
+                        s = shift(j + q0, prm, nrings, odo, every)
+                        if s is None:
+                            continue
+                        letters += [(tr[g] + s + c) % NL for g in w if tr[g] is not None]
+                    if len(letters) < 100:
+                        continue
+                    ev = scoring.evaluate(np.array(letters, np.uint8), lm, kl, 0.0)
+                    if ev["legibility"] > best[0]:
+                        best = (ev["legibility"], ev["word_z"],
+                                substitution.ids_to_str(np.array(letters[:80], np.uint8)))
+        return best
+
+    out = []
+    for f in folios:
+        res = {}
+        for ctl in ["real"] + [f"wshuf#{i}" if i > 1 else "wshuf" for i in range(1, n_ctl + 1)]:
+            row = {"page": f, "scheme": r["scheme"], "direction": r["direction"], "mode": r["mode"],
+                   "control": ctl, "seed": (job_id * 7919 + hash(ctl)) & 0x7FFFFFFF}
+            words, ntok, vt = page_words(row)
+            res[ctl] = best_over_starts(words, vt)
+        ctl_best = max(v[0] for k, v in res.items() if k != "real")
+        out.append({"folio": f, "legibility": res["real"][0], "word_z": res["real"][1],
+                    "control_legibility": ctl_best, "delta": res["real"][0] - ctl_best,
+                    "sample": res["real"][2]})
+    return out

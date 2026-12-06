@@ -136,8 +136,15 @@ def _render(con, fid_row, info) -> str:
             (j["campaign"], j["page"], j["scheme"], j["transp"], j["lang"], j["mode"],
              j["period"], j["scorer"], j["pos"], j["crib"], jid)).fetchall():
         L.append(f"- #{c['id']} {c['control']} {c['direction']}: L={c['legibility']:.3f} · `{c['plaintext'][:120]}`")
-    if ring:  # anillos: la clave son posiciones en el anillo + parámetros (k, desfases); sin verify
-        info.setdefault("verify", [{"error": "verificación no implementada para anillos (rings.py)"}])
+    if ring and "verify" not in info:  # anillos: misma clave en otras páginas vs palabras barajadas (E38)
+        try:
+            from .rings import verify as ring_verify
+            info["verify"] = [{"folio": v["folio"], "coverage": 1.0, "legibility": v["legibility"],
+                               "word_z": v["word_z"],
+                               "sample": f"barajado {v['control_legibility']:.3f} (Δ {v['delta']:+.3f}) · "
+                                         + v["sample"]} for v in ring_verify(jid, n_ctl=2)]
+        except Exception as e:  # noqa: BLE001
+            info["verify"] = [{"error": str(e)}]
     if "verify" not in info:
         try:
             info["verify"] = [{k: v[k] for k in ("folio", "coverage", "legibility", "word_z", "sample")}

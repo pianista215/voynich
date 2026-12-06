@@ -390,6 +390,12 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   método. Nuevo control `wshuf` (mismas palabras del Voynich en orden aleatorio; `extra_controls` en las
   campañas de anillos, +19008 trabajos): un giro real se rompe al desordenar; la mera repetición no.
   Los hallazgos de anillos quedan pendientes de superar también a `wshuf`.
+- **Primer veredicto (#72729, anillos_fr, f111r, 3 anillos, cada 4 palabras)**: real 0,52 · wshuf 0,33-0,35 ·
+  markov 0,09-0,11 · real invertido −0,11 → la repetición de palabras explica casi todo; queda +0,17.
+  **Verificación nueva `rings.verify`** (misma clave en otras páginas probando los ≤ 384 arranques del
+  disco; lo mismo con páginas de palabras barajadas): f111v, f112r, f105r, f58r, f103r → real = barajado
+  (Δ −0,004…−0,006). La clave no capta el orden de las palabras → artefacto de repetición/agrupación local.
+  `archive` incluye ya esta verificación en todo hallazgo de anillos.
 
 ## Trampas conocidas (no volver a caer)
 

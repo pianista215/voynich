@@ -121,6 +121,7 @@ campaigns:
     iters: 30000
     controls: true
     control_kind: markov1
+    extra_controls: [wshuf]   # palabras barajadas: conserva la estructura por posición (E39)
 
   # César progresivo (texto / por palabra): la medida de entropía (results/entropia.md) lo
   # descarta como capa única (aplana el texto: h1-h2 0,06 frente a 1,50 del Voynich). Se
@@ -135,6 +136,7 @@ campaigns:
     iters: 30000
     controls: true
     control_kind: markov1
+    extra_controls: [wshuf]   # palabras barajadas: conserva la estructura por posición (E39)
 
   #   slots     un alfabeto para la letra inicial, otro para las del medio, otro para la
   #             final (y otro para palabras de una letra): homofónico sobre glifo×posición
@@ -147,6 +149,7 @@ campaigns:
     iters: 40000
     controls: true
     control_kind: markov1
+    extra_controls: [wshuf]   # palabras barajadas: conserva la estructura por posición (E39)
     controls_n: 3
 
   # Fase 7: CRIBS de conjunción (2026-12-05). La prueba `vms spaces --faltan` señaló s, t y k
@@ -313,6 +316,7 @@ campaigns:
     iters: 30000
     controls: true
     control_kind: markov1
+    extra_controls: [wshuf]   # palabras barajadas: conserva la estructura por posición (E39)
     langs:
     - fr
   multi_fr:

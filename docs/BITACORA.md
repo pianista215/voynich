@@ -397,6 +397,16 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   (Δ −0,004…−0,006). La clave no capta el orden de las palabras → artefacto de repetición/agrupación local.
   `archive` incluye ya esta verificación en todo hallazgo de anillos.
 
+### E39 · `posicional`: ventaja sistemática sobre markov1 → control de palabras barajadas (2026-12-06)
+- `posicional` (desplazamiento libre según la posición dentro de la palabra, mono): ΔL medio +0,058, real
+  > control en el 74 %, 43 con ΔL ≥ 0,15, en TODAS las lenguas (primera campaña así). Pero word_z ≥ 2 solo
+  2 % y cobertura de palabras +1,5 pt. Hallazgo #13625 (f105r, glyph_i, rev, gl_pt_xv): "DOTE … TETO …
+  DOTE …"; verify: f2r −0,93, f26r −0,44, recetas 0,17-0,23, word_z ≤ 1,8 → artefacto.
+- Causa probable: los glifos del Voynich tienen posiciones casi fijas dentro de la palabra; el modelo
+  posicional lo aprovecha y markov1 solo reproduce parte de esa estructura → control injusto para este
+  método (como en los anillos, E38). Añadido `extra_controls: [wshuf]` (palabras intactas, orden aleatorio)
+  a posicional, posicional_fr, slots y posicional_progresivo (+2112 trabajos). posicional se recalcula ya.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

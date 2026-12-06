@@ -178,6 +178,15 @@ def ciphertext(page: str, scheme: str, direction: str, transp: str, mode: str,
     words = [w.replace("?", "") for w in pages()[page].text_spaced.split()]
     words = [w for w in words if w]
     clitic = crib.split("=")[0] if crib != "none" else None
+    if control.startswith("lshuf"):
+        # control "palabras barajadas DENTRO DE CADA LÍNEA" (E39): conserva qué palabras van juntas en la
+        # línea y el orden de las líneas; rompe solo el orden exacto de las palabras vecinas
+        rng_l = np.random.default_rng(seed ^ 0x11E5)
+        words = []
+        for ln in pages()[page].lines:
+            lw = [w.replace("?", "") for w in ln.replace(",", ".").split(".")]
+            lw = [w for w in lw if w]
+            words += list(rng_l.permutation(lw)) if lw else []
     if control.startswith("wshuf"):
         # control "palabras barajadas" (E38): mismas palabras del Voynich (misma repetición de palabras
         # enteras) en orden aleatorio. Justo para los anillos: un giro real se rompe al desordenar.

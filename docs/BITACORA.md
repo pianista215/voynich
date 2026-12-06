@@ -406,6 +406,12 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   posicional lo aprovecha y markov1 solo reproduce parte de esa estructura → control injusto para este
   método (como en los anillos, E38). Añadido `extra_controls: [wshuf]` (palabras intactas, orden aleatorio)
   a posicional, posicional_fr, slots y posicional_progresivo (+2112 trabajos). posicional se recalcula ya.
+- **Resultado con wshuf** (224 reales): vs markov1 +0,056 (73 %), vs wshuf **+0,067 (77 %)**, vs el mejor
+  **+0,043 (65 %, 29 ≥ 0,15)**; wshuf − markov = −0,011. El barajado NO explica la ventaja: depende del
+  ORDEN de las palabras. Igual en las 10 lenguas → más probable una propiedad del Voynich (dependencia
+  entre palabras vecinas / efectos de línea) que un descifrado. Siguiente prueba: control `lshuf` (barajar
+  solo DENTRO de cada línea; conserva qué palabras van juntas y el orden de líneas): si la ventaja cae,
+  depende del orden exacto de vecinas; si no, de estructura a mayor escala (líneas/párrafos).
 
 ## Trampas conocidas (no volver a caer)
 

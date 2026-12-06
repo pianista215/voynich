@@ -300,6 +300,12 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
 - **Voynich (humo, f105r, la_rit)**: espacio cifrado → tiras larguísimas sin espacios; cada 3 palabras →
   "tuum ita … aqua …" entre galimatías. Campañas: `anillos` +7680 (alt:e2/e3/e4), `anillos_espacio` 2880.
 
+### E31 · Casi hallazgo #24250 de `brutal` (2026-12-06) · `results/verificaciones.md`
+- f103r, apr_todo, rev, gp, multi: legibilidad 0,81 vs 0,43 de los controles, word_z 1,4. Verificado en 6
+  páginas: legibilidad aguanta (0,66-0,74) pero word_z ≤ 0,9 y "que" ~100 veces por página → artefacto de
+  sílabas multiletra. Lección: en multiletra, que la legibilidad aguante en otras páginas Currier B NO basta
+  (comparten estadística); el criterio de palabras distintas (word_z ≥ 2) es el que separa.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

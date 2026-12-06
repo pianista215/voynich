@@ -20,3 +20,12 @@ Sustitución mono/homofónica/con nulos × 4 tokenizaciones × 3 direcciones × 
 4 páginas: **ninguna configuración se lee mejor que un texto sintético con la misma
 estructura local del Voynich.** Coherente con la literatura (entropía demasiado baja para
 una sustitución simple de una lengua europea).
+
+## #24250 (brutal · f103r · apr_todo · rev · gp · multi) — casi hallazgo, 2026-12-06
+- Legibilidad 0,813 frente a 0,43 de sus controles (+0,38), pero word_z 1,4 (< 2: no pasa el filtro).
+- Texto: "amosadaqueeronqueamosenqueacosaqueerosadadaqueeradaqueentamara…": "que" ×140 en una página.
+- `vms verify 24250` en f103v, f104r, f105v, f106r, f111v, f112r: la legibilidad AGUANTA (0,66-0,74)
+  pero word_z −0,7…0,9 y "que" ×93-117 por página.
+- **Veredicto: artefacto.** Las unidades multiletra ("que", "era", "amar", "ada") forman una sopa de
+  sílabas gallegoportuguesas que imita los cuadrigramas; aguanta en otras páginas porque las páginas
+  Currier B comparten estadística de glifos, no porque haya lengua. Sin palabras clave por encima del azar.

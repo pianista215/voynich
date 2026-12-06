@@ -354,6 +354,11 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
 - Resultado (7 campañas): Δcob medio entre −2,8 y +2,5 pt; los mejores son bucles de palabras frecuentes
   ("QUER AQUE QUERA…", "NONO NONO", "EINN EINN", "UNDE ALLEN"), no frases. Se revisará cada campaña al acabar.
 
+### E36 · Guardián térmico también en los anillos (2026-12-06)
+- La CPU llegó a 83 °C (umbral de pausa 82) durante `anillos`: `rings.run` (ThreadPool + ctypes) no pasaba
+  por `CpuGuard`. Añadido el mismo protocolo (pausa a `cpu_safety.max_temp`, reanuda a `resume_temp`)
+  antes de cada tanda de 88 trabajos (~25 s). Pico puntual: 79 °C un minuto después. Cadena CPU relanzada.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

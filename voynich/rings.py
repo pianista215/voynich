@@ -401,7 +401,20 @@ def run(campaign: str, threads: int = 22, stop=None):
         con.execute("UPDATE jobs SET status='pending' WHERE status='running' AND campaign=? "
                     "AND worker='cpu'", (campaign,))
     lms: dict = {}
+    from .gpu.safety import cpu_temp
+    cs = cfg_all.get("cpu_safety") or {}
+    tmax, tres = int(cs.get("max_temp", 82)), int(cs.get("resume_temp", 72))
     while not (stop and stop()):
+        t = cpu_temp()  # guardián térmico (las campañas de anillos no pasan por CpuGuard: E36)
+        if t is not None and t >= tmax:
+            print(f"[cpu-guard] {t}°C >= {tmax}°C: pausa hasta {tres}°C", flush=True)
+            while not (stop and stop()):
+                time.sleep(2)
+                t = cpu_temp()
+                if t is None or t <= tres:
+                    print(f"[cpu-guard] {t}°C: reanudando", flush=True)
+                    break
+            continue
         con.execute("BEGIN IMMEDIATE")
         rows = con.execute("SELECT * FROM jobs WHERE status='pending' AND campaign=? ORDER BY id LIMIT ?",
                            (campaign, threads * 4)).fetchall()

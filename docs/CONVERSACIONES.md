@@ -229,3 +229,8 @@ manifiesto).
   muchísimo más variable". Rehecho con latín ritual y con el propio Voynich como claro: el ritual se parece
   más al Voynich (razón del usuario en eso), pero tras el anillo cualquier texto pierde su repetición
   (top10 ~5 %, TTR 0,95). La conclusión se mantiene, ahora sin depender del corpus.
+- Usuario: "¿No tiene sentido intentar lo del anillo? Yo lo implementaba aunque fuera al final de la cola,
+  con una heurística: si sale una palabra bien del diccionario, y desechando combinaciones raras.
+  Intentaría hacer backtrack." Hecho (E29): solver de backtracking por diccionario, controles positivos
+  100 % con 1-4 anillos; campañas `anillos` y `anillos_brutal` al final de la cola de la CPU. Piloto: el
+  texto real encaja PEOR que sus controles.

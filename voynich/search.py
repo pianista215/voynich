@@ -215,7 +215,9 @@ def plan_campaign(name: str) -> int:
             page_list, cfg["schemes"], cfg.get("transps", ["none"]), langs, cfg["modes"],
             cfg.get("periods", [1]), cfg.get("pos", ["none"])):
         if pos == "slots" and mode == "mono":
-            continue  # los alfabetos por posición multiplican los símbolos: solo homofónico
+            continue
+        if scorer == "ring" and pos == "odo" and period != 2:
+            continue  # cuentakilómetros: en una página solo se mueve el 2º anillo  # los alfabetos por posición multiplican los símbolos: solo homofónico
         cribs = ["none"]
         if cfg.get("crib_glyphs"):  # crib: cada glifo candidato = cada conjunción de la lengua
             cribs = [f"{g}={c}" for g in cfg["crib_glyphs"] for c in lang_cfg[lang].get("conj", [])]
@@ -322,6 +324,15 @@ def run(campaign: str | None = None, max_batches: int | None = None):
     con = db()
     # dos trabajadores pueden convivir (GPU y CPU): cada uno con su checkpoint y sus trabajos
     worker = "cpu" if cpu_backend() else "gpu"
+    if campaign and cfg["campaigns"].get(campaign, {}).get("strategy") == "rings":
+        # anillos: solver de backtracking por diccionario en CPU (voynich/rings.py)
+        if worker == "gpu":
+            print(f"La campaña {campaign} es solo de CPU (anillos): el trabajador GPU la salta.")
+            return
+        import os
+        from . import rings
+        rings.run(campaign, threads=int(os.environ.get("OMP_NUM_THREADS", "22")), stop=Stopper())
+        return
     CKPT = STATE / "ckpt" / ("batch_cpu.npz" if worker == "cpu" else "batch.npz")
     mine = "COALESCE(worker,'gpu')=?"
     CKPT.parent.mkdir(parents=True, exist_ok=True)

@@ -150,3 +150,16 @@ def test_learned_scheme_tokenization():
     from voynich.tokenize import _apply_learned
     ops = [["drop", "e"], ["merge", "q", "o"], ["merge", "qo", "k"]]
     assert _apply_learned("qokeedy", ops) == ["qok", "d", "y"]
+
+
+def test_rings_roundtrip():
+    """Anillos (E29): cifrar y descifrar con la clave real devuelve el claro (1-4 anillos, alt y odo)."""
+    import numpy as np
+    from voynich import rings
+    rng = np.random.default_rng(1)
+    plain = [list(rng.integers(0, 24, size=int(rng.integers(1, 9)))) for _ in range(80)]
+    for n, odo in ((1, False), (2, False), (3, False), (4, False), (2, True)):
+        ct, pos, prm = rings.encrypt(plain, rng, n, odo)
+        key = np.full(rings.MAXG, 255, np.uint8)
+        key[:24] = pos
+        assert rings.decrypt(ct, key, prm, n, odo) == [[int(x) for x in w] for w in plain]

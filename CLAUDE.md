@@ -131,6 +131,7 @@ docs/BITACORA.md        bitácora de experimentos (leer antes de proponer algo "
 | `pos: slots` | un alfabeto para letra inicial / medio / final / palabra de una letra (homofónico sobre glifo×posición) |
 | `transp: ckey:/dec:/snake:/nth:/wdrop:` | **"todo o nada"**: columnar con palabra clave, decimación, bustrófedon, nulos en posiciones fijas, primer/último glifo nulo (se enumeran enteros con `vms pum scan`) |
 | esquema `apr_*` | agrupación verbosa aprendida (`config/learned_schemes.yaml`): operaciones merge/drop por palabra |
+| `strategy: rings` | **anillos** (idea del usuario): César con alfabeto interior ORDENADO que gira k pasos por palabra; 1-4 anillos alternos (`pos: alt`, `period` = nº de anillos) o cuentakilómetros (`pos: odo`); `mono`/`homo` (derivaciones). Backtracking por palabras con poda guiado por diccionario (`voynich/rings.py`, `voynich/cpu/rings.cpp`), solo CPU; k, desfases y k2 se ramifican dentro del árbol |
 | `vms eyeball` | César, Atbash, afín (a·x+b mod 24) y Vigenère con las palabras clave, sobre letras EVA: galería en `results/eyeball/<folio>.md` para revisar a ojo |
 
 El desplazamiento se generalizó: `letra = (clave[token] + shift[clase[i]]) mod 24`, con
@@ -202,6 +203,7 @@ scripts/vms eyeball [--folio f58r]     # galería César/Atbash/afín/Vigenère 
 scripts/vms selftest --lang la --mode multi --nsym 40 --strategy beam+sa
 scripts/vms selftest --lang la --mode homo --scorer anagram
 scripts/vms selftest --lang la --mode mono --pos text:1      # posicionales: text:K | wordidx:K | word:free | slots
+.venv/bin/python -c "from voynich import rings; rings.selftest('la_rit', 4)"   # anillos: control positivo
 ```
 
 Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
@@ -233,6 +235,7 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 18 | "Todo o nada" de álgebra sencilla (`vms pum scan`): enumeración exhaustiva por página; la huella no discrimina (exceso de orden); 3 mejores por familia → campaña `pum` (5760) | encolada |
 | 19 | Campaña **`brutal`** (decisión del usuario: atacar a fondo las páginas poco estudiadas): 26 páginas Currier B (`pages.yaml: sosas_ampliadas`) × glyph/apr_todo × fwd/rev × homo/homonull/multi × 9 lenguas, 2 controles (5616) | encolada |
 | 21 | Trabajador CPU (E26): mismo kernel con g++/OpenMP, controles positivos en CPU homo 100 %, multi beam+sa 96 % (igual que GPU). Corre a la vez que la GPU sobre la misma cola (+~45 % de ritmo) | ✅ en marcha |
+| 22 | Anillos (E28-E29): estadística en contra (repetición), pero solver por diccionario implementado; controles positivos 100 % (1-4 anillos alt, odo; la, la_rit, osp_xv; ~2 s/página). Campañas `anillos` (3200) y `anillos_brutal` (20800) al FINAL de la cola de la CPU (programador en segundo plano que espera a que acabe la cadena CPU y no arranca si hay `state/EMERGENCIA`) | encoladas |
 | 20 | Cola repriorizada (2026-12-05, criterio: lo que más apoyan los datos primero): `cribs` → `aprendido` → `brutal` → `slots` → `posicional` → `cribs_anagram` → resto de `multi` y `anagram` → `alberti` → `transp` → `pum` → `posicional_progresivo`. Lanzada con `scripts/cola.sh ...` (commit + push tras cada campaña) + `scripts/autosave.sh` (commit + push horario) | en curso |
 
 ## Operativa de la cola (importante)
@@ -258,6 +261,9 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
   sincronización (trabajos 'running' sin proceso vivo, > 1 lote por trabajador, 'done' sin resultado).
   Parada nocturna: cadenas `cola.sh` (GPU y CPU) → SIGINT a los dos `vms search` → `autosave.sh` y
   `vigia.py` → refind/export → commit + push. Comprobar después que no queda nada 'running' sin checkpoint.
+  Si hay un programador en espera (`while kill -0 <pid cola CPU>; ...; cola.sh anillos ...`), matarlo
+  ANTES que la cadena CPU (si no, lanzaría los anillos al ver la cadena muerta). Las campañas de anillos
+  no tienen checkpoint (trabajos de segundos): al parar, sus 'running' vuelven a 'pending' al relanzar.
 - **No perder posibilidades** (petición del usuario): `.venv/bin/python scripts/auditoria.py` →
   `results/auditoria.md`: pendientes sin modelo de lengua, estados incoherentes, reales sin control,
   cobertura de lenguas por campaña y "casi hallazgos" (≥ mitad de un umbral) para revisión manual.

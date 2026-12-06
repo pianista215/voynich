@@ -262,6 +262,21 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   cifrado con 1-4 anillos → 5 %. Incluso el propio Voynich usado como claro queda en idénticas 0,04-0,07 %,
   top10 ~5 %, TTR 0,95. El anillo borra la repetición con independencia del texto de partida.
 
+### E29 · Solver de anillos por diccionario (petición del usuario, 2026-12-06) · `voynich/rings.py`
+- **Pregunta**: aunque la estadística (E28) lo desfavorece, probarlo con un backtracking que acepte ramas
+  cuyas palabras salgan del diccionario y descarte combinaciones raras.
+- **Método**: letra(g, j) = (pos[g] + k·j + off[j mod n] + k2·(j div 24)) mod 24, interior ordenado (modelo
+  literal del usuario: "abc…z" en el anillo). Beam por palabras (4096 ramas, 16 hijos por rama tomando las
+  palabras del diccionario consistentes más frecuentes; palabra desconocida = −5). Diccionario: 5000 formas
+  más frecuentes del corpus. k, desfases y k2 se ramifican la primera vez que hacen falta. Con anillos
+  alternos se recorren primero las palabras del anillo 0 (fijan k y glifos) y luego las demás (el orden es
+  libre en el árbol): sin eso, n=2 daba 28 %; con eso 100 %.
+- **Controles positivos**: 100 % en n=1-4 alt y n=2 odo (la, la_rit, osp_xv), ~2 s por página de 300
+  palabras. `rings.selftest(lang, n, odo)`. Test: `test_rings_roundtrip`.
+- **Piloto** (f105r, glyph, mono, la_rit/osp_xv, n=1-2): la puntuación del haz es PEOR en el texto real
+  (−1165…−1200) que en sus controles markov1 (−1085…−1147); legibilidad negativa en todos. Coherente con E28.
+- **Campañas**: `anillos` (explore, 3200) y `anillos_brutal` (26 páginas, 20800), al final de la cola CPU.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

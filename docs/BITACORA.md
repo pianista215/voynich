@@ -257,6 +257,10 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
 - **Coincidencias por giro** (pregunta del usuario: ¿palabras parecidas porque "encajan" tras girar 1-3
   pasos?): `anillos_parecidas.py`. Pares cercanos que son rotación exacta en el claro 0-0,03 %; cifrado con
   anillos: idénticas ≤ 0,25 % y variantes a 1 glifo 0,8-4,2 %, frente a 3,3 % y 12,2 % del Voynich.
+- **Con textos repetitivos** (objeción: la novela es más variada que un recetario/salmo):
+  `anillos_repetitivo.py`. Latín ritual en claro top10 18,9 % (≈ Voynich 18,2 %: el género sí importa);
+  cifrado con 1-4 anillos → 5 %. Incluso el propio Voynich usado como claro queda en idénticas 0,04-0,07 %,
+  top10 ~5 %, TTR 0,95. El anillo borra la repetición con independencia del texto de partida.
 
 ## Trampas conocidas (no volver a caer)
 

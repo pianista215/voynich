@@ -225,3 +225,7 @@ manifiesto).
 - Usuario: "¿Y no podría darse la casualidad de que dos palabras sean parecidas porque justo transpongan
   tras girar el anillo una o tres veces?" Medido: sí ocurre, pero 13-80 veces menos (idénticas) y 3-15
   veces menos (a 1 glifo) de lo que se ve en el Voynich. No basta.
+- Usuario: "las estadísticas son sobre novela, que no se parece a un texto médico o salmo; la Celestina es
+  muchísimo más variable". Rehecho con latín ritual y con el propio Voynich como claro: el ritual se parece
+  más al Voynich (razón del usuario en eso), pero tras el anillo cualquier texto pierde su repetición
+  (top10 ~5 %, TTR 0,95). La conclusión se mantiene, ahora sin depender del corpus.

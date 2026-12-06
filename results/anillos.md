@@ -152,3 +152,25 @@ osp_xv  4 anillo(s) ord   idénticas  0.04 %   variante a 1 glifo  4.09 %
 osp_xv  4 anillo(s) mez   idénticas  0.08 %   variante a 1 glifo  4.18 %
 ```
 Las coincidencias por giro existen pero son rarísimas: en el claro, pares de palabras cercanas que sean rotación exacta una de otra 0-0,03 %. Con anillos: idénticas ≤ 0,25 % (Voynich 3,3 %, ×13-80) y variantes a 1 glifo 0,8-4,2 % (Voynich 12,2 %, ×3-15). La casualidad no alcanza para explicar el Voynich.
+
+### Con textos repetitivos (objeción del usuario: la Celestina es más variada que un texto médico o un salmo)
+
+| texto | idénticas % | variante 1 glifo % | top10 % | TTR |
+|---|---|---|---|---|
+| **Voynich** (tal cual) | 3.26 | 12.21 | 18.2 | 0.63 |
+| latín ritual en claro | 2.29 | 3.48 | 18.9 | 0.70 |
+| latín ritual · 1 anillo(s) · ordenado | 0.03 | 1.85 | 5.2 | 0.96 |
+| latín ritual · 1 anillo(s) · mezclado | 0.19 | 1.97 | 5.4 | 0.96 |
+| latín ritual · 2 anillo(s) · ordenado | 0.00 | 1.91 | 5.3 | 0.96 |
+| latín ritual · 2 anillo(s) · mezclado | 0.13 | 1.85 | 5.3 | 0.96 |
+| latín ritual · 4 anillo(s) · ordenado | 0.03 | 1.69 | 5.2 | 0.96 |
+| latín ritual · 4 anillo(s) · mezclado | 0.06 | 1.60 | 5.2 | 0.96 |
+| Voynich COMO CLARO · 1 anillo(s) · ordenado | 0.04 | 0.94 | 4.9 | 0.95 |
+| Voynich COMO CLARO · 1 anillo(s) · mezclado | 0.06 | 0.92 | 4.9 | 0.95 |
+| Voynich COMO CLARO · 2 anillo(s) · ordenado | 0.05 | 0.96 | 4.8 | 0.95 |
+| Voynich COMO CLARO · 2 anillo(s) · mezclado | 0.04 | 0.99 | 4.9 | 0.95 |
+| Voynich COMO CLARO · 4 anillo(s) · ordenado | 0.07 | 0.95 | 4.9 | 0.95 |
+| Voynich COMO CLARO · 4 anillo(s) · mezclado | 0.05 | 1.06 | 5.0 | 0.95 |
+
+- El latín ritual en claro se parece MÁS al Voynich que la novela en concentración de vocabulario (top10 18,9 % vs 18,2 %): el género importa, el usuario tenía razón en eso.
+- Pero tras un anillo, hasta el texto más repetitivo posible (el propio Voynich como claro) queda en idénticas 0,04-0,07 %, variantes ~1 %, top10 ~5 %, TTR 0,95. El anillo borra la repetición sea cual sea el texto de partida → la conclusión no depende del corpus.

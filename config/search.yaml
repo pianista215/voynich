@@ -292,3 +292,118 @@ campaigns:
     control_kind: markov1
     controls_n: 2
 
+  # Francés de las campañas A MEDIO procesar al añadir `fr` (2026-12-06, petición del usuario: pasar por
+  # el francés lo ya procesado cuanto antes). Misma configuración que la original; trabajos movidos.
+  posicional_fr:
+    pages: explore
+    schemes:
+    - eva
+    - glyph
+    - glyph_i
+    directions:
+    - fwd
+    - rev
+    modes:
+    - mono
+    pos:
+    - word:free
+    iters: 30000
+    controls: true
+    control_kind: markov1
+    langs:
+    - fr
+  multi_fr:
+    pages: explore
+    schemes:
+    - eva
+    - glyph
+    - glyph_i
+    directions:
+    - fwd
+    - rev
+    modes:
+    - multi
+    - multinull
+    periods:
+    - 1
+    iters: 20000
+    strategy: beam+sa
+    controls: true
+    control_kind: markov1
+    controls_n: 3
+    langs:
+    - fr
+  anagram_fr:
+    pages: explore
+    scorer: anagram
+    schemes:
+    - eva
+    - glyph
+    - glyph_i
+    directions:
+    - fwd
+    modes:
+    - mono
+    - homo
+    - multi
+    periods:
+    - 1
+    iters: 20000
+    controls: true
+    control_kind: markov1
+    controls_n: 3
+    langs:
+    - fr
+  anillos_fr:
+    strategy: rings
+    scorer: ring
+    pages: explore
+    schemes:
+    - glyph
+    - eva
+    directions:
+    - fwd
+    - rev
+    modes:
+    - mono
+    - homo
+    periods:
+    - 1
+    - 2
+    - 3
+    - 4
+    pos:
+    - alt
+    - odo
+    - alt:e2
+    - alt:e3
+    - alt:e4
+    iters: 4096
+    beam: 4096
+    per_parent: 16
+    skip_pen: 5.0
+    max_words: 250
+    controls: true
+    control_kind: markov1
+    controls_n: 2
+    langs:
+    - fr
+  brutal_fr:
+    pages: sosas_ampliadas
+    schemes:
+    - glyph
+    - apr_todo
+    directions:
+    - fwd
+    - rev
+    modes:
+    - homo
+    - homonull
+    - multi
+    iters: 20000
+    strategy: beam+sa
+    controls: true
+    control_kind: markov1
+    controls_n: 2
+    langs:
+    - fr

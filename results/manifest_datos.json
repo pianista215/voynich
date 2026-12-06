@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-06T12:15:07+01:00",
- "commit": "a6d7448e2fd76fe160e17658ad610104ddc64243",
+ "generado": "2026-12-06T12:21:12+01:00",
+ "commit": "852f9c0ed5f4c95d4b1a9819b60ff0d0bbe6a97e",
  "python": "3.10.12",
  "numpy": "2.2.6",
  "cupy": "14.2.0",
@@ -62,9 +62,17 @@
     "sha256": "489f4791e0d32588a605be5fe60e027fcac3c6c022d4e0c7ce67b3b0d2ed5aa7",
     "bytes": 602
    },
+   "tour_landry.txt": {
+    "sha256": "4d99e56d6b3ea2e09c359ac732c93fbd93a7016b370498fcdb8abc25cd9b05c8",
+    "bytes": 555642
+   },
    "villon.txt": {
     "sha256": "9a25e9f9b9bb9d8008806bb907ab2b86e36e7d6b61f8cb17f8c49574cc3f932d",
     "bytes": 47
+   },
+   "villon_p.txt": {
+    "sha256": "a1f0de3fbbbe746686063983f07c3e79268accc4236656dcc2572aa4ebe52576",
+    "bytes": 360279
    }
   },
   "gl_pt_xv": {
@@ -232,6 +240,54 @@
     "le"
    ],
    "model_sha256": "2cccf084d152e8f0ef21ba317993a8c7b9e9b45f099c6c09044eef88801ae9fb"
+  },
+  "fr": {
+   "n_words": 477090,
+   "n_letters": 2040804,
+   "ceiling": -4.242899077279227,
+   "floor": -6.479349000113351,
+   "units": [
+    "qu",
+    "ch",
+    "ou",
+    "oi",
+    "ai",
+    "au",
+    "eu",
+    "an",
+    "en",
+    "on",
+    "es",
+    "er",
+    "re",
+    "nt",
+    "ent",
+    "gn",
+    "ill",
+    "ss",
+    "ll",
+    "que",
+    "les",
+    "de",
+    "le",
+    "ur",
+    "et",
+    "se",
+    "te",
+    "ie",
+    "ue",
+    "el",
+    "ne",
+    "ui",
+    "it",
+    "me",
+    "il",
+    "is",
+    "ar",
+    "la",
+    "em"
+   ],
+   "model_sha256": "d101ecb5bb4e9412aadad64f4407c958cec1161d6456a03c7f87cbdfec745466"
   },
   "gl_pt_xv": {
    "n_words": 144089,

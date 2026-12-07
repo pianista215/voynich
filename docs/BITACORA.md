@@ -506,6 +506,16 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   alfabeto normalizado no la tiene; i=j) y `evaluate_anagram` hace `to_ids` de las palabras clave → KeyError.
   Corregido a "ioi"; comprobadas TODAS las palabras clave y unidades de las 13 lenguas (unidades `dum` ij/ver →
   ii/uer en la configuración, el modelo ya las normalizaba). Lección: validar palabras clave al añadir lengua.
+- **Primer balance** (6 campañas): 0 hallazgos; neerlandés medio en la zona media/baja; occitano 1.º en `cribs`
+  (+0,055) y `aprendido`, pero sus mejores (f111r rev) eran sopa de sílabas ("DEUER el DAUER sen AIRS…") con
+  word_z negativo. Sospecha: el corpus occitano era el más pequeño (198 k letras) → modelo escaso → controles muy
+  bajos → Δ inflado.
+- **Corpus occitano ampliado** (petición del usuario): +67 textos de Wikisource (Peirol, Lo Dalfin, Pèire Rotgièr,
+  crónica del s. XV de Arnaud Esquerrier…) + Raynouard, *Choix des poésies originales des troubadours* t. 2-5
+  (archive.org, OCR; líneas con pinta de francés —notas del editor— filtradas: 4464 de 54318). 753.923 palabras,
+  **2.911.287 letras** (×15); techo −4,157, suelo −6,181. `quad25` del occitano regenerado (el antiguo apartado como
+  quad25.old.npy). Los 4520 trabajos occitanos ya hechos vuelven a pendientes (checkpoint de la GPU con occitano
+  antiguo apartado como batch_antes_oc_ampliado.npz) y se repiten con el modelo nuevo, primero en la cola.
 
 ## Trampas conocidas (no volver a caer)
 

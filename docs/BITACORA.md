@@ -528,6 +528,11 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
      sobreajuste baja (aquí sí ayuda el cálculo). Requiere subir MAXCT (memoria compartida) o trocear.
   3. Barrido de las 227 páginas con los métodos principales (~2 semanas): poco valor con clave por página.
   También pendiente: solver de sílabas (E44) con familias de variantes como homófonos fijados a priori.
+- **Lenguas a añadir al acabar la cola** (conversación 2026-12-07): el usuario ve más probable latín o lengua
+  romance (escribas de la Iglesia; arameo u otras exóticas no encajan por geografía/formación), griego posible pero
+  "artificial", y quizá algo "estilo holandés". Propuesto añadir **occitano** (los meses del zodiaco en letra
+  latina tienen formas que muchos relacionan con occitano/catalán) y **neerlandés medio** (+ quizá bajo alemán),
+  con sus frases probables. Mantener todas las hipótesis abiertas.
 - **Ataque con palabra probable / "crib dragging"** (idea del usuario 2026-12-07: suponer "le roi / the king /
   el rey", cifrarlo y buscar colisiones; hacer DESPUÉS de las búsquedas actuales). Diseño:
   1. Cribs por POSICIÓN (no al azar): primera palabra de cada párrafo de las recetas f103-f116 (Recipe /

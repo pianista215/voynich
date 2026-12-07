@@ -303,3 +303,11 @@ manifiesto).
 - Usuario: "las frases no las generamos desde el corpus (la Celestina o un salmo tienen palabras raras); tenemos
   que hacer el ejercicio nosotros". Hecha a mano `config/frases_probables.yaml` (géneros médico/herbal/recetas/
   astrológico/religioso, ortografía de época, 11 lenguas); el usuario puede añadir.
+
+## 2026-12-07 · Posibilidades y lenguas
+- Usuario: "¿qué posibilidades nos das? ¿soy un romántico?". Respuesta sincera: descifrarlo, muy baja (< 1 %); pero
+  no parece una chorrada (estructura muy regular, dos dialectos, pista de silabario E41) y la búsqueda ya aporta
+  resultados replicables (vías cerradas con controles).
+- Usuario: no cree en lenguas raras (arameo, etc.): latín o romance (escribas de la Iglesia); griego posible pero
+  artificial; quizá algo tipo holandés; mantener hipótesis. Propuesto añadir occitano y neerlandés medio al acabar
+  la cola (anotado en BITACORA "Pendiente / ideas").

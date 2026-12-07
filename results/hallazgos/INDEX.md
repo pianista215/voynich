@@ -24,7 +24,7 @@ Ver también `results/verificaciones.md` (análisis manual de cada caso).
 | 1895 | retirado | descartado | [1895_la_f58v.md](1895_la_f58v.md) | legibilidad +0.207 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1921 | retirado | descartado | [1921_gl_pt_xv_f58v.md](1921_gl_pt_xv_f58v.md) | legibilidad +0.360 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1924 | retirado | descartado | [1924_gl_pt_xv_f58v.md](1924_gl_pt_xv_f58v.md) | legibilidad +0.357 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
-| 13625 | retirado |  | [13625_gl_pt_xv_f105r.md](13625_gl_pt_xv_f105r.md) | legibilidad +0.262 sobre control | 2026-12-06 15:02 | 2026-12-07 12:09 |
+| 13625 | retirado |  | [13625_gl_pt_xv_f105r.md](13625_gl_pt_xv_f105r.md) | legibilidad +0.181 sobre control | 2026-12-06 15:02 | 2026-12-07 14:44 |
 | 34838 | retirado |  | [34838_gl_pt_xv_f105r.md](34838_gl_pt_xv_f105r.md) | legibilidad +0.363 sobre control | 2026-12-06 12:01 | 2026-12-06 14:49 |
 | 59229 | retirado |  | [59229_ca_f58v.md](59229_ca_f58v.md) | legibilidad +0.207 sobre control | 2026-12-06 12:16 | 2026-12-06 14:41 |
 | 62006 | retirado |  | [62006_osp_xv_f105r.md](62006_osp_xv_f105r.md) | legibilidad +0.462 sobre control | 2026-12-06 14:14 | 2026-12-06 14:51 |

@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-07T16:45:31+01:00",
- "commit": "61f0db6a9b3cf05b3d46e07e6b9b4d7eb99fddae",
+ "generado": "2026-12-07T17:12:35+01:00",
+ "commit": "76d337c0a34ee035a5f4a5fe7a3f87964fb26b56",
  "python": "3.10.12",
  "numpy": "2.2.6",
  "cupy": "14.2.0",
@@ -29,6 +29,28 @@
    "tirant_p.txt": {
     "sha256": "8c43af8d110af7f606d63ad4ef8242a186b9d181cbb027cd830ae095f80455eb",
     "bytes": 536387
+   }
+  },
+  "dum": {
+   "abele_spelen.txt": {
+    "sha256": "61a34ca696cb10d42b5d8e5ddb1e378141ace783686f56c6b1b7a10dfa99d5ad",
+    "bytes": 69
+   },
+   "elegast.txt": {
+    "sha256": "04ef6ca92d2ddddacfcb6a5641671ca2dc635ef128e8cf936d71e4949fb0d362",
+    "bytes": 43800
+   },
+   "naturen_bloeme.txt": {
+    "sha256": "075dadfd4739093d1c580f039db6af8c00578a4033d3ee59f0b381d62cad515c",
+    "bytes": 529573
+   },
+   "reynaerde.txt": {
+    "sha256": "1869343c15572ae3b5e5d577e38c6a840ad8e232ca3aab7cf04dfdc985d46693",
+    "bytes": 109695
+   },
+   "rijmbijbel.txt": {
+    "sha256": "9c90df89029c37dc715887e9d5f0aca7f5e071aa198934a266bf43df77fda264",
+    "bytes": 119
    }
   },
   "enm": {
@@ -127,6 +149,12 @@
     "bytes": 143295
    }
   },
+  "oc": {
+   "oc_medieval.txt": {
+    "sha256": "2977a59443ef26d960e09f383cff368c447713c925481a36089ee426854bc624",
+    "bytes": 265986
+   }
+  },
   "osp_med": {
    "buen_amor.txt": {
     "sha256": "adf0905e8eeaffe5abc7fc474c184edf62bfda1311f548321e78e28c8fce195e",
@@ -192,6 +220,54 @@
     "co"
    ],
    "model_sha256": "76b7956cf329092984400ffd28683e3f9c5ff0f1988adfa0bf0fefde943655cc"
+  },
+  "dum": {
+   "n_words": 116724,
+   "n_letters": 521214,
+   "ceiling": -4.017443906693232,
+   "floor": -6.207015014830089,
+   "units": [
+    "ch",
+    "sch",
+    "ii",
+    "ae",
+    "oe",
+    "ue",
+    "ie",
+    "ee",
+    "oo",
+    "aa",
+    "ng",
+    "nd",
+    "gh",
+    "ck",
+    "en",
+    "de",
+    "er",
+    "an",
+    "et",
+    "te",
+    "uer",
+    "ge",
+    "die",
+    "dat",
+    "he",
+    "ne",
+    "in",
+    "es",
+    "re",
+    "ed",
+    "me",
+    "da",
+    "si",
+    "di",
+    "se",
+    "ar",
+    "em",
+    "at",
+    "el"
+   ],
+   "model_sha256": "ca900c25247e3b25cc83a78e2f722660d8ad342575b882e00aa543fde21c9099"
   },
   "enm": {
    "n_words": 229572,
@@ -576,6 +652,54 @@
     "di"
    ],
    "model_sha256": "79f22461f863c77de856f541dbcacd196611e5e653ab298d379e14c660cb3408"
+  },
+  "oc": {
+   "n_words": 48086,
+   "n_letters": 198032,
+   "ceiling": -4.379023063750494,
+   "floor": -6.164022604624431,
+   "units": [
+    "qu",
+    "ch",
+    "lh",
+    "nh",
+    "ai",
+    "ei",
+    "oi",
+    "au",
+    "eu",
+    "ou",
+    "ie",
+    "uo",
+    "ss",
+    "rr",
+    "ll",
+    "que",
+    "es",
+    "en",
+    "de",
+    "la",
+    "lo",
+    "er",
+    "ar",
+    "an",
+    "os",
+    "as",
+    "se",
+    "re",
+    "ue",
+    "or",
+    "el",
+    "on",
+    "ra",
+    "pe",
+    "ta",
+    "sa",
+    "al",
+    "et",
+    "na"
+   ],
+   "model_sha256": "03b2777a538d775c7325f51000ac51e2d54f3b79cef3af76509308689508db95"
   },
   "osp_med": {
    "n_words": 135481,

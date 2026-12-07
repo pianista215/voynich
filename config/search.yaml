@@ -419,3 +419,438 @@ campaigns:
     controls_n: 2
     langs:
     - fr
+
+  # Occitano y neerlandés medio (E45, 2026-12-07): gemelas de TODAS las campañas, priorizadas para alinear todos
+  # los algoritmos en todas las lenguas. La original cede estas lenguas (twin_langs).
+  explore_nuevas:
+    pages: explore
+    schemes:
+    - eva
+    - glyph
+    - glyph_i
+    - verbose
+    directions:
+    - fwd
+    - rev
+    - wordrev
+    modes:
+    - mono
+    - homo
+    - homonull
+    periods:
+    - 1
+    iters: 20000
+    controls: true
+    control_kind: markov1
+    kl2_weight: 0.0
+    langs:
+    - oc
+    - dum
+  alberti_nuevas:
+    pages: explore
+    schemes:
+    - eva
+    - glyph
+    directions:
+    - fwd
+    - rev
+    modes:
+    - mono
+    periods:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    iters: 40000
+    controls: true
+    control_kind: markov1
+    langs:
+    - oc
+    - dum
+  transp_nuevas:
+    pages: explore
+    schemes:
+    - glyph
+    - glyph_i
+    directions:
+    - fwd
+    - rev
+    transps:
+    - rail:2
+    - rail:3
+    - rail:4
+    - rail:5
+    - col:2
+    - col:3
+    - col:4
+    - col:5
+    - col:6
+    - col:7
+    - col:8
+    - col:10
+    - col:12
+    - brev:2
+    - brev:3
+    - brev:4
+    - brev:5
+    - brev:6
+    modes:
+    - mono
+    - homo
+    periods:
+    - 1
+    iters: 20000
+    controls: true
+    control_kind: markov1
+    langs:
+    - oc
+    - dum
+  multi_nuevas:
+    pages: explore
+    schemes:
+    - eva
+    - glyph
+    - glyph_i
+    directions:
+    - fwd
+    - rev
+    modes:
+    - multi
+    - multinull
+    periods:
+    - 1
+    iters: 20000
+    strategy: beam+sa
+    controls: true
+    control_kind: markov1
+    controls_n: 3
+    langs:
+    - oc
+    - dum
+  anagram_nuevas:
+    pages: explore
+    scorer: anagram
+    schemes:
+    - eva
+    - glyph
+    - glyph_i
+    directions:
+    - fwd
+    modes:
+    - mono
+    - homo
+    - multi
+    periods:
+    - 1
+    iters: 20000
+    controls: true
+    control_kind: markov1
+    controls_n: 3
+    langs:
+    - oc
+    - dum
+  posicional_nuevas:
+    pages: explore
+    schemes:
+    - eva
+    - glyph
+    - glyph_i
+    directions:
+    - fwd
+    - rev
+    modes:
+    - mono
+    pos:
+    - word:free
+    iters: 30000
+    controls: true
+    control_kind: markov1
+    extra_controls:
+    - wshuf
+    - lshuf
+    controls_all_dirs: true
+    langs:
+    - oc
+    - dum
+  posicional_progresivo_nuevas:
+    pages: explore
+    schemes:
+    - eva
+    - glyph
+    - glyph_i
+    directions:
+    - fwd
+    - rev
+    modes:
+    - mono
+    pos:
+    - text:1
+    - text:2
+    - text:3
+    - text:23
+    - text:22
+    - text:21
+    - wordidx:1
+    - wordidx:2
+    - wordidx:3
+    - wordidx:23
+    - wordidx:22
+    - wordidx:21
+    iters: 30000
+    controls: true
+    control_kind: markov1
+    extra_controls:
+    - wshuf
+    controls_all_dirs: true
+    langs:
+    - oc
+    - dum
+  slots_nuevas:
+    pages: explore
+    schemes:
+    - eva
+    - glyph
+    - glyph_i
+    directions:
+    - fwd
+    - rev
+    modes:
+    - homo
+    pos:
+    - slots
+    iters: 40000
+    controls: true
+    control_kind: markov1
+    extra_controls:
+    - wshuf
+    controls_all_dirs: true
+    controls_n: 3
+    langs:
+    - oc
+    - dum
+  cribs_nuevas:
+    pages: explore
+    schemes:
+    - glyph
+    directions:
+    - fwd
+    - rev
+    modes:
+    - homo
+    crib_glyphs:
+    - s
+    - t
+    - k
+    iters: 20000
+    strategy: beam+sa
+    controls: true
+    control_kind: markov1
+    controls_n: 3
+    langs:
+    - oc
+    - dum
+  cribs_anagram_nuevas:
+    pages: explore
+    scorer: anagram
+    schemes:
+    - glyph
+    directions:
+    - fwd
+    modes:
+    - homo
+    crib_glyphs:
+    - s
+    - t
+    - k
+    iters: 20000
+    controls: true
+    control_kind: markov1
+    controls_n: 3
+    langs:
+    - oc
+    - dum
+  pum_nuevas:
+    schemes:
+    - eva
+    - glyph
+    directions:
+    - fwd
+    - rev
+    - wordrev
+    modes:
+    - mono
+    - homo
+    iters: 20000
+    strategy: beam+sa
+    controls: true
+    control_kind: markov1
+    langs:
+    - oc
+    - dum
+  aprendido_nuevas:
+    pages: explore
+    schemes:
+    - apr_todo
+    directions:
+    - fwd
+    - rev
+    modes:
+    - mono
+    - homo
+    - homonull
+    - multi
+    iters: 20000
+    strategy: beam+sa
+    controls: true
+    control_kind: markov1
+    controls_n: 3
+    langs:
+    - oc
+    - dum
+  brutal_nuevas:
+    pages: sosas_ampliadas
+    schemes:
+    - glyph
+    - apr_todo
+    directions:
+    - fwd
+    - rev
+    modes:
+    - homo
+    - homonull
+    - multi
+    iters: 20000
+    strategy: beam+sa
+    controls: true
+    control_kind: markov1
+    controls_n: 2
+    langs:
+    - oc
+    - dum
+  comun_nuevas:
+    pages: comun
+    schemes:
+    - verbose
+    - apr_todo
+    - glyph_i
+    - glyph
+    directions:
+    - fwd
+    - rev
+    - wordrev
+    modes:
+    - homo
+    - homonull
+    - mono
+    iters: 40000
+    strategy: beam+sa
+    controls: true
+    control_kind: markov1
+    controls_n: 2
+    langs:
+    - oc
+    - dum
+  anillos_nuevas:
+    strategy: rings
+    scorer: ring
+    pages: explore
+    schemes:
+    - glyph
+    - eva
+    directions:
+    - fwd
+    - rev
+    modes:
+    - mono
+    - homo
+    periods:
+    - 1
+    - 2
+    - 3
+    - 4
+    pos:
+    - alt
+    - odo
+    - alt:e2
+    - alt:e3
+    - alt:e4
+    iters: 4096
+    beam: 4096
+    per_parent: 16
+    skip_pen: 5.0
+    max_words: 250
+    controls: true
+    control_kind: markov1
+    extra_controls:
+    - wshuf
+    controls_n: 2
+    langs:
+    - oc
+    - dum
+  anillos_brutal_nuevas:
+    strategy: rings
+    scorer: ring
+    pages: sosas_ampliadas
+    schemes:
+    - glyph
+    - eva
+    directions:
+    - fwd
+    - rev
+    modes:
+    - mono
+    - homo
+    periods:
+    - 1
+    - 2
+    - 3
+    - 4
+    pos:
+    - alt
+    - odo
+    iters: 4096
+    beam: 4096
+    per_parent: 16
+    skip_pen: 5.0
+    max_words: 250
+    controls: true
+    control_kind: markov1
+    extra_controls:
+    - wshuf
+    controls_n: 2
+    langs:
+    - oc
+    - dum
+  anillos_espacio_nuevas:
+    strategy: rings
+    scorer: ring
+    pages: explore
+    schemes:
+    - glyph
+    - eva
+    directions:
+    - fwd
+    - rev
+    modes:
+    - mono
+    periods:
+    - 1
+    - 2
+    - 3
+    - 4
+    pos:
+    - esp:alt
+    - esp:odo
+    - esp:alt:e3
+    iters: 100000
+    max_glyphs: 1500
+    controls: true
+    control_kind: markov1
+    extra_controls:
+    - wshuf
+    controls_n: 2
+    langs:
+    - oc
+    - dum

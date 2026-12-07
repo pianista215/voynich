@@ -276,10 +276,14 @@ def _plan_variants(rows, cfg, name, page, scheme, transp, lang, mode, period, po
         # varios controles: con paisajes accidentados (multiletra) uno solo mide la suerte
         # del optimizador, no la señal. Se compara con el MEJOR de ellos. `extra_controls`
         # añade otros tipos (p.ej. wshuf en los anillos, E38).
-        for kind in [cfg.get("control_kind", "markov1")] + list(cfg.get("extra_controls", [])):
-            variants.append(("fwd", kind))
-            for i in range(2, int(cfg.get("controls_n", 1)) + 1):
-                variants.append(("fwd", f"{kind}#{i}"))
+        # `controls_all_dirs`: controles TAMBIÉN en cada dirección (E43): con modelos que dependen de la
+        # posición dentro de la palabra, un real `rev` frente a controles `fwd` no es comparable.
+        cdirs = dirs if cfg.get("controls_all_dirs") else ["fwd"]
+        for cdir in cdirs:
+            for kind in [cfg.get("control_kind", "markov1")] + list(cfg.get("extra_controls", [])):
+                variants.append((cdir, kind))
+                for i in range(2, int(cfg.get("controls_n", 1)) + 1):
+                    variants.append((cdir, f"{kind}#{i}"))
     for direction, control in variants:
         d = dict(campaign=name, page=page, scheme=scheme, direction=direction, transp=transp,
                  lang=lang, mode=mode, period=period, control=control, scorer=scorer, pos=pos,
@@ -504,6 +508,9 @@ def evaluate_findings(con, cfg):
     with con:  # se recalculan enteros: si llegan controles más fuertes, el hallazgo cae
         con.execute("DELETE FROM findings")
     ctl_cond = """c.control!='real' AND c.campaign=j.campaign AND c.page=j.page
+               AND (c.direction=j.direction OR NOT EXISTS (SELECT 1 FROM jobs c2 WHERE c2.campaign=j.campaign
+                    AND c2.page=j.page AND c2.scheme=j.scheme AND c2.lang=j.lang AND c2.mode=j.mode
+                    AND c2.control!='real' AND c2.direction=j.direction AND c2.direction!='fwd'))
                AND c.scheme=j.scheme AND c.transp=j.transp AND c.lang=j.lang
                AND c.mode=j.mode AND c.period=j.period
                AND IFNULL(c.scorer,'quad')=IFNULL(j.scorer,'quad')

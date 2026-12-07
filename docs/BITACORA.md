@@ -456,6 +456,19 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Conclusión: vía cerrada para sustitución simple/homofónica débil (coherente con todo lo anterior); no
   aplicable al silabario (E41: una palabra larga sería una sílaba ornamentada o varias pegadas).
 
+### E43 · La ventaja de `posicional` era un artefacto de DIRECCIÓN de los controles (2026-12-07)
+- Con los tres controles (markov1, wshuf, lshuf): real vs mejor control +0,038 (62 %) en conjunto, pero
+  separando por dirección: **fwd −0,024 (33 %)** y **rev +0,100 (90 %)**. Los controles se generaban SOLO en
+  `fwd`; los reales `rev` se comparaban con controles no invertidos. Con un modelo que depende de la posición
+  dentro de la palabra, invertir convierte el FINAL de palabra del Voynich (92 % en 5 glifos) en la posición 0,
+  muy restringida, que el modelo aprovecha y que los controles fwd no tienen. En fwd (comparación justa) lo
+  real pierde. Trampa adicional: una consulta con alias SQL mal emparejado dio "Δ +0,000" (revisado a mano).
+- Arreglo: `controls_all_dirs: true` (controles también en cada dirección) en posicional, posicional_fr,
+  slots y posicional_progresivo (+4344 trabajos); `evaluate_findings` empareja por dirección cuando existen
+  controles de esa dirección. Para modelos sin posición (sustitución, homofónico) la asimetría es despreciable.
+- **Lección**: el control debe compartir TODA transformación del real que interactúe con el modelo (dirección,
+  orden de palabras, estructura por posición).
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

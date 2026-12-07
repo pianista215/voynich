@@ -526,6 +526,18 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
      sobreajuste baja (aquí sí ayuda el cálculo). Requiere subir MAXCT (memoria compartida) o trocear.
   3. Barrido de las 227 páginas con los métodos principales (~2 semanas): poco valor con clave por página.
   También pendiente: solver de sílabas (E44) con familias de variantes como homófonos fijados a priori.
+- **Ataque con palabra probable / "crib dragging"** (idea del usuario 2026-12-07: suponer "le roi / the king /
+  el rey", cifrarlo y buscar colisiones; hacer DESPUÉS de las búsquedas actuales). Diseño:
+  1. Cribs por POSICIÓN (no al azar): primera palabra de cada párrafo de las recetas f103-f116 (Recipe /
+     Accipe / Item / Toma / Prenez / Pren: si el cifrado es determinista por palabra, esas posiciones repetirían
+     la misma palabra cifrada — comprobable al instante); etiquetas junto a dibujos; zodiaco (meses en letra
+     latina de otra mano: abril, may, augst…; ~30 etiquetas por página ¿días del mes?).
+  2. Arrastre: colocar el crib en cada posición → clave parcial implicada (por familia: mono, homo, verboso,
+     sílabas) → aplicarla a TODO el texto → puntuar si "enciende" otras zonas (palabras del diccionario,
+     cuadrigramas) frente a colocaciones al azar. Milisegundos por intento: miles de cribs × posiciones.
+  3. Listas por género y lengua: recetas (recipe, accipe, item, aqua, pulvis, misce, contra, dolor; toma, agua;
+     prenez, eaue; pren, aygua), herbario (herba, radix, flos, folia, virtus; yerva, rayz), religioso (deus,
+     amen, pater, sancta), y los del usuario (el rey, le roi, the king).
 
 
 - **Inferir la agrupación verbosa** (qué secuencias de glifos son UNA letra) maximizando que el

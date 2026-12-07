@@ -293,3 +293,7 @@ manifiesto).
   Propuestas para usar más potencia donde sí rinde (agrupaciones de glifos masivas; `comun` a lo grande; barrido
   de todas las páginas). Decisión del usuario: anotarlo y, al acabar la cola, revisar por dónde seguir si nada
   es prometedor (anotado en BITACORA, "Pendiente / ideas").
+- Usuario: "averiguar una secuencia y probar en el resto: suponer 'le roi / the king / el rey', cifrarlo y buscar
+  colisiones en los glifos (solo cuando acabemos las búsquedas actuales)". Anotado el diseño del ataque con
+  palabra probable (crib dragging) en BITACORA "Pendiente / ideas": cribs por posición (inicio de recetas,
+  etiquetas, zodiaco), arrastre con propagación de la clave parcial a todo el texto, listas por género/lengua.

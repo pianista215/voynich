@@ -45,7 +45,7 @@ gp:
   persona_cuerpo: [o home, os homes, a moller, a molher, o corpo, a cabeça, os olhos, o ventre, o sangue, o coraçon]
   plantas: [a erva, esta erva, a raiz, a rayz, a flor, as flores, as folhas, a semente, o çumo]
   receta: [toma, tomaras, en agua, con agua, con vinho, con mel, a agua, mestura, coze, beva, o po, una onça]
-  males: [contra a febre, contra a door, door de cabeça, pera a door, val contra, sãa, a enfermidade, o pecoña, contra o veneno]
+  males: [contra a febre, contra a door, door de cabeça, pera a door, val contra, sãa, a enfermidade, a peçonha, contra a peçonha, contra o veneno]
   astros: [a lũa, a lua, o sol, as estrelas, o sino]
   religioso: [en nome de deus, deus, nostro senhor, amen, santa maria]
 
@@ -60,15 +60,15 @@ gl_pt_xv:
 it:
   persona_cuerpo: [luomo, lo huomo, gli uomini, la donna, le donne, il corpo, il capo, la testa, gli occhi, lo stomaco, il ventre, il sangue, il cuore]
   plantas: [lerba, questa erba, la radice, il fiore, i fiori, le foglie, il seme, il sugo]
-  receta: [togli, piglia, recipe, in acqua, con acqua, con vino, con mele, lacqua, mescola, cuoci, beva, la polvere, una oncia, una dramma]
-  males: [contro la febbre, contra la febre, contro il dolore, dolore di capo, al dolore, vale contro, vale a, sana, la infermita, il veleno, contro il veleno]
+  receta: [togli, piglia, in acqua, con acqua, con vino, con mele, lacqua, mescola, cuoci, beva, la polvere, una oncia, una dramma]
+  males: [contro la febbre, contro il dolore, dolore di capo, al dolore, vale contro, vale a, sana, la infermita, il veleno, contro il veleno]
   astros: [la luna, il sole, le stelle, il segno]
   religioso: [nel nome di dio, in nome di dio, dio, nostro signore, amen, santa maria]
 
 fr:
   persona_cuerpo: [lomme, lhomme, le homme, les hommes, la femme, les femmes, le corps, la teste, le chief, les yeulx, lestomac, le ventre, le sang, le cuer]
   plantas: [lerbe, cette herbe, ceste herbe, la racine, la fleur, les fleurs, les fueilles, la semence, le jus]
-  receta: [prenez, prens, recipe, en eaue, avec eaue, a eaue, en vin, avec vin, avec miel, leaue, meslez, cuisez, boive, la poudre, une once, une drachme]
+  receta: [prenez, prens, en eaue, avec eaue, a eaue, en vin, avec vin, avec miel, leaue, meslez, cuisez, boive, la poudre, une once, une drachme]
   males: [contre la fievre, contre la douleur, mal de teste, douleur de teste, pour la douleur, vault contre, vault a, garist, la maladie, le venin, contre le venin]
   astros: [la lune, le soleil, les estoilles, le signe]
   religioso: [au nom de dieu, en nom de dieu, dieu, nostre seigneur, amen, sainte marie]
@@ -76,18 +76,18 @@ fr:
 enm:
   persona_cuerpo: [the man, a man, the men, the womman, a womman, the body, the heed, the hed, the eyen, the stomak, the wombe, the blood, the herte]
   plantas: [the herbe, this herbe, the roote, the rote, the flour, the flouris, the leves, the seed, the iuys, the juse]
-  receta: [take, tak, recipe, in water, with water, with wyn, with hony, the water, medle, seeth, drynke, the poudre, an unce, a dragme]
+  receta: [take, tak, in water, with water, with wyn, with hony, the water, medle, seeth, drynke, the poudre, an unce, a dragme]
   males: [agayn the fevere, ageyns the fever, agenst the akyng, heed ache, the akyng of the heed, for the ache, it is good for, it heleth, the sekenesse, the venym, agayns venym]
   astros: [the mone, the sonne, the sterres, the signe]
-  religioso: [in the name of god, in nomine domini, god, oure lord, amen, seynt marie]
+  religioso: [in the name of god, god, oure lord, amen, seynt marie]
 
 gmh:
   persona_cuerpo: [der man, den man, die man, die frouwe, daz wip, der lip, daz houbet, die ougen, der mage, der buch, daz bluot, daz herze]
   plantas: [daz krut, die wurz, diu wurze, die bluome, die bletter, der same, der saf]
-  receta: [nim, nimm, recipe, in wazzer, mit wazzer, mit wine, mit honige, daz wazzer, mische, siude, trinke, daz pulver, ein unze]
+  receta: [nim, nimm, in wazzer, mit wazzer, mit wine, mit honige, daz wazzer, mische, siude, trinke, daz pulver, ein unze]
   males: [fur daz fieber, wider daz fieber, wider den smerzen, houbet we, daz houbetwe, fur den smerzen, ist guot fur, heilet, die suht, daz gift, wider gift]
   astros: [der mane, die sunne, die sterne, daz zeichen]
-  religioso: [in gotes namen, in dem namen gotes, got, unser herre, amen, sancta maria]
+  religioso: [in gotes namen, in dem namen gotes, got, unser herre, amen, sante marie]
 
 la_rit:
   religioso: [in nomine patris et filii et spiritus sancti, in nomine domini, exorcizo te, adiuro te, per deum vivum, ora pro nobis, kyrie eleison, christe eleison, sancta maria, sancte, benedic, benedicat, amen, per omnia secula seculorum, dominus vobiscum]
@@ -147,3 +147,12 @@ gmh_extra2:
   dios_creacion: [der schepfer, der schepfaere, schepfer himels und erde, schepfer aller dinge]
 la_extra2:
   dios_creacion: [creator, creatoris, creator mundi, creator celi et terre, creator omnium, conditor, conditor mundi, factor]
+
+# --- Fórmulas LATINAS usadas DENTRO de textos en lengua vulgar (2026-12-07): los recetarios y libros religiosos
+# en castellano, francés, italiano, inglés o alemán escribían estas fórmulas en latín tal cual ("Recipe…",
+# "In nomine Domini"). Se prueban como cribs en CUALQUIER sección, aunque la lengua del resto sea otra.
+# (Antes estaban mezcladas en las listas de cada lengua; separadas a petición del usuario.)
+latin_en_vulgar:
+  receta: [recipe, recipe de, item, fiat, misce, ana, quantum sufficit]
+  religioso: [in nomine domini, in nomine patris, sancta maria, ave maria, pater noster, amen, deo gratias, laus deo]
+

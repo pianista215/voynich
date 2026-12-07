@@ -1,158 +1,179 @@
-# FRASES PROBABLES para el ataque con palabra/frase probable ("crib dragging"), hechas A MANO
-# (decisión del usuario 2026-12-07: NO generarlas del corpus —la Celestina o un salmo tienen vocabulario raro—,
-# sino pensar qué diría un manuscrito MÉDICO / DE HIERBAS / DE RECETAS / ASTROLÓGICO de 1400-1500).
-# Ortografía de época con variantes. Se normalizan al cargar (24 letras: i=j, u=v, sin acentos; ç -> c) y se
-# buscan SIN espacios (pueden caer a mitad de una "palabra" del Voynich). Añadir libremente.
-#
-# Las secciones `<lengua>_extra*` (extra, extra2…) se fusionan con `<lengua>` al cargar.
-# Categorías: persona y cuerpo · plantas · preparación (recetas) · males y remedios · astros y tiempo ·
-#             dios y creación · universo (cielo, elementos, planetas, natura) ·
-#             religioso / fórmulas.
+# FRASES PROBABLES para el ataque con frase probable ("crib dragging"), hechas A MANO (usuario 2026-12-07:
+# no generarlas del corpus; pensar qué diría un manuscrito MÉDICO / DE HIERBAS / RECETAS / ASTROLÓGICO /
+# RELIGIOSO-COSMOLÓGICO de 1400-1500).
+# TABLA DE CONCEPTOS: cada concepto está en LAS 10 LENGUAS (petición del usuario: que todas las frases estén en
+# todos los idiomas), con variantes ortográficas de época. Se normalizan al cargar (24 letras: i=j, u=v, sin
+# acentos, ç -> c) y se buscan SIN espacios. `la` sirve también para `la_rit`.
+# Lenguas: la, osp_med (castellano s. XIII-XIV), osp_xv, ca, gp (galaicoportugués), gl_pt_xv, it, fr, enm, gmh.
 
-la:
-  persona_cuerpo: [homo, hominem, hominis, mulier, mulieris, corpus hominis, caput, capitis, oculi, stomachus, venter, sanguis, cor, matrix]
-  plantas: [herba, herbam, radix, radicem, flos, flores, folia, semen, succus, herba est, huius herbe, radix eius, folia eius, flores eius]
-  receta: [recipe, accipe, item, fiat, misce, coque, tere, bibat, detur, in aqua, cum aqua, cum vino, cum melle, pulvis, pulverem, unciam, drachmam, et fiat, et misce, et coque]
-  males: [contra febrem, contra dolorem, dolor capitis, dolorem capitis, ad dolorem, ad febrem, valet contra, valet ad, sanat, morbus, venenum, contra venenum]
-  astros: [luna, sol, stella, stelle, sub luna, in luna, signum, aries, taurus, gemini, cancer, leo, virgo, libra, scorpio, sagittarius, capricornus, aquarius, pisces]
-  religioso: [in nomine domini, in nomine patris, deus, dominus, amen, pater noster, ave maria, sancta maria, gloria patri]
+conceptos:
+  # ---------------------------------------------------------------- persona y cuerpo
+  el_hombre:
+    {la: [homo, hominem, hominis], osp_med: [el omne, el ombre, el onbre], osp_xv: [el hombre, el honbre, el ombre], ca: [lom, lhom, lo hom], gp: [o home, o omen], gl_pt_xv: [o homem, o home], it: [luomo, lo huomo, lhomo], fr: [lomme, lhomme, le homme], enm: [the man, a man], gmh: [der man, den man]}
+  los_hombres:
+    {la: [homines, hominum], osp_med: [los omnes, los ombres], osp_xv: [los hombres, los onbres], ca: [los homens, los hommes], gp: [os homes], gl_pt_xv: [os homens], it: [gli uomini, li huomini], fr: [les hommes], enm: [the men, alle men], gmh: [die man, die liute]}
+  la_mujer:
+    {la: [mulier, mulieris, femina], osp_med: [la muger, la mugier], osp_xv: [la muger], ca: [la dona, la femna], gp: [a moller, a molher], gl_pt_xv: [a molher, a mulher], it: [la donna, la femina], fr: [la femme, la fame], enm: [the womman, a womman], gmh: [daz wip, die frouwe]}
+  el_cuerpo:
+    {la: [corpus, corporis], osp_med: [el cuerpo], osp_xv: [el cuerpo], ca: [lo cors], gp: [o corpo], gl_pt_xv: [o corpo], it: [il corpo], fr: [le corps, le cors], enm: [the body, the bodi], gmh: [der lip, den lip]}
+  la_cabeza:
+    {la: [caput, capitis], osp_med: [la cabeça, la cabeca], osp_xv: [la cabeça], ca: [lo cap], gp: [a cabeça], gl_pt_xv: [a cabeça], it: [il capo, la testa], fr: [la teste, le chief], enm: [the heed, the hed], gmh: [daz houbet]}
+  los_ojos:
+    {la: [oculi, oculos], osp_med: [los oios, los oyos], osp_xv: [los ojos], ca: [los ulls], gp: [os ollos, os olhos], gl_pt_xv: [os olhos], it: [gli occhi, li occhi], fr: [les yeulx, les yeux], enm: [the eyen, the yen], gmh: [diu ougen, die ougen]}
+  el_estomago:
+    {la: [stomachus, stomachi], osp_med: [el estomago], osp_xv: [el estomago], ca: [lestomac], gp: [o estomago], gl_pt_xv: [o estamago, o estomago], it: [lo stomaco], fr: [lestomac], enm: [the stomak], gmh: [der mage, den magen]}
+  el_vientre:
+    {la: [venter, ventris], osp_med: [el vientre], osp_xv: [el vientre], ca: [lo ventre], gp: [o ventre], gl_pt_xv: [o ventre], it: [il ventre], fr: [le ventre], enm: [the wombe, the bely], gmh: [der buch]}
+  la_sangre:
+    {la: [sanguis, sanguinem], osp_med: [la sangre], osp_xv: [la sangre], ca: [la sanc], gp: [o sangue], gl_pt_xv: [o sangue], it: [il sangue], fr: [le sang], enm: [the blood, the blod], gmh: [daz bluot]}
+  el_corazon:
+    {la: [cor, cordis], osp_med: [el coraçon], osp_xv: [el coraçon], ca: [lo cor], gp: [o coraçon], gl_pt_xv: [o coraçom], it: [il cuore, il core], fr: [le cuer, le coeur], enm: [the herte], gmh: [daz herze]}
+  la_matriz:
+    {la: [matrix, matricis], osp_med: [la madre, la matriz], osp_xv: [la madre, la matriz], ca: [la mare, la matriu], gp: [a madre], gl_pt_xv: [a madre], it: [la matrice], fr: [la matrice, la mere], enm: [the matrice, the moder], gmh: [diu muoter, die bermuoter]}
+  el_nino:
+    {la: [puer, infans], osp_med: [el ninno, la criatura], osp_xv: [el niño, la criatura], ca: [lo infant, la criatura], gp: [o meninno], gl_pt_xv: [o menino, a criatura], it: [il fanciullo, il fantino], fr: [lenfant], enm: [the child, the chylde], gmh: [daz kint]}
 
-osp_med:
-  persona_cuerpo: [el omne, el ombre, el onbre, los omnes, la muger, las mugeres, el cuerpo, la cabeça, la cabeca, los oios, el estomago, el vientre, la sangre, el coraçon]
-  plantas: [la yerva, la yerba, esta yerva, la rayz, la raiz, la flor, las flores, las fojas, las foias, la simiente, el çumo, el zumo]
-  receta: [toma, tomar, tomaras, toma la, toma el, en agua, con agua, con vino, con miel, el agua, en el agua, mezcla, cuezelo, beua, beuer, poluo, polvos, una onça, una dragma]
-  males: [contra la fiebre, contra el dolor, dolor de cabeça, dolor de la cabeça, para el dolor, para la fiebre, vale contra, vale para, sana, la enfermedad, el venino, contra el venino]
-  astros: [la luna, el sol, las estrellas, la estrella, el signo, en la luna]
-  religioso: [en el nombre de dios, en el nonbre de dios, dios, nuestro señor, amen, santa maria]
+  # ---------------------------------------------------------------- plantas
+  la_hierba:
+    {la: [herba, herbam, herbe], osp_med: [la yerva, la yerba], osp_xv: [la yerva, la hierva], ca: [lerba, la erba], gp: [a erva], gl_pt_xv: [a erva], it: [lerba], fr: [lerbe, la herbe], enm: [the herbe, the erbe], gmh: [daz krut]}
+  esta_hierba:
+    {la: [hec herba, huius herbe], osp_med: [esta yerva], osp_xv: [esta yerva], ca: [aquesta erba], gp: [esta erva], gl_pt_xv: [esta erva], it: [questa erba], fr: [ceste herbe, cette herbe], enm: [this herbe], gmh: [diz krut]}
+  la_raiz:
+    {la: [radix, radicem, radix eius], osp_med: [la rayz, la raiz], osp_xv: [la rayz, la raiz], ca: [la rel, la arrel], gp: [a raiz, a rayz], gl_pt_xv: [a raiz], it: [la radice, la radica], fr: [la racine], enm: [the roote, the rote], gmh: [die wurz, diu wurze]}
+  la_flor:
+    {la: [flos, flores, flores eius], osp_med: [la flor, las flores], osp_xv: [la flor, las flores], ca: [la flor, les flors], gp: [a flor, as flores], gl_pt_xv: [a flor, as flores], it: [il fiore, i fiori], fr: [la fleur, les fleurs], enm: [the flour, the flouris], gmh: [die bluome, die bluomen]}
+  las_hojas:
+    {la: [folia, folia eius], osp_med: [las fojas, las foias], osp_xv: [las hojas, las fojas], ca: [les fulles], gp: [as follas, as folhas], gl_pt_xv: [as folhas], it: [le foglie, le foglia], fr: [les fueilles, les feuilles], enm: [the leves], gmh: [diu bleter, die bletter]}
+  la_semilla:
+    {la: [semen, seminis], osp_med: [la simiente], osp_xv: [la simiente], ca: [la sement, la llavor], gp: [a semente], gl_pt_xv: [a semente], it: [il seme], fr: [la semence], enm: [the seed, the sede], gmh: [der same]}
+  el_zumo:
+    {la: [succus, succum], osp_med: [el çumo, el zumo], osp_xv: [el çumo], ca: [lo suc], gp: [o çumo], gl_pt_xv: [o sumo], it: [il sugo, il succo], fr: [le jus, le ius], enm: [the iuys, the juse], gmh: [der saf]}
+  nace_en:
+    {la: [crescit in locis, nascitur in], osp_med: [nasce en, cresce en], osp_xv: [nasce en, crece en], ca: [naix en, creix en], gp: [nace en], gl_pt_xv: [nasce em], it: [nasce in, cresce in], fr: [naist en, croist en], enm: [it groweth in], gmh: [ez wahset in]}
 
-osp_xv:
-  persona_cuerpo: [el hombre, el honbre, el ombre, los hombres, la muger, las mugeres, el cuerpo, la cabeça, los ojos, el estomago, el vientre, la sangre, el coraçon]
-  plantas: [la yerva, esta yerva, la rayz, la flor, las flores, las hojas, las fojas, la simiente, el çumo]
-  receta: [toma, tomaras, toma la, toma el, en agua, con agua, con vino, con miel, el agua, mezcla, cuezelo, beva, bever, polvo, polvos, una onça, una dragma]
-  males: [contra la fiebre, contra el dolor, dolor de cabeça, para el dolor, para la fiebre, vale contra, vale para, sana, la enfermedad, el veneno, contra el veneno]
-  astros: [la luna, el sol, las estrellas, el signo, en la luna]
-  religioso: [en el nombre de dios, dios, nuestro señor, amen, santa maria]
+  # ---------------------------------------------------------------- receta / preparación
+  toma:
+    {la: [recipe, accipe], osp_med: [toma, tomar, tomaras], osp_xv: [toma, tomaras], ca: [pren, prenets], gp: [toma, tomaras], gl_pt_xv: [toma, tomaras], it: [togli, piglia], fr: [prenez, prens], enm: [take, tak], gmh: [nim, nimm]}
+  el_agua:
+    {la: [aqua, aquam, in aqua, cum aqua], osp_med: [el agua, en agua, con agua], osp_xv: [el agua, en agua, con agua], ca: [laygua, en aygua, ab aygua], gp: [a agua, en agua, con agua], gl_pt_xv: [a agua, em agua, com agua], it: [lacqua, in acqua, con acqua], fr: [leaue, en eaue, avec eaue], enm: [the water, in water, with water], gmh: [daz wazzer, in wazzer, mit wazzer]}
+  con_vino:
+    {la: [cum vino, vinum], osp_med: [con vino, el vino], osp_xv: [con vino, el vino], ca: [ab vi, lo vi], gp: [con vinno, o vinho], gl_pt_xv: [com vinho, o vinho], it: [con vino, il vino], fr: [avec vin, en vin, le vin], enm: [with wyn, the wyn], gmh: [mit wine, der win]}
+  con_miel:
+    {la: [cum melle, mel], osp_med: [con miel, la miel], osp_xv: [con miel, la miel], ca: [ab mel, la mel], gp: [con mel, o mel], gl_pt_xv: [com mel, o mel], it: [con mele, il mele], fr: [avec miel, le miel], enm: [with hony, the hony], gmh: [mit honige, daz honic]}
+  mezcla:
+    {la: [misce, misceantur], osp_med: [mezcla, mescla], osp_xv: [mezcla, mezclalo], ca: [mescla], gp: [mestura], gl_pt_xv: [mestura, mistura], it: [mescola, mescolia], fr: [meslez, mesle], enm: [medle, myng], gmh: [mische, mischet]}
+  cuece:
+    {la: [coque, coquatur, bulliat], osp_med: [cuezelo, cueze], osp_xv: [cuezelo, cueze], ca: [cou, fes bullir], gp: [coze], gl_pt_xv: [coze, ferve], it: [cuoci, fa bollire], fr: [cuisez, faites boullir], enm: [seeth, boile], gmh: [siude, sut]}
+  bebe:
+    {la: [bibat, bibe, potetur], osp_med: [beua, beuer], osp_xv: [beva, bever], ca: [beu, beure], gp: [beva, bever], gl_pt_xv: [beba, beber], it: [beva, bere], fr: [boive, boire], enm: [drynke], gmh: [trinke, trinket]}
+  el_polvo:
+    {la: [pulvis, pulverem], osp_med: [el poluo, los poluos], osp_xv: [el polvo, los polvos], ca: [la pols], gp: [o po], gl_pt_xv: [o poo, o po], it: [la polvere], fr: [la poudre], enm: [the poudre], gmh: [daz pulver]}
+  una_onza:
+    {la: [unciam, uncia, drachmam], osp_med: [una onça, una dragma], osp_xv: [una onça, una dragma], ca: [una unça], gp: [una onça], gl_pt_xv: [huma onça], it: [una oncia, una dramma], fr: [une once, une drachme], enm: [an unce, a dragme], gmh: [ein unze]}
+  el_aceite:
+    {la: [oleum, olei], osp_med: [el azeyte, el olio], osp_xv: [el azeyte], ca: [loli], gp: [o azeite], gl_pt_xv: [o azeite], it: [lolio], fr: [luile, lhuile], enm: [the oile, the oyle], gmh: [daz ol]}
+  el_emplasto:
+    {la: [emplastrum, fiat emplastrum], osp_med: [enplasto, emplasto], osp_xv: [emplasto], ca: [emplastre], gp: [emprasto], gl_pt_xv: [emprasto], it: [impiastro], fr: [emplastre], enm: [a plastre, emplastre], gmh: [pflaster, ein pflaster]}
 
-ca:
-  persona_cuerpo: [lom, lhom, lo hom, la dona, les dones, lo cors, lo cap, los ulls, lestomac, lo ventre, la sanc, lo cor]
-  plantas: [lerba, la erba, aquesta erba, la rel, la flor, les flors, les fulles, la sement, lo suc]
-  receta: [pren, prenets, pren la, pren lo, en aygua, ab aygua, ab vi, ab mel, laygua, mescla, cou, beu, la pols, una unça]
-  males: [contra la febre, contra lo dolor, mal de cap, dolor de cap, per lo dolor, val contra, val a, sana, la malaltia, lo veri, contra lo veri]
-  astros: [la luna, lo sol, les esteles, lo signe]
-  religioso: [en nom de deu, deu, nostre senyor, amen, santa maria]
+  # ---------------------------------------------------------------- males y remedios
+  contra_la_fiebre:
+    {la: [contra febrem, ad febrem], osp_med: [contra la fiebre, para la fiebre], osp_xv: [contra la fiebre, para la fiebre], ca: [contra la febre], gp: [contra a febre], gl_pt_xv: [contra a febre], it: [contro la febbre, contro la febre], fr: [contre la fievre], enm: [agayn the fevere, ageyns the fever], gmh: [fur daz fieber, wider daz fieber]}
+  dolor_de_cabeza:
+    {la: [dolor capitis, dolorem capitis], osp_med: [dolor de cabeça, dolor de la cabeça], osp_xv: [dolor de cabeça], ca: [mal de cap, dolor de cap], gp: [door de cabeça], gl_pt_xv: [door de cabeça], it: [dolore di capo, dolore della testa], fr: [mal de teste, douleur de teste], enm: [heed ache, the akyng of the heed], gmh: [houbet we, daz houbetwe]}
+  contra_el_dolor:
+    {la: [contra dolorem, ad dolorem], osp_med: [contra el dolor, para el dolor], osp_xv: [contra el dolor, para el dolor], ca: [contra lo dolor], gp: [contra a door], gl_pt_xv: [contra a door], it: [contro il dolore], fr: [contre la douleur], enm: [for the ache, agayn the akyng], gmh: [wider den smerzen]}
+  vale_contra:
+    {la: [valet contra, valet ad, prodest], osp_med: [vale contra, vale para], osp_xv: [vale contra, vale para], ca: [val contra, val a], gp: [val contra], gl_pt_xv: [val contra, presta pera], it: [vale contro, vale a], fr: [vault contre, vault a], enm: [it is good for, it availeth], gmh: [ist guot fur, hilfet fur]}
+  sana:
+    {la: [sanat, curat], osp_med: [sana, guaresce], osp_xv: [sana, guaresce], ca: [sana, guareix], gp: [saa, guarece], gl_pt_xv: [saa, guarece], it: [sana, guarisce], fr: [garist, guerist], enm: [it heleth, it curith], gmh: [heilet]}
+  la_enfermedad:
+    {la: [morbus, infirmitas], osp_med: [la enfermedad, la dolencia], osp_xv: [la enfermedad, la dolencia], ca: [la malaltia], gp: [a enfermidade, a door], gl_pt_xv: [a doença, a enfermidade], it: [la infermita, la malattia], fr: [la maladie], enm: [the sekenesse], gmh: [die suht, diu siecheit]}
+  el_veneno:
+    {la: [venenum, contra venenum], osp_med: [el venino, contra el venino], osp_xv: [el veneno, contra el veneno], ca: [lo veri, contra lo veri], gp: [a peçonha, contra a peçonha], gl_pt_xv: [a peçonha, o veneno], it: [il veleno, contro il veleno], fr: [le venin, contre le venin], enm: [the venym, agayns venym], gmh: [daz gift, wider gift]}
+  la_herida:
+    {la: [vulnus, vulnera], osp_med: [la llaga, la ferida], osp_xv: [la llaga, la herida], ca: [la nafra, la plaga], gp: [a chaga, a ferida], gl_pt_xv: [a chaga, a ferida], it: [la piaga, la ferita], fr: [la plaie, la playe], enm: [the wounde], gmh: [diu wunde]}
 
-gp:
-  persona_cuerpo: [o home, os homes, a moller, a molher, o corpo, a cabeça, os olhos, o ventre, o sangue, o coraçon]
-  plantas: [a erva, esta erva, a raiz, a rayz, a flor, as flores, as folhas, a semente, o çumo]
-  receta: [toma, tomaras, en agua, con agua, con vinho, con mel, a agua, mestura, coze, beva, o po, una onça]
-  males: [contra a febre, contra a door, door de cabeça, pera a door, val contra, sãa, a enfermidade, a peçonha, contra a peçonha, contra o veneno]
-  astros: [a lũa, a lua, o sol, as estrelas, o sino]
-  religioso: [en nome de deus, deus, nostro senhor, amen, santa maria]
+  # ---------------------------------------------------------------- astros y tiempo
+  la_luna:
+    {la: [luna, sub luna, in luna], osp_med: [la luna, en la luna], osp_xv: [la luna, en la luna], ca: [la luna], gp: [a lua, a lũa], gl_pt_xv: [a lua], it: [la luna], fr: [la lune], enm: [the mone], gmh: [der mane]}
+  el_sol:
+    {la: [sol, solis], osp_med: [el sol], osp_xv: [el sol], ca: [lo sol], gp: [o sol], gl_pt_xv: [o sol], it: [il sole], fr: [le soleil, le souleil], enm: [the sonne], gmh: [diu sunne, die sunne]}
+  las_estrellas:
+    {la: [stelle, stellarum], osp_med: [las estrellas, la estrella], osp_xv: [las estrellas], ca: [les esteles], gp: [as estrelas], gl_pt_xv: [as estrelas], it: [le stelle], fr: [les estoilles, les estoiles], enm: [the sterres], gmh: [die sterne]}
+  el_signo:
+    {la: [signum, signo], osp_med: [el signo, los signos], osp_xv: [el signo], ca: [lo signe], gp: [o sino, o signo], gl_pt_xv: [o signo], it: [il segno], fr: [le signe], enm: [the signe], gmh: [daz zeichen]}
+  los_signos_del_zodiaco:
+    {la: [aries, taurus, gemini, cancer, leo, virgo, libra, scorpio, sagittarius, capricornus, aquarius, pisces], osp_med: [aries, tauro, geminis, cancer, leon, virgo, libra, escorpion, sagitario, capricornio, aquario, piscis], osp_xv: [aries, tauro, geminis, cancer, leon, virgo, libra, escorpion, sagitario, capricornio, aquario, piscis], ca: [aries, taure, geminis, cranc, leo, verge, liura, escorpi, sagitari, capricorn, aquari, peix], gp: [aries, touro, geminis, cancro, leon, virgo, libra, escorpion, sagitario, capricornio, aquario, peixes], gl_pt_xv: [aries, touro, geminis, cancro, leam, virgem, libra, escorpiam, sagitario, capricornio, aquario, peixes], it: [ariete, toro, gemini, cancro, leone, vergine, libra, scorpione, sagittario, capricorno, aquario, pesci], fr: [aries, thoreau, gemini, cancer, lion, vierge, balance, scorpion, sagittaire, capricorne, verseau, poissons], enm: [aries, taurus, gemini, cancer, leo, virgo, libra, scorpioun, sagittarie, capricorne, aquarie, pisces], gmh: [wider, stier, zwilinge, krebz, lewe, juncfrouwe, wage, scorpion, schutze, steinbok, wazzerman, vische]}
+  los_meses:
+    {la: [ianuarius, martius, aprilis, maius, december], osp_med: [enero, março, abril, mayo, dezienbre], osp_xv: [enero, março, abril, mayo, diziembre], ca: [jener, març, abril, maig, desembre], gp: [janeiro, março, abril, mayo, dezembro], gl_pt_xv: [janeiro, março, abril, mayo, dezembro], it: [gennaio, marzo, aprile, maggio, dicembre], fr: [janvier, mars, avril, may, decembre], enm: [janyver, march, aprill, may, decembre], gmh: [jenner, merze, aberelle, meie, december]}
+  el_dia_y_la_noche:
+    {la: [dies et nox, die et nocte], osp_med: [el dia e la noche, de dia e de noche], osp_xv: [el dia y la noche, de dia y de noche], ca: [lo dia e la nit], gp: [o dia e a noite], gl_pt_xv: [o dia e a noite], it: [il di e la notte, di e notte], fr: [le jour et la nuit, jour et nuit], enm: [the day and the nyght, day and nyght], gmh: [tac und naht]}
+  la_hora:
+    {la: [hora, horam], osp_med: [la ora, la hora], osp_xv: [la hora], ca: [la hora], gp: [a ora], gl_pt_xv: [a hora], it: [lora], fr: [leure, lheure], enm: [the houre], gmh: [diu stunde]}
 
-gl_pt_xv:
-  persona_cuerpo: [o homem, o home, os homens, a molher, a mulher, o corpo, a cabeça, os olhos, o ventre, o sangue, o coraçom]
-  plantas: [a erva, esta erva, a raiz, a flor, as flores, as folhas, a semente, o sumo]
-  receta: [toma, tomaras, em agua, com agua, com vinho, com mel, a agua, mestura, coze, beba, o poo, huma onça]
-  males: [contra a febre, contra a door, door de cabeça, pera a door, val contra, saa, a doença, contra o veneno]
-  astros: [a lua, o sol, as estrelas, o signo]
-  religioso: [em nome de deus, deus, nosso senhor, amen, santa maria]
+  # ---------------------------------------------------------------- dios y creación
+  dios:
+    {la: [deus, dei, deo], osp_med: [dios, de dios], osp_xv: [dios, de dios], ca: [deu, de deu], gp: [deus, de deus], gl_pt_xv: [deus, de deus], it: [dio, di dio], fr: [dieu, de dieu], enm: [god, of god], gmh: [got, gotes]}
+  dios_todopoderoso:
+    {la: [deus omnipotens, omnipotens deus], osp_med: [dios todopoderoso, dios poderoso], osp_xv: [dios todopoderoso], ca: [deu omnipotent, deu totpoderos], gp: [deus todopoderoso], gl_pt_xv: [deus todopoderoso], it: [dio onnipotente], fr: [dieu tout puissant], enm: [god almyghty], gmh: [got almehtic]}
+  dios_padre:
+    {la: [deus pater, pater omnipotens], osp_med: [dios padre], osp_xv: [dios padre], ca: [deu pare], gp: [deus padre], gl_pt_xv: [deus padre], it: [dio padre], fr: [dieu le pere], enm: [god the fadir], gmh: [got vater]}
+  el_creador:
+    {la: [creator, creator mundi, conditor], osp_med: [el creador, el criador, el fazedor], osp_xv: [el creador, el criador, el hazedor], ca: [lo creador, lo fahedor], gp: [o creador, o criador, o fazedor], gl_pt_xv: [o creador, o criador], it: [il creatore, il fattore], fr: [le createur, le createur du monde], enm: [the creatour, the makere], gmh: [der schepfer, der schepfaere]}
+  en_el_principio:
+    {la: [in principio, in principio creavit deus], osp_med: [en el comienço, en el principio], osp_xv: [en el principio], ca: [en lo comensament], gp: [no começo], gl_pt_xv: [no principio], it: [nel principio], fr: [au commencement], enm: [in the bigynnyng], gmh: [in dem beginne]}
+  creo_el_cielo_y_la_tierra:
+    {la: [creavit deus celum et terram, qui fecit celum et terram], osp_med: [crio dios el cielo e la tierra], osp_xv: [crio dios el cielo y la tierra], ca: [crea deu lo cel e la terra], gp: [criou deus o ceo e a terra], gl_pt_xv: [criou deus o ceo e a terra], it: [creo dio il cielo e la terra], fr: [dieu crea le ciel et la terre], enm: [god made hevene and erthe], gmh: [got geschuof himel und erde]}
+  el_espiritu_santo:
+    {la: [spiritus sanctus, spiritus sancti], osp_med: [el spiritu santo, el espiritu santo], osp_xv: [el espiritu santo], ca: [lo sant esperit], gp: [o spirito santo], gl_pt_xv: [o spiritu santo, o spirito santo], it: [lo spirito santo], fr: [le saint esperit], enm: [the holy goost], gmh: [der heilige geist]}
+  el_alma:
+    {la: [anima, anime], osp_med: [el anima, la anima], osp_xv: [el alma, el anima], ca: [la anima, lanima], gp: [a alma], gl_pt_xv: [a alma], it: [lanima], fr: [lame, lasme], enm: [the soule], gmh: [diu sele, die sele]}
+  la_gracia_de_dios:
+    {la: [gratia dei, dei gratia], osp_med: [la gracia de dios], osp_xv: [la gracia de dios], ca: [la gracia de deu], gp: [a graça de deus], gl_pt_xv: [a graça de deus], it: [la grazia di dio], fr: [la grace de dieu], enm: [the grace of god], gmh: [die gnade gotes]}
 
-it:
-  persona_cuerpo: [luomo, lo huomo, gli uomini, la donna, le donne, il corpo, il capo, la testa, gli occhi, lo stomaco, il ventre, il sangue, il cuore]
-  plantas: [lerba, questa erba, la radice, il fiore, i fiori, le foglie, il seme, il sugo]
-  receta: [togli, piglia, in acqua, con acqua, con vino, con mele, lacqua, mescola, cuoci, beva, la polvere, una oncia, una dramma]
-  males: [contro la febbre, contro il dolore, dolore di capo, al dolore, vale contro, vale a, sana, la infermita, il veleno, contro il veleno]
-  astros: [la luna, il sole, le stelle, il segno]
-  religioso: [nel nome di dio, in nome di dio, dio, nostro signore, amen, santa maria]
+  # ---------------------------------------------------------------- universo
+  el_cielo_y_la_tierra:
+    {la: [celum et terra, celum et terram], osp_med: [el cielo e la tierra], osp_xv: [el cielo y la tierra], ca: [lo cel e la terra], gp: [o ceo e a terra], gl_pt_xv: [o ceo e a terra], it: [il cielo e la terra], fr: [le ciel et la terre], enm: [hevene and erthe], gmh: [himel und erde]}
+  el_cielo:
+    {la: [celum, celi], osp_med: [el cielo, los cielos], osp_xv: [el cielo, los cielos], ca: [lo cel, los cels], gp: [o ceo, os ceos], gl_pt_xv: [o ceo, os ceos], it: [il cielo, i cieli], fr: [le ciel, les cieulx], enm: [the hevene, the hevenes], gmh: [der himel]}
+  el_mundo:
+    {la: [mundus, mundi], osp_med: [el mundo], osp_xv: [el mundo], ca: [lo mon], gp: [o mundo], gl_pt_xv: [o mundo], it: [il mondo], fr: [le monde], enm: [the world], gmh: [diu werlt]}
+  el_firmamento:
+    {la: [firmamentum, in firmamento], osp_med: [el firmamento], osp_xv: [el firmamento], ca: [lo firmament], gp: [o firmamento], gl_pt_xv: [o firmamento], it: [il firmamento], fr: [le firmament], enm: [the firmament], gmh: [daz firmament]}
+  los_cuatro_elementos:
+    {la: [quattuor elementa, quatuor elementa], osp_med: [los quatro elementos], osp_xv: [los quatro elementos], ca: [los quatre elements], gp: [os quatro elementos], gl_pt_xv: [os quatro elementos], it: [i quattro elementi], fr: [les quatre elemens], enm: [the foure elementis], gmh: [die vier elemente]}
+  el_fuego:
+    {la: [ignis, ignem], osp_med: [el fuego], osp_xv: [el fuego], ca: [lo foc], gp: [o fogo], gl_pt_xv: [o fogo], it: [il fuoco], fr: [le feu], enm: [the fyr, the fire], gmh: [daz fiur]}
+  el_aire:
+    {la: [aer, aeris], osp_med: [el ayre], osp_xv: [el ayre, el aire], ca: [layre, lo ayre], gp: [o aar, o ar], gl_pt_xv: [o ar], it: [laere, laria], fr: [lair, lerr], enm: [the eyr, the ayr], gmh: [der luft]}
+  la_tierra:
+    {la: [terra, terre], osp_med: [la tierra], osp_xv: [la tierra], ca: [la terra], gp: [a terra], gl_pt_xv: [a terra], it: [la terra], fr: [la terre], enm: [the erthe], gmh: [diu erde]}
+  los_siete_planetas:
+    {la: [septem planete, planete], osp_med: [los siete planetas, los planetas], osp_xv: [los siete planetas], ca: [los set planetes], gp: [os sete planetas], gl_pt_xv: [os sete planetas], it: [i sette pianeti], fr: [les sept planetes], enm: [the sevene planetis], gmh: [die siben planeten]}
+  los_planetas_por_nombre:
+    {la: [saturnus, iupiter, mars, venus, mercurius], osp_med: [saturno, jupiter, marte, venus, mercurio], osp_xv: [saturno, jupiter, marte, venus, mercurio], ca: [saturn, jupiter, mart, venus, mercuri], gp: [saturno, jupiter, marte, venus, mercurio], gl_pt_xv: [saturno, jupiter, marte, venus, mercurio], it: [saturno, giove, marte, venere, mercurio], fr: [saturne, jupiter, mars, venus, mercure], enm: [saturne, jupiter, mars, venus, mercurie], gmh: [saturnus, jupiter, mars, venus, mercurius]}
+  la_natura:
+    {la: [natura, nature], osp_med: [la natura, la naturaleza], osp_xv: [la natura, la naturaleza], ca: [la natura], gp: [a natura], gl_pt_xv: [a natureza], it: [la natura], fr: [nature, la nature], enm: [kynde, nature], gmh: [diu nature]}
+  la_esfera:
+    {la: [sphera, spera, orbis], osp_med: [la espera, la spera], osp_xv: [la esfera, la spera], ca: [la esfera, la spera], gp: [a espera], gl_pt_xv: [a esfera], it: [la spera], fr: [la spere], enm: [the spere], gmh: [diu spere]}
 
-fr:
-  persona_cuerpo: [lomme, lhomme, le homme, les hommes, la femme, les femmes, le corps, la teste, le chief, les yeulx, lestomac, le ventre, le sang, le cuer]
-  plantas: [lerbe, cette herbe, ceste herbe, la racine, la fleur, les fleurs, les fueilles, la semence, le jus]
-  receta: [prenez, prens, en eaue, avec eaue, a eaue, en vin, avec vin, avec miel, leaue, meslez, cuisez, boive, la poudre, une once, une drachme]
-  males: [contre la fievre, contre la douleur, mal de teste, douleur de teste, pour la douleur, vault contre, vault a, garist, la maladie, le venin, contre le venin]
-  astros: [la lune, le soleil, les estoilles, le signe]
-  religioso: [au nom de dieu, en nom de dieu, dieu, nostre seigneur, amen, sainte marie]
+  # ---------------------------------------------------------------- religioso / fórmulas
+  en_el_nombre_de_dios:
+    {la: [in nomine domini, in nomine dei, in nomine patris], osp_med: [en el nombre de dios, en el nonbre de dios], osp_xv: [en el nombre de dios], ca: [en nom de deu], gp: [en nome de deus], gl_pt_xv: [em nome de deus], it: [nel nome di dio, in nome di dio], fr: [au nom de dieu, en nom de dieu], enm: [in the name of god], gmh: [in gotes namen, in dem namen gotes]}
+  nuestro_senor:
+    {la: [dominus noster, dominus], osp_med: [nuestro señor, nuestro sennor], osp_xv: [nuestro señor], ca: [nostre senyor], gp: [nostro senhor, nostro sennor], gl_pt_xv: [nosso senhor], it: [nostro signore], fr: [nostre seigneur], enm: [oure lord], gmh: [unser herre]}
+  santa_maria:
+    {la: [sancta maria, ave maria], osp_med: [santa maria], osp_xv: [santa maria], ca: [santa maria], gp: [santa maria], gl_pt_xv: [santa maria], it: [santa maria], fr: [sainte marie], enm: [seynt marie, oure lady], gmh: [sante marie, unser frouwe]}
+  amen:
+    {la: [amen], osp_med: [amen], osp_xv: [amen], ca: [amen], gp: [amen], gl_pt_xv: [amen], it: [amen], fr: [amen], enm: [amen], gmh: [amen]}
+  por_los_siglos:
+    {la: [per omnia secula seculorum, in secula seculorum], osp_med: [por siempre jamas, por todos los siglos], osp_xv: [por siempre jamas, por todos los siglos], ca: [per tots temps, per tots los segles], gp: [por sempre, por todolos seculos], gl_pt_xv: [pera sempre], it: [per tutti i secoli, in eterno], fr: [a tousjours, par tous les siecles], enm: [for evere, world withouten ende], gmh: [iemer mere, eweclich]}
 
-enm:
-  persona_cuerpo: [the man, a man, the men, the womman, a womman, the body, the heed, the hed, the eyen, the stomak, the wombe, the blood, the herte]
-  plantas: [the herbe, this herbe, the roote, the rote, the flour, the flouris, the leves, the seed, the iuys, the juse]
-  receta: [take, tak, in water, with water, with wyn, with hony, the water, medle, seeth, drynke, the poudre, an unce, a dragme]
-  males: [agayn the fevere, ageyns the fever, agenst the akyng, heed ache, the akyng of the heed, for the ache, it is good for, it heleth, the sekenesse, the venym, agayns venym]
-  astros: [the mone, the sonne, the sterres, the signe]
-  religioso: [in the name of god, god, oure lord, amen, seynt marie]
-
-gmh:
-  persona_cuerpo: [der man, den man, die man, die frouwe, daz wip, der lip, daz houbet, die ougen, der mage, der buch, daz bluot, daz herze]
-  plantas: [daz krut, die wurz, diu wurze, die bluome, die bletter, der same, der saf]
-  receta: [nim, nimm, in wazzer, mit wazzer, mit wine, mit honige, daz wazzer, mische, siude, trinke, daz pulver, ein unze]
-  males: [fur daz fieber, wider daz fieber, wider den smerzen, houbet we, daz houbetwe, fur den smerzen, ist guot fur, heilet, die suht, daz gift, wider gift]
-  astros: [der mane, die sunne, die sterne, daz zeichen]
-  religioso: [in gotes namen, in dem namen gotes, got, unser herre, amen, sante marie]
-
-la_rit:
-  religioso: [in nomine patris et filii et spiritus sancti, in nomine domini, exorcizo te, adiuro te, per deum vivum, ora pro nobis, kyrie eleison, christe eleison, sancta maria, sancte, benedic, benedicat, amen, per omnia secula seculorum, dominus vobiscum]
-
-# --- Añadido 2026-12-07 (usuario: "me faltan frases sobre dios o el universo") ---
-la_extra:   # se fusiona con la al cargar
-  dios_creacion: [deus omnipotens, omnipotens deus, deus pater, pater omnipotens, creator, creator omnium, in principio, in principio creavit deus, creavit deus celum et terram, spiritus sanctus, anima, anima mea, gratia dei, verbum dei, filius dei, dei gratia, laus deo]
-  universo: [celum et terram, celum et terra, celi, mundus, mundi, firmamentum, in firmamento, quattuor elementa, ignis aer aqua terra, ignis, aer, terra, planete, septem planete, saturnus, iupiter, mars, venus, mercurius, sphera, spera, orbis, natura, dies et nox, tempus, cursus solis, motus celi]
-osp_med_extra:   # se fusiona con osp_med al cargar
-  dios_creacion: [dios todopoderoso, dios padre, el criador, el criador de todas las cosas, en el comienço, en el principio, crio dios el cielo e la tierra, el spiritu santo, el anima, la anima, la gracia de dios, fijo de dios]
-  universo: [el cielo e la tierra, el cielo, los cielos, el mundo, el firmamento, los quatro elementos, el fuego, el ayre, la tierra, los planetas, los siete planetas, saturno, jupiter, marte, venus, mercurio, la espera, la natura, el dia e la noche, el tiempo]
-osp_xv_extra:   # se fusiona con osp_xv al cargar
-  dios_creacion: [dios todopoderoso, dios padre, el criador, en el principio, crio dios el cielo y la tierra, el espiritu santo, el anima, el alma, la gracia de dios, hijo de dios]
-  universo: [el cielo y la tierra, el cielo, los cielos, el mundo, el firmamento, los quatro elementos, el fuego, el ayre, la tierra, los planetas, los siete planetas, saturno, jupiter, marte, venus, mercurio, la esfera, la natura, naturaleza, el dia y la noche, el tiempo]
-ca_extra:   # se fusiona con ca al cargar
-  dios_creacion: [deu omnipotent, deu pare, lo creador, en lo comensament, crea deu lo cel e la terra, lo sant esperit, la anima, la gracia de deu, fill de deu]
-  universo: [lo cel e la terra, lo cel, los cels, lo mon, lo firmament, los quatre elements, lo foc, layre, la terra, los planetes, los set planetes, saturn, jupiter, mart, venus, mercuri, la esfera, la natura, lo dia e la nit, lo temps]
-gp_extra:   # se fusiona con gp al cargar
-  dios_creacion: [deus todopoderoso, deus padre, o criador, no começo, criou deus o ceo e a terra, o spirito santo, a alma, a graça de deus, filho de deus]
-  universo: [o ceo e a terra, o ceo, os ceos, o mundo, o firmamento, os quatro elementos, o fogo, o aar, a terra, os planetas, os sete planetas, saturno, jupiter, marte, venus, mercurio, a natura, o dia e a noite, o tempo]
-gl_pt_xv_extra:   # se fusiona con gl_pt_xv al cargar
-  dios_creacion: [deus todopoderoso, deus padre, o criador, no principio, criou deus o ceo e a terra, o spiritu santo, a alma, a graça de deus, filho de deus]
-  universo: [o ceo e a terra, o ceo, os ceos, o mundo, o firmamento, os quatro elementos, o fogo, o ar, a terra, os planetas, os sete planetas, saturno, jupiter, marte, venus, mercurio, a natureza, o dia e a noite, o tempo]
-it_extra:   # se fusiona con it al cargar
-  dios_creacion: [dio onnipotente, dio padre, il creatore, nel principio, creo dio il cielo e la terra, lo spirito santo, lanima, la grazia di dio, figliuolo di dio]
-  universo: [il cielo e la terra, il cielo, i cieli, il mondo, il firmamento, i quattro elementi, il fuoco, laere, la terra, i pianeti, i sette pianeti, saturno, giove, marte, venere, mercurio, la spera, la natura, il di e la notte, il tempo]
-fr_extra:   # se fusiona con fr al cargar
-  dios_creacion: [dieu tout puissant, dieu le pere, le createur, au commencement, dieu crea le ciel et la terre, le saint esperit, lame, la grace de dieu, le filz de dieu]
-  universo: [le ciel et la terre, le ciel, les cieulx, le monde, le firmament, les quatre elemens, le feu, lair, la terre, les planetes, les sept planetes, saturne, jupiter, mars, venus, mercure, la spere, nature, le jour et la nuit, le temps]
-enm_extra:   # se fusiona con enm al cargar
-  dios_creacion: [god almyghty, god the fadir, the makere, in the bigynnyng, god made hevene and erthe, the holy goost, the soule, the grace of god, the sone of god]
-  universo: [hevene and erthe, the hevene, the hevenes, the world, the firmament, the foure elementis, the fyr, the eyr, the erthe, the planetis, the sevene planetis, saturne, jupiter, mars, venus, mercurie, the spere, kynde, nature, the day and the nyght, the tyme]
-gmh_extra:   # se fusiona con gmh al cargar
-  dios_creacion: [got almehtic, got vater, der schepfer, in dem beginne, got geschuof himel und erde, der heilige geist, diu sele, die gnade gotes, gotes sun]
-  universo: [himel und erde, der himel, die himele, diu werlt, die welt, daz firmament, die vier elemente, daz fiur, der luft, diu erde, die planeten, die siben planeten, saturnus, jupiter, mars, venus, mercurius, diu nature, tac und naht, diu zit]
-la_rit_extra:   # se fusiona con la_rit al cargar
-  dios_creacion: [omnipotens sempiterne deus, deus omnipotens, pater omnipotens, creator celi et terre, factorem celi et terre, qui fecit celum et terram, spiritus sancti, in secula seculorum, gloria in excelsis deo, sanctus sanctus sanctus]
-
-# --- Añadido 2026-12-07 (usuario: "el creador") ---
-osp_med_extra2:
-  dios_creacion: [el creador, el criador, el fazedor, el facedor, creador de todas las cosas, criador del mundo, el que crio el cielo e la tierra]
-osp_xv_extra2:
-  dios_creacion: [el creador, el criador, el hazedor, el fazedor, creador de todas las cosas, criador del mundo, creador del cielo y de la tierra]
-ca_extra2:
-  dios_creacion: [lo creador, creador de totes coses, lo creador del mon, lo fahedor]
-gp_extra2:
-  dios_creacion: [o creador, o criador do mundo, o fazedor, criador de todalas cousas]
-gl_pt_xv_extra2:
-  dios_creacion: [o creador, o criador do mundo, o fazedor, criador de todalas cousas]
-it_extra2:
-  dios_creacion: [il creatore, il criatore, il fattore, creatore del mondo, creatore di tutte le cose, fattore del cielo e della terra]
-fr_extra2:
-  dios_creacion: [le createur, le creatour, le createur du monde, createur de toutes choses, le faiseur]
-enm_extra2:
-  dios_creacion: [the creatour, the creator, the makere, makere of hevene and erthe, creatour of alle thing]
-gmh_extra2:
-  dios_creacion: [der schepfer, der schepfaere, schepfer himels und erde, schepfer aller dinge]
-la_extra2:
-  dios_creacion: [creator, creatoris, creator mundi, creator celi et terre, creator omnium, conditor, conditor mundi, factor]
-
-# --- Fórmulas LATINAS usadas DENTRO de textos en lengua vulgar (2026-12-07): los recetarios y libros religiosos
-# en castellano, francés, italiano, inglés o alemán escribían estas fórmulas en latín tal cual ("Recipe…",
-# "In nomine Domini"). Se prueban como cribs en CUALQUIER sección, aunque la lengua del resto sea otra.
-# (Antes estaban mezcladas en las listas de cada lengua; separadas a petición del usuario.)
+# Fórmulas LATINAS que los textos en lengua vulgar copiaban tal cual ("Recipe…", "In nomine Domini"): se prueban
+# como cribs en CUALQUIER sección, sea cual sea la lengua del resto.
 latin_en_vulgar:
-  receta: [recipe, recipe de, item, fiat, misce, ana, quantum sufficit]
-  religioso: [in nomine domini, in nomine patris, sancta maria, ave maria, pater noster, amen, deo gratias, laus deo]
+  [recipe, recipe de, item, fiat, misce, ana, quantum sufficit, in nomine domini, in nomine patris, sancta maria, ave maria, pater noster, amen, deo gratias, laus deo]
 
+# Fórmulas propias del latín RITUAL (exorcismos, letanías), para `la_rit`.
+la_rit:
+  [in nomine patris et filii et spiritus sancti, exorcizo te, adiuro te, per deum vivum, ora pro nobis, kyrie eleison, christe eleison, benedicat, dominus vobiscum, gloria in excelsis deo, sanctus sanctus sanctus, omnipotens sempiterne deus]

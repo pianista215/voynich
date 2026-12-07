@@ -478,7 +478,12 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   acierto 8 % y la clave falsa puntúa −1,40 frente a −2,00 de la verdadera: con homófonos libres el optimizador
   fabrica un latín MÁS típico que el real → NO identificable.
 - **Biyectivo** (cada tipo una sílaba distinta): la verdadera puntúa mejor (−2,00 vs −2,64) → el modelo SÍ
-  identifica; falla la búsqueda (12 %, óptimo local). Probando búsqueda mucho más larga.
+  identifica; falla la búsqueda (12 %, óptimo local). Búsqueda ×7 (40 M pasos, 33 min): sin mejora (10 %,
+  −2,62). Solo los tipos más frecuentes (resto desconocido): top-60 15,5 %, top-150 4,5 %.
+- **Conclusión**: el control positivo NO funciona con recocido; no se lanza sobre el Voynich (un solver que no
+  recupera un texto conocido no puede dar veredicto). Para retomarlo haría falta otro método de búsqueda para
+  alfabetos de miles de símbolos (muestreo de Gibbs / EM bayesiano tipo Ravi & Knight, con prior que controle la
+  homofonía) y/o fijar los homófonos a priori con las familias de variantes (E41). Queda en "Pendiente / ideas".
 - Implicación: si el Voynich fuera un silabario con homófonos libres, ni siquiera con el texto entero se podría
   confirmar por este método; hay que restringir la homofonía (p.ej. agrupar a priori las variantes a 1 glifo
   en familias, E41, y resolver biyectivo sobre familias).

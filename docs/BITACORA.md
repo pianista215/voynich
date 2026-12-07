@@ -469,6 +469,20 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Lección**: el control debe compartir TODA transformación del real que interactúe con el modelo (dirección,
   orden de palabras, estructura por posición).
 
+### E44 · Solver "palabra = sílaba": identificabilidad (2026-12-07, en curso) · `voynich/syllab.py`
+- Homofónico de alfabeto grande (tipo de palabra → sílaba), recocido incremental en C++ (`cpu/syllab.cpp`).
+  Control positivo: latín real (20.000 sílabas, 1054 tipos) cifrado con un silabario inventado.
+- Solo bigramas de sílabas: acierto 7 %; la clave hallada puntúa MEJOR que la verdadera (−2,03 vs −2,07):
+  modelo insuficiente. + cuadrigramas de LETRAS sobre el texto pegado: (1) sin centrar, el optimizador prefiere
+  sílabas cortas (0,3 %); (2) centrados en el techo: el texto "suena" a latín ("quibus non est quis sum") pero
+  acierto 8 % y la clave falsa puntúa −1,40 frente a −2,00 de la verdadera: con homófonos libres el optimizador
+  fabrica un latín MÁS típico que el real → NO identificable.
+- **Biyectivo** (cada tipo una sílaba distinta): la verdadera puntúa mejor (−2,00 vs −2,64) → el modelo SÍ
+  identifica; falla la búsqueda (12 %, óptimo local). Probando búsqueda mucho más larga.
+- Implicación: si el Voynich fuera un silabario con homófonos libres, ni siquiera con el texto entero se podría
+  confirmar por este método; hay que restringir la homofonía (p.ej. agrupar a priori las variantes a 1 glifo
+  en familias, E41, y resolver biyectivo sobre familias).
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

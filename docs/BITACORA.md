@@ -538,6 +538,11 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   3. Listas por género y lengua: recetas (recipe, accipe, item, aqua, pulvis, misce, contra, dolor; toma, agua;
      prenez, eaue; pren, aygua), herbario (herba, radix, flos, folia, virtus; yerva, rayz), religioso (deus,
      amen, pater, sancta), y los del usuario (el rey, le roi, the king).
+  4. **Mejor con FRASES que con palabras sueltas** (precisión del usuario: "me parece casi imposible que nunca
+     salga 'el hombre' o su traducción"): una frase larga fija muchas letras a la vez (menos colocaciones falsas,
+     más clave revelada si acierta). Fuentes: (a) las 500 combinaciones de 2-3 palabras más frecuentes de cada
+     corpus; (b) temáticas: el hombre / l'homme / the man / der man / homo / hominem, la cabeza, el agua, las
+     mugeres, el dolor, toma el, recipe de… Buscadas SIN espacios (pueden caer a mitad de una "palabra").
 
 
 - **Inferir la agrupación verbosa** (qué secuencias de glifos son UNA letra) maximizando que el

@@ -297,3 +297,6 @@ manifiesto).
   colisiones en los glifos (solo cuando acabemos las búsquedas actuales)". Anotado el diseño del ataque con
   palabra probable (crib dragging) en BITACORA "Pendiente / ideas": cribs por posición (inicio de recetas,
   etiquetas, zodiaco), arrastre con propagación de la clave parcial a todo el texto, listas por género/lengua.
+- Usuario: "lo haría con FRASES probables, no palabras sueltas; es ir más a saco pero puede funcionar; me parece
+  casi imposible que nunca salga 'el hombre' o su traducción". Anotado: frases frecuentes de cada corpus (top-500
+  de 2-3 palabras) + temáticas, sin espacios, con propagación de la clave parcial.

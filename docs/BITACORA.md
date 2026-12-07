@@ -468,6 +468,8 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   controles de esa dirección. Para modelos sin posición (sustitución, homofónico) la asimetría es despreciable.
 - **Lección**: el control debe compartir TODA transformación del real que interactúe con el modelo (dirección,
   orden de palabras, estructura por posición).
+- **Veredicto final** (controles de la MISMA dirección): fwd ΔL −0,024 (33 % > 0, 0 con ≥ 0,15, n=120); rev
+  +0,005 (59 %, 0 con ≥ 0,15, n=117; antes +0,100 frente a controles fwd). 0 hallazgos. `posicional` sin señal.
 
 ### E44 · Solver "palabra = sílaba": identificabilidad (2026-12-07, en curso) · `voynich/syllab.py`
 - Homofónico de alfabeto grande (tipo de palabra → sílaba), recocido incremental en C++ (`cpu/syllab.cpp`).

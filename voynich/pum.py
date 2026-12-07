@@ -226,7 +226,10 @@ def scan_and_plan(folios: list[str] | None = None, schemes=("eva", "glyph"), top
     from .search import _plan_variants, db, load_cfg
     cfg = load_cfg("search")["campaigns"][campaign]
     folios = folios or [p["folio"] for p in load_cfg("pages")["explore"]]
+    from .search import twin_langs
     langs = cfg.get("langs") or list(load_cfg("languages").keys())
+    if not cfg.get("langs"):
+        langs = [l for l in langs if l not in twin_langs(campaign)]
     outdir = ROOT / "results" / "pum"
     outdir.mkdir(parents=True, exist_ok=True)
     rows, summary = [], []

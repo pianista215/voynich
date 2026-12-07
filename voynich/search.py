@@ -235,14 +235,23 @@ def job_key(d: dict) -> str:
     return k
 
 
+def twin_langs(name: str) -> set:
+    """Lenguas que una campaña cede a sus gemelas `<name>_<sufijo>` (con `langs` explícitas): `_fr` (E37),
+    `_nuevas` (occitano y neerlandés medio, E45)... Así replanificar la original no duplica trabajos."""
+    out = set()
+    for k, v in load_cfg("search")["campaigns"].items():
+        if k.startswith(name + "_") and v.get("langs"):
+            out |= set(v["langs"])
+    return out
+
+
 def plan_campaign(name: str) -> int:
     """Inserta en la DB los trabajos de una campaña (idempotente)."""
     cfg = load_cfg("search")["campaigns"][name]
     pg = load_cfg("pages")[cfg.get("pages", "explore")]
     page_list = [p["folio"] if isinstance(p, dict) else p for p in pg]
     langs = cfg.get("langs") or list(load_cfg("languages").keys())
-    if f"{name}_fr" in load_cfg("search")["campaigns"]:  # su francés vive en la campaña <name>_fr (E37)
-        langs = [l for l in langs if l != "fr"]
+    langs = [l for l in langs if l not in twin_langs(name)]  # sus lenguas viven en campañas gemelas
     con = db()
     n = 0
     rows = []

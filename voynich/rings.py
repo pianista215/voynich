@@ -235,14 +235,27 @@ def stream_solve(ct, ntok, lang, nrings=1, odo=False, injective=True, beam=2048,
 _Q25: dict = {}
 
 
+import threading  # noqa: E402
+_Q25_LOCK = threading.Lock()
+
+
 def quad25(lang: str) -> np.ndarray:
-    """log10 P conjunta de cuadrigramas CON espacio (25 símbolos), suelo bajo para no vistos."""
+    """log10 P conjunta de cuadrigramas CON espacio (25 símbolos), suelo bajo para no vistos.
+    Con cerrojo y escritura atómica: 22 hilos pedían a la vez el mismo fichero y uno lo leía a medio
+    escribir (E45)."""
+    with _Q25_LOCK:
+        return _quad25_unlocked(lang)
+
+
+def _quad25_unlocked(lang: str) -> np.ndarray:
     if lang in _Q25:
         return _Q25[lang]
     f = ROOT / "data" / "lang" / lang / "quad25.npy"
     if f.exists():
-        _Q25[lang] = np.load(f)
-        return _Q25[lang]
+        q = np.load(f)
+        if q.size == MS ** 4:
+            _Q25[lang] = q
+            return q
     toks = []
     for w in (ROOT / "data" / "lang" / lang / "corpus.txt").read_text().split():
         ids = langmodel.to_ids(w)
@@ -252,7 +265,9 @@ def quad25(lang: str) -> np.ndarray:
     idx = ((t[:-3] * MS + t[1:-2]) * MS + t[2:-1]) * MS + t[3:]
     c = np.bincount(idx, minlength=MS ** 4).astype(np.float64)
     q = np.log10(np.maximum(c, 0.01) / c.sum()).astype(np.float32)
-    np.save(f, q)
+    tmp = f.with_name(f.stem + ".tmp.npy")
+    np.save(tmp, q)
+    tmp.replace(f)  # escritura atómica
     _Q25[lang] = q
     return q
 
@@ -262,8 +277,13 @@ _D25: dict = {}
 
 def diff25(lang: str) -> np.ndarray:
     """Tabla de patrones de diferencias: D[d1,d2,d3] = log10 Σ_s P4(s, s+d1, s+d1+d2, s+d1+d2+d3)."""
-    if lang not in _D25:
-        P = 10.0 ** quad25(lang).astype(np.float64).reshape(MS, MS, MS, MS)
+    with _Q25_LOCK:
+        if lang in _D25:
+            return _D25[lang]
+    q = quad25(lang)
+    with _Q25_LOCK:
+      if lang not in _D25:
+        P = 10.0 ** q.astype(np.float64).reshape(MS, MS, MS, MS)
         D = np.zeros((MS, MS, MS))
         a = np.arange(MS)
         for d1 in range(MS):

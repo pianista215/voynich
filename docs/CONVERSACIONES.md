@@ -311,3 +311,6 @@ manifiesto).
 - Usuario: no cree en lenguas raras (arameo, etc.): latín o romance (escribas de la Iglesia); griego posible pero
   artificial; quizá algo tipo holandés; mantener hipótesis. Propuesto añadir occitano y neerlandés medio al acabar
   la cola (anotado en BITACORA "Pendiente / ideas").
+- Usuario: "añade esas lenguas y verifica en los pasos ya realizados con esos; priorízalos para alinear algoritmos
+  sobre todas las lenguas". Hecho (E45): occitano y neerlandés medio con corpus de época, 17 campañas gemelas
+  (+20.312 trabajos) por delante de todo lo pendiente.

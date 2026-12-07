@@ -87,9 +87,14 @@ def gutenberg(book_id: int) -> str:
     raise RuntimeError(f"Gutenberg {book_id} no encontrado en el mirror")
 
 
+def _ws_api(lang: str) -> str:
+    """lang='mul' = Wikisource multilingüe (wikisource.org, p. ej. occitano)."""
+    return "https://wikisource.org/w/api.php" if lang == "mul" else f"https://{lang}.wikisource.org/w/api.php"
+
+
 def wikisource_pages(lang: str, prefix: str, ns: int = 0) -> list[str]:
     """Títulos con ese prefijo. ns=104/102... para el espacio 'Página' (texto de los DjVu)."""
-    api = f"https://{lang}.wikisource.org/w/api.php"
+    api = _ws_api(lang)
     titles, cont = [], {}
     while True:
         params = {"action": "query", "list": "allpages", "apprefix": prefix, "apnamespace": ns,
@@ -103,7 +108,7 @@ def wikisource_pages(lang: str, prefix: str, ns: int = 0) -> list[str]:
 
 
 def wikisource_text(lang: str, title: str) -> str:
-    api = f"https://{lang}.wikisource.org/w/api.php"
+    api = _ws_api(lang)
     d = _get(api, {"action": "parse", "page": title, "prop": "text", "format": "json",
                    "disablelimitreport": 1, "disableeditsection": 1}).json()
     if "parse" not in d:
@@ -155,7 +160,7 @@ def wikitext_to_text(w: str) -> str:
 
 def wikisource_bulk(lang: str, titles: list[str]) -> list[str]:
     """Wikitexto de hasta 50 páginas por petición (mucho más rápido que action=parse)."""
-    api = f"https://{lang}.wikisource.org/w/api.php"
+    api = _ws_api(lang)
     out = {}
     for i in range(0, len(titles), 50):
         chunk = titles[i:i + 50]
@@ -184,6 +189,10 @@ def fetch_source(src: dict, cache_dir: Path) -> Path:
             titles = wikisource_pages(src["lang"], src["prefix"], int(src.get("ns", 0)))
             if src.get("max_pages"):
                 titles = titles[: int(src["max_pages"])]
+        elif src.get("titles"):  # lista explícita (p. ej. solo los textos medievales de una categoría mezclada)
+            titles = list(src["titles"])
+            for pre in src.get("prefixes", []):
+                titles += wikisource_pages(src["lang"], pre, int(src.get("ns", 0)))
         else:
             titles = [src["title"]]
         txt = "\n\n".join(wikisource_bulk(src["lang"], titles))

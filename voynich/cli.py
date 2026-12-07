@@ -214,8 +214,9 @@ def cmd_pum(a):
         r = pum.learn_grouping(section=a.section)
         print(json.dumps({k: r[k] for k in ("merges", "drops", "target")}, ensure_ascii=False))
     else:
-        n = pum.scan_and_plan()
-        print(f"Campaña 'pum': {n} trabajos nuevos encolados. Informes en results/pum/")
+        camp = getattr(a, "campaign", None) or "pum"
+        n = pum.scan_and_plan(campaign=camp)
+        print(f"Campaña '{camp}': {n} trabajos nuevos encolados. Informes en results/pum/")
 
 
 def cmd_selftest(a):
@@ -251,6 +252,7 @@ def main():
     x.set_defaults(f=cmd_export)
     x = s.add_parser("pum", help="cifrados 'todo o nada': scan (enumera y encola) | learn (agrupación verbosa)")
     x.add_argument("accion", choices=["scan", "learn"]); x.add_argument("--section", choices=["A", "B"])
+    x.add_argument("--campaign", default="pum")
     x.set_defaults(f=cmd_pum)
     x = s.add_parser("selftest", help="control positivo: cifra texto conocido y comprueba que se recupera")
     x.add_argument("--lang", default="la"); x.add_argument("--mode", default="homo"); x.add_argument("--nsym", type=int, default=30)

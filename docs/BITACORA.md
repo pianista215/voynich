@@ -490,6 +490,19 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   confirmar por este método; hay que restringir la homofonía (p.ej. agrupar a priori las variantes a 1 glifo
   en familias, E41, y resolver biyectivo sobre familias).
 
+### E45 · Occitano y neerlandés medio en todas las campañas, priorizados (2026-12-07)
+- Petición del usuario: añadir las dos lenguas, pasar por ellas todo lo ya hecho y priorizarlas.
+- Corpus: `oc` (Wikisource multilingüe, `lang: mul` añadido a fetch; 168 textos: trovadores de los s. XII-XIII
+  + Libre de Memorias 1389-1390 + Querimònia/costumbres; excluidos los gascones de los s. XVI-XIX): 48.086
+  palabras, 198.032 letras, techo −4,379 suelo −6,164. `dum` (nl.wikisource: Der Naturen Bloeme, Reynaerde,
+  Karel ende Elegast; Rijmbijbel y Esmoreit/Gloriant vacíos): 116.724 palabras, 521.214 letras, techo −4,017.
+  Palabras clave del neerlandés en forma normalizada (van → uan, sijn → siin).
+- Campañas gemelas `<c>_nuevas` (langs [oc, dum]) de las 17 campañas base, +20.312 trabajos (10.156 por lengua),
+  delante de todo lo pendiente. `search.twin_langs(name)` generaliza la exclusión de E37 (`_fr`) a cualquier
+  gemela; `vms pum scan --campaign`. Fetch: opción `titles`/`prefixes` explícitos.
+- Trampa: `anillos_espacio_nuevas` cayó al arrancar: 22 hilos generaban a la vez `quad25.npy` de la lengua nueva
+  y uno lo leyó a medio escribir → `rings.quad25`/`diff25` con cerrojo y escritura atómica (tmp + rename).
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

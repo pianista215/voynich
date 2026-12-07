@@ -43,7 +43,10 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    Añadido 2026-12-05: **latín ritual** (`la_rit`: letanías, exorcismos, bendiciones) por la
    hipótesis del "conjuro" del usuario (E25). Añadido 2026-12-06: **francés medio** (`fr`: Le Ménagier
    de Paris h. 1393 —recetas y remedios—, Froissart, Chevalier de La Tour Landry; 2,0 M letras; los
-   apóstrofes se tratan como separador, `l'ame` → `lame` en el texto continuo) (E37).
+   apóstrofes se tratan como separador, `l'ame` → `lame` en el texto continuo) (E37). Añadidos 2026-12-07:
+   **occitano** (`oc`: trovadores + Libre de Memorias 1389-1390, Wikisource multilingüe `lang: mul`; 198 k letras)
+   y **neerlandés medio** (`dum`: Der Naturen Bloeme de Maerlant —historia natural—, Reynaerde, Elegast; 521 k
+   letras) (E45).
 7. **Venvs**: el `.venv` (2,9 GB) está en el repo porque el disco del home tiene espacio
    (64 GB libres). Si falta espacio, moverlo a `/media/pianista/Disco Viejo/ai`
    (NTFS + espacio en la ruta: usar symlink).
@@ -242,6 +245,7 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 | 23 | **Clave común** (pregunta del usuario 2026-12-06): hasta ahora una clave POR PÁGINA. Campaña `comun` (1440): una sola clave para páginas virtuales (`pages.yaml: combos`, líneas intercaladas de 8-22 páginas, ~4000 glifos): `C_recetas1`, `C_recetas2` (validación cruzada) y `C_farmaciaA`; verbose/apr_todo/glyph_i/glyph × homo/homonull/mono. Cola: `brutal` → `comun` → resto | encolada |
 | 24 | Cola reordenada por duración (2026-12-06): explore(la_rit) → anillos_espacio → anillos → cribs_anagram → posicional → anillos_brutal → multi → anagram → slots → comun → alberti → posicional_progresivo → transp → brutal (resto) → pum | en curso |
 | 25 | Francés medio `fr` (E37): corpus desde el espacio "Page" (ns 104) de fr.wikisource; todas las campañas replanificadas (+7772 trabajos); cola reordenada por duración | en curso |
+| 26 | Occitano y neerlandés medio (E45): campañas gemelas `<c>_nuevas` (langs [oc, dum]) de las 17 campañas (+20312 trabajos), PRIORIZADAS delante de todo lo pendiente para alinear todos los algoritmos en las 13 lenguas; `twin_langs()` evita duplicados al replanificar cualquier original | en curso |
 | 20 | Cola repriorizada (2026-12-05, criterio: lo que más apoyan los datos primero): `cribs` → `aprendido` → `brutal` → `slots` → `posicional` → `cribs_anagram` → resto de `multi` y `anagram` → `alberti` → `transp` → `pum` → `posicional_progresivo`. Lanzada con `scripts/cola.sh ...` (commit + push tras cada campaña) + `scripts/autosave.sh` (commit + push horario) | en curso |
 
 ## Operativa de la cola (importante)

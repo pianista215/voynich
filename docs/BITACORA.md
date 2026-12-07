@@ -509,6 +509,20 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 
 ## Pendiente / ideas
 
+- **Propuesta de "más potencia" (2026-12-07, aparcada hasta acabar la cola; decisión del usuario: ver primero
+  qué sale y revisar al final si nada es prometedor).** Contexto: el usuario ve poco ~76 h para una máquina
+  personal; explicado que no se recorren claves (24! ≈ 6·10²³) sino que se busca con recocido/árbol (~3·10⁷
+  claves por trabajo; ~10¹² evaluadas hasta hoy, ~3·10¹² al acabar) y que más iteraciones aumentan el
+  sobreajuste, no la señal. Dónde SÍ rentaría más cálculo, por orden de preferencia:
+  1. **Búsqueda masiva de agrupaciones de glifos** (qué grupos son una letra): miles de esquemas posibles y solo
+     se han probado 5 (eva, glyph, glyph_i, verbose, apr_todo). Criba rápida en CPU (huella estadística de lengua)
+     → 100-200 mejores a la GPU con CLAVE COMÚN.
+  2. **`comun` a lo grande**: secciones enteras (no muestras de ~4000 glifos) y ×5 iteraciones; con más texto el
+     sobreajuste baja (aquí sí ayuda el cálculo). Requiere subir MAXCT (memoria compartida) o trocear.
+  3. Barrido de las 227 páginas con los métodos principales (~2 semanas): poco valor con clave por página.
+  También pendiente: solver de sílabas (E44) con familias de variantes como homófonos fijados a priori.
+
+
 - **Inferir la agrupación verbosa** (qué secuencias de glifos son UNA letra) maximizando que el
   perfil h1/h2 y las longitudes de palabra se parezcan a los de una lengua; después resolver la
   sustitución sobre esa agrupación (E19).

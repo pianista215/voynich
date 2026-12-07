@@ -287,3 +287,9 @@ manifiesto).
 - Usuario: "¿estamos considerando que esté del revés? Siempre he tenido la impresión de que está escrito en
   espejo". Ya se probaba `rev` en casi todo y `wordrev` en explore; añadidos `rev` a transp y pum y `wordrev`
   a comun (E40).
+
+## 2026-12-07 · "Me sigue pareciendo poco para una fuerza bruta en una máquina personal"
+- Explicado: no es fuerza bruta de claves (inviable), sino búsqueda guiada; ~10¹² descifrados evaluados hasta hoy.
+  Propuestas para usar más potencia donde sí rinde (agrupaciones de glifos masivas; `comun` a lo grande; barrido
+  de todas las páginas). Decisión del usuario: anotarlo y, al acabar la cola, revisar por dónde seguir si nada
+  es prometedor (anotado en BITACORA, "Pendiente / ideas").

@@ -4,7 +4,7 @@
 # Ortografía de época con variantes. Se normalizan al cargar (24 letras: i=j, u=v, sin acentos; ç -> c) y se
 # buscan SIN espacios (pueden caer a mitad de una "palabra" del Voynich). Añadir libremente.
 #
-# Las secciones `<lengua>_extra` se fusionan con `<lengua>` al cargar.
+# Las secciones `<lengua>_extra*` (extra, extra2…) se fusionan con `<lengua>` al cargar.
 # Categorías: persona y cuerpo · plantas · preparación (recetas) · males y remedios · astros y tiempo ·
 #             dios y creación · universo (cielo, elementos, planetas, natura) ·
 #             religioso / fórmulas.
@@ -125,3 +125,25 @@ gmh_extra:   # se fusiona con gmh al cargar
   universo: [himel und erde, der himel, die himele, diu werlt, die welt, daz firmament, die vier elemente, daz fiur, der luft, diu erde, die planeten, die siben planeten, saturnus, jupiter, mars, venus, mercurius, diu nature, tac und naht, diu zit]
 la_rit_extra:   # se fusiona con la_rit al cargar
   dios_creacion: [omnipotens sempiterne deus, deus omnipotens, pater omnipotens, creator celi et terre, factorem celi et terre, qui fecit celum et terram, spiritus sancti, in secula seculorum, gloria in excelsis deo, sanctus sanctus sanctus]
+
+# --- Añadido 2026-12-07 (usuario: "el creador") ---
+osp_med_extra2:
+  dios_creacion: [el creador, el criador, el fazedor, el facedor, creador de todas las cosas, criador del mundo, el que crio el cielo e la tierra]
+osp_xv_extra2:
+  dios_creacion: [el creador, el criador, el hazedor, el fazedor, creador de todas las cosas, criador del mundo, creador del cielo y de la tierra]
+ca_extra2:
+  dios_creacion: [lo creador, creador de totes coses, lo creador del mon, lo fahedor]
+gp_extra2:
+  dios_creacion: [o creador, o criador do mundo, o fazedor, criador de todalas cousas]
+gl_pt_xv_extra2:
+  dios_creacion: [o creador, o criador do mundo, o fazedor, criador de todalas cousas]
+it_extra2:
+  dios_creacion: [il creatore, il criatore, il fattore, creatore del mondo, creatore di tutte le cose, fattore del cielo e della terra]
+fr_extra2:
+  dios_creacion: [le createur, le creatour, le createur du monde, createur de toutes choses, le faiseur]
+enm_extra2:
+  dios_creacion: [the creatour, the creator, the makere, makere of hevene and erthe, creatour of alle thing]
+gmh_extra2:
+  dios_creacion: [der schepfer, der schepfaere, schepfer himels und erde, schepfer aller dinge]
+la_extra2:
+  dios_creacion: [creator, creatoris, creator mundi, creator celi et terre, creator omnium, conditor, conditor mundi, factor]

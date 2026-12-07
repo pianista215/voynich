@@ -502,6 +502,10 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   gemela; `vms pum scan --campaign`. Fetch: opción `titles`/`prefixes` explícitos.
 - Trampa: `anillos_espacio_nuevas` cayó al arrancar: 22 hilos generaban a la vez `quad25.npy` de la lengua nueva
   y uno lo leyó a medio escribir → `rings.quad25`/`diff25` con cerrojo y escritura atómica (tmp + rename).
+- Trampa 2: `cribs_anagram_nuevas` cayó en los dos trabajadores: la palabra clave occitana "joi" tenía una J (el
+  alfabeto normalizado no la tiene; i=j) y `evaluate_anagram` hace `to_ids` de las palabras clave → KeyError.
+  Corregido a "ioi"; comprobadas TODAS las palabras clave y unidades de las 13 lenguas (unidades `dum` ij/ver →
+  ii/uer en la configuración, el modelo ya las normalizaba). Lección: validar palabras clave al añadir lengua.
 
 ## Trampas conocidas (no volver a caer)
 

@@ -300,3 +300,6 @@ manifiesto).
 - Usuario: "lo haría con FRASES probables, no palabras sueltas; es ir más a saco pero puede funcionar; me parece
   casi imposible que nunca salga 'el hombre' o su traducción". Anotado: frases frecuentes de cada corpus (top-500
   de 2-3 palabras) + temáticas, sin espacios, con propagación de la clave parcial.
+- Usuario: "las frases no las generamos desde el corpus (la Celestina o un salmo tienen palabras raras); tenemos
+  que hacer el ejercicio nosotros". Hecha a mano `config/frases_probables.yaml` (géneros médico/herbal/recetas/
+  astrológico/religioso, ortografía de época, 11 lenguas); el usuario puede añadir.

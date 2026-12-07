@@ -543,6 +543,9 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
      más clave revelada si acierta). Fuentes: (a) las 500 combinaciones de 2-3 palabras más frecuentes de cada
      corpus; (b) temáticas: el hombre / l'homme / the man / der man / homo / hominem, la cabeza, el agua, las
      mugeres, el dolor, toma el, recipe de… Buscadas SIN espacios (pueden caer a mitad de una "palabra").
+     **Corrección del usuario: NO generarlas del corpus** (la Celestina o un salmo tienen vocabulario raro) →
+     lista hecha a mano para un manuscrito médico/herbal/recetas/astrológico: `config/frases_probables.yaml`
+     (11 lenguas × persona y cuerpo, plantas, receta, males y remedios, astros, religioso; ortografía de época).
 
 
 - **Inferir la agrupación verbosa** (qué secuencias de glifos son UNA letra) maximizando que el

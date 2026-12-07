@@ -4,7 +4,9 @@
 # Ortografía de época con variantes. Se normalizan al cargar (24 letras: i=j, u=v, sin acentos; ç -> c) y se
 # buscan SIN espacios (pueden caer a mitad de una "palabra" del Voynich). Añadir libremente.
 #
+# Las secciones `<lengua>_extra` se fusionan con `<lengua>` al cargar.
 # Categorías: persona y cuerpo · plantas · preparación (recetas) · males y remedios · astros y tiempo ·
+#             dios y creación · universo (cielo, elementos, planetas, natura) ·
 #             religioso / fórmulas.
 
 la:
@@ -89,3 +91,37 @@ gmh:
 
 la_rit:
   religioso: [in nomine patris et filii et spiritus sancti, in nomine domini, exorcizo te, adiuro te, per deum vivum, ora pro nobis, kyrie eleison, christe eleison, sancta maria, sancte, benedic, benedicat, amen, per omnia secula seculorum, dominus vobiscum]
+
+# --- Añadido 2026-12-07 (usuario: "me faltan frases sobre dios o el universo") ---
+la_extra:   # se fusiona con la al cargar
+  dios_creacion: [deus omnipotens, omnipotens deus, deus pater, pater omnipotens, creator, creator omnium, in principio, in principio creavit deus, creavit deus celum et terram, spiritus sanctus, anima, anima mea, gratia dei, verbum dei, filius dei, dei gratia, laus deo]
+  universo: [celum et terram, celum et terra, celi, mundus, mundi, firmamentum, in firmamento, quattuor elementa, ignis aer aqua terra, ignis, aer, terra, planete, septem planete, saturnus, iupiter, mars, venus, mercurius, sphera, spera, orbis, natura, dies et nox, tempus, cursus solis, motus celi]
+osp_med_extra:   # se fusiona con osp_med al cargar
+  dios_creacion: [dios todopoderoso, dios padre, el criador, el criador de todas las cosas, en el comienço, en el principio, crio dios el cielo e la tierra, el spiritu santo, el anima, la anima, la gracia de dios, fijo de dios]
+  universo: [el cielo e la tierra, el cielo, los cielos, el mundo, el firmamento, los quatro elementos, el fuego, el ayre, la tierra, los planetas, los siete planetas, saturno, jupiter, marte, venus, mercurio, la espera, la natura, el dia e la noche, el tiempo]
+osp_xv_extra:   # se fusiona con osp_xv al cargar
+  dios_creacion: [dios todopoderoso, dios padre, el criador, en el principio, crio dios el cielo y la tierra, el espiritu santo, el anima, el alma, la gracia de dios, hijo de dios]
+  universo: [el cielo y la tierra, el cielo, los cielos, el mundo, el firmamento, los quatro elementos, el fuego, el ayre, la tierra, los planetas, los siete planetas, saturno, jupiter, marte, venus, mercurio, la esfera, la natura, naturaleza, el dia y la noche, el tiempo]
+ca_extra:   # se fusiona con ca al cargar
+  dios_creacion: [deu omnipotent, deu pare, lo creador, en lo comensament, crea deu lo cel e la terra, lo sant esperit, la anima, la gracia de deu, fill de deu]
+  universo: [lo cel e la terra, lo cel, los cels, lo mon, lo firmament, los quatre elements, lo foc, layre, la terra, los planetes, los set planetes, saturn, jupiter, mart, venus, mercuri, la esfera, la natura, lo dia e la nit, lo temps]
+gp_extra:   # se fusiona con gp al cargar
+  dios_creacion: [deus todopoderoso, deus padre, o criador, no começo, criou deus o ceo e a terra, o spirito santo, a alma, a graça de deus, filho de deus]
+  universo: [o ceo e a terra, o ceo, os ceos, o mundo, o firmamento, os quatro elementos, o fogo, o aar, a terra, os planetas, os sete planetas, saturno, jupiter, marte, venus, mercurio, a natura, o dia e a noite, o tempo]
+gl_pt_xv_extra:   # se fusiona con gl_pt_xv al cargar
+  dios_creacion: [deus todopoderoso, deus padre, o criador, no principio, criou deus o ceo e a terra, o spiritu santo, a alma, a graça de deus, filho de deus]
+  universo: [o ceo e a terra, o ceo, os ceos, o mundo, o firmamento, os quatro elementos, o fogo, o ar, a terra, os planetas, os sete planetas, saturno, jupiter, marte, venus, mercurio, a natureza, o dia e a noite, o tempo]
+it_extra:   # se fusiona con it al cargar
+  dios_creacion: [dio onnipotente, dio padre, il creatore, nel principio, creo dio il cielo e la terra, lo spirito santo, lanima, la grazia di dio, figliuolo di dio]
+  universo: [il cielo e la terra, il cielo, i cieli, il mondo, il firmamento, i quattro elementi, il fuoco, laere, la terra, i pianeti, i sette pianeti, saturno, giove, marte, venere, mercurio, la spera, la natura, il di e la notte, il tempo]
+fr_extra:   # se fusiona con fr al cargar
+  dios_creacion: [dieu tout puissant, dieu le pere, le createur, au commencement, dieu crea le ciel et la terre, le saint esperit, lame, la grace de dieu, le filz de dieu]
+  universo: [le ciel et la terre, le ciel, les cieulx, le monde, le firmament, les quatre elemens, le feu, lair, la terre, les planetes, les sept planetes, saturne, jupiter, mars, venus, mercure, la spere, nature, le jour et la nuit, le temps]
+enm_extra:   # se fusiona con enm al cargar
+  dios_creacion: [god almyghty, god the fadir, the makere, in the bigynnyng, god made hevene and erthe, the holy goost, the soule, the grace of god, the sone of god]
+  universo: [hevene and erthe, the hevene, the hevenes, the world, the firmament, the foure elementis, the fyr, the eyr, the erthe, the planetis, the sevene planetis, saturne, jupiter, mars, venus, mercurie, the spere, kynde, nature, the day and the nyght, the tyme]
+gmh_extra:   # se fusiona con gmh al cargar
+  dios_creacion: [got almehtic, got vater, der schepfer, in dem beginne, got geschuof himel und erde, der heilige geist, diu sele, die gnade gotes, gotes sun]
+  universo: [himel und erde, der himel, die himele, diu werlt, die welt, daz firmament, die vier elemente, daz fiur, der luft, diu erde, die planeten, die siben planeten, saturnus, jupiter, mars, venus, mercurius, diu nature, tac und naht, diu zit]
+la_rit_extra:   # se fusiona con la_rit al cargar
+  dios_creacion: [omnipotens sempiterne deus, deus omnipotens, pater omnipotens, creator celi et terre, factorem celi et terre, qui fecit celum et terram, spiritus sancti, in secula seculorum, gloria in excelsis deo, sanctus sanctus sanctus]

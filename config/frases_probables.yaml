@@ -1,173 +1,174 @@
 # FRASES PROBABLES para el ataque con frase probable ("crib dragging"), hechas A MANO (usuario 2026-12-07:
 # no generarlas del corpus; pensar qué diría un manuscrito MÉDICO / DE HIERBAS / RECETAS / ASTROLÓGICO /
 # RELIGIOSO-COSMOLÓGICO de 1400-1500).
-# TABLA DE CONCEPTOS: cada concepto está en LAS 10 LENGUAS (petición del usuario: que todas las frases estén en
+# TABLA DE CONCEPTOS: cada concepto está en LAS 12 LENGUAS (petición del usuario: que todas las frases estén en
 # todos los idiomas), con variantes ortográficas de época. Se normalizan al cargar (24 letras: i=j, u=v, sin
 # acentos, ç -> c) y se buscan SIN espacios. `la` sirve también para `la_rit`.
-# Lenguas: la, osp_med (castellano s. XIII-XIV), osp_xv, ca, gp (galaicoportugués), gl_pt_xv, it, fr, enm, gmh.
+# Lenguas: la, osp_med (castellano s. XIII-XIV), osp_xv, ca, gp (galaicoportugués), gl_pt_xv, it, fr, enm, gmh,
+# oc (occitano), dum (neerlandés medio) — añadidas 2026-12-07 (E45).
 
 conceptos:
   # ---------------------------------------------------------------- persona y cuerpo
   el_hombre:
-    {la: [homo, hominem, hominis], osp_med: [el omne, el ombre, el onbre], osp_xv: [el hombre, el honbre, el ombre], ca: [lom, lhom, lo hom], gp: [o home, o omen], gl_pt_xv: [o homem, o home], it: [luomo, lo huomo, lhomo], fr: [lomme, lhomme, le homme], enm: [the man, a man], gmh: [der man, den man]}
+    {la: [homo, hominem, hominis], osp_med: [el omne, el ombre, el onbre], osp_xv: [el hombre, el honbre, el ombre], ca: [lom, lhom, lo hom], gp: [o home, o omen], gl_pt_xv: [o homem, o home], it: [luomo, lo huomo, lhomo], fr: [lomme, lhomme, le homme], enm: [the man, a man], gmh: [der man, den man], oc: [lome, l ome, lo om], dum: [die man, de mensche, den man]}
   los_hombres:
-    {la: [homines, hominum], osp_med: [los omnes, los ombres], osp_xv: [los hombres, los onbres], ca: [los homens, los hommes], gp: [os homes], gl_pt_xv: [os homens], it: [gli uomini, li huomini], fr: [les hommes], enm: [the men, alle men], gmh: [die man, die liute]}
+    {la: [homines, hominum], osp_med: [los omnes, los ombres], osp_xv: [los hombres, los onbres], ca: [los homens, los hommes], gp: [os homes], gl_pt_xv: [os homens], it: [gli uomini, li huomini], fr: [les hommes], enm: [the men, alle men], gmh: [die man, die liute], oc: [los omes, las gens], dum: [die liede, die menschen]}
   la_mujer:
-    {la: [mulier, mulieris, femina], osp_med: [la muger, la mugier], osp_xv: [la muger], ca: [la dona, la femna], gp: [a moller, a molher], gl_pt_xv: [a molher, a mulher], it: [la donna, la femina], fr: [la femme, la fame], enm: [the womman, a womman], gmh: [daz wip, die frouwe]}
+    {la: [mulier, mulieris, femina], osp_med: [la muger, la mugier], osp_xv: [la muger], ca: [la dona, la femna], gp: [a moller, a molher], gl_pt_xv: [a molher, a mulher], it: [la donna, la femina], fr: [la femme, la fame], enm: [the womman, a womman], gmh: [daz wip, die frouwe], oc: [la femna, la molher, la dona], dum: [dat wijf, die vrouwe]}
   el_cuerpo:
-    {la: [corpus, corporis], osp_med: [el cuerpo], osp_xv: [el cuerpo], ca: [lo cors], gp: [o corpo], gl_pt_xv: [o corpo], it: [il corpo], fr: [le corps, le cors], enm: [the body, the bodi], gmh: [der lip, den lip]}
+    {la: [corpus, corporis], osp_med: [el cuerpo], osp_xv: [el cuerpo], ca: [lo cors], gp: [o corpo], gl_pt_xv: [o corpo], it: [il corpo], fr: [le corps, le cors], enm: [the body, the bodi], gmh: [der lip, den lip], oc: [lo cors], dum: [dat lichame, den lichame]}
   la_cabeza:
-    {la: [caput, capitis], osp_med: [la cabeça, la cabeca], osp_xv: [la cabeça], ca: [lo cap], gp: [a cabeça], gl_pt_xv: [a cabeça], it: [il capo, la testa], fr: [la teste, le chief], enm: [the heed, the hed], gmh: [daz houbet]}
+    {la: [caput, capitis], osp_med: [la cabeça, la cabeca], osp_xv: [la cabeça], ca: [lo cap], gp: [a cabeça], gl_pt_xv: [a cabeça], it: [il capo, la testa], fr: [la teste, le chief], enm: [the heed, the hed], gmh: [daz houbet], oc: [lo cap, la testa], dum: [dat hoeft, thoeft]}
   los_ojos:
-    {la: [oculi, oculos], osp_med: [los oios, los oyos], osp_xv: [los ojos], ca: [los ulls], gp: [os ollos, os olhos], gl_pt_xv: [os olhos], it: [gli occhi, li occhi], fr: [les yeulx, les yeux], enm: [the eyen, the yen], gmh: [diu ougen, die ougen]}
+    {la: [oculi, oculos], osp_med: [los oios, los oyos], osp_xv: [los ojos], ca: [los ulls], gp: [os ollos, os olhos], gl_pt_xv: [os olhos], it: [gli occhi, li occhi], fr: [les yeulx, les yeux], enm: [the eyen, the yen], gmh: [diu ougen, die ougen], oc: [los uelhs, los olhs], dum: [die oghen, die ogen]}
   el_estomago:
-    {la: [stomachus, stomachi], osp_med: [el estomago], osp_xv: [el estomago], ca: [lestomac], gp: [o estomago], gl_pt_xv: [o estamago, o estomago], it: [lo stomaco], fr: [lestomac], enm: [the stomak], gmh: [der mage, den magen]}
+    {la: [stomachus, stomachi], osp_med: [el estomago], osp_xv: [el estomago], ca: [lestomac], gp: [o estomago], gl_pt_xv: [o estamago, o estomago], it: [lo stomaco], fr: [lestomac], enm: [the stomak], gmh: [der mage, den magen], oc: [lestomac], dum: [die maghe, die mage]}
   el_vientre:
-    {la: [venter, ventris], osp_med: [el vientre], osp_xv: [el vientre], ca: [lo ventre], gp: [o ventre], gl_pt_xv: [o ventre], it: [il ventre], fr: [le ventre], enm: [the wombe, the bely], gmh: [der buch]}
+    {la: [venter, ventris], osp_med: [el vientre], osp_xv: [el vientre], ca: [lo ventre], gp: [o ventre], gl_pt_xv: [o ventre], it: [il ventre], fr: [le ventre], enm: [the wombe, the bely], gmh: [der buch], oc: [lo ventre], dum: [den buuc, die buuc]}
   la_sangre:
-    {la: [sanguis, sanguinem], osp_med: [la sangre], osp_xv: [la sangre], ca: [la sanc], gp: [o sangue], gl_pt_xv: [o sangue], it: [il sangue], fr: [le sang], enm: [the blood, the blod], gmh: [daz bluot]}
+    {la: [sanguis, sanguinem], osp_med: [la sangre], osp_xv: [la sangre], ca: [la sanc], gp: [o sangue], gl_pt_xv: [o sangue], it: [il sangue], fr: [le sang], enm: [the blood, the blod], gmh: [daz bluot], oc: [lo sanc], dum: [dat bloet]}
   el_corazon:
-    {la: [cor, cordis], osp_med: [el coraçon], osp_xv: [el coraçon], ca: [lo cor], gp: [o coraçon], gl_pt_xv: [o coraçom], it: [il cuore, il core], fr: [le cuer, le coeur], enm: [the herte], gmh: [daz herze]}
+    {la: [cor, cordis], osp_med: [el coraçon], osp_xv: [el coraçon], ca: [lo cor], gp: [o coraçon], gl_pt_xv: [o coraçom], it: [il cuore, il core], fr: [le cuer, le coeur], enm: [the herte], gmh: [daz herze], oc: [lo cor], dum: [dat herte]}
   la_matriz:
-    {la: [matrix, matricis], osp_med: [la madre, la matriz], osp_xv: [la madre, la matriz], ca: [la mare, la matriu], gp: [a madre], gl_pt_xv: [a madre], it: [la matrice], fr: [la matrice, la mere], enm: [the matrice, the moder], gmh: [diu muoter, die bermuoter]}
+    {la: [matrix, matricis], osp_med: [la madre, la matriz], osp_xv: [la madre, la matriz], ca: [la mare, la matriu], gp: [a madre], gl_pt_xv: [a madre], it: [la matrice], fr: [la matrice, la mere], enm: [the matrice, the moder], gmh: [diu muoter, die bermuoter], oc: [la maire, la matritz], dum: [die moeder, die lijfmoeder]}
   el_nino:
-    {la: [puer, infans], osp_med: [el ninno, la criatura], osp_xv: [el niño, la criatura], ca: [lo infant, la criatura], gp: [o meninno], gl_pt_xv: [o menino, a criatura], it: [il fanciullo, il fantino], fr: [lenfant], enm: [the child, the chylde], gmh: [daz kint]}
+    {la: [puer, infans], osp_med: [el ninno, la criatura], osp_xv: [el niño, la criatura], ca: [lo infant, la criatura], gp: [o meninno], gl_pt_xv: [o menino, a criatura], it: [il fanciullo, il fantino], fr: [lenfant], enm: [the child, the chylde], gmh: [daz kint], oc: [lenfan, lo efan], dum: [dat kint]}
 
   # ---------------------------------------------------------------- plantas
   la_hierba:
-    {la: [herba, herbam, herbe], osp_med: [la yerva, la yerba], osp_xv: [la yerva, la hierva], ca: [lerba, la erba], gp: [a erva], gl_pt_xv: [a erva], it: [lerba], fr: [lerbe, la herbe], enm: [the herbe, the erbe], gmh: [daz krut]}
+    {la: [herba, herbam, herbe], osp_med: [la yerva, la yerba], osp_xv: [la yerva, la hierva], ca: [lerba, la erba], gp: [a erva], gl_pt_xv: [a erva], it: [lerba], fr: [lerbe, la herbe], enm: [the herbe, the erbe], gmh: [daz krut], oc: [lerba, la erba], dum: [dat cruut, die crude]}
   esta_hierba:
-    {la: [hec herba, huius herbe], osp_med: [esta yerva], osp_xv: [esta yerva], ca: [aquesta erba], gp: [esta erva], gl_pt_xv: [esta erva], it: [questa erba], fr: [ceste herbe, cette herbe], enm: [this herbe], gmh: [diz krut]}
+    {la: [hec herba, huius herbe], osp_med: [esta yerva], osp_xv: [esta yerva], ca: [aquesta erba], gp: [esta erva], gl_pt_xv: [esta erva], it: [questa erba], fr: [ceste herbe, cette herbe], enm: [this herbe], gmh: [diz krut], oc: [aquesta erba], dum: [dit cruut]}
   la_raiz:
-    {la: [radix, radicem, radix eius], osp_med: [la rayz, la raiz], osp_xv: [la rayz, la raiz], ca: [la rel, la arrel], gp: [a raiz, a rayz], gl_pt_xv: [a raiz], it: [la radice, la radica], fr: [la racine], enm: [the roote, the rote], gmh: [die wurz, diu wurze]}
+    {la: [radix, radicem, radix eius], osp_med: [la rayz, la raiz], osp_xv: [la rayz, la raiz], ca: [la rel, la arrel], gp: [a raiz, a rayz], gl_pt_xv: [a raiz], it: [la radice, la radica], fr: [la racine], enm: [the roote, the rote], gmh: [die wurz, diu wurze], oc: [la razitz, la raitz], dum: [die wortel, de wortele]}
   la_flor:
-    {la: [flos, flores, flores eius], osp_med: [la flor, las flores], osp_xv: [la flor, las flores], ca: [la flor, les flors], gp: [a flor, as flores], gl_pt_xv: [a flor, as flores], it: [il fiore, i fiori], fr: [la fleur, les fleurs], enm: [the flour, the flouris], gmh: [die bluome, die bluomen]}
+    {la: [flos, flores, flores eius], osp_med: [la flor, las flores], osp_xv: [la flor, las flores], ca: [la flor, les flors], gp: [a flor, as flores], gl_pt_xv: [a flor, as flores], it: [il fiore, i fiori], fr: [la fleur, les fleurs], enm: [the flour, the flouris], gmh: [die bluome, die bluomen], oc: [la flor, las flors], dum: [die bloeme, die bloemen]}
   las_hojas:
-    {la: [folia, folia eius], osp_med: [las fojas, las foias], osp_xv: [las hojas, las fojas], ca: [les fulles], gp: [as follas, as folhas], gl_pt_xv: [as folhas], it: [le foglie, le foglia], fr: [les fueilles, les feuilles], enm: [the leves], gmh: [diu bleter, die bletter]}
+    {la: [folia, folia eius], osp_med: [las fojas, las foias], osp_xv: [las hojas, las fojas], ca: [les fulles], gp: [as follas, as folhas], gl_pt_xv: [as folhas], it: [le foglie, le foglia], fr: [les fueilles, les feuilles], enm: [the leves], gmh: [diu bleter, die bletter], oc: [las folhas, la folha], dum: [die bladere, die blader]}
   la_semilla:
-    {la: [semen, seminis], osp_med: [la simiente], osp_xv: [la simiente], ca: [la sement, la llavor], gp: [a semente], gl_pt_xv: [a semente], it: [il seme], fr: [la semence], enm: [the seed, the sede], gmh: [der same]}
+    {la: [semen, seminis], osp_med: [la simiente], osp_xv: [la simiente], ca: [la sement, la llavor], gp: [a semente], gl_pt_xv: [a semente], it: [il seme], fr: [la semence], enm: [the seed, the sede], gmh: [der same], oc: [la semensa], dum: [dat saet]}
   el_zumo:
-    {la: [succus, succum], osp_med: [el çumo, el zumo], osp_xv: [el çumo], ca: [lo suc], gp: [o çumo], gl_pt_xv: [o sumo], it: [il sugo, il succo], fr: [le jus, le ius], enm: [the iuys, the juse], gmh: [der saf]}
+    {la: [succus, succum], osp_med: [el çumo, el zumo], osp_xv: [el çumo], ca: [lo suc], gp: [o çumo], gl_pt_xv: [o sumo], it: [il sugo, il succo], fr: [le jus, le ius], enm: [the iuys, the juse], gmh: [der saf], oc: [lo suc], dum: [dat sap]}
   nace_en:
-    {la: [crescit in locis, nascitur in], osp_med: [nasce en, cresce en], osp_xv: [nasce en, crece en], ca: [naix en, creix en], gp: [nace en], gl_pt_xv: [nasce em], it: [nasce in, cresce in], fr: [naist en, croist en], enm: [it groweth in], gmh: [ez wahset in]}
+    {la: [crescit in locis, nascitur in], osp_med: [nasce en, cresce en], osp_xv: [nasce en, crece en], ca: [naix en, creix en], gp: [nace en], gl_pt_xv: [nasce em], it: [nasce in, cresce in], fr: [naist en, croist en], enm: [it groweth in], gmh: [ez wahset in], oc: [nais en, creis en], dum: [wast in, het wast]}
 
   # ---------------------------------------------------------------- receta / preparación
   toma:
-    {la: [recipe, accipe], osp_med: [toma, tomar, tomaras], osp_xv: [toma, tomaras], ca: [pren, prenets], gp: [toma, tomaras], gl_pt_xv: [toma, tomaras], it: [togli, piglia], fr: [prenez, prens], enm: [take, tak], gmh: [nim, nimm]}
+    {la: [recipe, accipe], osp_med: [toma, tomar, tomaras], osp_xv: [toma, tomaras], ca: [pren, prenets], gp: [toma, tomaras], gl_pt_xv: [toma, tomaras], it: [togli, piglia], fr: [prenez, prens], enm: [take, tak], gmh: [nim, nimm], oc: [pren, prendetz], dum: [neemt, nem]}
   el_agua:
-    {la: [aqua, aquam, in aqua, cum aqua], osp_med: [el agua, en agua, con agua], osp_xv: [el agua, en agua, con agua], ca: [laygua, en aygua, ab aygua], gp: [a agua, en agua, con agua], gl_pt_xv: [a agua, em agua, com agua], it: [lacqua, in acqua, con acqua], fr: [leaue, en eaue, avec eaue], enm: [the water, in water, with water], gmh: [daz wazzer, in wazzer, mit wazzer]}
+    {la: [aqua, aquam, in aqua, cum aqua], osp_med: [el agua, en agua, con agua], osp_xv: [el agua, en agua, con agua], ca: [laygua, en aygua, ab aygua], gp: [a agua, en agua, con agua], gl_pt_xv: [a agua, em agua, com agua], it: [lacqua, in acqua, con acqua], fr: [leaue, en eaue, avec eaue], enm: [the water, in water, with water], gmh: [daz wazzer, in wazzer, mit wazzer], oc: [laiga, en aiga, ab aiga], dum: [dat water, in water, met water]}
   con_vino:
-    {la: [cum vino, vinum], osp_med: [con vino, el vino], osp_xv: [con vino, el vino], ca: [ab vi, lo vi], gp: [con vinno, o vinho], gl_pt_xv: [com vinho, o vinho], it: [con vino, il vino], fr: [avec vin, en vin, le vin], enm: [with wyn, the wyn], gmh: [mit wine, der win]}
+    {la: [cum vino, vinum], osp_med: [con vino, el vino], osp_xv: [con vino, el vino], ca: [ab vi, lo vi], gp: [con vinno, o vinho], gl_pt_xv: [com vinho, o vinho], it: [con vino, il vino], fr: [avec vin, en vin, le vin], enm: [with wyn, the wyn], gmh: [mit wine, der win], oc: [ab vi, lo vi], dum: [met wine, den wijn]}
   con_miel:
-    {la: [cum melle, mel], osp_med: [con miel, la miel], osp_xv: [con miel, la miel], ca: [ab mel, la mel], gp: [con mel, o mel], gl_pt_xv: [com mel, o mel], it: [con mele, il mele], fr: [avec miel, le miel], enm: [with hony, the hony], gmh: [mit honige, daz honic]}
+    {la: [cum melle, mel], osp_med: [con miel, la miel], osp_xv: [con miel, la miel], ca: [ab mel, la mel], gp: [con mel, o mel], gl_pt_xv: [com mel, o mel], it: [con mele, il mele], fr: [avec miel, le miel], enm: [with hony, the hony], gmh: [mit honige, daz honic], oc: [ab mel, la mel], dum: [met honighe, den honich]}
   mezcla:
-    {la: [misce, misceantur], osp_med: [mezcla, mescla], osp_xv: [mezcla, mezclalo], ca: [mescla], gp: [mestura], gl_pt_xv: [mestura, mistura], it: [mescola, mescolia], fr: [meslez, mesle], enm: [medle, myng], gmh: [mische, mischet]}
+    {la: [misce, misceantur], osp_med: [mezcla, mescla], osp_xv: [mezcla, mezclalo], ca: [mescla], gp: [mestura], gl_pt_xv: [mestura, mistura], it: [mescola, mescolia], fr: [meslez, mesle], enm: [medle, myng], gmh: [mische, mischet], oc: [mescla], dum: [menghet, mengt]}
   cuece:
-    {la: [coque, coquatur, bulliat], osp_med: [cuezelo, cueze], osp_xv: [cuezelo, cueze], ca: [cou, fes bullir], gp: [coze], gl_pt_xv: [coze, ferve], it: [cuoci, fa bollire], fr: [cuisez, faites boullir], enm: [seeth, boile], gmh: [siude, sut]}
+    {la: [coque, coquatur, bulliat], osp_med: [cuezelo, cueze], osp_xv: [cuezelo, cueze], ca: [cou, fes bullir], gp: [coze], gl_pt_xv: [coze, ferve], it: [cuoci, fa bollire], fr: [cuisez, faites boullir], enm: [seeth, boile], gmh: [siude, sut], oc: [coitz, fai bolhir], dum: [siedet, laet sieden]}
   bebe:
-    {la: [bibat, bibe, potetur], osp_med: [beua, beuer], osp_xv: [beva, bever], ca: [beu, beure], gp: [beva, bever], gl_pt_xv: [beba, beber], it: [beva, bere], fr: [boive, boire], enm: [drynke], gmh: [trinke, trinket]}
+    {la: [bibat, bibe, potetur], osp_med: [beua, beuer], osp_xv: [beva, bever], ca: [beu, beure], gp: [beva, bever], gl_pt_xv: [beba, beber], it: [beva, bere], fr: [boive, boire], enm: [drynke], gmh: [trinke, trinket], oc: [beva, beure], dum: [drinke, drinken]}
   el_polvo:
-    {la: [pulvis, pulverem], osp_med: [el poluo, los poluos], osp_xv: [el polvo, los polvos], ca: [la pols], gp: [o po], gl_pt_xv: [o poo, o po], it: [la polvere], fr: [la poudre], enm: [the poudre], gmh: [daz pulver]}
+    {la: [pulvis, pulverem], osp_med: [el poluo, los poluos], osp_xv: [el polvo, los polvos], ca: [la pols], gp: [o po], gl_pt_xv: [o poo, o po], it: [la polvere], fr: [la poudre], enm: [the poudre], gmh: [daz pulver], oc: [la polvera, la pols], dum: [dat pulver, dat poeder]}
   una_onza:
-    {la: [unciam, uncia, drachmam], osp_med: [una onça, una dragma], osp_xv: [una onça, una dragma], ca: [una unça], gp: [una onça], gl_pt_xv: [huma onça], it: [una oncia, una dramma], fr: [une once, une drachme], enm: [an unce, a dragme], gmh: [ein unze]}
+    {la: [unciam, uncia, drachmam], osp_med: [una onça, una dragma], osp_xv: [una onça, una dragma], ca: [una unça], gp: [una onça], gl_pt_xv: [huma onça], it: [una oncia, una dramma], fr: [une once, une drachme], enm: [an unce, a dragme], gmh: [ein unze], oc: [una onsa], dum: [een once]}
   el_aceite:
-    {la: [oleum, olei], osp_med: [el azeyte, el olio], osp_xv: [el azeyte], ca: [loli], gp: [o azeite], gl_pt_xv: [o azeite], it: [lolio], fr: [luile, lhuile], enm: [the oile, the oyle], gmh: [daz ol]}
+    {la: [oleum, olei], osp_med: [el azeyte, el olio], osp_xv: [el azeyte], ca: [loli], gp: [o azeite], gl_pt_xv: [o azeite], it: [lolio], fr: [luile, lhuile], enm: [the oile, the oyle], gmh: [daz ol], oc: [loli], dum: [die olie]}
   el_emplasto:
-    {la: [emplastrum, fiat emplastrum], osp_med: [enplasto, emplasto], osp_xv: [emplasto], ca: [emplastre], gp: [emprasto], gl_pt_xv: [emprasto], it: [impiastro], fr: [emplastre], enm: [a plastre, emplastre], gmh: [pflaster, ein pflaster]}
+    {la: [emplastrum, fiat emplastrum], osp_med: [enplasto, emplasto], osp_xv: [emplasto], ca: [emplastre], gp: [emprasto], gl_pt_xv: [emprasto], it: [impiastro], fr: [emplastre], enm: [a plastre, emplastre], gmh: [pflaster, ein pflaster], oc: [emplastre], dum: [plaester, een plaester]}
 
   # ---------------------------------------------------------------- males y remedios
   contra_la_fiebre:
-    {la: [contra febrem, ad febrem], osp_med: [contra la fiebre, para la fiebre], osp_xv: [contra la fiebre, para la fiebre], ca: [contra la febre], gp: [contra a febre], gl_pt_xv: [contra a febre], it: [contro la febbre, contro la febre], fr: [contre la fievre], enm: [agayn the fevere, ageyns the fever], gmh: [fur daz fieber, wider daz fieber]}
+    {la: [contra febrem, ad febrem], osp_med: [contra la fiebre, para la fiebre], osp_xv: [contra la fiebre, para la fiebre], ca: [contra la febre], gp: [contra a febre], gl_pt_xv: [contra a febre], it: [contro la febbre, contro la febre], fr: [contre la fievre], enm: [agayn the fevere, ageyns the fever], gmh: [fur daz fieber, wider daz fieber], oc: [contra la febre], dum: [jeghen die cortse, tegen die koorts]}
   dolor_de_cabeza:
-    {la: [dolor capitis, dolorem capitis], osp_med: [dolor de cabeça, dolor de la cabeça], osp_xv: [dolor de cabeça], ca: [mal de cap, dolor de cap], gp: [door de cabeça], gl_pt_xv: [door de cabeça], it: [dolore di capo, dolore della testa], fr: [mal de teste, douleur de teste], enm: [heed ache, the akyng of the heed], gmh: [houbet we, daz houbetwe]}
+    {la: [dolor capitis, dolorem capitis], osp_med: [dolor de cabeça, dolor de la cabeça], osp_xv: [dolor de cabeça], ca: [mal de cap, dolor de cap], gp: [door de cabeça], gl_pt_xv: [door de cabeça], it: [dolore di capo, dolore della testa], fr: [mal de teste, douleur de teste], enm: [heed ache, the akyng of the heed], gmh: [houbet we, daz houbetwe], oc: [mal de cap, dolor de testa], dum: [hoeftsweer, dat hoeftsweer]}
   contra_el_dolor:
-    {la: [contra dolorem, ad dolorem], osp_med: [contra el dolor, para el dolor], osp_xv: [contra el dolor, para el dolor], ca: [contra lo dolor], gp: [contra a door], gl_pt_xv: [contra a door], it: [contro il dolore], fr: [contre la douleur], enm: [for the ache, agayn the akyng], gmh: [wider den smerzen]}
+    {la: [contra dolorem, ad dolorem], osp_med: [contra el dolor, para el dolor], osp_xv: [contra el dolor, para el dolor], ca: [contra lo dolor], gp: [contra a door], gl_pt_xv: [contra a door], it: [contro il dolore], fr: [contre la douleur], enm: [for the ache, agayn the akyng], gmh: [wider den smerzen], oc: [contra la dolor], dum: [jeghen dat sweer, jeghen die pine]}
   vale_contra:
-    {la: [valet contra, valet ad, prodest], osp_med: [vale contra, vale para], osp_xv: [vale contra, vale para], ca: [val contra, val a], gp: [val contra], gl_pt_xv: [val contra, presta pera], it: [vale contro, vale a], fr: [vault contre, vault a], enm: [it is good for, it availeth], gmh: [ist guot fur, hilfet fur]}
+    {la: [valet contra, valet ad, prodest], osp_med: [vale contra, vale para], osp_xv: [vale contra, vale para], ca: [val contra, val a], gp: [val contra], gl_pt_xv: [val contra, presta pera], it: [vale contro, vale a], fr: [vault contre, vault a], enm: [it is good for, it availeth], gmh: [ist guot fur, hilfet fur], oc: [val contra, es bona a], dum: [es goet jeghen, helpt jeghen]}
   sana:
-    {la: [sanat, curat], osp_med: [sana, guaresce], osp_xv: [sana, guaresce], ca: [sana, guareix], gp: [saa, guarece], gl_pt_xv: [saa, guarece], it: [sana, guarisce], fr: [garist, guerist], enm: [it heleth, it curith], gmh: [heilet]}
+    {la: [sanat, curat], osp_med: [sana, guaresce], osp_xv: [sana, guaresce], ca: [sana, guareix], gp: [saa, guarece], gl_pt_xv: [saa, guarece], it: [sana, guarisce], fr: [garist, guerist], enm: [it heleth, it curith], gmh: [heilet], oc: [sana, gueris], dum: [ghenest, het ghenest]}
   la_enfermedad:
-    {la: [morbus, infirmitas], osp_med: [la enfermedad, la dolencia], osp_xv: [la enfermedad, la dolencia], ca: [la malaltia], gp: [a enfermidade, a door], gl_pt_xv: [a doença, a enfermidade], it: [la infermita, la malattia], fr: [la maladie], enm: [the sekenesse], gmh: [die suht, diu siecheit]}
+    {la: [morbus, infirmitas], osp_med: [la enfermedad, la dolencia], osp_xv: [la enfermedad, la dolencia], ca: [la malaltia], gp: [a enfermidade, a door], gl_pt_xv: [a doença, a enfermidade], it: [la infermita, la malattia], fr: [la maladie], enm: [the sekenesse], gmh: [die suht, diu siecheit], oc: [la malautia], dum: [die siecheit, die sieckte]}
   el_veneno:
-    {la: [venenum, contra venenum], osp_med: [el venino, contra el venino], osp_xv: [el veneno, contra el veneno], ca: [lo veri, contra lo veri], gp: [a peçonha, contra a peçonha], gl_pt_xv: [a peçonha, o veneno], it: [il veleno, contro il veleno], fr: [le venin, contre le venin], enm: [the venym, agayns venym], gmh: [daz gift, wider gift]}
+    {la: [venenum, contra venenum], osp_med: [el venino, contra el venino], osp_xv: [el veneno, contra el veneno], ca: [lo veri, contra lo veri], gp: [a peçonha, contra a peçonha], gl_pt_xv: [a peçonha, o veneno], it: [il veleno, contro il veleno], fr: [le venin, contre le venin], enm: [the venym, agayns venym], gmh: [daz gift, wider gift], oc: [lo veri, contra veri], dum: [dat venijn, jeghen venijn]}
   la_herida:
-    {la: [vulnus, vulnera], osp_med: [la llaga, la ferida], osp_xv: [la llaga, la herida], ca: [la nafra, la plaga], gp: [a chaga, a ferida], gl_pt_xv: [a chaga, a ferida], it: [la piaga, la ferita], fr: [la plaie, la playe], enm: [the wounde], gmh: [diu wunde]}
+    {la: [vulnus, vulnera], osp_med: [la llaga, la ferida], osp_xv: [la llaga, la herida], ca: [la nafra, la plaga], gp: [a chaga, a ferida], gl_pt_xv: [a chaga, a ferida], it: [la piaga, la ferita], fr: [la plaie, la playe], enm: [the wounde], gmh: [diu wunde], oc: [la plaga, la nafra], dum: [die wonde]}
 
   # ---------------------------------------------------------------- astros y tiempo
   la_luna:
-    {la: [luna, sub luna, in luna], osp_med: [la luna, en la luna], osp_xv: [la luna, en la luna], ca: [la luna], gp: [a lua, a lũa], gl_pt_xv: [a lua], it: [la luna], fr: [la lune], enm: [the mone], gmh: [der mane]}
+    {la: [luna, sub luna, in luna], osp_med: [la luna, en la luna], osp_xv: [la luna, en la luna], ca: [la luna], gp: [a lua, a lũa], gl_pt_xv: [a lua], it: [la luna], fr: [la lune], enm: [the mone], gmh: [der mane], oc: [la luna], dum: [die mane]}
   el_sol:
-    {la: [sol, solis], osp_med: [el sol], osp_xv: [el sol], ca: [lo sol], gp: [o sol], gl_pt_xv: [o sol], it: [il sole], fr: [le soleil, le souleil], enm: [the sonne], gmh: [diu sunne, die sunne]}
+    {la: [sol, solis], osp_med: [el sol], osp_xv: [el sol], ca: [lo sol], gp: [o sol], gl_pt_xv: [o sol], it: [il sole], fr: [le soleil, le souleil], enm: [the sonne], gmh: [diu sunne, die sunne], oc: [lo solelh, lo sol], dum: [die sonne]}
   las_estrellas:
-    {la: [stelle, stellarum], osp_med: [las estrellas, la estrella], osp_xv: [las estrellas], ca: [les esteles], gp: [as estrelas], gl_pt_xv: [as estrelas], it: [le stelle], fr: [les estoilles, les estoiles], enm: [the sterres], gmh: [die sterne]}
+    {la: [stelle, stellarum], osp_med: [las estrellas, la estrella], osp_xv: [las estrellas], ca: [les esteles], gp: [as estrelas], gl_pt_xv: [as estrelas], it: [le stelle], fr: [les estoilles, les estoiles], enm: [the sterres], gmh: [die sterne], oc: [las estelas], dum: [die sterren]}
   el_signo:
-    {la: [signum, signo], osp_med: [el signo, los signos], osp_xv: [el signo], ca: [lo signe], gp: [o sino, o signo], gl_pt_xv: [o signo], it: [il segno], fr: [le signe], enm: [the signe], gmh: [daz zeichen]}
+    {la: [signum, signo], osp_med: [el signo, los signos], osp_xv: [el signo], ca: [lo signe], gp: [o sino, o signo], gl_pt_xv: [o signo], it: [il segno], fr: [le signe], enm: [the signe], gmh: [daz zeichen], oc: [lo signe], dum: [dat teken]}
   los_signos_del_zodiaco:
-    {la: [aries, taurus, gemini, cancer, leo, virgo, libra, scorpio, sagittarius, capricornus, aquarius, pisces], osp_med: [aries, tauro, geminis, cancer, leon, virgo, libra, escorpion, sagitario, capricornio, aquario, piscis], osp_xv: [aries, tauro, geminis, cancer, leon, virgo, libra, escorpion, sagitario, capricornio, aquario, piscis], ca: [aries, taure, geminis, cranc, leo, verge, liura, escorpi, sagitari, capricorn, aquari, peix], gp: [aries, touro, geminis, cancro, leon, virgo, libra, escorpion, sagitario, capricornio, aquario, peixes], gl_pt_xv: [aries, touro, geminis, cancro, leam, virgem, libra, escorpiam, sagitario, capricornio, aquario, peixes], it: [ariete, toro, gemini, cancro, leone, vergine, libra, scorpione, sagittario, capricorno, aquario, pesci], fr: [aries, thoreau, gemini, cancer, lion, vierge, balance, scorpion, sagittaire, capricorne, verseau, poissons], enm: [aries, taurus, gemini, cancer, leo, virgo, libra, scorpioun, sagittarie, capricorne, aquarie, pisces], gmh: [wider, stier, zwilinge, krebz, lewe, juncfrouwe, wage, scorpion, schutze, steinbok, wazzerman, vische]}
+    {la: [aries, taurus, gemini, cancer, leo, virgo, libra, scorpio, sagittarius, capricornus, aquarius, pisces], osp_med: [aries, tauro, geminis, cancer, leon, virgo, libra, escorpion, sagitario, capricornio, aquario, piscis], osp_xv: [aries, tauro, geminis, cancer, leon, virgo, libra, escorpion, sagitario, capricornio, aquario, piscis], ca: [aries, taure, geminis, cranc, leo, verge, liura, escorpi, sagitari, capricorn, aquari, peix], gp: [aries, touro, geminis, cancro, leon, virgo, libra, escorpion, sagitario, capricornio, aquario, peixes], gl_pt_xv: [aries, touro, geminis, cancro, leam, virgem, libra, escorpiam, sagitario, capricornio, aquario, peixes], it: [ariete, toro, gemini, cancro, leone, vergine, libra, scorpione, sagittario, capricorno, aquario, pesci], fr: [aries, thoreau, gemini, cancer, lion, vierge, balance, scorpion, sagittaire, capricorne, verseau, poissons], enm: [aries, taurus, gemini, cancer, leo, virgo, libra, scorpioun, sagittarie, capricorne, aquarie, pisces], gmh: [wider, stier, zwilinge, krebz, lewe, juncfrouwe, wage, scorpion, schutze, steinbok, wazzerman, vische], oc: [aries, taur, gemini, cancer, leo, verge, liura, escorpio, sagitari, capricorn, aquari, peisses], dum: [ram, stier, twelinghe, creeft, leeu, maghet, weghe, scorpioen, scutter, steenboc, waterman, visschen]}
   los_meses:
-    {la: [ianuarius, martius, aprilis, maius, december], osp_med: [enero, março, abril, mayo, dezienbre], osp_xv: [enero, março, abril, mayo, diziembre], ca: [jener, març, abril, maig, desembre], gp: [janeiro, março, abril, mayo, dezembro], gl_pt_xv: [janeiro, março, abril, mayo, dezembro], it: [gennaio, marzo, aprile, maggio, dicembre], fr: [janvier, mars, avril, may, decembre], enm: [janyver, march, aprill, may, decembre], gmh: [jenner, merze, aberelle, meie, december]}
+    {la: [ianuarius, martius, aprilis, maius, december], osp_med: [enero, março, abril, mayo, dezienbre], osp_xv: [enero, março, abril, mayo, diziembre], ca: [jener, març, abril, maig, desembre], gp: [janeiro, março, abril, mayo, dezembro], gl_pt_xv: [janeiro, março, abril, mayo, dezembro], it: [gennaio, marzo, aprile, maggio, dicembre], fr: [janvier, mars, avril, may, decembre], enm: [janyver, march, aprill, may, decembre], gmh: [jenner, merze, aberelle, meie, december], oc: [genier, mars, abril, mai, dezembre], dum: [januarius, maerte, april, meye, december]}
   el_dia_y_la_noche:
-    {la: [dies et nox, die et nocte], osp_med: [el dia e la noche, de dia e de noche], osp_xv: [el dia y la noche, de dia y de noche], ca: [lo dia e la nit], gp: [o dia e a noite], gl_pt_xv: [o dia e a noite], it: [il di e la notte, di e notte], fr: [le jour et la nuit, jour et nuit], enm: [the day and the nyght, day and nyght], gmh: [tac und naht]}
+    {la: [dies et nox, die et nocte], osp_med: [el dia e la noche, de dia e de noche], osp_xv: [el dia y la noche, de dia y de noche], ca: [lo dia e la nit], gp: [o dia e a noite], gl_pt_xv: [o dia e a noite], it: [il di e la notte, di e notte], fr: [le jour et la nuit, jour et nuit], enm: [the day and the nyght, day and nyght], gmh: [tac und naht], oc: [lo jorn e la nueg, jorn e nuech], dum: [dach ende nacht]}
   la_hora:
-    {la: [hora, horam], osp_med: [la ora, la hora], osp_xv: [la hora], ca: [la hora], gp: [a ora], gl_pt_xv: [a hora], it: [lora], fr: [leure, lheure], enm: [the houre], gmh: [diu stunde]}
+    {la: [hora, horam], osp_med: [la ora, la hora], osp_xv: [la hora], ca: [la hora], gp: [a ora], gl_pt_xv: [a hora], it: [lora], fr: [leure, lheure], enm: [the houre], gmh: [diu stunde], oc: [lora], dum: [die ure]}
 
   # ---------------------------------------------------------------- dios y creación
   dios:
-    {la: [deus, dei, deo], osp_med: [dios, de dios], osp_xv: [dios, de dios], ca: [deu, de deu], gp: [deus, de deus], gl_pt_xv: [deus, de deus], it: [dio, di dio], fr: [dieu, de dieu], enm: [god, of god], gmh: [got, gotes]}
+    {la: [deus, dei, deo], osp_med: [dios, de dios], osp_xv: [dios, de dios], ca: [deu, de deu], gp: [deus, de deus], gl_pt_xv: [deus, de deus], it: [dio, di dio], fr: [dieu, de dieu], enm: [god, of god], gmh: [got, gotes], oc: [dieus, de dieu], dum: [god, gods]}
   dios_todopoderoso:
-    {la: [deus omnipotens, omnipotens deus], osp_med: [dios todopoderoso, dios poderoso], osp_xv: [dios todopoderoso], ca: [deu omnipotent, deu totpoderos], gp: [deus todopoderoso], gl_pt_xv: [deus todopoderoso], it: [dio onnipotente], fr: [dieu tout puissant], enm: [god almyghty], gmh: [got almehtic]}
+    {la: [deus omnipotens, omnipotens deus], osp_med: [dios todopoderoso, dios poderoso], osp_xv: [dios todopoderoso], ca: [deu omnipotent, deu totpoderos], gp: [deus todopoderoso], gl_pt_xv: [deus todopoderoso], it: [dio onnipotente], fr: [dieu tout puissant], enm: [god almyghty], gmh: [got almehtic], oc: [dieus omnipotens, dieus totpoderos], dum: [god almachtich]}
   dios_padre:
-    {la: [deus pater, pater omnipotens], osp_med: [dios padre], osp_xv: [dios padre], ca: [deu pare], gp: [deus padre], gl_pt_xv: [deus padre], it: [dio padre], fr: [dieu le pere], enm: [god the fadir], gmh: [got vater]}
+    {la: [deus pater, pater omnipotens], osp_med: [dios padre], osp_xv: [dios padre], ca: [deu pare], gp: [deus padre], gl_pt_xv: [deus padre], it: [dio padre], fr: [dieu le pere], enm: [god the fadir], gmh: [got vater], oc: [dieus lo paire], dum: [god die vader]}
   el_creador:
-    {la: [creator, creator mundi, conditor], osp_med: [el creador, el criador, el fazedor], osp_xv: [el creador, el criador, el hazedor], ca: [lo creador, lo fahedor], gp: [o creador, o criador, o fazedor], gl_pt_xv: [o creador, o criador], it: [il creatore, il fattore], fr: [le createur, le createur du monde], enm: [the creatour, the makere], gmh: [der schepfer, der schepfaere]}
+    {la: [creator, creator mundi, conditor], osp_med: [el creador, el criador, el fazedor], osp_xv: [el creador, el criador, el hazedor], ca: [lo creador, lo fahedor], gp: [o creador, o criador, o fazedor], gl_pt_xv: [o creador, o criador], it: [il creatore, il fattore], fr: [le createur, le createur du monde], enm: [the creatour, the makere], gmh: [der schepfer, der schepfaere], oc: [lo creator, lo creaire], dum: [die sceppere, den sceppere]}
   en_el_principio:
-    {la: [in principio, in principio creavit deus], osp_med: [en el comienço, en el principio], osp_xv: [en el principio], ca: [en lo comensament], gp: [no começo], gl_pt_xv: [no principio], it: [nel principio], fr: [au commencement], enm: [in the bigynnyng], gmh: [in dem beginne]}
+    {la: [in principio, in principio creavit deus], osp_med: [en el comienço, en el principio], osp_xv: [en el principio], ca: [en lo comensament], gp: [no começo], gl_pt_xv: [no principio], it: [nel principio], fr: [au commencement], enm: [in the bigynnyng], gmh: [in dem beginne], oc: [al comensamen], dum: [inden beghinne]}
   creo_el_cielo_y_la_tierra:
-    {la: [creavit deus celum et terram, qui fecit celum et terram], osp_med: [crio dios el cielo e la tierra], osp_xv: [crio dios el cielo y la tierra], ca: [crea deu lo cel e la terra], gp: [criou deus o ceo e a terra], gl_pt_xv: [criou deus o ceo e a terra], it: [creo dio il cielo e la terra], fr: [dieu crea le ciel et la terre], enm: [god made hevene and erthe], gmh: [got geschuof himel und erde]}
+    {la: [creavit deus celum et terram, qui fecit celum et terram], osp_med: [crio dios el cielo e la tierra], osp_xv: [crio dios el cielo y la tierra], ca: [crea deu lo cel e la terra], gp: [criou deus o ceo e a terra], gl_pt_xv: [criou deus o ceo e a terra], it: [creo dio il cielo e la terra], fr: [dieu crea le ciel et la terre], enm: [god made hevene and erthe], gmh: [got geschuof himel und erde], oc: [dieus fetz lo cel e la terra], dum: [god maecte hemel ende erde]}
   el_espiritu_santo:
-    {la: [spiritus sanctus, spiritus sancti], osp_med: [el spiritu santo, el espiritu santo], osp_xv: [el espiritu santo], ca: [lo sant esperit], gp: [o spirito santo], gl_pt_xv: [o spiritu santo, o spirito santo], it: [lo spirito santo], fr: [le saint esperit], enm: [the holy goost], gmh: [der heilige geist]}
+    {la: [spiritus sanctus, spiritus sancti], osp_med: [el spiritu santo, el espiritu santo], osp_xv: [el espiritu santo], ca: [lo sant esperit], gp: [o spirito santo], gl_pt_xv: [o spiritu santo, o spirito santo], it: [lo spirito santo], fr: [le saint esperit], enm: [the holy goost], gmh: [der heilige geist], oc: [lo sant esperit], dum: [die heileghe gheest]}
   el_alma:
-    {la: [anima, anime], osp_med: [el anima, la anima], osp_xv: [el alma, el anima], ca: [la anima, lanima], gp: [a alma], gl_pt_xv: [a alma], it: [lanima], fr: [lame, lasme], enm: [the soule], gmh: [diu sele, die sele]}
+    {la: [anima, anime], osp_med: [el anima, la anima], osp_xv: [el alma, el anima], ca: [la anima, lanima], gp: [a alma], gl_pt_xv: [a alma], it: [lanima], fr: [lame, lasme], enm: [the soule], gmh: [diu sele, die sele], oc: [lanma, larma], dum: [die siele]}
   la_gracia_de_dios:
-    {la: [gratia dei, dei gratia], osp_med: [la gracia de dios], osp_xv: [la gracia de dios], ca: [la gracia de deu], gp: [a graça de deus], gl_pt_xv: [a graça de deus], it: [la grazia di dio], fr: [la grace de dieu], enm: [the grace of god], gmh: [die gnade gotes]}
+    {la: [gratia dei, dei gratia], osp_med: [la gracia de dios], osp_xv: [la gracia de dios], ca: [la gracia de deu], gp: [a graça de deus], gl_pt_xv: [a graça de deus], it: [la grazia di dio], fr: [la grace de dieu], enm: [the grace of god], gmh: [die gnade gotes], oc: [la gracia de dieu], dum: [die gratie gods, die genade gods]}
 
   # ---------------------------------------------------------------- universo
   el_cielo_y_la_tierra:
-    {la: [celum et terra, celum et terram], osp_med: [el cielo e la tierra], osp_xv: [el cielo y la tierra], ca: [lo cel e la terra], gp: [o ceo e a terra], gl_pt_xv: [o ceo e a terra], it: [il cielo e la terra], fr: [le ciel et la terre], enm: [hevene and erthe], gmh: [himel und erde]}
+    {la: [celum et terra, celum et terram], osp_med: [el cielo e la tierra], osp_xv: [el cielo y la tierra], ca: [lo cel e la terra], gp: [o ceo e a terra], gl_pt_xv: [o ceo e a terra], it: [il cielo e la terra], fr: [le ciel et la terre], enm: [hevene and erthe], gmh: [himel und erde], oc: [lo cel e la terra], dum: [hemel ende erde]}
   el_cielo:
-    {la: [celum, celi], osp_med: [el cielo, los cielos], osp_xv: [el cielo, los cielos], ca: [lo cel, los cels], gp: [o ceo, os ceos], gl_pt_xv: [o ceo, os ceos], it: [il cielo, i cieli], fr: [le ciel, les cieulx], enm: [the hevene, the hevenes], gmh: [der himel]}
+    {la: [celum, celi], osp_med: [el cielo, los cielos], osp_xv: [el cielo, los cielos], ca: [lo cel, los cels], gp: [o ceo, os ceos], gl_pt_xv: [o ceo, os ceos], it: [il cielo, i cieli], fr: [le ciel, les cieulx], enm: [the hevene, the hevenes], gmh: [der himel], oc: [lo cel, los cels], dum: [die hemel]}
   el_mundo:
-    {la: [mundus, mundi], osp_med: [el mundo], osp_xv: [el mundo], ca: [lo mon], gp: [o mundo], gl_pt_xv: [o mundo], it: [il mondo], fr: [le monde], enm: [the world], gmh: [diu werlt]}
+    {la: [mundus, mundi], osp_med: [el mundo], osp_xv: [el mundo], ca: [lo mon], gp: [o mundo], gl_pt_xv: [o mundo], it: [il mondo], fr: [le monde], enm: [the world], gmh: [diu werlt], oc: [lo mon, lo mont], dum: [die werelt]}
   el_firmamento:
-    {la: [firmamentum, in firmamento], osp_med: [el firmamento], osp_xv: [el firmamento], ca: [lo firmament], gp: [o firmamento], gl_pt_xv: [o firmamento], it: [il firmamento], fr: [le firmament], enm: [the firmament], gmh: [daz firmament]}
+    {la: [firmamentum, in firmamento], osp_med: [el firmamento], osp_xv: [el firmamento], ca: [lo firmament], gp: [o firmamento], gl_pt_xv: [o firmamento], it: [il firmamento], fr: [le firmament], enm: [the firmament], gmh: [daz firmament], oc: [lo firmamen], dum: [dat firmament]}
   los_cuatro_elementos:
-    {la: [quattuor elementa, quatuor elementa], osp_med: [los quatro elementos], osp_xv: [los quatro elementos], ca: [los quatre elements], gp: [os quatro elementos], gl_pt_xv: [os quatro elementos], it: [i quattro elementi], fr: [les quatre elemens], enm: [the foure elementis], gmh: [die vier elemente]}
+    {la: [quattuor elementa, quatuor elementa], osp_med: [los quatro elementos], osp_xv: [los quatro elementos], ca: [los quatre elements], gp: [os quatro elementos], gl_pt_xv: [os quatro elementos], it: [i quattro elementi], fr: [les quatre elemens], enm: [the foure elementis], gmh: [die vier elemente], oc: [los quatre elemens], dum: [die vier elementen]}
   el_fuego:
-    {la: [ignis, ignem], osp_med: [el fuego], osp_xv: [el fuego], ca: [lo foc], gp: [o fogo], gl_pt_xv: [o fogo], it: [il fuoco], fr: [le feu], enm: [the fyr, the fire], gmh: [daz fiur]}
+    {la: [ignis, ignem], osp_med: [el fuego], osp_xv: [el fuego], ca: [lo foc], gp: [o fogo], gl_pt_xv: [o fogo], it: [il fuoco], fr: [le feu], enm: [the fyr, the fire], gmh: [daz fiur], oc: [lo foc], dum: [dat vier]}
   el_aire:
-    {la: [aer, aeris], osp_med: [el ayre], osp_xv: [el ayre, el aire], ca: [layre, lo ayre], gp: [o aar, o ar], gl_pt_xv: [o ar], it: [laere, laria], fr: [lair, lerr], enm: [the eyr, the ayr], gmh: [der luft]}
+    {la: [aer, aeris], osp_med: [el ayre], osp_xv: [el ayre, el aire], ca: [layre, lo ayre], gp: [o aar, o ar], gl_pt_xv: [o ar], it: [laere, laria], fr: [lair, lerr], enm: [the eyr, the ayr], gmh: [der luft], oc: [laire], dum: [die lucht]}
   la_tierra:
-    {la: [terra, terre], osp_med: [la tierra], osp_xv: [la tierra], ca: [la terra], gp: [a terra], gl_pt_xv: [a terra], it: [la terra], fr: [la terre], enm: [the erthe], gmh: [diu erde]}
+    {la: [terra, terre], osp_med: [la tierra], osp_xv: [la tierra], ca: [la terra], gp: [a terra], gl_pt_xv: [a terra], it: [la terra], fr: [la terre], enm: [the erthe], gmh: [diu erde], oc: [la terra], dum: [die erde]}
   los_siete_planetas:
-    {la: [septem planete, planete], osp_med: [los siete planetas, los planetas], osp_xv: [los siete planetas], ca: [los set planetes], gp: [os sete planetas], gl_pt_xv: [os sete planetas], it: [i sette pianeti], fr: [les sept planetes], enm: [the sevene planetis], gmh: [die siben planeten]}
+    {la: [septem planete, planete], osp_med: [los siete planetas, los planetas], osp_xv: [los siete planetas], ca: [los set planetes], gp: [os sete planetas], gl_pt_xv: [os sete planetas], it: [i sette pianeti], fr: [les sept planetes], enm: [the sevene planetis], gmh: [die siben planeten], oc: [los set planetas], dum: [die seven planeten]}
   los_planetas_por_nombre:
-    {la: [saturnus, iupiter, mars, venus, mercurius], osp_med: [saturno, jupiter, marte, venus, mercurio], osp_xv: [saturno, jupiter, marte, venus, mercurio], ca: [saturn, jupiter, mart, venus, mercuri], gp: [saturno, jupiter, marte, venus, mercurio], gl_pt_xv: [saturno, jupiter, marte, venus, mercurio], it: [saturno, giove, marte, venere, mercurio], fr: [saturne, jupiter, mars, venus, mercure], enm: [saturne, jupiter, mars, venus, mercurie], gmh: [saturnus, jupiter, mars, venus, mercurius]}
+    {la: [saturnus, iupiter, mars, venus, mercurius], osp_med: [saturno, jupiter, marte, venus, mercurio], osp_xv: [saturno, jupiter, marte, venus, mercurio], ca: [saturn, jupiter, mart, venus, mercuri], gp: [saturno, jupiter, marte, venus, mercurio], gl_pt_xv: [saturno, jupiter, marte, venus, mercurio], it: [saturno, giove, marte, venere, mercurio], fr: [saturne, jupiter, mars, venus, mercure], enm: [saturne, jupiter, mars, venus, mercurie], gmh: [saturnus, jupiter, mars, venus, mercurius], oc: [saturn, jupiter, mart, venus, mercuri], dum: [saturnus, jupiter, mars, venus, mercurius]}
   la_natura:
-    {la: [natura, nature], osp_med: [la natura, la naturaleza], osp_xv: [la natura, la naturaleza], ca: [la natura], gp: [a natura], gl_pt_xv: [a natureza], it: [la natura], fr: [nature, la nature], enm: [kynde, nature], gmh: [diu nature]}
+    {la: [natura, nature], osp_med: [la natura, la naturaleza], osp_xv: [la natura, la naturaleza], ca: [la natura], gp: [a natura], gl_pt_xv: [a natureza], it: [la natura], fr: [nature, la nature], enm: [kynde, nature], gmh: [diu nature], oc: [la natura], dum: [die nature]}
   la_esfera:
-    {la: [sphera, spera, orbis], osp_med: [la espera, la spera], osp_xv: [la esfera, la spera], ca: [la esfera, la spera], gp: [a espera], gl_pt_xv: [a esfera], it: [la spera], fr: [la spere], enm: [the spere], gmh: [diu spere]}
+    {la: [sphera, spera, orbis], osp_med: [la espera, la spera], osp_xv: [la esfera, la spera], ca: [la esfera, la spera], gp: [a espera], gl_pt_xv: [a esfera], it: [la spera], fr: [la spere], enm: [the spere], gmh: [diu spere], oc: [la espera], dum: [die spere]}
 
   # ---------------------------------------------------------------- religioso / fórmulas
   en_el_nombre_de_dios:
-    {la: [in nomine domini, in nomine dei, in nomine patris], osp_med: [en el nombre de dios, en el nonbre de dios], osp_xv: [en el nombre de dios], ca: [en nom de deu], gp: [en nome de deus], gl_pt_xv: [em nome de deus], it: [nel nome di dio, in nome di dio], fr: [au nom de dieu, en nom de dieu], enm: [in the name of god], gmh: [in gotes namen, in dem namen gotes]}
+    {la: [in nomine domini, in nomine dei, in nomine patris], osp_med: [en el nombre de dios, en el nonbre de dios], osp_xv: [en el nombre de dios], ca: [en nom de deu], gp: [en nome de deus], gl_pt_xv: [em nome de deus], it: [nel nome di dio, in nome di dio], fr: [au nom de dieu, en nom de dieu], enm: [in the name of god], gmh: [in gotes namen, in dem namen gotes], oc: [el nom de dieu, en nom de dieu], dum: [in gods name, inden name gods]}
   nuestro_senor:
-    {la: [dominus noster, dominus], osp_med: [nuestro señor, nuestro sennor], osp_xv: [nuestro señor], ca: [nostre senyor], gp: [nostro senhor, nostro sennor], gl_pt_xv: [nosso senhor], it: [nostro signore], fr: [nostre seigneur], enm: [oure lord], gmh: [unser herre]}
+    {la: [dominus noster, dominus], osp_med: [nuestro señor, nuestro sennor], osp_xv: [nuestro señor], ca: [nostre senyor], gp: [nostro senhor, nostro sennor], gl_pt_xv: [nosso senhor], it: [nostro signore], fr: [nostre seigneur], enm: [oure lord], gmh: [unser herre], oc: [nostre senhor], dum: [onse here]}
   santa_maria:
-    {la: [sancta maria, ave maria], osp_med: [santa maria], osp_xv: [santa maria], ca: [santa maria], gp: [santa maria], gl_pt_xv: [santa maria], it: [santa maria], fr: [sainte marie], enm: [seynt marie, oure lady], gmh: [sante marie, unser frouwe]}
+    {la: [sancta maria, ave maria], osp_med: [santa maria], osp_xv: [santa maria], ca: [santa maria], gp: [santa maria], gl_pt_xv: [santa maria], it: [santa maria], fr: [sainte marie], enm: [seynt marie, oure lady], gmh: [sante marie, unser frouwe], oc: [santa maria], dum: [sinte marie, onse vrouwe]}
   amen:
-    {la: [amen], osp_med: [amen], osp_xv: [amen], ca: [amen], gp: [amen], gl_pt_xv: [amen], it: [amen], fr: [amen], enm: [amen], gmh: [amen]}
+    {la: [amen], osp_med: [amen], osp_xv: [amen], ca: [amen], gp: [amen], gl_pt_xv: [amen], it: [amen], fr: [amen], enm: [amen], gmh: [amen], oc: [amen], dum: [amen]}
   por_los_siglos:
-    {la: [per omnia secula seculorum, in secula seculorum], osp_med: [por siempre jamas, por todos los siglos], osp_xv: [por siempre jamas, por todos los siglos], ca: [per tots temps, per tots los segles], gp: [por sempre, por todolos seculos], gl_pt_xv: [pera sempre], it: [per tutti i secoli, in eterno], fr: [a tousjours, par tous les siecles], enm: [for evere, world withouten ende], gmh: [iemer mere, eweclich]}
+    {la: [per omnia secula seculorum, in secula seculorum], osp_med: [por siempre jamas, por todos los siglos], osp_xv: [por siempre jamas, por todos los siglos], ca: [per tots temps, per tots los segles], gp: [por sempre, por todolos seculos], gl_pt_xv: [pera sempre], it: [per tutti i secoli, in eterno], fr: [a tousjours, par tous les siecles], enm: [for evere, world withouten ende], gmh: [iemer mere, eweclich], oc: [per totz temps, per totz los segles], dum: [emmermeer, in ewicheden]}
 
 # Fórmulas LATINAS que los textos en lengua vulgar copiaban tal cual ("Recipe…", "In nomine Domini"): se prueban
 # como cribs en CUALQUIER sección, sea cual sea la lengua del resto.

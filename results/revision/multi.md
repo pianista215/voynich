@@ -2,25 +2,13 @@
 
 Cobertura = % de letras del descifrado que forman palabras reales de ≥ 4 letras de su lengua (MAYÚSCULAS en el texto). Δcob = frente al mejor de sus controles. No es un filtro: es para leer.
 
-Reales: 432. Cobertura media real 59.0 % · controles 61.9 % · Δcob medio -2.8 pt
+Reales: 474. Cobertura media real 55.6 % · controles 59.9 % · Δcob medio -4.3 pt
 
 ## Mejores por Δcob (frente a su control)
 
-**#2090** f105r · eva · rev · it · multi p1  — cobertura 68 % (Δ +35 pt), L=0.43, wz=-1.7
+**#2090** f105r · eva · rev · it · multi p1  — cobertura 68 % (Δ +28 pt), L=0.43, wz=-1.7
 
 > nora DICONO chela DICONO DELLA ladi NONO ntechela LANO cono DELLA la DICO NONO NONO conoar DICONO CHED i NONO nocono CHED ico NONO NONO co NONO nont ERANO che DICONO DELLA ladi NONO co NONO NONO co NONO nochenoio NONO n ONTE g LIRA nochenocheno SERA disen ONOR
-
-**#2365** f111r · glyph_i · fwd · enm · multi p1  — cobertura 49 % (Δ +31 pt), L=0.68, wz=-6.9
-
-> thetheandthetheand THEI sthe THEI s THEY yen THERE en THERE andthet HERETH ethethethethet HERETH e THERE THEI s THERE THEI sandist HELE t HERETH eand THERE t HERETH etheandt HERETH eand THERE t HERETH ethethe THERE andtheandt HERETH eandt HERETH e THERE andthe
-
-**#2023** f58v · glyph_i · fwd · gp · multi p1  — cobertura 67 % (Δ +31 pt), L=0.52, wz=-0.8
-
-> ARENTE NTON entesiaa DENT ouen TEREN touenteriae NTOU en TENTA DADO uenteradouen TENTE NTOU en TENTE NTOU en TENTA MENTE ra MENTE n TENTE riacenteraren TENTADO SENTAR en TENTE nt AMADA SENTE rentesq UEEN t AMADO SENTAR en TENTE n TEREN TENTE n TEREN teresadare
-
-**#2014** f58v · glyph_i · fwd · osp_xv · multinull p1  — cobertura 73 % (Δ +31 pt), L=0.67, wz=-1.5
-
-> no SENO sa SENO q UERAS emos SENO semos SENO QUES eda SENORA RAMOS SENOR AMOS SENO semos SENO semos SENO co SENO co SENO SENO queta SENO no SENORA de SENO SENO SECO ra RESEN o SENO la SECO rade SENO SENO SENO SENO SENO SENO nor ANOS eco SENO de SENO SENO sa SE
 
 **#2243** f111r · eva · rev · gp · multinull p1  — cobertura 76 % (Δ +22 pt), L=0.60, wz=-2.7
 
@@ -30,9 +18,9 @@ Reales: 432. Cobertura media real 59.0 % · controles 61.9 % · Δcob medio -2.8
 
 > a DENT a MARIA q UEEN t AMARA DENT AMAR ADES q UEEN TENT i AQUE q UEEN ta MAMAR a MARES q UEEN tami AQUE en TENT osa MAMAR AMAR i AQUE q UEEN t AMARA dosent AMARA DARA DENT i AQUE q UEEN ta MARIA q UEEN tamo SENTE nta MAMAR osent AMARA MARI AQUE q UEEN TENT AM
 
-**#2366** f111r · glyph_i · rev · enm · multi p1  — cobertura 37 % (Δ +20 pt), L=0.66, wz=-6.9
+**#29767** f58v · glyph · rev · la_rit · multinull p1  — cobertura 28 % (Δ +16 pt), L=0.55, wz=-0.2
 
-> thethe THERE isthet HERETH ethe THERE andha THERE andthetothe HATH e THEI s THERE THEI ngtheandthe THERE andtheandthet HERETH etheandthe THEI sthethetheandthethet HERETH e THERE andtheandthethe OURE thetheand THESE thethetheto THEI st HELETH eto THEI stheand T
+> conisteristerconis ORAT isteroramq UETERI sterum ANTE risterisisteramterter INTER CONTERIS ORAT isteristeristeristeristeristeristeror ORIS teristerisisteristerister INTER or ORIS teristerister INTER isor ORAT ter ORIS t ERAT isteristeris ANTE risterterist ERAT
 
 **#2312** f111r · glyph · rev · enm · multi p1  — cobertura 45 % (Δ +16 pt), L=0.68, wz=-8.4
 
@@ -42,29 +30,41 @@ Reales: 432. Cobertura media real 59.0 % · controles 61.9 % · Δcob medio -2.8
 
 > nora LACO NOUO LACO no DELLA n ONTE ianocono DELLA co NONO noncono ALLA conoche LANO nonconoche LACO NONO nonco NONO nt ERANO che LACO no DELLA nonco NONO DICONO NONO cheno SENO n ONTE g LIRA nochenocheno SERA lasen ONORA nochelac ONORA laseche LANO UOLA SENO 
 
-**#2036** f58v · glyph_i · rev · it · multi p1  — cobertura 52 % (Δ +14 pt), L=0.77, wz=-0.5
-
-> reuas SERE sstonossetolaele RATTE rach ESSE laa DINDI redirton OSSA r AUER AUARA CHED ic ORDI rach ESSER a CHED inacor DISSE uendirco NODI torano UAGLIA p EGLI a DIRA noss ESSER a DICO ruasse UENDICO ra CHED itoral AUER AUER a CHED ide LASSA to RADI NATO nog L
-
 **#1954** f58v · glyph · fwd · osp_med · multinull p1  — cobertura 66 % (Δ +14 pt), L=0.56, wz=-2.8
 
 > lo QUEL oco QUEL odequeq UEES q UENO nonq UEES q UENO n ONDE quear QUEL oqueq UEES q UERA q UEES QUEL oq UEES QUEL oq UEES QUEL oloq UENO nonloq UENO raq UERA deienq UENO nonloq UENO r AQUEL o QUEL o QUEL o QUEL oq UEMOS q UENO non QUEL o SAQUE lo QUEL o QUEL 
 
-**#2212** f105r · glyph_i · fwd · gmh · multinull p1  — cobertura 81 % (Δ +13 pt), L=0.83, wz=-3.9
+**#2036** f58v · glyph_i · rev · it · multi p1  — cobertura 52 % (Δ +13 pt), L=0.77, wz=-0.5
 
-> UNDE nin UNDE NICHT ZDER ANDER STENDE r ANDER le UNDE nd ERLEICH en ENDE rder UNDE n UNDE s DEREN UNDE NICH e NINDER UNDE n UNDE nde RIND e RINGEN DERD EREN de RICHE n DEREN UNDE nderschi CHINDER ANDER INDER e NICH ENDE r DEREN ic HEND ERDE r STEND ERDE rin UN
+> reuas SERE sstonossetolaele RATTE rach ESSE laa DINDI redirton OSSA r AUER AUARA CHED ic ORDI rach ESSER a CHED inacor DISSE uendirco NODI torano UAGLIA p EGLI a DIRA noss ESSER a DICO ruasse UENDICO ra CHED itoral AUER AUER a CHED ide LASSA to RADI NATO nog L
 
 **#2093** f105r · eva · rev · it · multinull p1  — cobertura 54 % (Δ +12 pt), L=0.68, wz=-3.4
 
 > che LATO RECH e SENTO RECH e MENE ntodil AUER a SENE n CHERE che MENE nto RECH e CHED ila RECH ETTORE ch ESTO DICHE la RECH ESTO RECH eiodila RECH edil AUER alach ESTO RECH e MENE ntodila RECH echelala RECH e DICHE scheinchechel AUER AGLI lacheschescheno LATO 
 
-**#2350** f111r · glyph_i · fwd · gp · multinull p1  — cobertura 77 % (Δ +12 pt), L=0.58, wz=-1.7
+**#1820** f58r · glyph · rev · it · multi p1  — cobertura 46 % (Δ +11 pt), L=0.58, wz=-1.1
 
-> RARA se DERA r ANOS anoneiei UIRA que UIRA QUERA QUERA QUER ANDE s AQUE sa QUERAS a QUENO s AQUE queoseontas AQUE QUER ANDO s AQUE r AQUE SERA queque SERA queq UEMOS nndes AQUE r AQUE SERA queque SERA quequesa QUERA QUERA lq UEDE r AQUE SEDES er AQUE nt ARAS A
+> dino RECH el AGLI chelachelache LATO ESSE sel AGLI chelachela RECH elareto DELLA chelachelache DICHE lache DIGLI chelachela DICHE lan UEDI tolareio DICHE lacheselacheladi NONO nochela CHED i DELLA che LATO chelachel AGLI DICHE lache LATE DIUO LATE chela NONCHE
 
-**#2116** f105r · glyph · fwd · osp_med · multinull p1  — cobertura 58 % (Δ +12 pt), L=0.64, wz=-1.2
+**#1955** f58v · glyph · rev · osp_med · multinull p1  — cobertura 63 % (Δ +11 pt), L=0.56, wz=-2.2
 
-> nesesienonteq UEUER AQUESE seseser AQUESE lonesesie RALO q UESES e SERA CONTE nes COLA nesesiequese SENORA nese SIENTE SENORA no DOSE sec ORAS er AQUESE SERA TENE sesie SEDE q UENO r AQUESE nosetequesecoseteq UESES ERASE seseseco SENO nteq UESES enor AQUESE n 
+> moslo QUEL oq UEMOS loradeloq UERA COSA QUEL oq UENTE s QUEL o QUEL aloquecoqueq UENO q UEMOS QUEL oradelo QUEL o QUEL o QUEL o QUEL o QUEL o QUEL aq UERA RALO QUEL o QUEL alo QUEL o QUEL aq UENO q UERA RALO QUEL o QUEL oq UENO QUEL oraradeq UERA loquedelo QUE
+
+**#2219** f111r · eva · rev · la · multinull p1  — cobertura 46 % (Δ +10 pt), L=0.52, wz=-3.2
+
+> ISTE RERUM DICO nt ERAT um ISTE RERUM QUIN CONTERE nt DICO n CONTERE r ERIT ERIT incont ERAT di CONTERE ntent ERAT ITER it DICO n CONTERE rumquententeriusisum ISTE r DICO n CONTERE ritdi CONTERE rentententereriusententeriuserum DICO n CONTERE nteriusentaeum IS
+
+**#2111** f105r · glyph · rev · la · multinull p1  — cobertura 38 % (Δ +9 pt), L=0.39, wz=-2.8
+
+> entamt ERAT enti SUIT ERAT entin UIUIT erententesis UIUI entatentin UIUIT ERAT ententen TENTAT entprot ERAT ent ISTE renten TENTAT ent ISTE ratententen TENTAT entententesa MENTIS t ERAT entin UIUIT eren TENTAT ententen TENTAT entententisentperentententescona M
+
+**#2372** f111r · glyph_i · rev · gmh · multi p1  — cobertura 77 % (Δ +9 pt), L=0.84, wz=-6.7
+
+> de RICH ENDE r LEICH ENDE rde RICH ENDE r STREICHEN MICH esen REICHEN LEICH en UNDE sen MICH ENDE r STUND ic HENDE r DERD e RICH MICH en LEICH enundschenenun DENEN ENDE r MICH ichenundge DERD e RICH MICH a NICH en UNDE sen LEICHT z UNDE sen LEICH ic HEND ERST 
+
+**#1895** f58v · eva · rev · la · multinull p1  — cobertura 33 % (Δ +9 pt), L=0.51, wz=-2.7
+
+> iu SINE nt ISTE riusisenterum ISTE renteriu SUIT erententque CONTERE ntentes ISTE reriusenten TAMEN tiusentententerumisententent INTER ententi NENT ententesentententententententes ISTE rententesen TAMEN tentententent ISTE r INTER a MENTE ntententeru MENTE nten
 
 ## Mejores por cobertura absoluta
 
@@ -108,7 +108,7 @@ Reales: 432. Cobertura media real 59.0 % · controles 61.9 % · Δcob medio -2.8
 
 > o SADE n TADO SENT ENTEN TADOS AMENT ENTEN TENTE nt EREN TENTE NTOS ADOS AMENT ENTEN TADOS o SENTEN TADOS PEEN TADOS ENTEN TENTO SENT ADOS ENTEN TADO SQUE ENTEN TADO SENT ENTER ADOS ENTEN TADOS AMENT ENTENTE n TENTA DOSO SENTEN TADOS ENTO SENT OSCO OSOS ENTER 
 
-**#2246** f111r · eva · rev · gl_pt_xv · multi p1  — cobertura 96 % (Δ +1 pt), L=0.50, wz=-2.8
+**#2246** f111r · eva · rev · gl_pt_xv · multi p1  — cobertura 96 % (Δ +0 pt), L=0.50, wz=-2.8
 
 > OSSE ADOS PERASE ADOS OSSE ADOS em QUER a SEEN t PERA RASE a DADOS ADOS QUER asead PERA SEEN TENTA DADOS ADOS PERA RASE ADOS e MENT ENTADER OSOS OSSE PERA RASE ADOS PERASE a DENTE n TENTA d ADEREN TENTA DERADOS PERA RASE ENTADER ent UIOS OSSE PERA RASE QUES EA
 
@@ -116,11 +116,11 @@ Reales: 432. Cobertura media real 59.0 % · controles 61.9 % · Δcob medio -2.8
 
 > QUEO SENTA ro SENT ENTO SOSP OSER ERAMOS POSER ERAM ENTOS COOS ENTO SOSP o SENTO spo SENTO spo SENTO spo SENTEN t OSER ERAM ENTO SERE NTOS ENTE NTRA OSER ERAM QUEO SERE NTOS ENTOS QUEOS ENTOS ENTO SENO SERE RAMOS en TADOS ENTOS ENTOS QUEO SERE NTOS ENTOS ENTOS
 
-**#2245** f111r · eva · fwd · gl_pt_xv · multi p1  — cobertura 96 % (Δ +1 pt), L=0.57, wz=-3.7
+**#2245** f111r · eva · fwd · gl_pt_xv · multi p1  — cobertura 96 % (Δ +0 pt), L=0.57, wz=-3.7
 
 > oso SENTA DADOS ENTES ERAS AMEN TERA SERA a EMOS ENTEN TEMO SENT ENTE SERO SENT ENTO SERA DAMEN TERA MENT ENTE NTOS AMENT ENTE RASA MENT ENTER as ADAS ERIA MENT ENTE RESERA AQUE AMENT ENTE NTOS e RADO SENT ENTE RADO SENT ENTER ere RERA DAMEN TENTES e RADO SENT
 
-**#2248** f111r · eva · fwd · gl_pt_xv · multinull p1  — cobertura 96 % (Δ +1 pt), L=0.52, wz=-3.2
+**#2248** f111r · eva · fwd · gl_pt_xv · multinull p1  — cobertura 96 % (Δ -1 pt), L=0.52, wz=-3.2
 
 > o SADOS a DADA DOSE n TERA SEMOS ERAS e RAAE i ADOS ENTEI ADOS ENTENTE RADO SENTO SERA DEMOS EREMOS ENTE NTOS EMOS ENTE RASE MOSE n TERA s ADAS ERAM EMOS ENTER ENTER AAQUE EMOS ENTE NTOS e RADO SENT ENTE RADO SENT ENTER ere RERA DEMO SENT ENTE RADO SENT ENTE R
 

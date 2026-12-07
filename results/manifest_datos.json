@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-07T18:48:56+01:00",
- "commit": "45504dfe35f942cde2885b071e012e48c419f991",
+ "generado": "2026-12-07T19:05:56+01:00",
+ "commit": "8f88d431c51fc6198e385e765bdda7a3f40f4f8d",
  "python": "3.10.12",
  "numpy": "2.2.6",
  "cupy": "14.2.0",
@@ -153,6 +153,18 @@
    "oc_medieval.txt": {
     "sha256": "2977a59443ef26d960e09f383cff368c447713c925481a36089ee426854bc624",
     "bytes": 265986
+   },
+   "oc_medieval2.txt": {
+    "sha256": "000e482a7c5d4f8068231cbf90032dacf07e3220e9a8147643a6b6d17d68626f",
+    "bytes": 68642
+   },
+   "raynouard_choix.txt": {
+    "sha256": "2fcec92c8417f34360082a6269f8af408c10fd3b9c95a86dccadb6308829af84",
+    "bytes": 2342098
+   },
+   "raynouard_limpio.txt": {
+    "sha256": "c75651ae3745fb805660c1dd1600a36c645d7451114c1ffd3b9191f1f30384c8",
+    "bytes": 2034907
    }
   },
   "osp_med": {
@@ -654,10 +666,10 @@
    "model_sha256": "79f22461f863c77de856f541dbcacd196611e5e653ab298d379e14c660cb3408"
   },
   "oc": {
-   "n_words": 48086,
-   "n_letters": 198032,
-   "ceiling": -4.379023063750494,
-   "floor": -6.164022604624431,
+   "n_words": 753923,
+   "n_letters": 2911287,
+   "ceiling": -4.15706695829119,
+   "floor": -6.181493736448742,
    "units": [
     "qu",
     "ch",
@@ -685,21 +697,21 @@
     "an",
     "os",
     "as",
-    "se",
-    "re",
     "ue",
-    "or",
-    "el",
+    "re",
     "on",
+    "se",
     "ra",
-    "pe",
-    "ta",
-    "sa",
-    "al",
+    "el",
     "et",
-    "na"
+    "or",
+    "sa",
+    "te",
+    "nt",
+    "ta",
+    "is"
    ],
-   "model_sha256": "03b2777a538d775c7325f51000ac51e2d54f3b79cef3af76509308689508db95"
+   "model_sha256": "6ef745a14505bdd2a6eb6e93053b101494f41428a8f9cd9c5ec0bfe5509e8c05"
   },
   "osp_med": {
    "n_words": 135481,

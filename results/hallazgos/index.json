@@ -2,7 +2,7 @@
  "1242": {
   "first_seen": "2026-12-03 22:17",
   "status": "activo",
-  "last_seen": "2026-12-07 12:06",
+  "last_seen": "2026-12-07 12:45",
   "reason": "palabras z=4.6 (+5.2 sobre control, 3 largas)",
   "file": "1242_gp_f105r.md",
   "verify": [
@@ -699,7 +699,7 @@
  "34685": {
   "first_seen": "2026-12-06 12:01",
   "status": "activo",
-  "last_seen": "2026-12-07 12:06",
+  "last_seen": "2026-12-07 12:45",
   "reason": "legibilidad +0.215 sobre control",
   "file": "34685_osp_xv_f105r.md",
   "verify": [
@@ -714,7 +714,7 @@
  "34702": {
   "first_seen": "2026-12-06 12:01",
   "status": "activo",
-  "last_seen": "2026-12-07 12:06",
+  "last_seen": "2026-12-07 12:45",
   "reason": "legibilidad +0.533 sobre control",
   "file": "34702_osp_xv_f105r.md",
   "verify": [
@@ -742,7 +742,7 @@
  "35958": {
   "first_seen": "2026-12-06 12:06",
   "status": "activo",
-  "last_seen": "2026-12-07 12:06",
+  "last_seen": "2026-12-07 12:45",
   "reason": "legibilidad +0.153 sobre control",
   "file": "35958_ca_f111r.md",
   "verify": [
@@ -757,7 +757,7 @@
  "57437": {
   "first_seen": "2026-12-06 12:09",
   "status": "activo",
-  "last_seen": "2026-12-07 12:06",
+  "last_seen": "2026-12-07 12:45",
   "reason": "legibilidad +0.206 sobre control",
   "file": "57437_gp_f58r.md",
   "verify": [
@@ -785,7 +785,7 @@
  "72729": {
   "first_seen": "2026-12-06 12:49",
   "status": "activo",
-  "last_seen": "2026-12-07 12:06",
+  "last_seen": "2026-12-07 12:45",
   "reason": "legibilidad +0.164 sobre control",
   "file": "72729_fr_f111r.md",
   "verify": [
@@ -800,7 +800,7 @@
  "60314": {
   "first_seen": "2026-12-06 14:06",
   "status": "activo",
-  "last_seen": "2026-12-07 12:06",
+  "last_seen": "2026-12-07 12:45",
   "reason": "legibilidad +0.229 sobre control",
   "file": "60314_gp_f58v.md",
   "verify": [
@@ -815,7 +815,7 @@
  "60801": {
   "first_seen": "2026-12-06 14:08",
   "status": "activo",
-  "last_seen": "2026-12-07 12:06",
+  "last_seen": "2026-12-07 12:45",
   "reason": "legibilidad +0.215 sobre control",
   "file": "60801_la_rit_f58v.md",
   "verify": [
@@ -843,7 +843,7 @@
  "62197": {
   "first_seen": "2026-12-06 14:14",
   "status": "activo",
-  "last_seen": "2026-12-07 12:06",
+  "last_seen": "2026-12-07 12:45",
   "reason": "legibilidad +0.234 sobre control",
   "file": "62197_gp_f105r.md",
   "verify": [
@@ -858,7 +858,7 @@
  "64001": {
   "first_seen": "2026-12-06 14:22",
   "status": "activo",
-  "last_seen": "2026-12-07 12:06",
+  "last_seen": "2026-12-07 12:45",
   "reason": "legibilidad +0.336 sobre control",
   "file": "64001_osp_xv_f111r.md",
   "verify": [
@@ -872,7 +872,7 @@
  },
  "13625": {
   "first_seen": "2026-12-06 15:02",
-  "status": "activo",
+  "status": "retirado",
   "last_seen": "2026-12-07 12:06",
   "reason": "legibilidad +0.262 sobre control",
   "file": "13625_gl_pt_xv_f105r.md",
@@ -926,6 +926,7 @@
     "word_z": 0.5027716024549007,
     "sample": "neandeasaecaeraendoandoraoheentandeaseuaeaneateandeaneaisqaoraendensaeseuerenaeanaeseueandesegmododoaldeueaweanaenaeandosqaormetodeeinaenaeseuaeseuaenaeseuermeseoermedaeeismeesealdoiedsrmohenodeteaorq"
    }
-  ]
+  ],
+  "retired": "2026-12-07 12:09"
  }
 }

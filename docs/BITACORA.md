@@ -424,6 +424,26 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   (Espejo "por línea" —cada línea de derecha a izquierda, líneas de arriba abajo— difiere de `rev` solo en
   las uniones de línea: efecto despreciable con cuadrigramas.) Cola reordenada por duración.
 
+### E41 · ¿Hay léxico en el Voynich? Hipótesis "cada palabra = una sílaba" (2026-12-07)
+Análisis de CPU (segundos), a partir de lo asentado (predecibilidad, palabras rígidas, variantes a 1 glifo,
+orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `familias.py`, `generador.py`.
+- **Dependencia a través del espacio** (MI último glifo → primero de la siguiente, menos barajado por línea):
+  Voynich B 0,24 bits, A 0,13; lenguas (palabras) 0,02-0,09 (it/fr las más altas); sílabas de las lenguas
+  0,16-0,38. Relativa a la MI dentro de palabra: Voynich 0,08-0,15 ≈ it/fr (0,11-0,12).
+- **Familias de variantes a 1 glifo**: agrupar fusiona el 44-47 % de los tipos del Voynich (lenguas 11-26 %),
+  pero un Markov-2 sintético del Voynich ya fusiona 37-40 %: la mayor parte sale de la estructura de glifos.
+- **Huella del léxico** (TTR real / TTR de un generador Markov-2 de glifos con las mismas transiciones): lenguas
+  0,42-0,74 (el léxico repite palabras más que el azar); **Voynich 0,95-0,99 (ninguna huella)**. Cifrados
+  verbosos deterministas de una lengua: 0,33-0,59 (la huella sobrevive); verboso con homófonos al azar
+  0,72-0,86 pero TTR 0,43-0,62 (≫ Voynich 0,27-0,34). Ningún verboso "palabra → palabra cifrada" encaja.
+- **Sílabas como unidades**: cociente 0,81-0,90, top10 16-28 % (Voynich 17 %), dependencia entre unidades
+  0,16-0,38 bits (Voynich 0,13-0,24) → encajan; TTR 0,10 (Voynich 0,27-0,34) → haría falta ~3 grafías por
+  sílaba, lo que casa con las variantes a 1 glifo. Estructura de palabra prefijo-raíz-sufijo ~ ataque-núcleo-coda.
+- **Hipótesis nueva**: "silabario verboso homofónico": cada palabra del Voynich = una SÍLABA escrita con un
+  grupo de glifos (con 2-3 variantes). Explica a la vez: ausencia de léxico, dependencia entre "palabras",
+  variantes, baja entropía y estructura rígida. Siguiente: solver palabra-tipo → sílaba (homofónico de
+  alfabeto grande) con modelo de sílabas, control positivo sintético y controles Markov-2/wshuf.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

@@ -2,7 +2,7 @@
  "1242": {
   "first_seen": "2026-12-03 22:17",
   "status": "activo",
-  "last_seen": "2026-12-07 18:21",
+  "last_seen": "2026-12-07 18:37",
   "reason": "palabras z=4.6 (+5.2 sobre control, 3 largas)",
   "file": "1242_gp_f105r.md",
   "verify": [
@@ -699,7 +699,7 @@
  "34685": {
   "first_seen": "2026-12-06 12:01",
   "status": "activo",
-  "last_seen": "2026-12-07 18:21",
+  "last_seen": "2026-12-07 18:37",
   "reason": "legibilidad +0.215 sobre control",
   "file": "34685_osp_xv_f105r.md",
   "verify": [
@@ -714,7 +714,7 @@
  "34702": {
   "first_seen": "2026-12-06 12:01",
   "status": "activo",
-  "last_seen": "2026-12-07 18:21",
+  "last_seen": "2026-12-07 18:37",
   "reason": "legibilidad +0.533 sobre control",
   "file": "34702_osp_xv_f105r.md",
   "verify": [
@@ -742,7 +742,7 @@
  "35958": {
   "first_seen": "2026-12-06 12:06",
   "status": "activo",
-  "last_seen": "2026-12-07 18:21",
+  "last_seen": "2026-12-07 18:37",
   "reason": "legibilidad +0.153 sobre control",
   "file": "35958_ca_f111r.md",
   "verify": [
@@ -757,7 +757,7 @@
  "57437": {
   "first_seen": "2026-12-06 12:09",
   "status": "activo",
-  "last_seen": "2026-12-07 18:21",
+  "last_seen": "2026-12-07 18:37",
   "reason": "legibilidad +0.206 sobre control",
   "file": "57437_gp_f58r.md",
   "verify": [
@@ -785,7 +785,7 @@
  "72729": {
   "first_seen": "2026-12-06 12:49",
   "status": "activo",
-  "last_seen": "2026-12-07 18:21",
+  "last_seen": "2026-12-07 18:37",
   "reason": "legibilidad +0.164 sobre control",
   "file": "72729_fr_f111r.md",
   "verify": [
@@ -800,7 +800,7 @@
  "60314": {
   "first_seen": "2026-12-06 14:06",
   "status": "activo",
-  "last_seen": "2026-12-07 18:21",
+  "last_seen": "2026-12-07 18:37",
   "reason": "legibilidad +0.229 sobre control",
   "file": "60314_gp_f58v.md",
   "verify": [
@@ -815,7 +815,7 @@
  "60801": {
   "first_seen": "2026-12-06 14:08",
   "status": "activo",
-  "last_seen": "2026-12-07 18:21",
+  "last_seen": "2026-12-07 18:37",
   "reason": "legibilidad +0.215 sobre control",
   "file": "60801_la_rit_f58v.md",
   "verify": [
@@ -843,7 +843,7 @@
  "62197": {
   "first_seen": "2026-12-06 14:14",
   "status": "activo",
-  "last_seen": "2026-12-07 18:21",
+  "last_seen": "2026-12-07 18:37",
   "reason": "legibilidad +0.234 sobre control",
   "file": "62197_gp_f105r.md",
   "verify": [
@@ -858,7 +858,7 @@
  "64001": {
   "first_seen": "2026-12-06 14:22",
   "status": "activo",
-  "last_seen": "2026-12-07 18:21",
+  "last_seen": "2026-12-07 18:37",
   "reason": "legibilidad +0.336 sobre control",
   "file": "64001_osp_xv_f111r.md",
   "verify": [
@@ -932,7 +932,7 @@
  "38381": {
   "first_seen": "2026-12-07 16:21",
   "status": "activo",
-  "last_seen": "2026-12-07 18:21",
+  "last_seen": "2026-12-07 18:37",
   "reason": "legibilidad +0.236 sobre control",
   "file": "38381_gp_f85r1.md",
   "verify": [
@@ -990,7 +990,7 @@
  "38574": {
   "first_seen": "2026-12-07 16:22",
   "status": "activo",
-  "last_seen": "2026-12-07 18:21",
+  "last_seen": "2026-12-07 18:37",
   "reason": "legibilidad +0.250 sobre control",
   "file": "38574_la_rit_f85r1.md",
   "verify": [
@@ -1048,7 +1048,7 @@
  "39386": {
   "first_seen": "2026-12-07 16:25",
   "status": "activo",
-  "last_seen": "2026-12-07 18:21",
+  "last_seen": "2026-12-07 18:37",
   "reason": "legibilidad +0.253 sobre control",
   "file": "39386_la_rit_f86v5.md",
   "verify": [
@@ -1106,7 +1106,7 @@
  "42074": {
   "first_seen": "2026-12-07 16:36",
   "status": "activo",
-  "last_seen": "2026-12-07 18:21",
+  "last_seen": "2026-12-07 18:37",
   "reason": "legibilidad +0.160 sobre control",
   "file": "42074_it_f104r.md",
   "verify": [
@@ -1158,6 +1158,122 @@
     "legibility": 0.35186851163491895,
     "word_z": 1.7650885172729294,
     "sample": "barajado 0.293 (Δ +0.059) · beladelrlereeleeadeladeleeeaarladelrereelaalreladelaalllraeeleeadeareereraleaeel"
+   }
+  ]
+ },
+ "121476": {
+  "first_seen": "2026-12-07 18:33",
+  "status": "activo",
+  "last_seen": "2026-12-07 18:37",
+  "reason": "legibilidad +0.235 sobre control",
+  "file": "121476_oc_f105r.md",
+  "verify": [
+   {
+    "folio": "f2r",
+    "coverage": 1.0,
+    "legibility": 0.563132152802963,
+    "word_z": -0.6766162027657131,
+    "sample": "barajado 0.540 (Δ +0.023) · sasesaiuiealaatrsiienaaraaanaasuesanaralarsiiesserseuaauatuararuanaualaaassiiesu"
+   },
+   {
+    "folio": "f26r",
+    "coverage": 1.0,
+    "legibility": 0.485335727573738,
+    "word_z": 3.1803005253500993,
+    "sample": "barajado 0.441 (Δ +0.044) · uelaanaarsaassiieasasanaranaanaaraanaanansalrananaanrnasaarlananacanaanacanalaua"
+   },
+   {
+    "folio": "f75r",
+    "coverage": 1.0,
+    "legibility": 0.5733732052410584,
+    "word_z": 1.4532326598368854,
+    "sample": "barajado 0.527 (Δ +0.046) · asienanuesasiesalraeuensuasaaraauenanaanauesuauaanarualaanassienananacuaasananac"
+   },
+   {
+    "folio": "f78r",
+    "coverage": 1.0,
+    "legibility": 0.5801467458944763,
+    "word_z": 2.8200243050472555,
+    "sample": "barajado 0.528 (Δ +0.052) · ueuenaauauaaeunauelaauenarnaiaueuenuensiienacanarlanaruauelanauelasiiersienansie"
+   },
+   {
+    "folio": "f103r",
+    "coverage": 1.0,
+    "legibility": 0.5047560381965307,
+    "word_z": 0.22886685781200128,
+    "sample": "barajado 0.445 (Δ +0.060) · alacaanacanaruenaaaalacaaasnalauanaruaaanacaaanacanaraaanacanssiienacananacaassa"
+   },
+   {
+    "folio": "f113r",
+    "coverage": 1.0,
+    "legibility": 0.4301416905721151,
+    "word_z": 0.4678733065519248,
+    "sample": "barajado 0.390 (Δ +0.041) · aueauueuenasiienaanauieuenuasiienacuaaanaanaalasiienaanaaanacanaaarsielaaarsiien"
+   },
+   {
+    "folio": "f88r",
+    "coverage": 1.0,
+    "legibility": 0.3113505109333993,
+    "word_z": -0.7090080466106122,
+    "sample": "barajado 0.334 (Δ -0.023) · baaruaanaacuanuaruearuenueaarlaruaanacuaaraalaaruaaraaaanauenuaruarnuanacanaruaa"
+   }
+  ]
+ },
+ "121830": {
+  "first_seen": "2026-12-07 18:34",
+  "status": "activo",
+  "last_seen": "2026-12-07 18:37",
+  "reason": "legibilidad +0.248 sobre control",
+  "file": "121830_oc_f105r.md",
+  "verify": [
+   {
+    "folio": "f2r",
+    "coverage": 1.0,
+    "legibility": 0.31352851646598867,
+    "word_z": -0.07406947591909777,
+    "sample": "barajado 0.331 (Δ -0.018) · saseraisieareeerrersiieseseressreaerserereerersersiierseersesaesaerrsaereersaras"
+   },
+   {
+    "folio": "f26r",
+    "coverage": 1.0,
+    "legibility": 0.28478668734062396,
+    "word_z": -0.16887559855067183,
+    "sample": "barajado 0.299 (Δ -0.014) · seraesaserrasersiiesrsererseresssraeerssreesesreerreressraeserseeraserressraness"
+   },
+   {
+    "folio": "f75r",
+    "coverage": 1.0,
+    "legibility": 0.6282846020431072,
+    "word_z": -0.3618288995486968,
+    "sample": "barajado 0.620 (Δ +0.009) · esiesesserasiererereesesrsaresereesesesssrasersasaessersaraessersiesessransasere"
+   },
+   {
+    "folio": "f78r",
+    "coverage": 1.0,
+    "legibility": 0.5065209767248391,
+    "word_z": 4.346598235297054,
+    "sample": "barajado 0.482 (Δ +0.024) · seseraesasaeessaseraesesserseeiasesessessiieranessertesserseseraresetasiieersies"
+   },
+   {
+    "folio": "f103r",
+    "coverage": 1.0,
+    "legibility": 0.4920660875637521,
+    "word_z": 1.6931427607574017,
+    "sample": "barajado 0.495 (Δ -0.003) · eranesranessersesesssranesserserasessersessranessranesseressranesersiieranessran"
+   },
+   {
+    "folio": "f113r",
+    "coverage": 1.0,
+    "legibility": 0.4768535595422815,
+    "word_z": 1.9886281742720342,
+    "sample": "barajado 0.467 (Δ +0.010) · eseasseserasiieraesasiesersasiieransassreesssrasiieraesassranesassersieraesersii"
+   },
+   {
+    "folio": "f88r",
+    "coverage": 1.0,
+    "legibility": 0.6270617376874943,
+    "word_z": -0.2190571926631894,
+    "sample": "barajado 0.593 (Δ +0.034) · dasersasrsansassaersesersesseaeerrsersasransaseresrasersaseresssresessaersaerrsa"
    }
   ]
  }

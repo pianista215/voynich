@@ -418,7 +418,9 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   `wordrev` (cada palabra invertida) en `explore`. La FORMA en espejo de los glifos no importa: la
   sustitución trata cada glifo como un símbolo; los glifos compuestos se agrupan ANTES de invertir.
   `anagram`/`cribs_anagram` no necesitan `rev` (bolsa de letras por palabra).
-- Huecos cerrados: `rev` añadido a `transp` (+3168) y `pum` (+3520); `wordrev` a `comun` (+396).
+- Huecos cerrados: `rev` añadido a `transp` (+3168) y `pum` (+3520); `wordrev` a `comun` (+396) y a `pum`
+  (+3520). Ejemplo del usuario "roidufrance" → "ecnarfudior" = `rev` (texto entero invertido); `wordrev`
+  daría "iorudecnarf" (cada palabra invertida, orden normal).
   (Espejo "por línea" —cada línea de derecha a izquierda, líneas de arriba abajo— difiere de `rev` solo en
   las uniones de línea: efecto despreciable con cuadrigramas.) Cola reordenada por duración.
 

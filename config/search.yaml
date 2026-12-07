@@ -189,7 +189,7 @@ campaigns:
   # resuelven aquí en GPU. Planificar con `scripts/vms pum scan` (no con `vms plan`).
   pum:
     schemes: [eva, glyph]
-    directions: [fwd, rev]   # E40: espejo
+    directions: [fwd, rev, wordrev]   # E40: espejo
     modes: [mono, homo]
     iters: 20000
     strategy: beam+sa

@@ -314,3 +314,15 @@ manifiesto).
 - Usuario: "añade esas lenguas y verifica en los pasos ya realizados con esos; priorízalos para alinear algoritmos
   sobre todas las lenguas". Hecho (E45): occitano y neerlandés medio con corpus de época, 17 campañas gemelas
   (+20.312 trabajos) por delante de todo lo pendiente.
+
+## 2026-12-07 ~20:00 · Parada para apagar el PC
+- Parada al terminar `cribs_nuevas` (cadenas cortadas antes para no empezar otra campaña; búsquedas terminadas
+  solas; 0 trabajos 'running'; sin checkpoints pendientes salvo `batch_antes_oc_ampliado.npz`, apartado a propósito).
+- Cola pendiente, en orden: anillos_nuevas, multi_nuevas, posicional_nuevas, anillos_brutal_nuevas, alberti_nuevas,
+  slots_nuevas, comun_nuevas, brutal_nuevas, transp_nuevas, posicional_progresivo_nuevas, pum_nuevas (el occitano
+  de lo ya hecho se ha repetido con el corpus ampliado hasta cribs_nuevas incluido), y después slots, anillos_brutal,
+  alberti, brutal, comun, transp, posicional_progresivo, pum.
+- **Para reanudar**: `scripts/cola.sh anillos_nuevas multi_nuevas posicional_nuevas anillos_brutal_nuevas
+  alberti_nuevas slots_nuevas comun_nuevas brutal_nuevas transp_nuevas posicional_progresivo_nuevas pum_nuevas slots
+  anillos_brutal alberti brutal comun transp posicional_progresivo pum` (GPU) y lo mismo con `WORKER=cpu THREADS=22`;
+  `scripts/autosave.sh`; `.venv/bin/python scripts/vigia.py`.

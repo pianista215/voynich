@@ -67,7 +67,7 @@ campaigns:
   transp:
     pages: explore
     schemes: [glyph, glyph_i]
-    directions: [fwd]
+    directions: [fwd, rev]   # E40: espejo
     transps: ["rail:2", "rail:3", "rail:4", "rail:5",
               "col:2", "col:3", "col:4", "col:5", "col:6", "col:7", "col:8", "col:10", "col:12",
               "brev:2", "brev:3", "brev:4", "brev:5", "brev:6"]
@@ -189,7 +189,7 @@ campaigns:
   # resuelven aquí en GPU. Planificar con `scripts/vms pum scan` (no con `vms plan`).
   pum:
     schemes: [eva, glyph]
-    directions: [fwd]
+    directions: [fwd, rev]   # E40: espejo
     modes: [mono, homo]
     iters: 20000
     strategy: beam+sa
@@ -228,7 +228,7 @@ campaigns:
   comun:
     pages: comun
     schemes: [verbose, apr_todo, glyph_i, glyph]
-    directions: [fwd, rev]
+    directions: [fwd, rev, wordrev]   # E40: espejo
     modes: [homo, homonull, mono]
     iters: 40000
     strategy: beam+sa

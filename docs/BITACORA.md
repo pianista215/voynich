@@ -413,6 +413,15 @@ mismos datos → mismo resultado. Parámetros de cada campaña en `config/search
   solo DENTRO de cada línea; conserva qué palabras van juntas y el orden de líneas): si la ventaja cae,
   depende del orden exacto de vecinas; si no, de estructura a mayor escala (líneas/párrafos).
 
+### E40 · ¿Escrito en espejo? (sensación del usuario, 2026-12-07)
+- Ya cubierto: `rev` (página entera de derecha a izquierda = escritura en espejo) en 16 de 22 campañas;
+  `wordrev` (cada palabra invertida) en `explore`. La FORMA en espejo de los glifos no importa: la
+  sustitución trata cada glifo como un símbolo; los glifos compuestos se agrupan ANTES de invertir.
+  `anagram`/`cribs_anagram` no necesitan `rev` (bolsa de letras por palabra).
+- Huecos cerrados: `rev` añadido a `transp` (+3168) y `pum` (+3520); `wordrev` a `comun` (+396).
+  (Espejo "por línea" —cada línea de derecha a izquierda, líneas de arriba abajo— difiere de `rev` solo en
+  las uniones de línea: efecto despreciable con cuadrigramas.) Cola reordenada por duración.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

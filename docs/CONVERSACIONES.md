@@ -282,3 +282,8 @@ manifiesto).
   esperar a que la GPU retome; `WORKER=cpu THREADS=22 scripts/cola.sh posicional anillos_brutal multi
   anagram slots comun alberti posicional_progresivo transp brutal pum`; `scripts/autosave.sh`;
   `.venv/bin/python scripts/vigia.py`.
+
+## 2026-12-07 · ¿Escrito en espejo?
+- Usuario: "¿estamos considerando que esté del revés? Siempre he tenido la impresión de que está escrito en
+  espejo". Ya se probaba `rev` en casi todo y `wordrev` en explore; añadidos `rev` a transp y pum y `wordrev`
+  a comun (E40).

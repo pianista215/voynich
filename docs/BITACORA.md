@@ -444,6 +444,18 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   variantes, baja entropía y estructura rígida. Siguiente: solver palabra-tipo → sílaba (homofónico de
   alfabeto grande) con modelo de sílabas, control positivo sintético y controles Markov-2/wshuf.
 
+### E42 · Ataque por patrón de repeticiones a las palabras más largas (idea del usuario, 2026-12-07)
+- `scripts/analisis/patrones.py`, `results/patrones.md`. Isomorfos (sustitución biyectiva) buscados en el
+  TEXTO CONTINUO de 11 lenguas (sin espacios: el tramo puede cruzar palabras, por si los espacios engañan).
+- Las palabras más largas (15-20 glifos) son hápax con pinta de varias pegadas (`daiinotaldordaim` = daiin
+  otal dor daim). Coincidencias: prácticamente 0 en todas las lenguas — pero el control barajado también:
+  con ≥ 15 glifos cualquier patrón es demasiado específico (sin poder discriminante).
+- Con las 150 palabras de 9-11 glifos más frecuentes: coincidencias reales / barajadas = **0,63-0,82 en las 11
+  lenguas** (< 1): los patrones de repetición del Voynich (glifos dobles ii/ee, finales que repiten el inicio)
+  encajan PEOR con cualquier lengua que los mismos glifos al azar. Con sustitución simple sería > 1.
+- Conclusión: vía cerrada para sustitución simple/homofónica débil (coherente con todo lo anterior); no
+  aplicable al silabario (E41: una palabra larga sería una sílaba ornamentada o varias pegadas).
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

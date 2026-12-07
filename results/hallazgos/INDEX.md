@@ -6,7 +6,7 @@ Ver también `results/verificaciones.md` (análisis manual de cada caso).
 | # | estado | veredicto | fichero | motivo | primera vez | retirado |
 |---|---|---|---|---|---|---|
 | 1242 | activo | descartado | [1242_gp_f105r.md](1242_gp_f105r.md) | palabras z=4.6 (+5.2 sobre control, 3 largas) | 2026-12-03 22:17 |  |
-| 13625 | activo |  | [13625_gl_pt_xv_f105r.md](13625_gl_pt_xv_f105r.md) | legibilidad +0.266 sobre control | 2026-12-06 15:02 |  |
+| 13625 | activo |  | [13625_gl_pt_xv_f105r.md](13625_gl_pt_xv_f105r.md) | legibilidad +0.262 sobre control | 2026-12-06 15:02 |  |
 | 34685 | activo | descartado | [34685_osp_xv_f105r.md](34685_osp_xv_f105r.md) | legibilidad +0.215 sobre control | 2026-12-06 12:01 |  |
 | 34702 | activo | descartado | [34702_osp_xv_f105r.md](34702_osp_xv_f105r.md) | legibilidad +0.533 sobre control | 2026-12-06 12:01 |  |
 | 35958 | activo | descartado | [35958_ca_f111r.md](35958_ca_f111r.md) | legibilidad +0.153 sobre control | 2026-12-06 12:06 |  |

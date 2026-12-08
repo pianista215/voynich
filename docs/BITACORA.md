@@ -559,6 +559,12 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Trampa evitada: `claves_periodicas.py` contaba esas claves degeneradas como coincidencias (100 % en p2-4 "por
   azar"); ahora las separa en una columna "sin desplazamientos" y solo busca palabras en claves no degeneradas.
 
+### E49 · Dialectos Currier A y B: mismo sistema, no dos claves (2026-12-08) · `scripts/analisis/dialectos.py`
+- Top-300 de A presente en B: 79 % (mitades de A 86 %, de B 96 %; latín vs latín 66 %, castellano XV vs antiguo 69 %,
+  catalán vs occitano 44 %, italiano vs latín 14 %). Correlación de rangos A-B +0,42 (dentro de dialecto +0,55/+0,65).
+- A y B usan las MISMAS palabras con distintas preferencias (tema, estilo o escriba); descarta "misma lengua con dos
+  claves/ortografías distintas".
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

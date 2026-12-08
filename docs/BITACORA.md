@@ -524,6 +524,18 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   de anagramas (bolsas de letras por palabra) encaja más fácil con ese vocabulario. Efecto técnico, no señal.
   Neerlandés medio: zona media, sin nada destacable. 0 hallazgos con oc/dum.
 
+### E46 · Lectura por forma y letras en espejo; César + reordenación fija dentro de palabra (2026-12-08)
+- Idea del usuario: el escriba dominaba los símbolos (sin tachones) y algunos parecen letras latinas invertidas (d, p).
+  EVA ya es una transliteración por parecido visual; leerla "tal cual" y con espejos (d↔b, p↔q, y↔g, s↔z), sin
+  búsqueda: legibilidad latín −0,46…−0,47, romances −0,16…−0,36, inglés hasta +0,17 (por los dígrafos ch/sh/th);
+  sustitución al azar −0,69 de media. Galimatías: el parecido con letras latinas puede indicar cómo se diseñó el
+  alfabeto, no la clave.
+- César + reordenación FIJA dentro de cada palabra (p. ej. 1-3-2-4-5-7): cubierto por el puntuador de anagramas (bolsa
+  de letras por palabra, cualquier permutación) con mono/homo; control positivo 100 %; campañas anagram y
+  cribs_anagram sin señal (real > control 9-11 %; occitano aparte, E45).
+- Imágenes multiespectrales (2024, mencionadas por el usuario): anotada como idea para la revisión final un análisis
+  de imagen que compruebe si la transcripción EVA junta glifos distintos o separa variantes (relevante para homófonos).
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |
@@ -562,6 +574,9 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
      sobreajuste baja (aquí sí ayuda el cálculo). Requiere subir MAXCT (memoria compartida) o trocear.
   3. Barrido de las 227 páginas con los métodos principales (~2 semanas): poco valor con clave por página.
   También pendiente: solver de sílabas (E44) con familias de variantes como homófonos fijados a priori.
+- **Análisis de imagen de los glifos** (usuario 2026-12-08, a raíz de las imágenes multiespectrales de 2024):
+  comprobar con los escaneos de alta resolución si la transcripción EVA fusiona glifos distintos o separa variantes de
+  uno (posibles homófonos que la transcripción oculta). Trabajo grande; para la revisión final.
 - **Lenguas a añadir al acabar la cola** (conversación 2026-12-07): el usuario ve más probable latín o lengua
   romance (escribas de la Iglesia; arameo u otras exóticas no encajan por geografía/formación), griego posible pero
   "artificial", y quizá algo "estilo holandés". Propuesto añadir **occitano** (los meses del zodiaco en letra

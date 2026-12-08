@@ -326,3 +326,9 @@ manifiesto).
   alberti_nuevas slots_nuevas comun_nuevas brutal_nuevas transp_nuevas posicional_progresivo_nuevas pum_nuevas slots
   anillos_brutal alberti brutal comun transp posicional_progresivo pum` (GPU) y lo mismo con `WORKER=cpu THREADS=22`;
   `scripts/autosave.sh`; `.venv/bin/python scripts/vigia.py`.
+
+## 2026-12-08 · Imágenes, letras en espejo y César con palabras reordenadas
+- Usuario: imágenes de 2024 (multiespectrales) → idea de análisis de imagen anotada para la revisión final; glifos que
+  parecen letras latinas invertidas → lectura por forma y espejos probada al instante: galimatías (E46); "un César pero
+  escribiendo las palabras como 132457, ¿nos daríamos cuenta?" → sí: lo cubre el puntuador de anagramas (100 % en el
+  control positivo), sin señal en el Voynich.

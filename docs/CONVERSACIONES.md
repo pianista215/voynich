@@ -332,3 +332,13 @@ manifiesto).
   parecen letras latinas invertidas → lectura por forma y espejos probada al instante: galimatías (E46); "un César pero
   escribiendo las palabras como 132457, ¿nos daríamos cuenta?" → sí: lo cubre el puntuador de anagramas (100 % en el
   control positivo), sin señal en el Voynich.
+
+## 2026-12-08 ~13:20 · Parada para apagar el PC
+- Parada ordenada durante `comun_nuevas` (checkpoints `batch.npz` y `batch_cpu.npz`, lotes de comun_nuevas).
+- Hoy: occitano repetido con corpus ×15 (solo destaca en anagramas, efecto de su vocabulario poético); posicional_nuevas,
+  alberti_nuevas (desplazamientos 0 = sin estructura periódica, E48) y slots_nuevas sin señal; 6 hallazgos de anillos
+  descartados por verificación; análisis nuevos: lectura por forma/espejo (E46), el Voynich no repite frases (E47,
+  debilita la hipótesis de las sílabas), dialectos A y B = mismo sistema (E49).
+- **Para reanudar**: `scripts/cola.sh comun_nuevas brutal_nuevas transp_nuevas posicional_progresivo_nuevas pum_nuevas
+  slots anillos_brutal alberti brutal comun transp posicional_progresivo pum` (GPU; espera a que retome) y lo mismo con
+  `WORKER=cpu THREADS=22`; `scripts/autosave.sh`; `.venv/bin/python scripts/vigia.py`.

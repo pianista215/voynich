@@ -641,6 +641,23 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
      **Corrección del usuario: NO generarlas del corpus** (la Celestina o un salmo tienen vocabulario raro) →
      lista hecha a mano para un manuscrito médico/herbal/recetas/astrológico: `config/frases_probables.yaml`
      (11 lenguas × persona y cuerpo, plantas, receta, males y remedios, astros, religioso; ortografía de época).
+- **Glifos finales como ABREVIATURAS de escriba** (a raíz de E50; el usuario quiere que se valore al acabar la cola,
+  2026-12-08). El "9" (EVA `y`, 32-45 % de los finales) se parece a la nota tironiana/abreviatura latina de
+  -us/con-; `r`, `n`, `l`, `m`, `s` cierran casi todo lo demás. Hipótesis: el último glifo no es una letra sino un
+  signo de terminación (-us, -um, -is, -or, -ur, -ent, -orum…) o de suspensión (letras omitidas). Ataque propuesto:
+  1. Raíz + final: descifrar la raíz de cada palabra con sustitución (mono/homo/verbosa) y el glifo final como
+     una "unidad de terminación" elegida de una tabla de finales por lengua (latín: us, um, is, em, ur, or, ent,
+     orum, ibus…; romance: os, as, es, en, er, ar…), dentro de la misma clave y puntuando con palabras enteras.
+  2. Variante "suspensión": el final = "aquí faltan letras" → puntuar solo la raíz como prefijo de palabras del
+     diccionario (como `anagram`, pero con coincidencia de prefijo).
+  3. Comprobaciones baratas previas: ¿los finales dependen de la palabra anterior (concordancia) más que de la
+     raíz? ¿Las raíces sin final se reparten como raíces de una lengua (nº de raíces distintas, longitudes)?
+  Encaja con el kernel actual: es un caso de unidades multiletra restringidas a la posición final (`slots` +
+  `multi`). Control positivo: latín con terminaciones abreviadas por un signo.
+- **Crecer de menos a más con la clave caliente** (pregunta del usuario 2026-12-08): hoy se optimiza una clave por
+  página (o por página virtual en `comun`) y solo DESPUÉS se aplica fija a otras páginas. Variante: optimizar en una
+  página, CONTINUAR el recocido desde esa clave añadiendo la página siguiente, y así hasta una sección; si en algún
+  paso la legibilidad se desploma frente a su control, la clave era sobreajuste. Más texto = menos claves posibles.
 
 
 - **Inferir la agrupación verbosa** (qué secuencias de glifos son UNA letra) maximizando que el

@@ -536,6 +536,20 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Imágenes multiespectrales (2024, mencionadas por el usuario): anotada como idea para la revisión final un análisis
   de imagen que compruebe si la transcripción EVA junta glifos distintos o separa variantes (relevante para homófonos).
 
+### E47 · El Voynich no repite FRASES (2026-12-08) · `scripts/analisis/formulas.py`, `results/formulas.md`
+- Secuencias de 3-4 palabras repetidas ≥ 3 veces, mismo número de unidades (34.111): Voynich 13 (3-gramas) / 0
+  (4-gramas); lenguas por palabras 192-998 / 20-391; lenguas por SÍLABAS 496-1806 / 87-1298. Primera palabra de
+  párrafo: 576 distintas en 740 (sin fórmula tipo "Recipe"); suelen empezar por gallows p/t (¿mayúscula?).
+- Agrupando variantes a 1 glifo (familias E41): Voynich 13 → 297 (3-gramas), 0 → 2 (4-gramas); lenguas +10-40 %.
+  Controles: sintético Markov-2 de glifos (sin frases) 2-3 → 226-235 y 0 → 0; Voynich con palabras barajadas 0 → 77.
+  → el salto al agrupar es sobre todo efecto de agrupar; queda estructura LOCAL (297 vs 77; ≈ sintético +30 %) pero
+  ninguna frase repetida de 4 palabras.
+- **Conclusión**: ningún texto real (palabras o sílabas, 7 lenguas) carece así de expresiones repetidas.
+  **Debilita mucho la hipótesis "palabra = sílaba" (E41)** y cualquier cifrado que conserve las palabras del claro.
+  Junto a la ausencia de huella de léxico (E41), apunta a un texto generado a nivel de glifos con reglas locales y
+  copia de palabras cercanas con variaciones (autocopia, E12). No prueba ausencia de significado, pero si lo hay, no
+  está codificado palabra a palabra.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

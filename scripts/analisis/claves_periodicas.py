@@ -70,18 +70,23 @@ for r in rows:
     sh = json.loads(r["shifts_json"] or "[]")[: r["period"]]
     if len(sh) != r["period"]:
         continue
+    if len(set(sh)) == 1:  # todos iguales (= 0): el óptimo es monoalfabético, no hay clave periódica
+        by_p.setdefault(r["period"], {"real": [0, 0], "control": [0, 0], "hits": [], "degen": [0, 0]})
+        by_p[r["period"]].setdefault("degen", [0, 0])[r["control"] != "real"] += 1
+        continue
     m = matches(sh, lex)
-    by_p.setdefault(r["period"], {"real": [0, 0], "control": [0, 0], "hits": []})
+    by_p.setdefault(r["period"], {"real": [0, 0], "control": [0, 0], "hits": [], "degen": [0, 0]})
     k = "real" if r["control"] == "real" else "control"
     by_p[r["period"]][k][0] += 1
     by_p[r["period"]][k][1] += bool(m)
     if m and r["control"] == "real":
         by_p[r["period"]]["hits"].append((r, m))
-lines += ["| periodo | reales con clave-palabra | controles con clave-palabra | azar (simulado) |", "|---|---|---|---|"]
+lines += ["| periodo | sin desplazamientos (reales / controles) | reales con clave-palabra | controles con clave-palabra | azar (simulado) |", "|---|---|---|---|---|"]
 for p in sorted(by_p):
     sim = np.mean([bool(matches(list(rng.integers(0, 24, p)), lex)) for _ in range(400)])
     d = by_p[p]
-    lines.append(f"| {p} | {d['real'][1]}/{d['real'][0]} | {d['control'][1]}/{d['control'][0]} | {100*sim:.1f} % |")
+    dg = d.get("degen", [0, 0])
+    lines.append(f"| {p} | {dg[0]} / {dg[1]} | {d['real'][1]}/{d['real'][0]} | {d['control'][1]}/{d['control'][0]} | {100*sim:.1f} % |")
 lines += ["", "Una clave-palabra solo es indicio si aparece MÁS en reales que en controles y que por azar, y si el "
           "trabajo además tiene buena legibilidad frente a su control.", ""]
 for p in sorted(by_p):

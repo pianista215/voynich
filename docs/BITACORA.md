@@ -550,6 +550,15 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   copia de palabras cercanas con variaciones (autocopia, E12). No prueba ausencia de significado, pero si lo hay, no
   está codificado palabra a palabra.
 
+### E48 · `alberti_nuevas`: el óptimo NO usa desplazamientos (2026-12-08)
+- 0 hallazgos; real > control 41 %, ΔL −0,023. Al revisar las claves: TODAS las configuraciones (periodos 2-7,
+  oc y dum, reales y controles) guardan desplazamientos [0,0,…]. No es un fallo: el kernel deja fijo shift[0]=0 y
+  mueve los demás (control positivo Alberti p3 repetido hoy: 100 %); si el texto no tiene estructura periódica el
+  óptimo es "todos iguales" = monoalfabético. Resultado: el Voynich no muestra estructura de polialfabético
+  periódico (coherente con la entropía, E16).
+- Trampa evitada: `claves_periodicas.py` contaba esas claves degeneradas como coincidencias (100 % en p2-4 "por
+  azar"); ahora las separa en una columna "sin desplazamientos" y solo busca palabras en claves no degeneradas.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

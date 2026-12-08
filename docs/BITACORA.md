@@ -565,6 +565,16 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - A y B usan las MISMAS palabras con distintas preferencias (tema, estilo o escriba); descarta "misma lengua con dos
   claves/ortografías distintas".
 
+### E50 · Rachas de palabras con el mismo final (observación del usuario en f2r/f3r, 2026-12-08) · `scripts/analisis/finales.py`
+- Pregunta: ¿las tiradas de palabras que acaban igual (el "2" = EVA `r` tras `o`/`a`; `y`; `n`) son anómalas?
+- Finales del Voynich muy concentrados: A `y` 32 %, `l` 19 %, `r` 17 %, `n` 16 %; B `y` 45 %, `n` 17 %, `r` 14 %, `l` 14 %
+  (latín `t`/`s` 18 %, `m` 15 %; castellano XV `e` 21 %, `a` 19 %, `o` 18 %, `s` 16 %).
+- Pares vecinos con el mismo final: A 24 %, B 30 % (lenguas 10-21 %), pero barajando dentro de la página ya sale 21 %/29 %:
+  casi todo se explica por el **inventario pequeño de finales**. Exceso por vecindad 1,05-1,12 (romance 1,14-1,21,
+  latín ritual 1,25, alemán/inglés < 1): del tamaño de una concordancia (rosa alba, las hojas largas), no mayor.
+- Conclusión: lo que se ve es real, pero no es un patrón "de coña" ni una huella de generación: es lo que haría una
+  lengua flexiva con pocos finales (o una notación que comprime los finales en 4-5 signos, tipo abreviaturas).
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

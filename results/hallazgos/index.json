@@ -1,8 +1,8 @@
 {
  "1242": {
   "first_seen": "2026-12-03 22:17",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "palabras z=4.6 (+5.2 sobre control, 3 largas)",
   "file": "1242_gp_f105r.md",
   "verify": [
@@ -58,7 +58,8 @@
   ],
   "verdict": "descartado",
   "verdict_note": "sobreajuste: la clave no aguanta en otras 7 páginas; ver results/verificaciones.md",
-  "verdict_date": "2026-12-03 22:18"
+  "verdict_date": "2026-12-03 22:18",
+  "retired": "2026-12-08 11:54"
  },
  "1730": {
   "first_seen": "2026-12-03 22:17",
@@ -698,8 +699,8 @@
  },
  "34685": {
   "first_seen": "2026-12-06 12:01",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "legibilidad +0.215 sobre control",
   "file": "34685_osp_xv_f105r.md",
   "verify": [
@@ -709,12 +710,13 @@
   ],
   "verdict": "descartado",
   "verdict_note": "Anillos: con la misma clave en otras páginas el texto real puntúa igual que con las palabras barajadas (Δ entre −0,04 y +0,04): la clave capta la repetición/agrupación de palabras del Voynich, no un giro (E38)",
-  "verdict_date": "2026-12-06 15:03"
+  "verdict_date": "2026-12-06 15:03",
+  "retired": "2026-12-08 11:54"
  },
  "34702": {
   "first_seen": "2026-12-06 12:01",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "legibilidad +0.533 sobre control",
   "file": "34702_osp_xv_f105r.md",
   "verify": [
@@ -724,7 +726,8 @@
   ],
   "verdict": "descartado",
   "verdict_note": "Anillos: con la misma clave en otras páginas el texto real puntúa igual que con las palabras barajadas (Δ entre −0,04 y +0,04): la clave capta la repetición/agrupación de palabras del Voynich, no un giro (E38)",
-  "verdict_date": "2026-12-06 15:03"
+  "verdict_date": "2026-12-06 15:03",
+  "retired": "2026-12-08 11:54"
  },
  "34838": {
   "first_seen": "2026-12-06 12:01",
@@ -741,8 +744,8 @@
  },
  "35958": {
   "first_seen": "2026-12-06 12:06",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "legibilidad +0.153 sobre control",
   "file": "35958_ca_f111r.md",
   "verify": [
@@ -752,12 +755,13 @@
   ],
   "verdict": "descartado",
   "verdict_note": "Anillos: con la misma clave en otras páginas el texto real puntúa igual que con las palabras barajadas (Δ entre −0,04 y +0,04): la clave capta la repetición/agrupación de palabras del Voynich, no un giro (E38)",
-  "verdict_date": "2026-12-06 15:03"
+  "verdict_date": "2026-12-06 15:03",
+  "retired": "2026-12-08 11:54"
  },
  "57437": {
   "first_seen": "2026-12-06 12:09",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "legibilidad +0.206 sobre control",
   "file": "57437_gp_f58r.md",
   "verify": [
@@ -767,7 +771,8 @@
   ],
   "verdict": "descartado",
   "verdict_note": "Anillos: con la misma clave en otras páginas el texto real puntúa igual que con las palabras barajadas (Δ entre −0,04 y +0,04): la clave capta la repetición/agrupación de palabras del Voynich, no un giro (E38)",
-  "verdict_date": "2026-12-06 15:03"
+  "verdict_date": "2026-12-06 15:03",
+  "retired": "2026-12-08 11:54"
  },
  "59229": {
   "first_seen": "2026-12-06 12:16",
@@ -784,8 +789,8 @@
  },
  "72729": {
   "first_seen": "2026-12-06 12:49",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "legibilidad +0.164 sobre control",
   "file": "72729_fr_f111r.md",
   "verify": [
@@ -795,12 +800,13 @@
   ],
   "verdict": "descartado",
   "verdict_note": "Anillos: con la misma clave en otras páginas el texto real puntúa igual que con las palabras barajadas (Δ entre −0,04 y +0,04): la clave capta la repetición/agrupación de palabras del Voynich, no un giro (E38)",
-  "verdict_date": "2026-12-06 15:03"
+  "verdict_date": "2026-12-06 15:03",
+  "retired": "2026-12-08 11:54"
  },
  "60314": {
   "first_seen": "2026-12-06 14:06",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "legibilidad +0.229 sobre control",
   "file": "60314_gp_f58v.md",
   "verify": [
@@ -810,12 +816,13 @@
   ],
   "verdict": "descartado",
   "verdict_note": "Anillos: con la misma clave en otras páginas el texto real puntúa igual que con las palabras barajadas (Δ entre −0,04 y +0,04): la clave capta la repetición/agrupación de palabras del Voynich, no un giro (E38)",
-  "verdict_date": "2026-12-06 15:03"
+  "verdict_date": "2026-12-06 15:03",
+  "retired": "2026-12-08 11:54"
  },
  "60801": {
   "first_seen": "2026-12-06 14:08",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "legibilidad +0.215 sobre control",
   "file": "60801_la_rit_f58v.md",
   "verify": [
@@ -825,7 +832,8 @@
   ],
   "verdict": "descartado",
   "verdict_note": "Anillos: con la misma clave en otras páginas el texto real puntúa igual que con las palabras barajadas (Δ entre −0,04 y +0,04): la clave capta la repetición/agrupación de palabras del Voynich, no un giro (E38)",
-  "verdict_date": "2026-12-06 15:03"
+  "verdict_date": "2026-12-06 15:03",
+  "retired": "2026-12-08 11:54"
  },
  "62006": {
   "first_seen": "2026-12-06 14:14",
@@ -842,8 +850,8 @@
  },
  "62197": {
   "first_seen": "2026-12-06 14:14",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "legibilidad +0.234 sobre control",
   "file": "62197_gp_f105r.md",
   "verify": [
@@ -853,12 +861,13 @@
   ],
   "verdict": "descartado",
   "verdict_note": "Anillos: con la misma clave en otras páginas el texto real puntúa igual que con las palabras barajadas (Δ entre −0,04 y +0,04): la clave capta la repetición/agrupación de palabras del Voynich, no un giro (E38)",
-  "verdict_date": "2026-12-06 15:03"
+  "verdict_date": "2026-12-06 15:03",
+  "retired": "2026-12-08 11:54"
  },
  "64001": {
   "first_seen": "2026-12-06 14:22",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "legibilidad +0.336 sobre control",
   "file": "64001_osp_xv_f111r.md",
   "verify": [
@@ -868,7 +877,8 @@
   ],
   "verdict": "descartado",
   "verdict_note": "Anillos: con la misma clave en otras páginas el texto real puntúa igual que con las palabras barajadas (Δ entre −0,04 y +0,04): la clave capta la repetición/agrupación de palabras del Voynich, no un giro (E38)",
-  "verdict_date": "2026-12-06 15:03"
+  "verdict_date": "2026-12-06 15:03",
+  "retired": "2026-12-08 11:54"
  },
  "13625": {
   "first_seen": "2026-12-06 15:02",
@@ -931,8 +941,8 @@
  },
  "38381": {
   "first_seen": "2026-12-07 16:21",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "legibilidad +0.236 sobre control",
   "file": "38381_gp_f85r1.md",
   "verify": [
@@ -985,12 +995,16 @@
     "word_z": 3.4999226062539335,
     "sample": "barajado 0.143 (Δ +0.001) · eteaeratnrtaaeanneraranetetnrgaaaeeagraenrgenradeetranrrnagraeaterahrernennrerge"
    }
-  ]
+  ],
+  "verdict": "descartado",
+  "verdict_note": "Anillos: con la misma clave en otras páginas el texto real puntúa igual que con las palabras barajadas (Δ entre −0,04 y +0,04): artefacto de repetición/agrupación de palabras (E38)",
+  "verdict_date": "2026-12-08 11:54",
+  "retired": "2026-12-08 11:54"
  },
  "38574": {
   "first_seen": "2026-12-07 16:22",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "legibilidad +0.250 sobre control",
   "file": "38574_la_rit_f85r1.md",
   "verify": [
@@ -1043,12 +1057,16 @@
     "word_z": 0.8188650990236646,
     "sample": "barajado 0.188 (Δ +0.009) · qemtemimedeodetumtuodueramtemiedemrmaemtemrmmmirduodeteideieroedemdeiermteirsdut"
    }
-  ]
+  ],
+  "verdict": "descartado",
+  "verdict_note": "Anillos: con la misma clave en otras páginas el texto real puntúa igual que con las palabras barajadas (Δ entre −0,04 y +0,04): artefacto de repetición/agrupación de palabras (E38)",
+  "verdict_date": "2026-12-08 11:54",
+  "retired": "2026-12-08 11:54"
  },
  "39386": {
   "first_seen": "2026-12-07 16:25",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "legibilidad +0.253 sobre control",
   "file": "39386_la_rit_f86v5.md",
   "verify": [
@@ -1101,12 +1119,16 @@
     "word_z": 0.4473152234491478,
     "sample": "barajado 0.436 (Δ +0.012) · pruatoruaureoreoratoruatoreorrtatauatoruareoruattuaruatoruattuuuatoreoratorataor"
    }
-  ]
+  ],
+  "verdict": "descartado",
+  "verdict_note": "Anillos: con la misma clave en otras páginas el texto real puntúa igual que con las palabras barajadas (Δ entre −0,04 y +0,04): artefacto de repetición/agrupación de palabras (E38)",
+  "verdict_date": "2026-12-08 11:54",
+  "retired": "2026-12-08 11:54"
  },
  "42074": {
   "first_seen": "2026-12-07 16:36",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "legibilidad +0.160 sobre control",
   "file": "42074_it_f104r.md",
   "verify": [
@@ -1159,7 +1181,11 @@
     "word_z": 1.7650885172729294,
     "sample": "barajado 0.293 (Δ +0.059) · beladelrlereeleeadeladeleeeaarladelrereelaalreladelaalllraeeleeadeareereraleaeel"
    }
-  ]
+  ],
+  "verdict": "descartado",
+  "verdict_note": "Anillos: con la misma clave en otras páginas el texto real puntúa igual que con las palabras barajadas (Δ entre −0,04 y +0,04): artefacto de repetición/agrupación de palabras (E38)",
+  "verdict_date": "2026-12-08 11:54",
+  "retired": "2026-12-08 11:54"
  },
  "121476": {
   "first_seen": "2026-12-07 18:33",
@@ -1281,8 +1307,8 @@
  },
  "123924": {
   "first_seen": "2026-12-08 10:39",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "legibilidad +0.229 sobre control",
   "file": "123924_oc_f86v6.md",
   "verify": [
@@ -1335,12 +1361,16 @@
     "word_z": -0.21879636659205123,
     "sample": "barajado 0.729 (Δ -0.001) · deusdeuruesselsesdeusdelseeasnusdeuresseusauneusdeusauuuraselsesdesrseresalesseu"
    }
-  ]
+  ],
+  "verdict": "descartado",
+  "verdict_note": "Anillos: con la misma clave en otras páginas el texto real puntúa igual que con las palabras barajadas (Δ entre −0,04 y +0,04): artefacto de repetición/agrupación de palabras (E38)",
+  "verdict_date": "2026-12-08 11:54",
+  "retired": "2026-12-08 11:54"
  },
  "126360": {
   "first_seen": "2026-12-08 10:46",
-  "status": "activo",
-  "last_seen": "2026-12-08 11:29",
+  "status": "retirado",
+  "last_seen": "2026-12-08 11:54",
   "reason": "legibilidad +0.508 sobre control",
   "file": "126360_dum_f108r.md",
   "verify": [
@@ -1393,6 +1423,10 @@
     "word_z": 2.800548205796775,
     "sample": "barajado 0.170 (Δ -0.077) · heerirrerraweeirewaerinrwateueereweerenirrehereerirreheeerhinrwerireewerenurrewe"
    }
-  ]
+  ],
+  "verdict": "descartado",
+  "verdict_note": "Anillos: con la misma clave en otras páginas el texto real puntúa igual que con las palabras barajadas (Δ entre −0,04 y +0,04): artefacto de repetición/agrupación de palabras (E38)",
+  "verdict_date": "2026-12-08 11:54",
+  "retired": "2026-12-08 11:54"
  }
 }

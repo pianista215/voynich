@@ -516,6 +516,13 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   **2.911.287 letras** (×15); techo −4,157, suelo −6,181. `quad25` del occitano regenerado (el antiguo apartado como
   quad25.old.npy). Los 4520 trabajos occitanos ya hechos vuelven a pendientes (checkpoint de la GPU con occitano
   antiguo apartado como batch_antes_oc_ampliado.npz) y se repiten con el modelo nuevo, primero en la cola.
+- **Balance con el occitano grande** (7 campañas): ya no destaca en `explore` (12.º), `aprendido` (8.º) ni anillos
+  (10.º-13.º). SÍ queda 1.º en las de ANAGRAMAS: cribs_anagram +0,025 (79 % > 0; antes 12.º), anagram +0,021 (72 %),
+  cribs +0,026 (69 %), mientras el resto de lenguas pierde. Pero Δ pequeños (+0,06-0,09 los mejores), solo palabras
+  cortas y frecuentes (per, tan, mas, que, dieus, sos) y texto sin sentido ("arue arue tees iuse…"). Explicación: el
+  corpus ampliado es casi todo poesía de trovadores (Raynouard) con muchas palabras cortas repetidas; el puntuador
+  de anagramas (bolsas de letras por palabra) encaja más fácil con ese vocabulario. Efecto técnico, no señal.
+  Neerlandés medio: zona media, sin nada destacable. 0 hallazgos con oc/dum.
 
 ## Trampas conocidas (no volver a caer)
 

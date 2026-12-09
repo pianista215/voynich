@@ -342,3 +342,8 @@ manifiesto).
 - **Para reanudar**: `scripts/cola.sh comun_nuevas brutal_nuevas transp_nuevas posicional_progresivo_nuevas pum_nuevas
   slots anillos_brutal alberti brutal comun transp posicional_progresivo pum` (GPU; espera a que retome) y lo mismo con
   `WORKER=cpu THREADS=22`; `scripts/autosave.sh`; `.venv/bin/python scripts/vigia.py`.
+
+## 2026-12-09 · Nuevos ataques
+- Usuario: ¿qué pinta tiene, ideas? → propuesto: palabra = 1-2 letras (pariente del cifrado Naibbe, Greshko 2025, Cryptologia),
+  terminaciones abreviadas, nombres de plantas, y probar el sinsentido. **Decisión: el sinsentido se desecha; las otras
+  tres a la cola.**

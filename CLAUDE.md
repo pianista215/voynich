@@ -64,6 +64,12 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    con poda (beam search) + recocido; (d) César y derivados → galería para revisar a ojo
    (`vms eyeball`), porque su espacio de claves es diminuto.
 
+11. **El Voynich TIENE contenido** (decisión del usuario 2026-12-09): la hipótesis del sinsentido / texto generado queda
+   DESECHADA; no proponerla ni gastar cálculo en ella.
+12. **Tres ataques nuevos a la cola** (usuario 2026-12-09): (a) cada palabra = 1-2 letras, clave única para todo el
+   manuscrito (E54, `voynich/pareja.py`); (b) grupo final = terminación abreviada (E51); (c) primera palabra de cada
+   página de herbario = nombre de planta. Cada uno con su control positivo antes de gastar horas.
+
 ## Advertencias realistas
 
 - El Voynich tiene entropía condicional de 2º orden muy baja (h2 ≈ 2,2-2,4 bits) frente a

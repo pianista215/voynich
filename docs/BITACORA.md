@@ -592,6 +592,11 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Lo más alto (dum · apr_todo · homonull en C_recetas2, +0,26 a +0,31) sale igual en las TRES direcciones y sin palabras
   (wz −0,4 a 1,1): control flojo, no señal. El texto es un bucle ("eeneinadeedisen…").
 
+### E53 · Campaña `brutal_nuevas` (26 páginas Currier B, occitano y neerlandés medio; 2026-12-09) · `results/resumen_brutal_nuevas.md`
+- 1248 trabajos: **0 hallazgos** (46 % supera a su control = azar). Lo más alto (dum, glyph, rev, homo en 5 páginas, +0,27
+  a +0,36) son bucles "senenen" con word_z negativo. #118474 (f105v, oc, rev; wz 4,6): con su clave fija en otras 8
+  páginas wz cae a −0,7…0,5 → descartado.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

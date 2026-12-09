@@ -587,6 +587,11 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Consecuencia para el ataque (pendiente, al acabar la cola): la unidad de terminación no debe ser el último glifo sino
   la **rima entera** (-dy, -edy, -aiin, -ar, -ol…) = una terminación (-us, -um, -is, -orum…); el resto, sustitución.
 
+### E52 · Campaña `comun_nuevas` (clave común, occitano y neerlandés medio; 2026-12-09) · `results/resumen_comun_nuevas.md`
+- 360 trabajos, 216 reales: **0 hallazgos**. ΔL media −0,034 (45 % supera a su control = azar), Δwz −0,34.
+- Lo más alto (dum · apr_todo · homonull en C_recetas2, +0,26 a +0,31) sale igual en las TRES direcciones y sin palabras
+  (wz −0,4 a 1,1): control flojo, no señal. El texto es un bucle ("eeneinadeedisen…").
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

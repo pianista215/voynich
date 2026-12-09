@@ -347,3 +347,15 @@ manifiesto).
 - Usuario: ¿qué pinta tiene, ideas? → propuesto: palabra = 1-2 letras (pariente del cifrado Naibbe, Greshko 2025, Cryptologia),
   terminaciones abreviadas, nombres de plantas, y probar el sinsentido. **Decisión: el sinsentido se desecha; las otras
   tres a la cola.**
+
+## 2026-12-09 22:25 · Parada ordenada (el usuario sigue otro día)
+- Parada durante `transp_nuevas` (1424/1728 hechos; checkpoints `batch.npz` y `batch_cpu.npz`). Hallazgo #113327 (dum, f58r,
+  brev:3) verificado y descartado: la clave no vale en otras páginas y su control se colapsó.
+- `cola_texto.sh` parada en E55 (terminaciones): 2 de 52 hechas; E54: 56 configuraciones hechas (39 de Currier B, 17 de A).
+- **Para reanudar** (4 procesos; GPU primero y esperar a que retome):
+  1. `setsid nohup scripts/cola.sh transp_nuevas posicional_progresivo_nuevas pum_nuevas slots anillos_brutal alberti brutal
+     comun transp posicional_progresivo pum > state/cola.log 2>&1 < /dev/null &`
+  2. Lo mismo con `WORKER=cpu THREADS=22` delante y `state/cola_cpu.log`.
+  3. `setsid nohup scripts/cola_texto.sh > state/cola_texto.log 2>&1 < /dev/null &` (E55 → E56 → E54; salta lo hecho).
+  4. `scripts/autosave.sh` y `.venv/bin/python scripts/vigia.py` (también con setsid nohup).
+- **Pendiente de programar**: nombres de plantas (primera palabra de cada página de herbario; lista a mano en todas las lenguas).

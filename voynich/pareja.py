@@ -153,14 +153,22 @@ def learn_split(words, max_units=4, rounds=25, alpha=200.0):
     return f
 
 
-SPLITS = ("par", "tri", "apr", "palabra")
+SPLITS = ("par", "tri", "apr", "palabra")       # + "esq:<esquema de tokenize.py>": grupo de glifos = letra (E56)
+
+
+def _splitter(split, flat):
+    return {"par": split_par, "tri": split_tri, "palabra": lambda w: [(0, w)]}.get(split) or \
+        learn_split([w for w in flat if w])
 
 
 def build(lines, split="par", direction="fwd", min_count=15):
     """lines: lista de líneas (listas de palabras EVA; None = ilegible). -> (seq, cls, vocab, pos de palabra)."""
     flat = [w for ln in lines for w in ln]
-    f = {"par": split_par, "tri": split_tri, "palabra": lambda w: [(0, w)]}.get(split) or \
-        learn_split([w for w in flat if w])
+    if split.startswith("esq:"):
+        from .tokenize import tokenize
+        f = lambda w: [(0, x) for x in tokenize(w, split[4:])]  # noqa: E731
+    else:
+        f = _splitter(split, flat)
     toks = []                                   # palabra a palabra, en orden
     for w in flat:
         x = f(w) if w else [None]

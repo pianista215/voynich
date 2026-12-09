@@ -608,8 +608,20 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   vocal" (53 % de acierto, siempre la misma) → repartir las letras POR TABLA. **Vale para los demás ataques con clave común.**
 - Criterio: acuerdo entre arranques (1,00 si hay solución; 0,1-0,4 si no) + Δ frente a wshuf/markov. La legibilidad sola
   no decide (los controles falsos llegan a ~0,5).
-- Voynich: en marcha (4 troceos × 3 secciones × 3 direcciones × 13 lenguas ≈ 10 h), `results/pareja.jsonl`.
-  Primeros resultados (troceo `par`, Currier B, la/osp_med/osp_xv/ca/gp): acuerdo 0,15-0,43 y Δ ≈ 0 → sin señal.
+- Voynich (`results/pareja.jsonl`): troceo `par` en Currier B, 13 lenguas × fwd/rev/wordrev = 39 configs: acuerdo
+  0,04-0,55 (como los controles, 0,04-0,50) y Δ legibilidad −0,13…+0,10 → **sin señal**. Faltan A, todo y los troceos tri/apr/palabra.
+
+### E55 · El final de palabra es una terminación abreviada (idea del usuario: el "9"; 2026-12-09) · `voynich/termin.py`, `scripts/termin.py`
+- Raíz glifo a glifo (homófonos) + final = terminación de 2-3 letras de la lista de la lengua (40 más frecuentes); palabras
+  que son solo final = palabras cortas. Dos cortes: `rima` (-edy, -aiin, -ol: lo que aconseja E51) y `ult` (solo el
+  último glifo: el "9" literal). En espejo (rev/wordrev) la lista es la de PRINCIPIOS de palabra (con-, per-...).
+- **Control positivo 96-97 %** (latín, castellano XV, occitano; también con 6.000 palabras). Voynich en marcha.
+
+### E56 · Grupo de glifos = letra, clave única para todo el manuscrito (2026-12-09) · `scripts/pareja.py --splits esq:...`
+- Repite la hipótesis verbosa/homofónica (verbose, apr_todo, glyph_i, glyph) con el solver de E54 y TODO el texto de A o B
+  (40-80.000 símbolos) en vez de página a página. Control positivo 100 % (33-58 símbolos, hasta 15 % de errores). En cola.
+- Las tres (E54-E56) van en `scripts/cola_texto.sh` (en serie, reanudable, 8 hilos con nice). Para parar: matar por PID
+  `cola_texto.sh` y su python; no necesita checkpoint. Para reanudar: `setsid nohup scripts/cola_texto.sh &`.
 
 ## Trampas conocidas (no volver a caer)
 

@@ -301,6 +301,10 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 - `pgrep -f <texto>` también coincide con la propia línea de comandos si contiene ese texto:
   matar por PID tras listar con `ps -eo pid,ppid,args`.
 
+- **Tercera cola, `scripts/cola_texto.sh`** (desde 2026-12-09): ataques de clave única sobre todo el manuscrito (E54-E56),
+  CPU, 8 hilos con nice. Parada nocturna: matar por PID `cola_texto.sh` y su `scripts/pareja.py`/`termin.py` (reanudable
+  sin checkpoint). El vigía no la mata, pero se para sola si aparece `state/EMERGENCIA`.
+
 ## Notas de corpus
 
 - Muchas obras de Wikisource están **transcluidas desde el espacio "Página"** del DjVu

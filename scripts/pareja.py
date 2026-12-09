@@ -48,7 +48,7 @@ for split in a.splits.split(","):
                 rec = {"id": cid, "n": len(seq), "nsym": len(vocab), "cobertura": round(float((seq >= 0).mean()), 3)}
                 for kind in ("real", "wshuf", "markov"):
                     s = seq if kind == "real" else p.control_seq(seq, ws, kind, 1)
-                    res = p.solve(s, cls, lm, threads=a.threads)
+                    res = p.solve(s, cls, lm, threads=a.threads, iters=200_000 if split.startswith("esq:") else 1_500_000)
                     rec[kind] = {"leg": round(p.leg(s, res[0][1], lm), 4), "acuerdo": round(p.agreement(s, res), 3),
                                  "sc": round(res[0][0] / int((s >= 0).sum()), 5)}
                     if kind == "real":

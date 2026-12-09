@@ -10,6 +10,7 @@ while true; do
   git add -A results > /dev/null 2>&1
   git commit -qm "Autoguardado horario de resultados ($(date '+%F %H:%M'))
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" > /dev/null 2>&1 && git push -q origin main > /dev/null 2>&1
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_012Brxic2xnTKQNhZfgE3msa" > /dev/null 2>&1 && git push -q origin main > /dev/null 2>&1
   flock -u 9
 done

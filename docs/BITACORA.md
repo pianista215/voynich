@@ -572,8 +572,20 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Pares vecinos con el mismo final: A 24 %, B 30 % (lenguas 10-21 %), pero barajando dentro de la página ya sale 21 %/29 %:
   casi todo se explica por el **inventario pequeño de finales**. Exceso por vecindad 1,05-1,12 (romance 1,14-1,21,
   latín ritual 1,25, alemán/inglés < 1): del tamaño de una concordancia (rosa alba, las hojas largas), no mayor.
-- Conclusión: lo que se ve es real, pero no es un patrón "de coña" ni una huella de generación: es lo que haría una
-  lengua flexiva con pocos finales (o una notación que comprime los finales en 4-5 signos, tipo abreviaturas).
+- Conclusión: lo que se ve es real y se explica casi entero por los pocos finales. El exceso es compatible con una
+  lengua flexiva, pero NO descarta un texto generado (un autocopista también lo daría): la medida no discrimina.
+
+### E51 · ¿Los finales son abreviaturas de escriba? Comprobaciones previas (2026-12-09) · `scripts/analisis/abreviaturas.py`
+- **A favor (posición)**: `y` se coloca como el "9" latino: final 74 % (A) / 88 % (B), inicial 13 / 6 %, medio solo 11 / 5 %.
+  `m` y `n` son casi exclusivamente finales (92-98 %).
+- **En contra (cantidad)**: -us cierra el 6 % de las palabras latinas y con-/cum- abre el 2 %; la `y` cierra el 32-45 %.
+  "9" = -us literal NO cuadra; tendría que ser un signo genérico de "aquí falta la terminación".
+- **En contra (final dictado)**: H(final|glifo anterior)/H(final) = 0,49 (A) / 0,37 (B); lenguas 0,62-0,75, abreviadas o no.
+  El último glifo no se elige libremente: lo impone el anterior (-dy, -ey, -iin, -ar, -ol).
+- **En contra (entropía)**: abreviar SUBE h2 (latín 3,48 → 3,69 suave → 3,75 suspensión total); el Voynich está en 2,3-2,6.
+  Como capa única queda descartada; solo cabe encima de una capa verbosa.
+- Consecuencia para el ataque (pendiente, al acabar la cola): la unidad de terminación no debe ser el último glifo sino
+  la **rima entera** (-dy, -edy, -aiin, -ar, -ol…) = una terminación (-us, -um, -is, -orum…); el resto, sustitución.
 
 ## Trampas conocidas (no volver a caer)
 
@@ -641,7 +653,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
      **Corrección del usuario: NO generarlas del corpus** (la Celestina o un salmo tienen vocabulario raro) →
      lista hecha a mano para un manuscrito médico/herbal/recetas/astrológico: `config/frases_probables.yaml`
      (11 lenguas × persona y cuerpo, plantas, receta, males y remedios, astros, religioso; ortografía de época).
-- **Glifos finales como ABREVIATURAS de escriba** (a raíz de E50; el usuario quiere que se valore al acabar la cola,
+- **Glifos finales como ABREVIATURAS de escriba** (a raíz de E50; **ver E51: usar la rima entera, no el último glifo**; el usuario quiere que se valore al acabar la cola,
   2026-12-08). El "9" (EVA `y`, 32-45 % de los finales) se parece a la nota tironiana/abreviatura latina de
   -us/con-; `r`, `n`, `l`, `m`, `s` cierran casi todo lo demás. Hipótesis: el último glifo no es una letra sino un
   signo de terminación (-us, -um, -is, -or, -ur, -ent, -orum…) o de suspensión (letras omitidas). Ataque propuesto:

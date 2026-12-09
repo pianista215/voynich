@@ -597,6 +597,20 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   a +0,36) son bucles "senenen" con word_z negativo. #118474 (f105v, oc, rev; wz 4,6): con su clave fija en otras 8
   páginas wz cae a −0,7…0,5 → descartado.
 
+### E54 · Cada palabra = 1-3 letras, clave única para todo el manuscrito (2026-12-09) · `voynich/pareja.py`, `scripts/pareja.py`
+- Hipótesis (pariente del cifrado Naibbe, Greshko, Cryptologia 2025, pero sin dar por conocida la tabla): principio de
+  palabra = una letra, rima = otra, con homófonos; palabra que es solo rima = una letra. ~200 símbolos, ~40.000 letras.
+- **Solver nuevo** (C++, texto y alfabeto sin límite). **Control positivo 100 %** en 25 s con 165 símbolos; también con 4.000
+  palabras, 20-30 % de símbolos equivocados, 35 % de huecos (98 %) o lengua emparentada (occitano con modelo catalán 97 %).
+  Alemán: 100 % pero solo una minoría de arranques llega (mediana 0,10) → ahí mirar el mejor arranque, no el acuerdo.
+- Qué costó: (1) con bigramas la clave verdadera NO es el óptimo (por eso falló el EM/HMM); (2) los cuadrigramas con
+  suelo duro se atascan → condicionales interpolados + entropía con peso 1; (3) trampa "principio = consonante, final =
+  vocal" (53 % de acierto, siempre la misma) → repartir las letras POR TABLA. **Vale para los demás ataques con clave común.**
+- Criterio: acuerdo entre arranques (1,00 si hay solución; 0,1-0,4 si no) + Δ frente a wshuf/markov. La legibilidad sola
+  no decide (los controles falsos llegan a ~0,5).
+- Voynich: en marcha (4 troceos × 3 secciones × 3 direcciones × 13 lenguas ≈ 10 h), `results/pareja.jsonl`.
+  Primeros resultados (troceo `par`, Currier B, la/osp_med/osp_xv/ca/gp): acuerdo 0,15-0,43 y Δ ≈ 0 → sin señal.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

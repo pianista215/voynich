@@ -8,7 +8,8 @@ Convenciones IVTFF relevantes:
   [a:b]             lecturas alternativas -> nos quedamos con la primera (configurable)
   {xx}              ligaduras / glifos raros -> se quitan llaves
   @NNN;             glifo raro numerado -> se sustituye por '?'
-  <%> <$> <-> <!..> marcas de párrafo/fin/comentarios -> se eliminan
+  <%> <$> <!..>     marcas de párrafo/fin/comentarios -> se eliminan
+  <-> <~>           línea cortada por un dibujo -> espacio
   ?                 glifo ilegible
   # ...             comentario de línea
 """
@@ -53,7 +54,8 @@ class Page:
 def clean_line(raw: str, alt_index: int = 0) -> str:
     s = raw
     s = re.sub(r"<![^>]*>", "", s)          # comentarios en línea
-    s = re.sub(r"<[%$\-~]>", "", s)          # marcas de párrafo
+    s = re.sub(r"<[-~]>", ".", s)            # corte por un dibujo = espacio (antes pegaba las dos palabras: E57)
+    s = re.sub(r"<[%$]>", "", s)             # marcas de párrafo
     s = re.sub(r"<[^>]*>", "", s)            # cualquier otra marca
     s = re.sub(r"@\d+;", "?", s)             # glifos raros
     s = re.sub(r"\[([^\]]*)\]", lambda m: m.group(1).split(":")[min(alt_index, m.group(1).count(":"))], s)

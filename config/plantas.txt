@@ -1,0 +1,59 @@
+# NOMBRES DE PLANTAS hechos A MANO (E58). Una planta por línea, TODAS en todas las lenguas. Columnas:
+# la | castellano (osp_med, osp_xv) | ca | oc | fr | it | gallego-portugués (gp, gl_pt_xv) | enm | gmh | dum
+# Variantes separadas por espacio. Se normalizan al cargar (24 letras, i=j, u=v, sin acentos).
+rosa | rosa | rosa | rosa | rose | rosa | rosa | rose | rose | rose
+lilium | lirio liryo | lliri liri | lili liri | lis lys | giglio | lirio | lilie lily | lilie | lelie
+viola | violeta | viola violeta | violeta | violete violette | viola | violeta viola | violet violete | viol fiol | violette viole
+salvia | salvia saluia | salvia | salvia | sauge saulge | salvia | salva salvia | sauge sage | salbei salveie | savie salie
+ruta | ruda | ruda | ruda | rue | ruta | arruda ruda | rewe rue | rute | rute
+menta | yerbabuena menta | menta | menta | mente menthe | menta | ortelaa hortelaa | minte mynte | minze minz | munte
+mentastrum | mastranto mastranço | mentastre | mentastre | mentastre | mentastro | mentrasto | horsmynte | rosminze | rosmunte
+malva | malva | malva | malva | mauve malve | malva | malva | malwe | pappel pappele | maluwe
+altea bismalva | malvavisco | malvi | malvavisc | guimauve guimalve | altea bismalva | malvaisco | holihok | ibische ibisch | heemst
+plantago arnoglossa | llanten | plantatge | plantage | plantain plantein | piantaggine | chantagem tanchagem | planteyn weybrede | wegerich wegerih | weghebree
+artemisia | artemisa | artemisa | artemisa | armoise | artemisia | artemija | mugwort | biboz bibos | bivoet
+absinthium absintium | axenxo axenxos | donzell | absint | aluisne absince | assenzio | losna | wormod wermode | wermuot wermut | alsene
+verbena | verbena | berbena | verbena | verveine vervaine | verbena | urgebao verbena | verveyne | isenkrut eisenkrut | iserhart
+betonica | betonica | betonica | betonica | betoine | bettonica | betonica | betonie betayne | betonie | betonie
+centaurea | centaura | centaura | centaurea | centauree | centaurea | centaurea | centorye | tusentguldin | santorie
+gentiana | genciana | genciana | genciana | gentiane genciane | genziana | genciana | gencian | enzian encian | gentiane
+urtica | ortiga | ortiga | ortiga | ortie | ortica | ortiga | netel nettle | nezzel nessel | netele
+lactuca | lechuga | lletuga letuga | lachuga | laitue | lattuga | leituga | letuse | latich lattich | lattuwe
+brassica caulis | col berza | col | caul | chol chou | cavolo | couve | cole wort | kol kraut | cole
+rafanus | ravano | rave | rafe rave | raffle rave | rafano | rabao | radich | retich rettich | radijs
+allium | ajo | all | alh | ail aus | aglio | alho | garlek garleke | knobelouch | look
+cepa | cebolla | ceba | ceba | oignon ongnon | cipolla | cebola | oynoun onyon | zwibel zwibolle | ayuun
+porrum | puerro | porro | porre | poret porreau | porro | porro | leke | louch lauch | porreye
+apium | apio | api | api | ache | appio | aipo | ache smalache | epfich eppe | eppe
+petroselinum | perexil | julivert | peiressilh | persil perresil | prezzemolo petrosello | perrexil | persely percely | petersil | petercelie
+feniculum maratrum | hinojo finojo | fonoll | fenolh | fenoil fenouil | finocchio | funcho | fenel | venichel fenchel | venkel
+anetum | eneldo | anet | anet | anet anit | aneto | endro | dile dyle | tille | dille
+coriandrum | culantro | celiandre | coriandre | coriandre | coriandolo | coentro | coliandre | coriander | coriander
+cuminum | comino | comi | comin | comin cumin | comino | cominho | comyn | kumel kumin | comijn
+anisum | anis | anis | anis | anis | aniso anice | anis | anys | enis | anijs
+crocus | açafran | safra | safra | safran | zafferano | açafrom | saffroun | safran | saffraen
+papaver | adormidera papaver | cascall | paver | pavot | papavero | dormideira | popy | mage magsame | mancop
+mandragora | mandragora | mandragora | mandragora | mandragore mandegloire | mandragola | mandragora | mandrak mandragge | alrune alrun | mandragore
+hyosciamus iusquiamus | veleño | jusquiam | jusquiam | jusquiame hanebane | iusquiamo | meimendro | henbane | bilse bilsen | belsem bilse
+elleborus | vedegambre | ellebor | ellebore | ellebore | elleboro | ervadebesteiros | ellebre | nieswurz niswurz | nieswort
+aristolochia | aristologia | aristologia | aristologia | aristoloche | aristologia | aristoloquia | aristologie | osterluzei osterlucie | aristologie
+dracontea serpentaria | dragontea | dragontea | serpentaria | serpentine | dragontea | dragontea | dragaunce | naterwurz | dragontie
+hedera | yedra | edra eura | edra | lierre yerre | edera | hera edra | yvy ivi | ebheu ephow | yve
+vitis | vid parra | vinya | vit vinha | vigne | vite vigna | vide videira | vine vyne | winrebe rebe | wijngaert
+ficus | higuera figuera | figuera | figuiera | figuier | fico | figueira | fig figge | vige figboum | vige
+laurus | laurel | llorer | laurier | laurier lorier | alloro lauro | loureiro | lorer | lorber | laurier
+iuniperus | enebro | ginebre | genibre | genevre | ginepro | zimbro | gyniper | wachalter | jenever
+rosmarinus | romero | romani | romani | romarin rosmarin | rosmarino ramerino | alecrim | rosemaryne | rosmarin | rosemarijn
+lavendula | espliego alhuzema | espigol | espic | lavende | lavanda | alfazema | lavendre | lavendel | lavendel
+hyssopus ysopus | ysopo hisopo | hisop | ysop | ysope | issopo | hissopo | ysope | isope yspe | ysope
+origanum | oregano | orenga | origan | origan | origano | ouregaos | organe | dost doste | orega
+basilicum ozimum | albahaca | alfabrega | bazeli | basilic | basilico | alfadega | basil basile | basilie | basilicum
+camomilla | mançanilla | camamilla | camomilla | camamille camomille | camomilla | macela | camamille | kamille | camille
+calendula | caledula maravilla | gauget | gauch | soucie soussie | calendula fiorrancio | maravilha | golde | ringelblume ringel | goutbloeme
+cicuta | cicuta ceguda | cicuta | ceguda | cigue ceue | cicuta | cegude | hemlok | scherling schirlinc | scheerlinc
+consolida | consuelda | consolda | consouda | consoude consire | consolida | consolda | confirie | beinwelle swarzwurz | consoude
+filix | helecho | falguera | falguiera | feugiere fouchiere | felce | feito feto | fern ferne | varn farn | varen
+nenufar nimphea | nenufar | nenufar | nenufar | nenufar | nenufaro ninfea | nenufar | nenufar waterlilie | seeblume nenufar | plompe
+celidonia | celidonia | celidonia | celidonia | celidoine | celidonia | celidonia | celidoyne | schelwurz | scelwort
+sempervivum barba iovis | siempreviva | sempreviva | barbajol | joubarbe | sempreviva | saiao | housleke | huswurz | donderbaert
+solatrum | yerba mora | morella | maurela | morelle | solatro morella | ervamoura | morelle | nahtschate | morele

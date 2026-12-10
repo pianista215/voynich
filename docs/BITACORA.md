@@ -660,6 +660,34 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **`comun` aparcada** (aprobado por el usuario): sus 1.980 trabajos están en estado `aparcado` (no se pierden; para recuperarlos,
   `UPDATE jobs SET status='pending' WHERE status='aparcado'`). E56 prueba los mismos esquemas con más texto, y E60 los nulos.
 
+### E62 · Huecos de los estudios formales de 2026 (petición del usuario, 2026-12-10) · `scripts/analisis/huecos.py`, `results/huecos.md`
+- **Leído** (preprints salvo indicación): Zhang y Sheng (arXiv 2610.34499), Rozanova y Temerev (2608.17096), Parisel (2604.19762 y
+  2604.25979), Davis y Layfield (Digital Medievalist 19, revista, doi 10.4000/16k0a), Feaster (CEUR 3313, 2022). Varios se inclinan por "sin
+  contenido": eso NO se usa (decisión 11 del usuario); se usan sus mediciones y lo que dicen NO haber probado.
+- **No probado según ellos** (verificado en el original): "a cipher with a key that changes the table along the text, transpositions
+  other than reversal and columns, and plaintexts transformed before enciphering" (Zhang y Sheng); "null insertion,
+  transposition, larger groups, and state-dependent encodings" (Rozanova y Temerev); mensajes "with their letters spaced apart". Los
+  tres solvers de Zhang y Sheng usan BIGRAMAS, que según E54 no identifican la clave: sus descartes son más débiles que los nuestros.
+- **Medido aquí**: (a) enlace último glifo → primer glifo de la palabra siguiente: 0,138 bits (A) y 0,250 (B) dentro de la línea;
+  −0,006 y 0,020 al saltar de línea → el enlace se REINICIA en cada línea. (b) El reparto cho/che de las dos hojas de un mismo bifolio
+  se parece más de lo debido a mano + sección (p < 0,001 total y en A; 0,003 en B) → el ajuste cambia por BIFOLIO (encaja con
+  "singulions" de Davis y Layfield). (c) 299 etiquetas en el zodiaco, 263 distintas (~30 por signo).
+- **Ideas derivadas, por orden (sin lanzar; pendientes del usuario)**: 1) latín ABREVIADO tal como se escribía (corpus CoMMA) y lenguas
+  sin vocales: todos nuestros modelos son de ediciones desarrolladas; 2) una clave por bifolio (~50); 3) corte cruzado: final de
+  palabra + principio de la siguiente = una letra (E54 con otro troceo); 4) mensaje en una sola parte (primer glifo de cada línea:
+  4.130; letras altas); 5) zodiaco = calendario Cisiojanus (texto CONOCIDO, una sílaba por día); 6) nomenclátor: palabras frecuentes
+  enteras + resto deletreado (única cifra que Zhang y Sheng dejan abierta, y solo en árabe/hebreo).
+
+### E63 · Prueba de Kasiski: la clave NO cambia con la posición (2026-12-10) · `scripts/analisis/kasiski*.py`, `results/kasiski.md`
+- **Pregunta**: ¿puede haber Alberti/Vigenère/César progresivo/anillos? Con una clave de periodo p, las palabras repetidas caen a
+  distancias múltiplo de p unas p veces más de lo esperado. **Control positivo** (latín): 3,0 / 7,2 / 24 veces con p = 3 / 7 / 24.
+- **Voynich**: 0,66-1,08 veces para p = 2..24 (por símbolo en eva, glyph y verbose; por palabra) en A (hasta 4.235 pares) y B
+  (hasta 24.455). Periodos 2-100 en palabras (anillos): B máximo 1,08; A 1,80 (p=90, ruido). Clave reiniciada en cada
+  línea: 1,1-1,26 frente a 26,6 del control.
+- **Conclusión**: ninguna clave que avance con la posición (letra, palabra o posición en la línea). Deja sin sentido `alberti`,
+  `posicional_progresivo(_nuevas)` y los anillos (`anillos_brutal`): ~45 h de cola. Propuesto al usuario aparcarlos. Había que haberla
+  hecho antes. No afecta a claves distintas por página/bifolio ni a `slots`.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

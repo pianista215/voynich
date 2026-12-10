@@ -623,6 +623,20 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Las tres (E54-E56) van en `scripts/cola_texto.sh` (en serie, reanudable, 8 hilos con nice). Para parar: matar por PID
   `cola_texto.sh` y su python; no necesita checkpoint. Para reanudar: `setsid nohup scripts/cola_texto.sh &`.
 
+### E57 · Fallo del lector corregido: los cortes por dibujos pegaban palabras (2026-12-10) · `voynich/ivtff.py`
+- `<->`/`<~>` (línea cortada por un dibujo) se borraba sin dejar espacio: 525 uniones en A (5 % de palabras), 225 en B
+  (1 %). Las páginas sosas/recetas no tienen ninguna → campañas casi intactas. E50, E51 y fronteras repetidos: mismas
+  conclusiones (la `y` sale aún más "final": solo 2-5 % en medio). E54/E55 de Currier A, borrados y repetidos.
+
+### E58 · Nombres de plantas en la primera palabra del herbario (2026-12-10) · `scripts/plantas.py`, `results/plantas*.md`
+- Previo: 96 % empiezan por p/t/k/f (10 % en el resto); sin esa letra parecen una palabra más. Palabras propias de una
+  página repetidas en ella: 8 en 129 páginas (azar 3,7 ± 1,9): la planta no se nombra de forma repetida.
+- Ataque (56 plantas × 10 lenguas a mano, clave homofónica única; eva/glyph, normal/espejo): control 100 % si el 60 % de
+  las palabras son nombres; FALLA con un 30 %. Voynich: z entre −2,9 y +2,7 en 40 variantes = azar (máx. fr/it en espejo,
+  eva, +2,7/+2,6, con descifrados distintos). **Sin señal**, aunque no descarta que solo unas pocas lo sean.
+
+### E59 · Campaña `transp_nuevas` terminada (2026-12-10): 0 hallazgos (el único, #113327, descartado).
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |
@@ -649,6 +663,11 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 
 ## Pendiente / ideas
 
+- **Ideas 2026-12-10 para el motor de clave única** (propuestas al usuario, sin decidir): (1) **nulos**: letras altas de
+  adorno (E58) y glifos sin valor; (2) **clave por mano** (los 5 escribas, `$H`) en vez de por Currier A/B; (3) **palabra =
+  número** (estructura rígida tipo numeral romano; cada número, una letra o entrada de un libro de claves); (4) **sin
+  vocales** (modelos de lengua solo con consonantes); (5) **zodiaco**: buscar el nombre del signo/mes en su página.
+  Además: `comun` queda casi cubierta por E56 (mismos esquemas, más texto) salvo `homonull`.
 - **Propuesta de "más potencia" (2026-12-07, aparcada hasta acabar la cola; decisión del usuario: ver primero
   qué sale y revisar al final si nada es prometedor).** Contexto: el usuario ve poco ~76 h para una máquina
   personal; explicado que no se recorren claves (24! ≈ 6·10²³) sino que se busca con recocido/árbol (~3·10⁷

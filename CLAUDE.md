@@ -66,6 +66,8 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
 
 11. **El Voynich TIENE contenido** (decisión del usuario 2026-12-09): la hipótesis del sinsentido / texto generado queda
    DESECHADA; no proponerla ni gastar cálculo en ella.
+13. **Campañas aparcadas** (aprobado 2026-12-10): `alberti`, `posicional_progresivo(_nuevas)`, `anillos_brutal` (Kasiski, E63) y `comun`
+   (cubierta por E56/E60): `jobs.status='aparcado'`. No replanificar ni relanzar sin preguntar; se recuperan con `UPDATE ... 'pending'`.
 12. **Tres ataques nuevos a la cola** (usuario 2026-12-09): (a) cada palabra = 1-2 letras, clave única para todo el
    manuscrito (E54, `voynich/pareja.py`); (b) grupo final = terminación abreviada (E51); (c) primera palabra de cada
    página de herbario = nombre de planta. Cada uno con su control positivo antes de gastar horas.
@@ -304,7 +306,8 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 - **Tercera cola, `scripts/cola_texto.sh`** (desde 2026-12-09): ataques de clave única sobre todo el manuscrito (E54-E56),
   CPU, 8 hilos con nice. Parada nocturna: matar por PID `cola_texto.sh` y su `scripts/pareja.py`/`termin.py` (reanudable
   sin checkpoint). El vigía no la mata, pero se para sola si aparece `state/EMERGENCIA`.
-- **Cuarta cola, `scripts/cola_nuevos.sh`** (2026-12-10): palabra = número (E61) y glifos nulos (E60). Igual que la tercera:
+- **Cuarta cola, `scripts/cola_nuevos.sh`** (2026-12-10): palabra = número (E61), glifos nulos (E60), lenguas
+  abreviadas/sin vocales (E64), clave por bifolio (E65) y corte cruzado (E66). Igual que la tercera:
   reanudable; para parar, matar por PID el bash y después su `numeros.py`/`nulos.py`.
 
 ## Notas de corpus

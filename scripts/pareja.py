@@ -18,6 +18,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from voynich import pareja as p  # noqa: E402
+from voynich import derivadas  # noqa: E402
 from voynich.gpu.safety import CpuGuard  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -25,8 +26,9 @@ ap.add_argument("--splits", default="par,tri,apr,palabra")
 ap.add_argument("--sections", default="B,A,todo")
 ap.add_argument("--directions", default="fwd,rev,wordrev")
 ap.add_argument("--threads", type=int, default=8)
+ap.add_argument("--langs", help="lista, o 'derivadas' (abreviadas y sin vocales, E64)")
 a = ap.parse_args()
-LANGS = list(yaml.safe_load((ROOT / "config/languages.yaml").read_text()))
+LANGS = derivadas.TODAS if a.langs == "derivadas" else a.langs.split(",") if a.langs else derivadas.BASE
 OUT = ROOT / "results" / "pareja.jsonl"
 done = set()
 if OUT.exists():

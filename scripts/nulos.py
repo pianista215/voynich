@@ -16,6 +16,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from voynich import langmodel, nulos, pareja as p  # noqa: E402
+from voynich import derivadas  # noqa: E402
 from voynich.gpu.safety import CpuGuard  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -25,8 +26,9 @@ ap.add_argument("--directions", default="fwd,rev,wordrev")
 ap.add_argument("--threads", type=int, default=8)
 ap.add_argument("--iters", type=int, default=50_000)
 ap.add_argument("--max-n", type=int, default=60_000, help="recorta el texto (a 60.000 glifos el control va al 100 %%)")
+ap.add_argument("--langs", help="lista, o 'derivadas' (abreviadas y sin vocales, E64)")
 a = ap.parse_args()
-LANGS = list(yaml.safe_load((ROOT / "config/languages.yaml").read_text()))
+LANGS = derivadas.TODAS if a.langs == "derivadas" else a.langs.split(",") if a.langs else derivadas.BASE
 OUT = ROOT / "results" / "nulos.jsonl"
 done = {json.loads(x)["id"] for x in OUT.read_text().splitlines()} if OUT.exists() else set()
 guard = CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"))

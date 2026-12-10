@@ -685,8 +685,28 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   (hasta 24.455). Periodos 2-100 en palabras (anillos): B máximo 1,08; A 1,80 (p=90, ruido). Clave reiniciada en cada
   línea: 1,1-1,26 frente a 26,6 del control.
 - **Conclusión**: ninguna clave que avance con la posición (letra, palabra o posición en la línea). Deja sin sentido `alberti`,
-  `posicional_progresivo(_nuevas)` y los anillos (`anillos_brutal`): ~45 h de cola. Propuesto al usuario aparcarlos. Había que haberla
+  `posicional_progresivo(_nuevas)` y los anillos (`anillos_brutal`): ~45 h de cola. **Aparcados (aprobado por el usuario)**: estado `aparcado` en la DB, junto a `comun`. Había que haberla
   hecho antes. No afecta a claves distintas por página/bifolio ni a `slots`.
+
+### E64 · Latín/francés ABREVIADOS y lenguas SIN VOCALES (idea 1 de E62, 2026-12-10) · `voynich/derivadas.py`, `scripts/fetch_comma.py`
+- **Pregunta**: ¿fallan los ataques porque los modelos son de ediciones desarrolladas y el copista cifraba lo que escribía (dñs, ꝑ, ⁊)?
+- **Corpus**: CoMMA (HuggingFace `comma-project/comma-jsonl`, CC-BY 4.0): manuscritos reales; se filtran los fechados 1300-1490, con
+  preferencia por vocabulario médico/herbal/astral. Conserva abreviaturas y el "9" (ꝰ/ꝯ → `k`; ⁊ → `w`; otros finales → `y`); es HTR, con
+  errores. Lenguas `la_abr`, `fr_abr` y 13 `<lengua>_sv` (sin a e i o u/v y). NO están en `languages.yaml` a propósito (no replanificar).
+- **Controles positivos**: glifo(s) = letra (motor E60): la_abr, fr_abr, la_sv, it_sv 100 %; gmh_sv 100 % (1 de 8 arranques). Símbolo = letra
+  con ~1.700 tipos (E61/E66): la_abr 94 %; **sin vocales falla (26-54 %)** → las `_sv` solo se prueban en el motor E60.
+- Puntuación del control sin vocales +0,14-0,19 (más baja que con vocales, +0,26-0,33): tenerlo en cuenta al juzgar.
+
+### E65 · Una clave por bifolio y por mano de escriba (idea 2 de E62, 2026-12-10) · `scripts/bifolio.py`, `results/bifolio.jsonl`
+- 52 bifolios (426-7.725 grupos; se exigen ≥ 600) + manos 2-5 × verbose/glyph/apr_todo × 13 lenguas × 3 direcciones, 2 controles.
+- **Control positivo**: 100 % en 16/16 arranques con solo 1.000 símbolos (latín y alemán, 36 homófonos), puntuación ≈ +0,40. Menos de 1 s por
+  configuración. **Criterio**: `ac2` y legibilidad NO discriminan con tan poco texto (los controles también dan 1,00 y 0,9): decide la
+  puntuación (+0,40 si hay solución; ~0 en lo visto) y la media por lengua sobre todos los bifolios.
+
+### E66 · Corte cruzado: los espacios caen dentro de las letras (idea 3 de E62, 2026-12-10) · `scripts/cruz.py`, `results/cruz.jsonl`
+- `cruz`: una letra = final de palabra + principio de la siguiente (670-1.700 símbolos). `union`: grupos verbose, pero el último de una
+  palabra y el primero de la siguiente son UN símbolo. Se corta en cada línea.
+- **Control positivo** (latín, símbolos reales): cruz 97-98 % (todo, B), 85-92 % (A); union 100 %.
 
 ## Trampas conocidas (no volver a caer)
 

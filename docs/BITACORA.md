@@ -643,6 +643,9 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   verosimilitud exacta: un nulo aporta 0 → no hace falta penalización. Esquemas `glyph^` (distingue primer/último glifo de
   línea, que pueden ser adorno solo ahí) y `verbose`; 3 direcciones × 13 lenguas; controles wshuf y markov.
 - **Control positivo**: latín + 34 homófonos + 6 nulos (20 % del texto): **100 %**, los 6 nulos exactos, 6-7 de 8 arranques.
+- **Criterio**: aquí el acuerdo entre arranques (`ac2`) NO basta: con ~37 símbolos los arranques pueden converger al mismo óptimo
+  falso (visto: verbose/A/fwd/osp_med `ac2` 1,00 con puntuación −0,100; controles −0,104/−0,110). Exigir además puntuación
+  claramente > 0 (control positivo +0,33; < 0 = peor que no leer nada).
 - Resultado: en curso (`results/nulos.jsonl`, `state/nulos.log`).
 
 ### E61 · Cada palabra es un número y cada número una letra (idea aceptada por el usuario, 2026-12-10) · `scripts/numeros.py`

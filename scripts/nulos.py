@@ -1,6 +1,7 @@
 """E60 · Glifos que no valen nada, clave única (ver voynich/nulos.py). Reanudable: results/nulos.jsonl.
 Esquema × sección (B|A) × dirección × lengua; real + wshuf + markov. Criterio: `ac2` (acuerdo entre los dos mejores
-arranques; ~1 si hay solución) y puntuación frente a los controles. Puntuación < 0 = peor que no leer nada.
+arranques; ~1 si hay solución) Y puntuación claramente > 0 (control positivo +0,33; < 0 = peor que no leer nada): el
+acuerdo solo no basta, con tan pocos símbolos puede converger a un óptimo falso.
 Uso: nice -n 5 .venv/bin/python -W ignore scripts/nulos.py [--schemes glyph^,verbose] [--directions fwd]
 """
 import argparse

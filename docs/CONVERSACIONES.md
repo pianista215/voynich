@@ -359,3 +359,21 @@ manifiesto).
   3. `setsid nohup scripts/cola_texto.sh > state/cola_texto.log 2>&1 < /dev/null &` (E55 → E56 → E54; salta lo hecho).
   4. `scripts/autosave.sh` y `.venv/bin/python scripts/vigia.py` (también con setsid nohup).
 - **Pendiente de programar**: nombres de plantas (primera palabra de cada página de herbario; lista a mano en todas las lenguas).
+
+## 2026-12-10 · Ideas de los estudios formales y poda de la cola
+- Usuario: "Adelante" (glifos nulos E60, palabra = número E61, aparcar `comun`) → "Busca ideas que se hayan escapado en estudios más
+  formales" → E62/E63 → "Adelante": aparcar `alberti`, `posicional_progresivo(_nuevas)` y `anillos_brutal` (Kasiski) y programar E64 (latín
+  abreviado y sin vocales), E65 (clave por bifolio) y E66 (corte cruzado). Quedan sin lanzar las ideas 4-6 de E62.
+
+## 2026-12-10 22:06 · Parada ordenada (el usuario sigue mañana)
+- GPU: `pum_nuevas` a medias (16 trabajos en `batch.npz`); pendientes `pum_nuevas` 2048 + 16, `slots` 1320, `brutal` 4064, `transp` 9504,
+  `pum` 15620. E61: 172 configuraciones reales, sin señal. E55: 46 de 52. E65: 46. E60: 2. E66 y E64: sin empezar.
+- Descarga de CoMMA completa; los modelos `la_abr`/`fr_abr` se reconstruyen solos en la cola (falta `data/lang/la_abr/COMPLETO`).
+- Hallazgos #130107 y #130394 (dum, f58r, `pum_nuevas`) verificados y descartados.
+- **Para reanudar** (5 procesos; GPU primero y esperar a que retome el checkpoint):
+  1. `setsid nohup scripts/cola.sh pum_nuevas slots brutal transp pum > state/cola.log 2>&1 < /dev/null &`
+  2. Lo mismo con `WORKER=cpu THREADS=22` delante y `state/cola_cpu.log`.
+  3. `setsid nohup scripts/cola_texto.sh > state/cola_texto.log 2>&1 < /dev/null &` (E55 → E56 → E54).
+  4. `setsid nohup scripts/cola_nuevos.sh > state/cola_nuevos.log 2>&1 < /dev/null &` (E61 → E65 → E66 → E60/E64).
+  5. `scripts/autosave.sh` y `.venv/bin/python scripts/vigia.py` (también con setsid nohup).
+- Ojo con la temperatura: con las tres colas de CPU más pruebas a mano la CPU llegó a 83 °C; no lanzar pruebas pesadas a la vez.

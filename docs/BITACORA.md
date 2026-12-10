@@ -656,7 +656,8 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Control positivo** (13 lenguas, texto real escrito con las palabras del Voynich, 2 % ilegible): **93-97 %**, ~10 s, `ac2` ≥ 0,95.
   Sección A sola con palabras de ≥ 3 apariciones: el control falla (poco texto); cuenta sobre todo `todo` y `B`.
 - La variante "número = palabra de un libro de claves" NO se prueba: ya está en contra por E47 (no se repiten frases).
-- Resultado: en curso (`results/numeros.jsonl`).
+- **Resultado (172 configuraciones, 13 lenguas)**: sin señal. `ac2` ≤ 0,38 (control ≥ 0,95) y NINGUNA supera en puntuación a sus dos
+  controles. Bloque principal (todo el manuscrito, normal e invertido) completo; quedan variantes (A y B con ≥ 6, espacios dudosos unidos).
 - **`comun` aparcada** (aprobado por el usuario): sus 1.980 trabajos están en estado `aparcado` (no se pierden; para recuperarlos,
   `UPDATE jobs SET status='pending' WHERE status='aparcado'`). E56 prueba los mismos esquemas con más texto, y E60 los nulos.
 

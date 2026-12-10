@@ -2,7 +2,7 @@
  "1242": {
   "first_seen": "2026-12-03 22:17",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "palabras z=4.6 (+5.2 sobre control, 3 largas)",
   "file": "1242_gp_f105r.md",
   "verify": [
@@ -699,7 +699,7 @@
  "34685": {
   "first_seen": "2026-12-06 12:01",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.215 sobre control",
   "file": "34685_osp_xv_f105r.md",
   "verify": [
@@ -714,7 +714,7 @@
  "34702": {
   "first_seen": "2026-12-06 12:01",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.533 sobre control",
   "file": "34702_osp_xv_f105r.md",
   "verify": [
@@ -742,7 +742,7 @@
  "35958": {
   "first_seen": "2026-12-06 12:06",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.153 sobre control",
   "file": "35958_ca_f111r.md",
   "verify": [
@@ -757,7 +757,7 @@
  "57437": {
   "first_seen": "2026-12-06 12:09",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.206 sobre control",
   "file": "57437_gp_f58r.md",
   "verify": [
@@ -785,7 +785,7 @@
  "72729": {
   "first_seen": "2026-12-06 12:49",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.164 sobre control",
   "file": "72729_fr_f111r.md",
   "verify": [
@@ -800,7 +800,7 @@
  "60314": {
   "first_seen": "2026-12-06 14:06",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.229 sobre control",
   "file": "60314_gp_f58v.md",
   "verify": [
@@ -815,7 +815,7 @@
  "60801": {
   "first_seen": "2026-12-06 14:08",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.215 sobre control",
   "file": "60801_la_rit_f58v.md",
   "verify": [
@@ -843,7 +843,7 @@
  "62197": {
   "first_seen": "2026-12-06 14:14",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.234 sobre control",
   "file": "62197_gp_f105r.md",
   "verify": [
@@ -858,7 +858,7 @@
  "64001": {
   "first_seen": "2026-12-06 14:22",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.336 sobre control",
   "file": "64001_osp_xv_f111r.md",
   "verify": [
@@ -932,7 +932,7 @@
  "38381": {
   "first_seen": "2026-12-07 16:21",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.236 sobre control",
   "file": "38381_gp_f85r1.md",
   "verify": [
@@ -993,7 +993,7 @@
  "38574": {
   "first_seen": "2026-12-07 16:22",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.250 sobre control",
   "file": "38574_la_rit_f85r1.md",
   "verify": [
@@ -1054,7 +1054,7 @@
  "39386": {
   "first_seen": "2026-12-07 16:25",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.253 sobre control",
   "file": "39386_la_rit_f86v5.md",
   "verify": [
@@ -1115,7 +1115,7 @@
  "42074": {
   "first_seen": "2026-12-07 16:36",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.160 sobre control",
   "file": "42074_it_f104r.md",
   "verify": [
@@ -1294,7 +1294,7 @@
  "123924": {
   "first_seen": "2026-12-08 10:39",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.229 sobre control",
   "file": "123924_oc_f86v6.md",
   "verify": [
@@ -1355,7 +1355,7 @@
  "126360": {
   "first_seen": "2026-12-08 10:46",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.508 sobre control",
   "file": "126360_dum_f108r.md",
   "verify": [
@@ -1416,7 +1416,7 @@
  "113327": {
   "first_seen": "2026-12-09 21:01",
   "status": "activo",
-  "last_seen": "2026-12-10 21:34",
+  "last_seen": "2026-12-10 22:07",
   "reason": "legibilidad +0.432 sobre control",
   "file": "113327_dum_f58r.md",
   "verify": [
@@ -1473,5 +1473,127 @@
   "verdict": "descartado",
   "verdict_note": "clave fija en otras 7 páginas: legibilidad 0,59 -> -0,02..0,40 y word_z -1,7..1,4; texto en bucle (e/n/t); fwd y rev salen casi iguales (0,57/0,59) porque el control (0,155) se colapsó",
   "verdict_date": "2026-12-09 22:25"
+ },
+ "130107": {
+  "first_seen": "2026-12-10 21:36",
+  "status": "activo",
+  "last_seen": "2026-12-10 22:07",
+  "reason": "legibilidad +0.170 sobre control",
+  "file": "130107_dum_f58r.md",
+  "verify": [
+   {
+    "folio": "f2r",
+    "coverage": 1.0,
+    "legibility": -0.0012560031184625968,
+    "word_z": -0.22311328616616882,
+    "sample": "eseeeesreuueeeeeeeurursueeedeueeieserurrenueeslrrreeretddnrentleeerreeieldeeeerinreenneenneeunnreseesidnsseeueeneeeeseendreeensnnuenieeesrtieueereeeinrenseeenreienenereeeendeneteeeseeeeseeneeeiedeeenu"
+   },
+   {
+    "folio": "f26r",
+    "coverage": 1.0,
+    "legibility": -0.20502885803152612,
+    "word_z": 0.8919685626858735,
+    "sample": "eleeeednesdsneededeunrtdlsenenssseenesendeusnlnsreeeeednddeednsseedeenurdeeeeressennenndnnaedenddlerrdedldesedeiedeinieddndindilreienenedsdseeddeihandeneeneeeieseninndeddnnisaeeeseeseidssendeeiienednn"
+   },
+   {
+    "folio": "f75r",
+    "coverage": 0.9994994994994995,
+    "legibility": -0.19049113499379836,
+    "word_z": 0.9058163622281562,
+    "sample": "eneeelennensniiidieineedeeeeuteedleneeeideeieneeseeenestnreeddenedlennreesiseeeeeeddenensnnneeneeeiueeeedldseeledeesedieeesiseemrtlssdendnieenenesdedeneiduueeemdenleneeeeeeisdneneedenrrnneedeeulitsesi"
+   },
+   {
+    "folio": "f78r",
+    "coverage": 1.0,
+    "legibility": -0.12426040972786899,
+    "word_z": 1.1350382680525117,
+    "sample": "eeeessddeeneneenesnreenrdelsaeeelddsdeeenessendeelnerdeunusssenneeelnelenltdnneeleeererededeeseseestsneenneeeeneirersdsnlidldssdeneseeeeeseeeuesenndeiedeetensendslneeuneerndneenemsndeeseteendeeeereeer"
+   },
+   {
+    "folio": "f103r",
+    "coverage": 1.0,
+    "legibility": -0.20138642418681807,
+    "word_z": -0.4646516982692024,
+    "sample": "eneeeerietuudrelunlueereeleereieseeeenerrnrnereersereeedlesdndetenunreeeedeeernsedsenendaendeenreenesldesneidenduedenaeideeeeeeeseenedeeedsedradeedsenesnnnsldndeunledndenreniandeeddieidennnereeseeeeee"
+   },
+   {
+    "folio": "f113r",
+    "coverage": 1.0,
+    "legibility": -0.07170053711623084,
+    "word_z": 0.06721644691379115,
+    "sample": "ededieeeehuenreereendnsinndnsnnsdedeeeereinleednedeeseenndeednineidnrdeeeeeeeenaduneeenieneeeneneedtdeneeunetnretlnedeeineenieenrnneeernleeeleieenileeneensdeeneeeseeednuteeeeeeedaeduednleehendnesntred"
+   },
+   {
+    "folio": "f88r",
+    "coverage": 0.997229916897507,
+    "legibility": -0.06302922570943184,
+    "word_z": -1.499495337036529,
+    "sample": "eeneeenndmsedseeeneeeensieneteeeenmeedeeenenleedeeeeetlededeendeeledeeeeniilnnheleeeendneleniseeneeaneeeeeeesetteeeneeeeiueeseeneeennnetteeeedstetetntrddttmnenleenueeenndneeeeeeeeenneeeaneeierrndaeene"
+   }
+  ],
+  "verdict": "descartado",
+  "verdict_note": "galimatías (legibilidad 0,12; casi todo e/n/d); la clave falla en las otras 7 páginas (legibilidad negativa)",
+  "verdict_date": "2026-12-10 22:07"
+ },
+ "130394": {
+  "first_seen": "2026-12-10 21:58",
+  "status": "activo",
+  "last_seen": "2026-12-10 22:07",
+  "reason": "legibilidad +0.160 sobre control",
+  "file": "130394_dum_f58r.md",
+  "verify": [
+   {
+    "folio": "f2r",
+    "coverage": 1.0,
+    "legibility": -0.15272747470858347,
+    "word_z": -1.1721906475373245,
+    "sample": "reduieeeeeeiieseeieeeiteeiteseeeioeetteeteeeeuntueiueeserlseeeeirteewtieerehreesuoeneeneeindeeerrenereietereeetieeeodereeeereeniesreeieeeuitieueieereireutdteeereidseeteudeieetnieeentiteueeirersettdeti"
+   },
+   {
+    "folio": "f26r",
+    "coverage": 1.0,
+    "legibility": -0.25500720571098257,
+    "word_z": 0.15286479963027105,
+    "sample": "ndsdeeseeditteehtldedeeedsdteroeeetdeierddteeeedinhdeeeeoerueeeednnideeeeteeertserldeseeeueeeerdrmeeelreeitdedahreeieeeeeedeeertedddidiedeuueeeeetdteeaeeieeddeedleerhdsodieiesderneeeeedeteeeeedestdnee"
+   },
+   {
+    "folio": "f75r",
+    "coverage": 0.9994514536478333,
+    "legibility": -0.13930627587196687,
+    "word_z": 1.0949375294664754,
+    "sample": "eeeeeeeeneeeeetdneeeeeedssnreestrederdreemedeeeeluelrseeerllereeeideeniesdiriddessddnsemeeieeenreeesrrdesdleeeereueteeteddeeeeedeldeeiddeentdsereesedsseeneerlsseedelteedelerrnlenselueeeeteeneeleienetd"
+   },
+   {
+    "folio": "f78r",
+    "coverage": 1.0,
+    "legibility": -0.14973812820545152,
+    "word_z": 0.6990655858155929,
+    "sample": "neieidtdnnndeeedeneeeeeideeseslsleeledeeesednteeeseredneetddeidsdeeeeeedeeeseeaeerersssedirseudssreesedleeelesdeeeeetlereieeeldiinersnenrueleeesdesesddlserelideleeeseeetieeneieeeeeeedeelesteerieeitsed"
+   },
+   {
+    "folio": "f103r",
+    "coverage": 1.0,
+    "legibility": -0.2090489924519641,
+    "word_z": -0.7605820330927426,
+    "sample": "esiuesnreneseeetdrsetlenedreerdieedeeseeimeeeidedeedertieeheselsiderreeereedeleeteeirddledoinelleeeereiteieseeeddrleursdeeedsedtrieseeedleiderheendeedtreeeirddsneeeteeetnddernsessieedesenssidddeerdeee"
+   },
+   {
+    "folio": "f113r",
+    "coverage": 1.0,
+    "legibility": -0.0053540124949082845,
+    "word_z": 0.29091950380439957,
+    "sample": "eremdeeseeeedneetedeieeeeidnneireudeeeeidesieneheddeohrediirdseeteeleitedmrdeedeeidededrshteirteedsedsaedreihdteideeteleterddenereiisueeeldeeedieeetenisnesreeneedereeiteeeeedenstldseeelsdeeeneeieteeme"
+   },
+   {
+    "folio": "f88r",
+    "coverage": 0.9969135802469136,
+    "legibility": -0.05741185902638427,
+    "word_z": 0.6729944231484903,
+    "sample": "meedseredthdentseedeledeeetereeeeeoeeeeedtnleetnndeeeieednrutsereeiderueteenddseeeesneeeeehetdseinheeeeeitdirdneeettedsdueesohseerneeeieeeeeedemdeiteeneeeldetenteeeudnneeleeueemdddueteinedeeeendledenl"
+   }
+  ],
+  "verdict": "descartado",
+  "verdict_note": "galimatías (legibilidad 0,12; casi todo e/n/d); la clave falla en las otras 7 páginas (legibilidad negativa)",
+  "verdict_date": "2026-12-10 22:07"
  }
 }

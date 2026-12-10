@@ -637,6 +637,26 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 
 ### E59 · Campaña `transp_nuevas` terminada (2026-12-10): 0 hallazgos (el único, #113327, descartado).
 
+### E60 · Glifos que no valen nada (idea aceptada por el usuario, 2026-12-10) · `voynich/nulos.py`, `scripts/nulos.py`
+- **Pregunta**: ¿hay glifos de adorno o relleno que ensucian todos los ataques? (E58: las letras altas iniciales parecen adorno.)
+- **Método**: clave ÚNICA por sección (A, B); cada glifo = letra o NULO (tope 35 % del texto), homofónico. La puntuación es la
+  verosimilitud exacta: un nulo aporta 0 → no hace falta penalización. Esquemas `glyph^` (distingue primer/último glifo de
+  línea, que pueden ser adorno solo ahí) y `verbose`; 3 direcciones × 13 lenguas; controles wshuf y markov.
+- **Control positivo**: latín + 34 homófonos + 6 nulos (20 % del texto): **100 %**, los 6 nulos exactos, 6-7 de 8 arranques.
+- Resultado: en curso (`results/nulos.jsonl`, `state/nulos.log`).
+
+### E61 · Cada palabra es un número y cada número una letra (idea aceptada por el usuario, 2026-12-10) · `scripts/numeros.py`
+- **Descartado un primer solver** (valor de la palabra = suma de los valores de sus glifos, módulo 24): control positivo 15-20 %
+  (el paisaje es abrupto). No reintentar: lo de abajo lo engloba.
+- **Método**: cada palabra DISTINTA es un símbolo (~1.600-2.000) y varias pueden valer la misma letra. Si la hipótesis fuera
+  cierta saldría **sea cual sea la regla del número** (romanos, sumas, cuadrícula...). Solver de E54.
+- **Control positivo** (13 lenguas, texto real escrito con las palabras del Voynich, 2 % ilegible): **93-97 %**, ~10 s, `ac2` ≥ 0,95.
+  Sección A sola con palabras de ≥ 3 apariciones: el control falla (poco texto); cuenta sobre todo `todo` y `B`.
+- La variante "número = palabra de un libro de claves" NO se prueba: ya está en contra por E47 (no se repiten frases).
+- Resultado: en curso (`results/numeros.jsonl`).
+- **`comun` aparcada** (aprobado por el usuario): sus 1.980 trabajos están en estado `aparcado` (no se pierden; para recuperarlos,
+  `UPDATE jobs SET status='pending' WHERE status='aparcado'`). E56 prueba los mismos esquemas con más texto, y E60 los nulos.
+
 ## Trampas conocidas (no volver a caer)
 
 | trampa | síntoma | solución |

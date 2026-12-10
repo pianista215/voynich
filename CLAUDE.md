@@ -304,6 +304,8 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 - **Tercera cola, `scripts/cola_texto.sh`** (desde 2026-12-09): ataques de clave única sobre todo el manuscrito (E54-E56),
   CPU, 8 hilos con nice. Parada nocturna: matar por PID `cola_texto.sh` y su `scripts/pareja.py`/`termin.py` (reanudable
   sin checkpoint). El vigía no la mata, pero se para sola si aparece `state/EMERGENCIA`.
+- **Cuarta cola, `scripts/cola_nuevos.sh`** (2026-12-10): palabra = número (E61) y glifos nulos (E60). Igual que la tercera:
+  reanudable; para parar, matar por PID el bash y después su `numeros.py`/`nulos.py`.
 
 ## Notas de corpus
 

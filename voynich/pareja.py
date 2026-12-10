@@ -29,17 +29,22 @@ _LIB = None
 _LM: dict = {}
 
 
+def compila(nombre: str):
+    """Compila voynich/cpu/<nombre>.cpp (una vez por versión) y lo carga."""
+    src = ROOT / "voynich" / "cpu" / f"{nombre}.cpp"
+    so = ROOT / "state" / "build" / f"{nombre}_{hashlib.sha256(src.read_bytes()).hexdigest()[:12]}.so"
+    if not so.exists():
+        so.parent.mkdir(parents=True, exist_ok=True)
+        tmp = so.with_suffix(".tmp.so")
+        subprocess.run(["g++", "-O3", "-march=native", "-fPIC", "-shared", "-o", str(tmp), str(src)], check=True)
+        tmp.replace(so)
+    return ctypes.CDLL(str(so))
+
+
 def lib():
     global _LIB
     if _LIB is None:
-        src = ROOT / "voynich" / "cpu" / "pareja.cpp"
-        so = ROOT / "state" / "build" / f"pareja_{hashlib.sha256(src.read_bytes()).hexdigest()[:12]}.so"
-        if not so.exists():
-            so.parent.mkdir(parents=True, exist_ok=True)
-            tmp = so.with_suffix(".tmp.so")
-            subprocess.run(["g++", "-O3", "-march=native", "-fPIC", "-shared", "-o", str(tmp), str(src)], check=True)
-            tmp.replace(so)
-        _LIB = ctypes.CDLL(str(so))
+        _LIB = compila("pareja")
         f, v, i = ctypes.c_float, ctypes.c_void_p, ctypes.c_int
         _LIB.pareja_sa.restype = ctypes.c_double
         _LIB.pareja_sa.argtypes = [i, v, i, v, i, v, v, v, ctypes.c_long, f, f, f, f, ctypes.c_uint]

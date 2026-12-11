@@ -386,3 +386,16 @@ manifiesto).
   primer/último glifo de palabra) y E68 (etiquetas del zodiaco = días del Cisiojanus).
 - Fallo encontrado: la reconstrucción de `la_abr`/`fr_abr` llevaba 4 h colgada (tabla hash de anagramas llena → bucle infinito).
   Arreglado en `langmodel.build_anagram`; modelos reconstruidos con el corpus CoMMA completo (4,5 M letras cada uno).
+
+## 2026-12-11 21:06 · Parada ordenada (el usuario sigue mañana)
+- GPU y CPU: `slots` a medias (16 + 16 trabajos en `batch.npz` / `batch_cpu.npz`); pendientes `slots` 488, `brutal` 4064, `transp` 9504,
+  `pum` 15620. Tercera cola en E56 (grupo de glifos = letra). Cuarta cola en E67 (13 configuraciones hechas, sin señal).
+- Hallazgos #131773 y #131777 (oc, f105r, `pum_nuevas`) verificados y descartados. Vigentes: 0.
+- E68 (zodiaco): control positivo OK; la prueba real (200 controles, 1-2 h, sin checkpoint) se cortó: relanzar
+  `nice -n 10 .venv/bin/python scripts/analisis/zodiaco.py 200 > state/zodiaco.log 2>&1` → `results/zodiaco.md`.
+- **Para reanudar** (igual que el 2026-12-10, con la lista principal nueva):
+  1. `setsid nohup scripts/cola.sh slots brutal transp pum > state/cola.log 2>&1 < /dev/null &` (esperar a que retome el checkpoint)
+  2. Lo mismo con `WORKER=cpu THREADS=22` delante y `state/cola_cpu.log`.
+  3. `setsid nohup scripts/cola_texto.sh > state/cola_texto.log 2>&1 < /dev/null &`
+  4. `setsid nohup scripts/cola_nuevos.sh > state/cola_nuevos.log 2>&1 < /dev/null &`
+  5. `scripts/autosave.sh` y `.venv/bin/python scripts/vigia.py` (setsid nohup); después E68.

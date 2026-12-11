@@ -709,7 +709,36 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   palabra y el primero de la siguiente son UN símbolo. Se corta en cada línea.
 - **Control positivo** (latín, símbolos reales): cruz 97-98 % (todo, B), 85-92 % (A); union 100 %.
 
+### E67 · Mensaje escondido en UNA PARTE del texto (idea 4 de E62, 2026-12-11) · `scripts/parte.py`, `results/parte.jsonl`
+- **Pregunta**: ¿el resto es relleno y el mensaje va solo en una parte? Secuencias: primer glifo de cada línea de párrafo (4.130;
+  acróstico), último glifo de línea, letras altas (k t p f cth ckh cph cfh) por PAREJAS no solapadas (8 tipos solos no dan 24 letras;
+  8.993 parejas, 55-61 tipos), primer y último glifo de cada palabra (34.863). Clave única homofónica por sección (todo/B/A), fwd/rev,
+  13 lenguas, controles wshuf (orden barajado) y markov.
+- **Recuento**: el último glifo de línea es `y` en el 40 % (B: 42 %): ninguna letra de ninguna lengua es tan frecuente → ahí no puede haber
+  una letra por glifo (se prueba igual como contraste). Lo mismo el último de palabra (`y` 41 %).
+- **Control positivo** (`--cp`, texto real cifrado con el mismo nº de símbolos y largo): primer glifo de línea B/A 99-100 %, letras altas
+  B/A 99-100 % (latín e italiano).
+- **Resultado** (primeras 11 lenguas, primer glifo de línea, todo, fwd): puntuación real = la del control markov (latín −0,317 frente a
+  −0,303; el control positivo da valores positivos); el texto sale "diiiiauaeeaut…". **Sin mensaje en los primeros glifos de línea.**
+  Resto en la cola (4.ª cola: líneas y letras altas antes de los pliegos; palabras al final).
+
+### E68 · Etiquetas del zodiaco = días del calendario Cisiojanus (idea 5 de E62, 2026-12-11) · `scripts/analisis/zodiaco.py`, `config/cisiojanus.yaml`
+- **Pregunta**: ¿cada una de las ~30 figuras de cada signo es un día del mes escrito en la página, y su etiqueta cifra la fiesta del día?
+  Texto llano: Cisiojanus latino (cada sílaba = un día; la palabra en que cae el día abrevia la fiesta), versión de Grotefend tomada
+  literalmente de de.wikipedia. Sílabas con reglas latinas (qu = consonante; ae au oe eu = una): los 12 meses cuadran EXACTAMENTE con sus
+  días. Meses de cada página según voynich.nu (Piscis = marzo … Sagitario = diciembre; Aries y Tauro en dos páginas de 15).
+- **Método**: 299 etiquetas (`Lz`; `@` abre anillo) → ~293 legibles. Se prueban todas las alineaciones por mes (arranque 0..D−1 × sentido ×
+  orden de anillos) y UNA clave glifo→letra para todo el zodiaco (ascenso por coordenadas, 20 arranques): fracción de aciertos del primer
+  glifo (o de las 3 primeras posiciones, quitando la `o` inicial casi universal) frente a la primera(s) letra(s) de la palabra o sílaba del
+  día; y correlación de largos. **Control**: etiquetas barajadas dentro de cada mes, mismo optimizador (elegir lo mejor de tantas
+  alineaciones favorece por azar y el control lo paga igual); p = fracción de controles ≥ real.
+- **Control positivo** (`--cp`, etiquetas falsas = `o` + palabra cifrada con clave fija letra→glifo, arranque/sentido al azar, 30 % de
+  etiquetas reales como ruido): 3 posiciones 0,424 frente a controles 0,285 (máx. 95 % 0,292); 1 posición 0,386 frente a 0,331; largos
+  0,522 frente a 0,475. La primera versión (solo primer glifo, clave homofónica que mezclaba letras) NO lo detectaba: corregida.
+
 ## Trampas conocidas (no volver a caer)
+- **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
+  CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).
 
 | trampa | síntoma | solución |
 |---|---|---|

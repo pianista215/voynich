@@ -36,3 +36,23 @@ def ataca(out, configs, threads=8, restarts=8, iters=1_500_000):
         print(f"{cid:34s} n={n} sym={len(voc)} ac2 {a['ac2']:.2f} (w {b['ac2']:.2f} m {c['ac2']:.2f}) leg {a['leg']:.2f} (w {b['leg']:.2f} m {c['leg']:.2f}) "
               f"sc {a['sc']:.3f} (w {b['sc']:.3f} m {c['sc']:.3f}) {time.time()-t:.0f}s {rec['texto'][:40]}", flush=True)
         guard.after_launch(time.time() - t, lambda: False)
+
+
+def control_positivo(cid, seq, voc, lang, threads=8, iters=None, seed=1):
+    """Cifra texto real de `lang` (20 % final del corpus) con tantos símbolos y del mismo largo y reparto que `seq`
+    (homófonos repartidos según la frecuencia de las letras) y mide cuántos recupera el solver. Devuelve el acierto."""
+    rng = np.random.default_rng(seed)
+    lm = p.lang_model(lang); n = len(seq); fr = np.bincount(seq[seq >= 0], minlength=len(voc)).astype(float)
+    w = (p.ROOT / "data/lang" / lang / "corpus.txt").read_text().split()
+    x = langmodel.to_ids("".join(w[int(len(w) * .8):])).astype(int)[:n]
+    f = np.bincount(x, minlength=24).astype(float); need = f / f.sum() * fr.sum(); let = np.zeros(len(voc), int)
+    for i in np.argsort(-fr):
+        let[i] = np.argmax(need * (rng.random(24) < .6)); need[let[i]] -= fr[i]
+    pool = {l: (np.flatnonzero(let == l), fr[let == l]) for l in range(24)}
+    s = np.array([rng.choice(pool[l][0], p=pool[l][1] / pool[l][1].sum()) if len(pool[l][0]) else -1 for l in x], np.int32)
+    s[rng.random(len(s)) < (seq < 0).mean()] = -1
+    r = p.solve(s, np.zeros(len(voc), np.int32), lm, threads=threads,
+                iters=iters or (1_500_000 if len(voc) > 400 else 600_000)); y = s[s >= 0]
+    ac = [round(float((k[y] == let[y]).mean()), 2) for _, k in r][:6]
+    print(f"CONTROL {cid} n={len(s)} sym={len(voc)} acierto {ac}", flush=True)
+    return ac

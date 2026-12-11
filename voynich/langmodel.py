@@ -124,14 +124,17 @@ def build_anagram(words: list[str], seed: int = 0) -> dict:
     total = sum(cnt.values())
     keys = np.zeros(ANA_SIZE, dtype=np.uint64)
     vals = np.zeros(ANA_SIZE, dtype=np.float32)
-    for h, c in cnt.items():
+    # con más firmas que huecos el sondeo lineal no acaba nunca (pasó con el corpus abreviado CoMMA,
+    # 2026-12-11): se guardan solo las más frecuentes hasta el 70 % de ocupación; las demás valen como no vistas
+    guarda = dict(cnt.most_common(int(ANA_SIZE * 0.7))) if len(cnt) > ANA_SIZE * 0.7 else cnt
+    for h, c in guarda.items():
         i = ana_slot(h)
         while keys[i] != 0:
             i = (i + 1) & (ANA_SIZE - 1)
         keys[i] = h
         vals[i] = np.log10(c / total)
     floor = float(np.log10(0.1 / total))
-    lut = {h: float(np.log10(c / total)) for h, c in cnt.items()}
+    lut = {h: float(np.log10(c / total)) for h, c in guarda.items()}
     # techo: palabras reales de cada longitud; suelo: letras al azar con la frecuencia de la lengua
     maxlen = 16
     ceil_len = np.zeros(maxlen + 1, dtype=np.float32)
@@ -139,7 +142,7 @@ def build_anagram(words: list[str], seed: int = 0) -> dict:
     bylen: dict[int, list[float]] = {}
     for w, c in Counter(words).items():
         L = min(len(w), maxlen)
-        bylen.setdefault(L, []).extend([lut[ana_hash(to_ids(w))]] * c)
+        bylen.setdefault(L, []).extend([lut.get(ana_hash(to_ids(w)), floor)] * c)
     allids = to_ids("".join(words))
     uni = np.bincount(allids, minlength=NL) / len(allids)
     rng = np.random.default_rng(seed)

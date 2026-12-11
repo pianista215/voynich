@@ -377,3 +377,12 @@ manifiesto).
   4. `setsid nohup scripts/cola_nuevos.sh > state/cola_nuevos.log 2>&1 < /dev/null &` (E61 → E65 → E66 → E60/E64).
   5. `scripts/autosave.sh` y `.venv/bin/python scripts/vigia.py` (también con setsid nohup).
 - Ojo con la temperatura: con las tres colas de CPU más pruebas a mano la CPU llegó a 83 °C; no lanzar pruebas pesadas a la vez.
+
+## 2026-12-11 · Reanudación, horas y dos ideas nuevas
+- Usuario: "Continuemos. Hay un voynich que descifrar. Me parece poco 43 horas anyway" → las 43 h eran solo la cola principal y estaban
+  cortas: con los ritmos medidos son ~51 h; las colas 3.ª (~34 h) y 4.ª corren a la vez. Pocas horas porque los ataques nuevos (clave
+  única) tardan segundos y se aparcaron ~54 h (Kasiski).
+- Usuario: "Adelante programa y dame informe de situación" → E67 (mensaje en una parte: primer/último glifo de línea, letras altas,
+  primer/último glifo de palabra) y E68 (etiquetas del zodiaco = días del Cisiojanus).
+- Fallo encontrado: la reconstrucción de `la_abr`/`fr_abr` llevaba 4 h colgada (tabla hash de anagramas llena → bucle infinito).
+  Arreglado en `langmodel.build_anagram`; modelos reconstruidos con el corpus CoMMA completo (4,5 M letras cada uno).

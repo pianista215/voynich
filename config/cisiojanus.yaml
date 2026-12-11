@@ -1,0 +1,32 @@
+# Cisiojanus latino (calendario mnemónico medieval: cada SÍLABA es un día del mes; la palabra en la que cae un día
+# abrevia la fiesta de ese día). Versión de Grotefend (crónicas de Silesia, Sajonia, Bohemia y Polonia, s. XIV),
+# copiada literalmente de https://de.wikipedia.org/wiki/Cisiojanus (oldid 271084152) el 2026-12-11, sin tildes ni pausas.
+# Uso: E68 (scripts/zodiaco.py). Los meses de las páginas del zodiaco, de voynich.nu (q10, q11, q12).
+meses:
+  1:  ["cisio janus epi sibi vendicat oc feli mar an", "prisca fab ag vincen ti pau po nobile lumen"]
+  2:  ["bri pur blasus ag dor febru ap scolastica valent", "juli conjunge tunc petrum matthiam inde"]
+  3:  ["martius adria per decoratur gregorio cyr", "gertrud alba bene juncta maria genetrice"]
+  4:  ["april in ambrosii festis ovat atque tiburci", "et valer sanctique geor marcique vitalis"]
+  5:  ["philip crux flor got johan latin epi ne ser et soph", "majus in hac serie tenet urban in pede cris canb"]
+  6:  ["nic marcelle boni dat jun primi ba cyrini", "vitique mar prothas al sancti johan jo dor le pe pau"]
+  7:  ["jul proces udal oc wil kili fra bene margar apost al", "arnolfus prax mag ap christ jacobique sim abdon"]
+  8:  ["pe steph steph protho six don cyr ro lau tibur hip eus", "sumptio agapiti timo bartholo ruf aug coll aucti"]
+  9:  ["egidium sep habet nat gorgon protique crux nic", "eu lampertique mat mauricius et da wen mich jer"]
+  10: ["remique franciscus marcus di ger arteque calix", "galle lucas vel und se seve crispine simonis quin"]
+  11: ["omne novembre leo qua theo martin bricciique", "post haec elisa ce cle crys katharina sat an"]
+  12: ["decembre barba nico concep et alma lucia", "sanctus abinde thomas modo nat steph jo pu thomae sil"]
+dias: {1: 31, 2: 28, 3: 31, 4: 30, 5: 31, 6: 30, 7: 31, 8: 31, 9: 30, 10: 31, 11: 30, 12: 31}
+# folio del zodiaco -> mes escrito en la página (signo); Aries y Tauro ocupan dos páginas de 15 figuras cada uno
+paginas:
+  f70v2: 3    # Piscis, "marzo"
+  f70v1: 4    # Aries (oscuro), "abril"
+  f71r: 4     # Aries (claro), "abril"
+  f71v: 5     # Tauro (claro), "mayo"
+  f72r1: 5    # Tauro (oscuro), "mayo"
+  f72r2: 6    # Géminis, "junio"
+  f72r3: 7    # Cáncer, "julio"
+  f72v3: 8    # Leo, "agosto"
+  f72v2: 9    # Virgo, "septiembre"
+  f72v1: 10   # Libra, "octubre"
+  f73r: 11    # Escorpio, "noviembre"
+  f73v: 12    # Sagitario, "diciembre"

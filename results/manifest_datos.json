@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-11T17:34:15+01:00",
- "commit": "8449fade53271c61adad677ffd0cbf658e26efaa",
+ "generado": "2026-12-11T18:34:19+01:00",
+ "commit": "ba104ba3fb9e864e244b78d67374d769e7471fc2",
  "python": "3.10.12",
  "numpy": "2.2.6",
  "cupy": "14.2.0",

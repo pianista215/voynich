@@ -29,3 +29,9 @@ una sustitución simple de una lengua europea).
 - **Veredicto: artefacto.** Las unidades multiletra ("que", "era", "amar", "ada") forman una sopa de
   sílabas gallegoportuguesas que imita los cuadrigramas; aguanta en otras páginas porque las páginas
   Currier B comparten estadística de glifos, no porque haya lengua. Sin palabras clave por encima del azar.
+
+## #131773 y #131777 · oc · f105r · `pum_nuevas` (2026-12-11)
+- Transposición `nth:2:0` + mono (131773: glyph, legibilidad 0,236 frente a control 0,080; 131777: 0,445 frente a 0,281). word_z 2,3,
+  ninguna palabra clave de ≥ 4 letras; descifrado "anlusiesilasuesllplauesantrrepeuet…".
+- `vms verify` con la misma clave en f2r, f26r, f75r, f78r, f103r, f113r, f88r: legibilidad −0,54…+0,21, word_z ≤ 2,1.
+- **Veredicto: descartados (sobreajuste a una página).**

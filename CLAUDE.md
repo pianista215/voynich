@@ -68,6 +68,9 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    DESECHADA; no proponerla ni gastar cálculo en ella.
 13. **Campañas aparcadas** (aprobado 2026-12-10): `alberti`, `posicional_progresivo(_nuevas)`, `anillos_brutal` (Kasiski, E63) y `comun`
    (cubierta por E56/E60): `jobs.status='aparcado'`. No replanificar ni relanzar sin preguntar; se recuperan con `UPDATE ... 'pending'`.
+14. **NUNCA asumir que el manuscrito está bien ordenado** (usuario 2026-12-12): hay bifolios cambiados. Las pruebas de
+   continuidad o secuencia entre párrafos/páginas deben ser independientes del orden (todas las parejas) o limitarse a lo seguro
+   (líneas y párrafos dentro de la misma página).
 12. **Tres ataques nuevos a la cola** (usuario 2026-12-09): (a) cada palabra = 1-2 letras, clave única para todo el
    manuscrito (E54, `voynich/pareja.py`); (b) grupo final = terminación abreviada (E51); (c) primera palabra de cada
    página de herbario = nombre de planta. Cada uno con su control positivo antes de gastar horas.

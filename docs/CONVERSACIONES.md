@@ -413,3 +413,6 @@ manifiesto).
 - Usuario: "estadísticas globales por si comparten estilo, letras comunes, número de palabras, continuidad… aplicado a las
   mayúsculas". E71c: 36 rasgos, clasificador y continuidad; nada supera a barajar dentro de la página. No comparten estilo ni
   continúan unos en otros.
+- Usuario: "No asumas nunca que el manuscrito está bien ordenado" → decisión 14 en CLAUDE.md (pruebas sin orden o dentro de la página).
+- Usuario: "¿podrían señalar palabras, letras…? la palabra que lleva la mayúscula, la letra anterior, la siguiente". E71d: solo el
+  glifo siguiente depende de la mayúscula, y es la regla general de combinación (p/f no llevan e ni casi sh detrás). Nada más.

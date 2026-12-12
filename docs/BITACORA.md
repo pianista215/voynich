@@ -838,6 +838,26 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
     siguiente con la misma mayúscula: 6,0 % frente a 7,5 ± 1,0 % al azar (por debajo).
   - **Conclusión: los párrafos de una misma mayúscula NO comparten estilo ni continúan unos en otros**; todo lo que se parecen lo
     explica la página. Encaja con E71b (signo de párrafo añadido). Salvedad: orden ACTUAL de los folios (hay bifolios cambiados).
+    **Corrección del usuario: NUNCA suponer el orden del libro** (CLAUDE.md, decisión 14). La continuidad se rehízo sin orden en E71d-H.
+- **E71d · ¿Qué SEÑALA la mayúscula?** (usuario: la palabra que la lleva, la letra anterior, la siguiente…; `scripts/analisis/senal_mayuscula.py`,
+  `results/senal_mayuscula.md`; MI frente a barajar las mayúsculas dentro de la página y de la sección, 300 veces):
+  - **Glifo SIGUIENTE: única dependencia clara** (MI 0,095 bits; z +3,7 página, +6,3 sección). Tras p/f nunca hay `e` (0 %) y casi
+    no hay `sh` (sh entre ch/sh 21-24 %); tras t/k, `sh` 39-44 % y `e` 8 %. **Es una regla general de la escritura**, igual dentro
+    del texto: tras p/f, `e` 0-1 % y sh 6-10 %; tras t/k, `e` 23-40 % y sh 11-21 %. → la mayúscula obedece las mismas reglas de
+    combinación que una letra alta dentro de palabra: o forma parte de la palabra, o el escriba elige p/t/k/f según el glifo que
+    viene (p ante ch/o, t/k ante sh). Relación GRÁFICA, no de clave.
+  - Palabra sin la mayúscula: el resto no depende de cuál sea (z −0,1); su largo, poco (z +1,8/+2,4).
+  - Primeras palabras repetidas (76 palabras, 231 párrafos: tchedy ×10, pol ×10, tol ×8, polaiin ×7, pchedar ×7): misma página
+    4 % (referencia 1,1 %), misma sección 36 % (27 %): algo de agrupación por tema, sin patrón de etiqueta.
+  - Letra ANTERIOR (último glifo del párrafo previo en la MISMA página) y final del propio párrafo: nada (z −0,9…+0,3).
+  - ¿Título? la palabra marcada reaparece en su párrafo el 12 % (la 2.ª palabra, 17 %): no.
+  - Posición en la página: k y f algo más en el 1.er párrafo (45 %, 38 % frente a 26 % p): z +1,9/+2,2, débil. Secuencia dentro de
+    la página: 0,472 frente a 0,451 ± 0,017.
+  - ¿Eco de la letra en la 1.ª línea? 1,198 frente a 1,161 ± 0,031 (z +1,2): no.
+  - **Continuidad SIN orden** (todas las parejas, 374.000): empalme última palabra → 1.ª palabra sin mayúscula, misma mayúscula
+    6,98 % frente a distinta 7,56 %: no.
+  - **Conclusión**: la mayúscula no señala ninguna palabra, ni letra anterior, ni párrafo hermano; solo se ajusta al glifo que la
+    sigue con las reglas de combinación normales de la escritura (p/f no admiten `e` y casi no `sh` detrás).
 
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado

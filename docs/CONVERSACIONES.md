@@ -410,3 +410,6 @@ manifiesto).
   frecuencias (×25-150 por debajo del control positivo); queda abierto que cambien 1-2 letras → plan de 4 pasos en BITACORA E71.
 - Usuario: "¿puede haber relación entre frases que empiecen con la misma mayúscula?". E71b: no en el vocabulario ni en la
   secuencia; sí con la sección (p en recetas/estrellas). La mayúscula parece añadida delante de una palabra corriente.
+- Usuario: "estadísticas globales por si comparten estilo, letras comunes, número de palabras, continuidad… aplicado a las
+  mayúsculas". E71c: 36 rasgos, clasificador y continuidad; nada supera a barajar dentro de la página. No comparten estilo ni
+  continúan unos en otros.

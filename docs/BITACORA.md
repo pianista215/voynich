@@ -827,6 +827,17 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
     pchedar → chedar). Compatible con signo de párrafo/adorno o nulo (ya conocido en la literatura), no con selector de clave.
   - Consecuencia: tratar la letra alta inicial de párrafo como NULO en los ataques (740 glifos de ~190.000: efecto pequeño). El
     paso 2 del plan E71 queda hecho.
+- **E71c · ¿ESTILO común o CONTINUIDAD entre párrafos de la misma mayúscula?** (usuario, `scripts/analisis/estilo_mayusculas.py`,
+  `results/estilo_mayusculas.md`; 717 párrafos ≥ 12 palabras). 36 rasgos de estilo (reparto de 20 glifos, largo de palabra,
+  palabras/línea, n.º de líneas, finales -y/-n/-l/-r, inicios qo/ch/sh/o/d, letras altas, series ee, riqueza).
+  - Rasgo a rasgo, nulo = barajar dentro de la PÁGINA: máximo z +2,9 (glifo t) de 36 → azar. Barajando dentro de la ilustración
+    salen z +2…+3,7 (o, k, e, ee, largo): diferencias de PÁGINA, no de mayúscula.
+  - ¿Se adivina la mayúscula por el estilo? 39,8 % frente a 38,9 ± 2,1 % barajando dentro de la página (z +0,4).
+  - Continuidad (orden actual del libro): párrafos cercanos con la misma mayúscula algo más parecidos (+0,0145), pero igual que
+    barajando dentro de la página (+0,0125 ± 0,0053, z +0,4). Empalme última palabra → 1.ª palabra (sin la letra alta) del
+    siguiente con la misma mayúscula: 6,0 % frente a 7,5 ± 1,0 % al azar (por debajo).
+  - **Conclusión: los párrafos de una misma mayúscula NO comparten estilo ni continúan unos en otros**; todo lo que se parecen lo
+    explica la página. Encaja con E71b (signo de párrafo añadido). Salvedad: orden ACTUAL de los folios (hay bifolios cambiados).
 
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado

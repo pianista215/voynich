@@ -735,6 +735,12 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Control positivo** (`--cp`, etiquetas falsas = `o` + palabra cifrada con clave fija letra→glifo, arranque/sentido al azar, 30 % de
   etiquetas reales como ruido): 3 posiciones 0,424 frente a controles 0,285 (máx. 95 % 0,292); 1 posición 0,386 frente a 0,331; largos
   0,522 frente a 0,475. La primera versión (solo primer glifo, clave homofónica que mezclaba letras) NO lo detectaba: corregida.
+- **Resultado** (200 controles, `results/zodiaco.md`): 293 etiquetas legibles en 10 meses. Palabra, clave única: 0,246 frente a controles
+  0,233 (95 %: 0,242), p = 0,025; largos 0,479 frente a 0,442, p = 0,06. Las otras 6 variantes (tras la `o`, por sílaba) quedan POR DEBAJO
+  de sus controles (p 0,29-0,99). Con 8 pruebas, p = 0,025 no aguanta la corrección por comparaciones múltiples (Bonferroni 0,006), y la
+  ventaja (+0,013) es la tercera parte de la del control positivo (+0,13).
+- **Conclusión**: sin señal. Las etiquetas no cifran letra a letra la palabra/sílaba del Cisiojanus del día. Queda abierto que cifren
+  otra cosa (nombres de estrellas, santos completos) o con otro calendario; no lo persigo sin una idea concreta.
 
 ### E69 · ¿Código de palabras? Estadística a nivel de palabra (2026-12-12) · `scripts/analisis/palabras.py`, `fusiones.py`, `results/palabras.md`, `fusiones.md`
 - **Idea**: un código (cada palabra -> SIEMPRE la misma palabra cifrada) o cualquier cifrado sin homófonos dentro de la palabra conserva
@@ -747,11 +753,20 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   varias formas (homófonos, variantes, abreviatura variable): eso dispersa cada palabra en varias y hunde la MI, como el ruido de OCR.
 - **E69b, qué glifos son variantes**: si dos glifos son la misma letra escrita distinto, unirlos SUBE la MI; si significan distinto, la
   baja (control: unir letras reales en latín/italiano baja −0,006…−0,039; deshacer ruido e/ee/eee artificial sube +0,02…+0,10). En el
-  Voynich, de las 120 parejas de 16 glifos (media +0,001): **B: k=t 1.º (+0,035), ch=sh 2.º, l=r 3.º, a=o 6.º; A: l=r 1.º (+0,043),
-  ch=sh 2.º, k=t 5.º, a=o 7.º**. Las mismas parejas en los dos "dialectos". Unir todas las letras altas: +0,039 (B).
+  Voynich, de las 120 parejas de 16 glifos (media +0,001; medida con barajadas FIJAS, sin ruido): **B: k=t 1.º (+0,034), ch=sh 2.º
+  (+0,023), l=r 3.º, a=o 4.º (+0,015); A: l=r 1.º (+0,027), k=t 2.º (+0,015), a=o 3.º (+0,012), ch=sh 5.º (+0,009)**. Las mismas
+  parejas en los dos "dialectos". Series e+ → e: B +0,035, A +0,007. Unir todas las letras altas: +0,035 (B).
 - **Consecuencia**: k/t, ch/sh, l/r y a/o se comportan como homófonos (o como algo que no depende del contexto). El modo `homo` ya
   permite que dos glifos den la misma letra, pero fijar estas uniones quita grados de libertad al optimizador y reduce el vocabulario
   de los ataques de clave única por palabra (E54, E61).
+- **E69c, fusión voraz** (`scripts/analisis/fusion_voraz.py`, `results/fusion_voraz.md`): unir en cada paso la pareja de glifos
+  (frecuencia ≥ 200) que más sube la MI, hasta que ninguna suba > 0,002. **Controles**: latín con 6 letras partidas al azar en dos
+  variantes → recupera EXACTAMENTE las 6 (i, s, a, n, o, t), vuelve a la MI del latín limpio (0,146) y después hace una unión espuria
+  (m = s, +0,004); latín limpio → solo esa misma unión espuria (+0,004). Ganancia por azar ≈ +0,004 por paso.
+  **Voynich B**: k=t (+0,030), ch=sh (+0,025), a=o (+0,014), l=r (+0,013); después todo es ≤ +0,005 (nivel de azar). **Voynich A**:
+  l=r (+0,027), a=o (+0,015), a=y (+0,013), k=t (+0,016), ch=sh (+0,013), k=l (+0,008), y más uniones pequeñas (+0,004…+0,007).
+  El método, sin que se le diga nada, elige en B justo las 4 uniones de la quinta cola (`VMS_FUSION=k=t,ch=sh,l=r,a=o,e+`); se mantiene.
+  En A hay además a = y (las vocales a/o/y como una sola) — variante para A si la quinta cola da algo.
 
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado

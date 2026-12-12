@@ -736,6 +736,23 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   etiquetas reales como ruido): 3 posiciones 0,424 frente a controles 0,285 (máx. 95 % 0,292); 1 posición 0,386 frente a 0,331; largos
   0,522 frente a 0,475. La primera versión (solo primer glifo, clave homofónica que mezclaba letras) NO lo detectaba: corregida.
 
+### E69 · ¿Código de palabras? Estadística a nivel de palabra (2026-12-12) · `scripts/analisis/palabras.py`, `fusiones.py`, `results/palabras.md`, `fusiones.md`
+- **Idea**: un código (cada palabra -> SIEMPRE la misma palabra cifrada) o cualquier cifrado sin homófonos dentro de la palabra conserva
+  exactas las estadísticas de palabra: riqueza, hápax, cobertura de las más frecuentes, repetición y la información mutua (MI) entre
+  palabras consecutivas. Trozos de 10.000 palabras, Voynich solo párrafos.
+- **Resultado**: MI Voynich A 0,089 / B 0,131 bits frente a 0,27-0,85 en las lenguas limpias; solo se le acercan gl_pt_xv (OCR con
+  errores, 0,112) y el latín ABREVIADO de manuscritos (0,187). Las 10 palabras más frecuentes cubren el 16-17 % (lenguas 19-31 %;
+  latín abreviado 15 %). Repetición inmediata 0,8-0,9 % (lenguas 0,1 %; letanías 2 %).
+- **Lectura**: un código puro de palabras NO encaja (conservaría la MI de una lengua). Encaja con que la MISMA palabra se escriba de
+  varias formas (homófonos, variantes, abreviatura variable): eso dispersa cada palabra en varias y hunde la MI, como el ruido de OCR.
+- **E69b, qué glifos son variantes**: si dos glifos son la misma letra escrita distinto, unirlos SUBE la MI; si significan distinto, la
+  baja (control: unir letras reales en latín/italiano baja −0,006…−0,039; deshacer ruido e/ee/eee artificial sube +0,02…+0,10). En el
+  Voynich, de las 120 parejas de 16 glifos (media +0,001): **B: k=t 1.º (+0,035), ch=sh 2.º, l=r 3.º, a=o 6.º; A: l=r 1.º (+0,043),
+  ch=sh 2.º, k=t 5.º, a=o 7.º**. Las mismas parejas en los dos "dialectos". Unir todas las letras altas: +0,039 (B).
+- **Consecuencia**: k/t, ch/sh, l/r y a/o se comportan como homófonos (o como algo que no depende del contexto). El modo `homo` ya
+  permite que dos glifos den la misma letra, pero fijar estas uniones quita grados de libertad al optimizador y reduce el vocabulario
+  de los ataques de clave única por palabra (E54, E61).
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).

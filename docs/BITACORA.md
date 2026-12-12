@@ -780,6 +780,35 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Primeras comprobaciones**: en latín cifrado (30 símbolos, 20.000 letras) casi todo es coherente (699.463 colocaciones: el
   filtro homofónico es débil), pero el paso 2 pone arriba las 4 apariciones VERDADERAS de "dominus noster"/"dominus".
 
+### E71 · ¿Clave por LÍNEA o elegida por la "MAYÚSCULA"? (usuario 2026-12-12) · `scripts/analisis/clases.py`
+- **Idea**: (a) todas las primeras líneas con una clave, las segundas con otra… (en el párrafo o en la página); (b) el glifo
+  "mayúscula" con que empieza el párrafo decide la clave; (c) lo mismo con la inicial de CADA línea.
+- **Mayúsculas**: 740 párrafos (marca `<%>` de ZL3b). Primer glifo: **p 331 (45 %), t 171, k 78, f 32** (las 4 letras altas =
+  83 %), o 30, q 26, ilegible 24, d 13, y 12, s 11, cph 4, sh 4. En B: p 256, t 108, k 33, f 15; en A: p 75, t 54, k 45, f 17.
+  En la práctica, 4 "mayúsculas" + un 15 % de párrafos sin ella.
+- **Prueba 1, reparto de glifos por clase** (divergencia JS media entre clases, sin la 1.ª palabra de cada línea; nulo = barajar
+  líneas). Control positivo (latín por líneas, 5 claves distintas): **0,332 (×490 el azar)**. Voynich: línea del párrafo B 0,0073 /
+  A 0,0109 (casi todo es la 1.ª línea; sin ella 0,0018 / 0,0027, ×1,4-2,3); línea de la página 0,0070 / 0,0087; mayúscula B
+  0,0062 / A 0,0042; inicial de línea B 0,0067 / A 0,0130 (×3,4). Entre 25 y 150 veces menos que claves distintas.
+  **Sensibilidad** (2 claves por línea alterna que solo intercambian letras): un intercambio a↔e ya da 0,006 (×47); 1-4
+  intercambios al azar 0,04-0,15. → **Descartadas**: claves independientes por clase y desplazamientos tipo Alberti por clase
+  (permutan las frecuencias). **No descartable por frecuencias**: que entre clases cambien solo 1-2 parejas de letras (daría lo
+  mismo que el efecto de página).
+- **Prueba 2, ¿la clase decide la VARIANTE (k/t, ch/sh, l/r, a/o, p/f, cth/ckh)?** Barajando líneas en toda la sección salen
+  z = +3…+6 (ch/sh por línea y por mayúscula en B, k/t por mayúscula en A); **barajando DENTRO de cada página desaparece** (|z| ≤ 2,1
+  salvo l/r por línea de página en A, +3,1 de 36 pruebas). La elección de variante depende de la página (escriba/tema), no de la
+  línea ni de la mayúscula. Trampa: el nulo debe respetar la página.
+- **PLAN (de menos a más, al acabar las colas)**:
+  1. (minutos) Prueba 1 con nulo dentro de la página y curva de sensibilidad completa → cota de "cuántas letras pueden cambiar".
+  2. (minutos) ¿La mayúscula es un indicador/nulo y no texto? Primera palabra del párrafo SIN la letra alta inicial: ¿es una
+     palabra frecuente del resto? (si p/t/k/f se añaden delante de palabras normales, son señal, no letra).
+  3. (horas) Solver de clave única con símbolos ETIQUETADOS por clase (clase, glifo) — homofónico de E56 con `esq:glyph_i`/
+     `verbose`: deja que cada clase tenga su clave pero comparte lengua. Clases: 1.ª línea / resto; línea del párrafo 0-4, 5+;
+     mayúscula p/t/k/f/otra; inicial de línea. Real frente a wshuf/markov + control positivo (latín con 1-2 intercambios por clase).
+     Encaja en `scripts/pareja.py` con un `split` nuevo (`cls:<clase>:<esquema>`): sin cambiar el solver.
+  4. Variante "la mayúscula indica el DESPLAZAMIENTO" (Alberti con índice): ya cubierta por el motor (`letra = clave + shift[clase]`,
+     clases calculadas en el host). Solo si 1 da margen; hoy la frecuencia lo excluye (×25-150 por debajo).
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).

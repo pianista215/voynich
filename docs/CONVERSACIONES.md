@@ -399,3 +399,12 @@ manifiesto).
   3. `setsid nohup scripts/cola_texto.sh > state/cola_texto.log 2>&1 < /dev/null &`
   4. `setsid nohup scripts/cola_nuevos.sh > state/cola_nuevos.log 2>&1 < /dev/null &`
   5. `scripts/autosave.sh` y `.venv/bin/python scripts/vigia.py` (setsid nohup); después E68.
+
+## 2026-12-12 · Frase que crece y clave por línea
+- Usuario: "¿buscar del revés? coger una frase entera e intentar descifrarla con las palabras/caracteres que tenemos y crecer
+  hacia arriba". Es el ataque con frase probable del 2026-12-07 (lista `config/frases_probables.yaml`) + crecimiento de la clave:
+  programado E70 (`scripts/frase.py`), control positivo en marcha; la tanda completa irá detrás de la quinta cola.
+- Usuario: "anota otra idea para cuando vayamos de menos a más: ¿clave por orden de línea (todas las primeras líneas con una
+  clave, las segundas con otra)? ¿o que la mayúscula del principio decida la clave? ¿cuántas mayúsculas hay?". E71: 740 párrafos,
+  4 mayúsculas (p 45 %, t 23 %, k 11 %, f 4 %). Pruebas rápidas: claves independientes o desplazadas por clase, descartadas por
+  frecuencias (×25-150 por debajo del control positivo); queda abierto que cambien 1-2 letras → plan de 4 pasos en BITACORA E71.

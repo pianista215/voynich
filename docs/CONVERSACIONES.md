@@ -416,3 +416,7 @@ manifiesto).
 - Usuario: "No asumas nunca que el manuscrito está bien ordenado" → decisión 14 en CLAUDE.md (pruebas sin orden o dentro de la página).
 - Usuario: "¿podrían señalar palabras, letras…? la palabra que lleva la mayúscula, la letra anterior, la siguiente". E71d: solo el
   glifo siguiente depende de la mayúscula, y es la regla general de combinación (p/f no llevan e ni casi sh detrás). Nada más.
+- Usuario: "Paramos por hoy" (22:00). Parada limpia: `brutal` terminada (6240, 0 hallazgos vigentes); `transp` 2608/9504 con
+  checkpoint GPU y CPU; `pum` (15620) sin empezar. Cola de texto: 656 configuraciones, mejor Δ +0,17 (tri/B/osp_med) y
+  +0,15 (glyph/B/fr), pero con acuerdo 0,03 y 0,43 y texto sin sentido → sin señal. Bifolio rev/wordrev a medias; quinta y
+  sexta colas sin empezar. Al reanudar: cola.sh GPU y CPU (`transp pum`), autosave, vigía y colas 3.ª-6.ª.

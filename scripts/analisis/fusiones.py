@@ -49,10 +49,22 @@ def tabla(nombre, ws, fus, rng):
     return out
 
 
+def parejas(sec, rng):
+    """Las 120 parejas de 16 glifos EVA: ¿qué uniones destacan frente a una pareja cualquiera?"""
+    import itertools
+    ws = voynich(sec)[:20000]; base = mi(ws, rng); G = "oedyaklirnhcstqp"
+    r = sorted(((mi([w.replace(b, a) for w in ws], rng) - base, a + "=" + b) for a, b in itertools.combinations(G, 2)), reverse=True)
+    d = np.array([x[0] for x in r])
+    return [f"\n## Voynich {sec}: las 120 parejas de glifos EVA (media {d.mean():+.4f}, mediana {np.median(d):+.4f}, suben {(d > 0).sum()})\n",
+            "Arriba: " + ", ".join(f"{n} {x:+.3f}" for x, n in r[:10]), "", "Abajo: " + ", ".join(f"{n} {x:+.3f}" for x, n in r[-6:])]
+
+
 def main():
-    rng = np.random.default_rng(70); rep = ["# E69b · Fusiones de glifos: ¿ortografía o significado?"]
+    rng = np.random.default_rng(70); rep = ["# E69b · Fusiones de glifos: ¿ortografía o significado?",
+                                            "(Medida con barajadas FIJAS: sin ruido entre fusiones del mismo texto.)"]
     for sec in ("B", "A"):
         rep += tabla(f"Voynich {sec}", voynich(sec)[:20000], FUS, rng); print(rep[-1], flush=True)
+        rep += parejas(sec, rng); print("\n".join(rep[-3:]), flush=True)
     for lang in ("la", "it"):
         ws = (ROOT / "data/lang" / lang / "corpus.txt").read_text().split()[:20000]
         rep += tabla(f"{lang} (letras reales unidas: debe bajar)", ws, REAL, rng)

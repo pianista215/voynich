@@ -309,6 +309,9 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 - **Cuarta cola, `scripts/cola_nuevos.sh`** (2026-12-10): palabra = número (E61), mensaje en una parte (E67), glifos nulos (E60), lenguas
   abreviadas/sin vocales (E64), clave por bifolio (E65) y corte cruzado (E66). Igual que la tercera:
   reanudable; para parar, matar por PID el bash y después su `numeros.py`/`nulos.py`.
+- **Quinta cola, `scripts/cola_fusion.sh`** (2026-12-12, aprobada por el usuario): ataques de clave única (E61, E54) con ALFABETO
+  REDUCIDO (`VMS_FUSION="k=t,ch=sh,l=r,a=o,e+"`, glifos que se comportan como variantes según E69; resultados en `*_fus.jsonl`).
+  Espera a que acabe la cuarta cola. Al parar: matar su bash por PID (y su python si ya arrancó); al reanudar, relanzarla.
 
 ## Notas de corpus
 

@@ -29,13 +29,20 @@ def voynich(sec):
     return out
 
 
-def mi(ws, rng):
-    """Información mutua entre palabras consecutivas (bits), menos la de las mismas palabras barajadas (sesgo)."""
+_PERM = {}
+
+
+def mi(ws, rng, nperm=3):
+    """Información mutua entre palabras consecutivas (bits), menos la media de las mismas palabras barajadas (sesgo).
+    Las barajadas son FIJAS para cada largo de texto (mismas posiciones en todas las llamadas): al comparar fusiones del
+    mismo texto el ruido del barajado se cancela (con una barajada nueva en cada llamada había ±0,005 bits de ruido y la
+    fusión voraz lo premiaba: 'cth = m' "mejoraba" sin cambiar ni una palabra)."""
     def raw(x):
         n = len(x) - 1; b = Counter(zip(x[:-1], x[1:])); a = Counter(x[:-1]); c = Counter(x[1:])
         return sum(k / n * np.log2(k * n / (a[u] * c[v])) for (u, v), k in b.items())
-    s = list(ws); rng.shuffle(s)
-    return raw(ws) - raw(s)
+    if len(ws) not in _PERM:
+        g = np.random.default_rng(len(ws)); _PERM[len(ws)] = [g.permutation(len(ws)) for _ in range(nperm)]
+    return raw(ws) - np.mean([raw([ws[i] for i in P]) for P in _PERM[len(ws)]])
 
 
 def medidas(ws, rng):

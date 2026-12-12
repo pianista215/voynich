@@ -33,7 +33,7 @@ ap.add_argument("--solo", help="filtro (regex) de identificadores")
 ap.add_argument("--langs", help="lista, o 'derivadas' (abreviadas y sin vocales, E64)")
 a = ap.parse_args()
 LANGS = derivadas.TODAS if a.langs == "derivadas" else a.langs.split(",") if a.langs else derivadas.BASE
-OUT = ROOT / "results" / "numeros.jsonl"
+OUT = ROOT / "results" / f"numeros{p.sufijo_fusion()}.jsonl"  # VMS_FUSION -> numeros_fus.jsonl (E69)
 done = {json.loads(x)["id"] for x in OUT.read_text().splitlines()} if OUT.exists() else set()
 guard = CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"))
 NL = langmodel.NL
@@ -45,7 +45,7 @@ def palabras(sec, sep):
         if pg.illustration == "combo" or (sec in "AB" and pg.currier != sec):
             continue
         for ln in pg.lines:
-            out += [w if re.fullmatch("[a-z]+", w) else None for w in ln.replace(",", "." if sep else "").split(".") if w]
+            out += [p.fusiona(w) if re.fullmatch("[a-z]+", w) else None for w in ln.replace(",", "." if sep else "").split(".") if w]
     return out
 
 

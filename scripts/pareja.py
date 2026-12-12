@@ -29,7 +29,7 @@ ap.add_argument("--threads", type=int, default=8)
 ap.add_argument("--langs", help="lista, o 'derivadas' (abreviadas y sin vocales, E64)")
 a = ap.parse_args()
 LANGS = derivadas.TODAS if a.langs == "derivadas" else a.langs.split(",") if a.langs else derivadas.BASE
-OUT = ROOT / "results" / "pareja.jsonl"
+OUT = ROOT / "results" / f"pareja{p.sufijo_fusion()}.jsonl"  # VMS_FUSION -> pareja_fus.jsonl (E69)
 done = set()
 if OUT.exists():
     for ln in OUT.read_text().splitlines():

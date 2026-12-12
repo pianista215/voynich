@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import ctypes
 import hashlib
+import os
 import re
 import subprocess
 from collections import Counter
@@ -206,6 +207,24 @@ def control_seq(seq, ws, kind: str, seed: int):
     return np.array(out, np.int32)
 
 
+def fusiona(w: str, spec: str | None = None) -> str:
+    """Alfabeto reducido (E69): VMS_FUSION="k=t,ch=sh,l=r,a=o,e+" escribe t como k, sh como ch... y colapsa series (e+ -> e).
+    Glifos que se comportan como variantes de lo mismo (unirlos sube la información mutua entre palabras vecinas)."""
+    spec = os.environ.get("VMS_FUSION", "") if spec is None else spec
+    for op in filter(None, spec.split(",")):
+        if op.endswith("+"):
+            w = re.sub(re.escape(op[:-1]) + "+", op[:-1], w)
+        else:
+            a, b = op.split("=")
+            w = w.replace(b, a)
+    return w
+
+
+def sufijo_fusion() -> str:
+    """'' sin fusión; '_fus' si VMS_FUSION está puesto (los resultados van a otro .jsonl para no mezclarse ni saltarse)."""
+    return "_fus" if os.environ.get("VMS_FUSION") else ""
+
+
 def voynich_lines(section: str) -> list:
     from .search import pages
     out = []
@@ -213,7 +232,7 @@ def voynich_lines(section: str) -> list:
         if p.illustration == "combo" or (section in "AB" and p.currier != section):
             continue
         for ln in p.lines:
-            out.append([w if re.fullmatch("[a-z]+", w) else None for w in ln.replace(",", ".").split(".") if w])
+            out.append([fusiona(w) if re.fullmatch("[a-z]+", w) else None for w in ln.replace(",", ".").split(".") if w])
     return out
 
 

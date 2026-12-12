@@ -1,75 +1,88 @@
 # E69b · Fusiones de glifos: ¿ortografía o significado?
+(Medida con barajadas FIJAS: sin ruido entre fusiones del mismo texto.)
 
-## Voynich B (MI base 0.178 bits, 4225 tipos)
-
-| fusión | tipos | MI | cambio |
-|---|---|---|---|
-| e+ -> e | 3867 | 0.200 | +0.021 |
-| i+ -> i | 4073 | 0.194 | +0.016 |
-| ch = sh | 3870 | 0.193 | +0.015 |
-| k = t | 3844 | 0.203 | +0.025 |
-| p = f | 4162 | 0.175 | -0.003 |
-| cXh = X | 4117 | 0.174 | -0.005 |
-| q inicial fuera | 3946 | 0.178 | -0.000 |
-| o inicial fuera | 3853 | 0.176 | -0.002 |
-| y final fuera | 3949 | 0.194 | +0.016 |
-| a = o | 3864 | 0.185 | +0.007 |
-| l = r | 3892 | 0.188 | +0.010 |
-| n = r (final) | 4151 | 0.183 | +0.004 |
-| d = s | 4087 | 0.185 | +0.007 |
-| todas las gallows = k | 3548 | 0.218 | +0.039 |
-
-## Voynich A (MI base 0.072 bits, 3217 tipos)
+## Voynich B (MI base 0.173 bits, 4225 tipos)
 
 | fusión | tipos | MI | cambio |
 |---|---|---|---|
-| e+ -> e | 3056 | 0.083 | +0.011 |
-| i+ -> i | 3143 | 0.091 | +0.019 |
-| ch = sh | 2984 | 0.100 | +0.028 |
-| k = t | 2908 | 0.103 | +0.031 |
-| p = f | 3173 | 0.080 | +0.008 |
-| cXh = X | 3072 | 0.085 | +0.013 |
-| q inicial fuera | 3042 | 0.102 | +0.030 |
-| o inicial fuera | 2956 | 0.096 | +0.025 |
-| y final fuera | 2993 | 0.083 | +0.012 |
-| a = o | 2920 | 0.091 | +0.019 |
-| l = r | 2987 | 0.101 | +0.029 |
-| n = r (final) | 3160 | 0.079 | +0.008 |
-| d = s | 3092 | 0.097 | +0.025 |
-| todas las gallows = k | 2702 | 0.099 | +0.027 |
+| e+ -> e | 3867 | 0.208 | +0.035 |
+| i+ -> i | 4073 | 0.192 | +0.019 |
+| ch = sh | 3870 | 0.196 | +0.023 |
+| k = t | 3844 | 0.207 | +0.034 |
+| p = f | 4162 | 0.173 | -0.000 |
+| cXh = X | 4117 | 0.174 | +0.001 |
+| q inicial fuera | 3946 | 0.185 | +0.012 |
+| o inicial fuera | 3853 | 0.178 | +0.005 |
+| y final fuera | 3949 | 0.182 | +0.009 |
+| a = o | 3864 | 0.188 | +0.015 |
+| l = r | 3892 | 0.188 | +0.015 |
+| n = r (final) | 4151 | 0.177 | +0.004 |
+| d = s | 4087 | 0.177 | +0.004 |
+| todas las gallows = k | 3548 | 0.208 | +0.035 |
 
-## la (letras reales unidas: debe bajar) (MI base 0.153 bits, 5617 tipos)
+## Voynich B: las 120 parejas de glifos EVA (media +0.0012, mediana +0.0000, suben 61)
 
-| fusión | tipos | MI | cambio |
-|---|---|---|---|
-| e = i | 5469 | 0.147 | -0.006 |
-| o = u | 5588 | 0.145 | -0.008 |
-| c = t | 5606 | 0.146 | -0.007 |
-| s final fuera | 5377 | 0.141 | -0.012 |
-| m = n | 5612 | 0.147 | -0.006 |
+Arriba: k=t +0.034, c=s +0.023, l=r +0.015, o=a +0.015, e=d +0.012, d=k +0.007, k=l +0.006, r=s +0.005, d=s +0.004, r=n +0.004
 
-## la con ruido e/i artificial (deshacerlo debe subir) (MI base 0.079 bits, 7501 tipos)
+Abajo: y=a -0.001, y=l -0.001, o=y -0.001, y=s -0.001, l=s -0.002, y=r -0.003
+
+## Voynich A (MI base 0.083 bits, 3217 tipos)
 
 | fusión | tipos | MI | cambio |
 |---|---|---|---|
-| e+ -> e | 6628 | 0.096 | +0.017 |
-| i+ -> i | 6563 | 0.120 | +0.041 |
-| ambas | 5611 | 0.154 | +0.075 |
+| e+ -> e | 3056 | 0.090 | +0.007 |
+| i+ -> i | 3143 | 0.091 | +0.007 |
+| ch = sh | 2984 | 0.093 | +0.009 |
+| k = t | 2908 | 0.099 | +0.015 |
+| p = f | 3173 | 0.083 | -0.000 |
+| cXh = X | 3072 | 0.084 | +0.001 |
+| q inicial fuera | 3042 | 0.092 | +0.008 |
+| o inicial fuera | 2956 | 0.088 | +0.005 |
+| y final fuera | 2993 | 0.086 | +0.003 |
+| a = o | 2920 | 0.096 | +0.012 |
+| l = r | 2987 | 0.110 | +0.027 |
+| n = r (final) | 3160 | 0.083 | -0.000 |
+| d = s | 3092 | 0.082 | -0.001 |
+| todas las gallows = k | 2702 | 0.101 | +0.018 |
+
+## Voynich A: las 120 parejas de glifos EVA (media +0.0009, mediana +0.0000, suben 59)
+
+Arriba: l=r +0.027, k=t +0.015, o=a +0.012, o=y +0.012, c=s +0.009, d=k +0.009, d=t +0.003, c=t +0.003, k=l +0.002, e=k +0.002
+
+Abajo: d=l -0.001, d=s -0.001, y=r -0.002, o=r -0.003, o=s -0.003, y=s -0.003
+
+## la (letras reales unidas: debe bajar) (MI base 0.146 bits, 5617 tipos)
+
+| fusión | tipos | MI | cambio |
+|---|---|---|---|
+| e = i | 5469 | 0.140 | -0.006 |
+| o = u | 5588 | 0.147 | +0.000 |
+| c = t | 5606 | 0.146 | -0.000 |
+| s final fuera | 5377 | 0.145 | -0.002 |
+| m = n | 5612 | 0.145 | -0.001 |
+
+## la con ruido e/i artificial (deshacerlo debe subir) (MI base 0.085 bits, 7526 tipos)
+
+| fusión | tipos | MI | cambio |
+|---|---|---|---|
+| e+ -> e | 6623 | 0.100 | +0.014 |
+| i+ -> i | 6583 | 0.123 | +0.038 |
+| ambas | 5611 | 0.147 | +0.062 |
 
 ## it (letras reales unidas: debe bajar) (MI base 0.370 bits, 4517 tipos)
 
 | fusión | tipos | MI | cambio |
 |---|---|---|---|
-| e = i | 4277 | 0.331 | -0.039 |
-| o = u | 4495 | 0.372 | +0.002 |
-| c = t | 4452 | 0.366 | -0.005 |
-| s final fuera | 4516 | 0.375 | +0.005 |
-| m = n | 4489 | 0.371 | +0.001 |
+| e = i | 4277 | 0.326 | -0.044 |
+| o = u | 4495 | 0.369 | -0.000 |
+| c = t | 4452 | 0.369 | -0.000 |
+| s final fuera | 4516 | 0.370 | -0.000 |
+| m = n | 4489 | 0.366 | -0.004 |
 
-## it con ruido e/i artificial (deshacerlo debe subir) (MI base 0.262 bits, 5633 tipos)
+## it con ruido e/i artificial (deshacerlo debe subir) (MI base 0.275 bits, 5602 tipos)
 
 | fusión | tipos | MI | cambio |
 |---|---|---|---|
-| e+ -> e | 5018 | 0.322 | +0.061 |
-| i+ -> i | 5140 | 0.324 | +0.062 |
-| ambas | 4507 | 0.362 | +0.100 |
+| e+ -> e | 5021 | 0.323 | +0.049 |
+| i+ -> i | 5129 | 0.319 | +0.044 |
+| ambas | 4507 | 0.371 | +0.096 |

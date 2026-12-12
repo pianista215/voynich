@@ -312,6 +312,8 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 - **Quinta cola, `scripts/cola_fusion.sh`** (2026-12-12, aprobada por el usuario): ataques de clave única (E61, E54) con ALFABETO
   REDUCIDO (`VMS_FUSION="k=t,ch=sh,l=r,a=o,e+"`, glifos que se comportan como variantes según E69; resultados en `*_fus.jsonl`).
   Espera a que acabe la cuarta cola. Al parar: matar su bash por PID (y su python si ya arrancó); al reanudar, relanzarla.
+- **Sexta cola, `scripts/cola_frase.sh`** (2026-12-12): E70, frase probable que CRECE (`scripts/frase.py`; control positivo: rescata
+  claves que el solver libre no encuentra). Espera a la quinta. Parar y reanudar igual que la quinta.
 
 ## Notas de corpus
 

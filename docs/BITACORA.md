@@ -779,6 +779,14 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   solver). Controles con el mismo proceso: Markov-1 y palabras barajadas; delta = ganancia real − mejor control.
 - **Primeras comprobaciones**: en latín cifrado (30 símbolos, 20.000 letras) casi todo es coherente (699.463 colocaciones: el
   filtro homofónico es débil), pero el paso 2 pone arriba las 4 apariciones VERDADERAS de "dominus noster"/"dominus".
+- **Control positivo** (`--cp`, latín del 20 % final cifrado homofónico, 3 frases metidas; 400.000 iteraciones, 4 arranques;
+  `state/frase_cp.log`): cuando el solver libre ya acierta (30 símbolos; 60 símbolos con 4000 letras) la frase no cambia nada
+  (ganancia 0, acierto 100 %) y las frases verdaderas salen en el top (2/3). **Caso clave: 80 símbolos, 20.000 letras — el solver
+  libre FRACASA (acierto 0 %) y la frase "in nomine domini" (aparición natural) hace crecer la clave al 100 %, ganancia +0,533**;
+  descifrado: "…incurribusethi…nosauteminnominedominideinostriinuocab…". Controles Markov: ganancia máx. −0,007…−0,057 (la frase
+  falsa SIEMPRE estropea). → el método sirve justo donde los ataques a ciegas se atascan, y el control no da falsos positivos.
+- **Tanda real**: sexta cola `scripts/cola_frase.sh` (espera a la quinta): esq:verbose y par, sin y con alfabeto reducido;
+  después esq:glyph_i y tri. B/A × fwd/rev × 13 lenguas, 5 colocaciones por texto, 8 hilos. → `results/frase{_fus}.jsonl`.
 
 ### E71 · ¿Clave por LÍNEA o elegida por la "MAYÚSCULA"? (usuario 2026-12-12) · `scripts/analisis/clases.py`
 - **Idea**: (a) todas las primeras líneas con una clave, las segundas con otra… (en el párrafo o en la página); (b) el glifo

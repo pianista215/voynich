@@ -26,7 +26,9 @@ ap.add_argument("--sections", default="B,A")
 ap.add_argument("--directions", default="fwd,rev")
 ap.add_argument("--langs")
 ap.add_argument("--threads", type=int, default=4)
+ap.add_argument("--k", type=int, default=10, help="colocaciones que se hacen crecer con el solver por texto")
 ap.add_argument("--cp", action="store_true")
+ap.add_argument("--casos", help="control positivo: índices de los casos (0-6)")
 a = ap.parse_args()
 ITERS = lambda split: 200_000 if split.startswith("esq:") else 1_000_000  # noqa: E731
 
@@ -37,7 +39,9 @@ def cp():
     w = (ROOT / "data/lang/la/corpus.txt").read_text().split()
     base = langmodel.to_ids("".join(w[int(len(w) * .8):])).astype(int)
     fr = F.frases(lang)
-    for n, nsym, seed in ((20000, 30, 1), (4000, 30, 2), (20000, 80, 3), (4000, 60, 4)):
+    for n, nsym, seed in [c for i, c in enumerate(((20000, 30, 1), (4000, 30, 2), (20000, 80, 3), (4000, 60, 4),
+                                                    (20000, 100, 5), (20000, 80, 6), (8000, 80, 7)))
+                          if a.casos is None or str(i) in a.casos.split(",")]:
         rng = np.random.default_rng(seed)
         x = list(base[:n]); verdad_pos = []
         for j in rng.choice(len(fr), 3, replace=False):
@@ -52,6 +56,8 @@ def cp():
             pos[s] = np.flatnonzero((W == c).all(1)).tolist()
         t = time.time()
         for kind in ("real", "markov"):
+            if kind == "markov" and a.casos and "real" in a.casos:
+                continue
             sq = seq if kind == "real" else p.control_seq(seq, None, "markov", 1)
             r = F.evalua(sq, np.zeros(nsym, np.int32), lang, 400_000, threads=a.threads)
             acc = lambda k: round(float((k[sq] == verdad[sq]).mean()), 3) if kind == "real" else None  # noqa: E731
@@ -59,7 +65,9 @@ def cp():
             print(f"CP n={n} nsym={nsym} {kind:6s} col={r['ncol']} libre {r['libre']:.4f} acierto {acc(r['_libre'])} | "
                   f"gan.max {(r['ganmax'] or 0):+.4f} | frases verdaderas en el top: {len(verdaderas)}/{len(pos)} "
                   + " ".join(f"[{e['frase']} t={e['t']} gan={e['gan']:+.4f} acierto={acc(e['_key'])}]" for e in verdaderas)
-                  + f" | mejor: {r['top'][0]['frase'] if r['top'] else '-'} gan {(r['ganmax'] or 0):+.4f} ({time.time()-t:.0f}s)",
+                  + f" | mejor: {r['top'][0]['frase'] if r['top'] else '-'} gan {(r['ganmax'] or 0):+.4f}"
+                  + (f" acierto {acc(r['top'][0]['_key'])} texto {r['top'][0]['texto'][:60]}" if r['top'] else "")
+                  + f" ({time.time()-t:.0f}s)",
                   flush=True)
 
 
@@ -86,7 +94,7 @@ for split in a.splits.split(","):
                 t = time.time(); rec = {"id": cid, "n": len(seq), "nsym": len(vocab)}
                 for kind in ("real", "markov", "wshuf"):
                     s = seq if kind == "real" else p.control_seq(seq, ws, kind, 1)
-                    r = F.limpia(F.evalua(s, cls, lang, ITERS(split), threads=a.threads))
+                    r = F.limpia(F.evalua(s, cls, lang, ITERS(split), k=a.k, threads=a.threads))
                     if kind != "real":
                         r.pop("top")
                     rec[kind] = r

@@ -768,6 +768,18 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   El método, sin que se le diga nada, elige en B justo las 4 uniones de la quinta cola (`VMS_FUSION=k=t,ch=sh,l=r,a=o,e+`); se mantiene.
   En A hay además a = y (las vocales a/o/y como una sola) — variante para A si la quinta cola da algo.
 
+### E70 · Frase probable que CRECE (usuario 2026-12-07 y 2026-12-12: "buscar del revés y crecer hacia arriba") · `voynich/frase.py`, `voynich/cpu/frase.cpp`, `scripts/frase.py`
+- **Idea**: en vez de buscar la clave a ciegas, suponer una frase (`config/frases_probables.yaml`, 73 conceptos a mano en 12
+  lenguas, 106-123 frases de ≥ 6 letras por lengua), colocarla en cada posición y dejar que la clave parcial que da "crezca" al
+  resto del manuscrito.
+- **Método**: (1) colocar: homofónico → dos letras DISTINTAS no pueden caer en el mismo símbolo. (2) crecer barato: la clave
+  parcial se aplica a todo el texto; las parejas de símbolos fijados contiguos (o a un hueco) se puntúan con la PMI de letras de
+  la lengua, quitando la propia ventana: t = suma/√parejas. (3) las 10 mejores colocaciones se congelan en el solver homofónico
+  de E54 (copia con símbolos fijos, `frase_sa`) y se completa la clave; ganancia = puntuación con frase − sin frase (mismo
+  solver). Controles con el mismo proceso: Markov-1 y palabras barajadas; delta = ganancia real − mejor control.
+- **Primeras comprobaciones**: en latín cifrado (30 símbolos, 20.000 letras) casi todo es coherente (699.463 colocaciones: el
+  filtro homofónico es débil), pero el paso 2 pone arriba las 4 apariciones VERDADERAS de "dominus noster"/"dominus".
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).

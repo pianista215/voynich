@@ -816,6 +816,17 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
      Encaja en `scripts/pareja.py` con un `split` nuevo (`cls:<clase>:<esquema>`): sin cambiar el solver.
   4. Variante "la mayúscula indica el DESPLAZAMIENTO" (Alberti con índice): ya cubierta por el motor (`letra = clave + shift[clase]`,
      clases calculadas en el host). Solo si 1 da margen; hoy la frecuencia lo excluye (×25-150 por debajo).
+- **E71b · ¿Relación entre párrafos con la MISMA mayúscula?** (usuario, `scripts/analisis/mayusculas.py`, `results/mayusculas.md`):
+  - Depende de la SECCIÓN: p domina en estrellas/recetas (53 %) y textos sin dibujo (71 %); herbario más repartido (p 37, t 28,
+    k 17 %); cosmológica t 43 %; astronómica casi sin mayúscula (76 % "otra"). El 1.er párrafo de la página lleva k el doble (17 % / 8 %).
+  - **Vocabulario: NINGUNA relación.** Coseno entre párrafos misma − distinta mayúscula, nulo = barajar dentro de la página:
+    |z| ≤ 1,5 en p/t/k/f, en la misma página y entre páginas. Secuencia (misma mayúscula que el párrafo anterior): 0,472 frente a
+    0,449 ± 0,017 (z 1,3). Largo del párrafo igual (37-44 palabras).
+  - **La mayúscula parece AÑADIDA a una palabra corriente**: la 1.ª palabra entera existe en el resto del texto solo el 19-47 %
+    (palabras con letra alta inicial dentro del texto: 77 %); quitándole la letra alta existe el 62-75 % (pol → ol, tchedy → chedy,
+    pchedar → chedar). Compatible con signo de párrafo/adorno o nulo (ya conocido en la literatura), no con selector de clave.
+  - Consecuencia: tratar la letra alta inicial de párrafo como NULO en los ataques (740 glifos de ~190.000: efecto pequeño). El
+    paso 2 del plan E71 queda hecho.
 
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado

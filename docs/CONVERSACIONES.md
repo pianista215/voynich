@@ -408,3 +408,5 @@ manifiesto).
   clave, las segundas con otra)? ¿o que la mayúscula del principio decida la clave? ¿cuántas mayúsculas hay?". E71: 740 párrafos,
   4 mayúsculas (p 45 %, t 23 %, k 11 %, f 4 %). Pruebas rápidas: claves independientes o desplazadas por clase, descartadas por
   frecuencias (×25-150 por debajo del control positivo); queda abierto que cambien 1-2 letras → plan de 4 pasos en BITACORA E71.
+- Usuario: "¿puede haber relación entre frases que empiecen con la misma mayúscula?". E71b: no en el vocabulario ni en la
+  secuencia; sí con la sección (p en recetas/estrellas). La mayúscula parece añadida delante de una palabra corriente.

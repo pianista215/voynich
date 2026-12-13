@@ -435,3 +435,7 @@ manifiesto).
   lleva menos información por glifo que una lengua, así que hay que agrupar glifos y no sabemos cómo; además nomenclátor,
   abreviatura o tabla tipo Naibbe. Pendiente: "siembra" de extremo a extremo (página falsa cifrada en la propia cola,
   del lector al detector de hallazgos), cuando haya CPU libre.
+- Usuario: "Paralo que vamos a descansar por hoy" (19:23). Parada limpia: `transp` a medias con checkpoint GPU y CPU, `pum`
+  sin empezar; termin rev/wordrev (E55) y parte ini/fin_palabra (E67) a medias (reanudables); corte cruzado (E66) terminado
+  sin señal (mejor +0,089; ac2 alto también en su control wshuf). Hallazgos vigentes: 0. Al reanudar: vigía, cola.sh GPU y
+  CPU (`transp pum`), autosave y colas 3.ª-7.ª (la 7.ª, bolsa, espera a la 3.ª).

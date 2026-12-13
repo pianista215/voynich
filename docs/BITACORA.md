@@ -859,6 +859,38 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   - **Conclusión**: la mayúscula no señala ninguna palabra, ni letra anterior, ni párrafo hermano; solo se ajusta al glifo que la
     sigue con las reglas de combinación normales de la escritura (p/f no admiten `e` y casi no `sh` detrás).
 
+### E71e · Paso 1 del plan E71: sensibilidad de "clave por clase" (2026-12-13) · `scripts/analisis/sensibilidad_clases.py`
+- Reparto de glifos por clase (JS medio) frente a barajar DENTRO de la página (líneas; párrafos enteros para la mayúscula),
+  sin la 1.ª palabra de cada línea. Curva de sensibilidad inyectando en el PROPIO Voynich una clave distinta (m intercambios
+  de glifos) en una clase. Resultado en `results/sensibilidad_clases.md`.
+- **La 1.ª línea de párrafo es distinta** (z +29 B, +32 A; efecto conocido de primera línea). Sin ella, NINGUNA clase se
+  separa: línea en párrafo z −0,9/+1,6, línea en página +1,3/+0,6, mayúscula +1,4/−0,4 (nulo por párrafos), inicial de
+  línea +1,0/0,0. Los z altos de la versión anterior venían de la 1.ª línea y de agrupar líneas de un mismo párrafo.
+- Sensibilidad: 2 intercambios (4 glifos con otra letra) se detectan casi siempre (z +3…+36 sobre m=0); 1 intercambio
+  solo en las clases grandes y con glifos frecuentes. **Cota: entre clases cambiaría como mucho UNA pareja de glifos.**
+  Un desplazamiento por mayúscula (paso 4) cambia todas las letras → descartado. El paso 3 (solver con símbolos por clase)
+  queda con prioridad baja (solo cubriría ese margen de una pareja).
+
+### E72 · "Bolsa de palabras": clave única sin mirar el orden de las palabras (usuario 2026-12-13) · `voynich/bolsa.py`, `scripts/bolsa.py`
+- Pregunta: ¿y si el texto es un puzzle (trozos de un sitio combinados con otros)? Con trozos grandes los ataques de siempre
+  verían palabras; un puzzle fino (letras) aplanaría el texto y el Voynich es MÁS predecible que una lengua (E16). Hueco:
+  palabras cambiadas de sitio + clave homofónica sobre TODO el manuscrito (los anagramas solo se hicieron por página).
+- Método: modelo de lengua de 25 símbolos (24 letras + ESPACIO) entrenado con las palabras del corpus BARAJADAS (solo ve el
+  interior de la palabra y sus bordes); el Voynich palabra a palabra con los espacios del manuscrito como espacio fijo;
+  recocido `cpu/bolsa.cpp` (copia de pareja.cpp con 25 letras y símbolos fijos). Medidas: legibilidad de palabras,
+  palabras del diccionario (fracción de apariciones de ≥ 3 letras, tipos distintos de ≥ 4) y acuerdo, frente a controles
+  markov1/markov2 DENTRO de la palabra. `rev` = `wordrev` (sin orden).
+- **Control positivo** (`results/bolsa_cp.log`; palabras no vistas, barajadas, homofónico): latín 20.000 palabras/40 símbolos
+  acierto 100 %, diccionario 83 % (control 16 %); 5.000 palabras 100 % (81 % vs 16 %); 80 símbolos 100 %; italiano 60
+  símbolos 100 % (90 % vs 29 %); occitano resuelto con modelo catalán 97,5 % pero la diferencia es pequeña (leg +0,04,
+  diccionario 42 % vs 31 %) aunque se lee ("son resposta … en fontanilla que de li requis"). El acuerdo NO discrimina
+  aquí (los controles markov también dan 1,00): deciden diccionario y legibilidad frente a controles, y leer los mejores.
+- Séptima cola `scripts/cola_bolsa.sh`: espera a que acabe la tercera (cola_texto) para no añadir carga; esq:verbose,
+  apr_todo, glyph_i, después par, glyph, tri × B/A × fwd/rev × 13 lenguas (~300 configuraciones, ~4-5 min cada una).
+- Primeras pruebas en el Voynich (texto sin sentido: "eiumes mec ds meime iseius seius"); sin señal:
+  esq:verbose/B/fwd/la: leg 0.726 (m1 0.628, m2 0.682), diccionario 0.238 (m2 0.204), acuerdo 0.21 (m2 0.05).
+  esq:verbose/B/fwd/it: leg 0.714 (m1 0.691, m2 0.724), diccionario 0.360 (m2 0.370), acuerdo 0.38 (m2 0.67).
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).

@@ -317,6 +317,8 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
   Espera a que acabe la cuarta cola. Al parar: matar su bash por PID (y su python si ya arrancó); al reanudar, relanzarla.
 - **Sexta cola, `scripts/cola_frase.sh`** (2026-12-12): E70, frase probable que CRECE (`scripts/frase.py`; control positivo: rescata
   claves que el solver libre no encuentra). Espera a la quinta. Parar y reanudar igual que la quinta.
+- **Séptima cola, `scripts/cola_bolsa.sh`** (2026-12-13): E72, "bolsa de palabras" (clave única sin mirar el orden de las palabras,
+  `scripts/bolsa.py`). Espera a que acabe la TERCERA (cola_texto). Parar y reanudar igual que la quinta.
 
 ## Notas de corpus
 

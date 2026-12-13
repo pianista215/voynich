@@ -420,3 +420,18 @@ manifiesto).
   checkpoint GPU y CPU; `pum` (15620) sin empezar. Cola de texto: 656 configuraciones, mejor Δ +0,17 (tri/B/osp_med) y
   +0,15 (glyph/B/fr), pero con acuerdo 0,03 y 0,43 y texto sin sentido → sin señal. Bifolio rev/wordrev a medias; quinta y
   sexta colas sin empezar. Al reanudar: cola.sh GPU y CPU (`transp pum`), autosave, vigía y colas 3.ª-6.ª.
+
+## 2026-12-13 · Puzzle, bolsa de palabras y ¿fallo nuestro?
+- Usuario: "Continuamos" → relanzadas todas las colas (transp y pum retoman del checkpoint). E71e (paso 1 del plan de
+  mayúsculas): sin la 1.ª línea de párrafo ninguna clase se separa; la prueba detecta 2 intercambios de glifos → como mucho
+  cambiaría UNA pareja entre clases; el desplazamiento por mayúscula queda descartado.
+- Usuario: "¿Podría ser un puzzle, trozos de un sitio combinados con otros? Aunque no hemos encontrado ni una palabra".
+  Respuesta: trozos grandes no esconderían palabras (los cuadrigramas siguen dentro del trozo); un puzzle fino aplanaría el
+  texto y el Voynich es más predecible que una lengua; palabras cambiadas de sitio = anagramas (por página). Hueco: lo
+  mismo sobre todo el manuscrito → E72 "bolsa de palabras" ("Ok. Prepáralo"); control positivo OK; séptima cola.
+- Usuario: "¿Cómo explicas que no hayamos encontrado ninguna palabra? ¿Fallo de implementación? ¿Eres estricto?".
+  Respuesta: los controles positivos usan el mismo código y recuperan 96-100 %; el umbral (+0,15) queda muy por debajo
+  de lo que da una solución real (+0,5) y los casi hallazgos (428) se revisan. Lo débil es la hipótesis: el Voynich
+  lleva menos información por glifo que una lengua, así que hay que agrupar glifos y no sabemos cómo; además nomenclátor,
+  abreviatura o tabla tipo Naibbe. Pendiente: "siembra" de extremo a extremo (página falsa cifrada en la propia cola,
+  del lector al detector de hallazgos), cuando haya CPU libre.

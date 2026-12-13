@@ -1,0 +1,15 @@
+la->la n=20000 nsym=40: acierto 1.000 leg 1.000 acuerdo 1.00 tok3 0.828 tipos4 1868 | markov2 leg 0.846 tok3 0.162 tipos4 278 acuerdo 1.00 223s
+   exaudisti etenim ea condemnabunt in domini domini sedem propagines misericordiam haec eloquium recto noster factus maturitate tua si peccatorum dexter
+   ctrl: et sin te ment diaet perum seph databi mis salum a pos mancitum supiripilit scus caph et in cum bent  techo/suelo -0.686/-1.979
+la->la n=5000 nsym=40: acierto 1.000 leg 0.999 acuerdo 1.00 tok3 0.814 tipos4 1074 | markov2 leg 0.843 tok3 0.160 tipos4 127 acuerdo 1.00 61s
+   in portantes usquequo in luna omnes et clamauerunt longitudine quot quaerant da bene iacob aaron et quae perambulante leuaui si uirtus rapiant seruant
+   ctrl: noc et anificentur cantelem manedes ego et no dem sioneratuocum et uitagnus dem faccium nonsgra et s  techo/suelo -0.686/-1.979
+la->la n=20000 nsym=80: acierto 1.000 leg 1.000 acuerdo 1.00 tok3 0.828 tipos4 1868 | markov2 leg 0.851 tok3 0.169 tipos4 328 acuerdo 1.00 124s
+   mihi domine laqueum comedentis usque saluos ad ossa autem in et te clamaui crassitudo et dolosi cor diapsalma anima adnuntiate tempus dextris inferno 
+   ctrl: nonper bent terum domiculatium lae daut pro quia ea quit tent meius me pauis iam micum eram lacienia  techo/suelo -0.686/-1.979
+it->it n=20000 nsym=60: acierto 1.000 leg 1.003 acuerdo 1.00 tok3 0.896 tipos4 2526 | markov2 leg 0.891 tok3 0.286 tipos4 589 acuerdo 1.00 182s
+   piu uno sepellito il afflitti mercatante disse io l che e nquisitore lontano ui fu tu che se da uomo farle tirare modo la si uolle seguitasse seruiua 
+   ctrl: e l da il n no dile pagnea fusi simpiui costra cononedel li rizior aued diannouella co facqui ede og  techo/suelo -0.709/-2.089
+oc->ca n=20000 nsym=40: acierto 0.975 leg 0.740 acuerdo 1.00 tok3 0.422 tipos4 495 | markov2 leg 0.698 tok3 0.311 tipos4 271 acuerdo 0.70 183s
+   mentaire son resposta partie luoc e en fontanilla que de li requis et s ab flors coindes en non al aissi ab ma es sos de la de anc ai
+   ctrl: ta fais det ats doubue trem drapli sufregui fina qu ui ser gauardon ta bocc una fagmenets mi moubtie  techo/suelo -0.690/-1.999

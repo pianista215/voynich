@@ -222,10 +222,13 @@ def fusiona(w: str, spec: str | None = None) -> str:
 
 def sufijo_fusion() -> str:
     """'' sin fusión; '_fus' si VMS_FUSION está puesto (los resultados van a otro .jsonl para no mezclarse ni saltarse)."""
-    return "_fus" if os.environ.get("VMS_FUSION") else ""
+    return ("_lim" if os.environ.get("VMS_LIMPIO") else "") + ("_fus" if os.environ.get("VMS_FUSION") else "")
 
 
 def voynich_lines(section: str) -> list:
+    if os.environ.get("VMS_LIMPIO"):              # E73: texto sin las manías del escriba (limpia.py)
+        from .limpia import lineas
+        return [[fusiona(w) if re.fullmatch("[a-z]+", w) else None for w in ws] for ws in lineas(section)]
     from .search import pages
     out = []
     for p in pages().values():

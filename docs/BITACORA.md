@@ -891,6 +891,23 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   esq:verbose/B/fwd/la: leg 0.726 (m1 0.628, m2 0.682), diccionario 0.238 (m2 0.204), acuerdo 0.21 (m2 0.05).
   esq:verbose/B/fwd/it: leg 0.714 (m1 0.691, m2 0.724), diccionario 0.360 (m2 0.370), acuerdo 0.38 (m2 0.67).
 
+### E73 · Deshacer las "manías del escriba" (idea elegida por el usuario, 2026-12-19) · `scripts/analisis/manias.py`, `manias_equiv.py`, `voynich/limpia.py`
+- **Pregunta**: ¿hay glifos que dependen del SITIO y no del mensaje, y se pueden deshacer con reglas sencillas? Referencia = palabras
+  interiores de líneas normales; por sitio, JS de bigramas de glifos; reglas voraces (cambiar/quitar/añadir) aprendidas en media muestra
+  de páginas y medidas en la otra media. Todo dentro de la línea (decisión 14).
+- **Control positivo** (latín con 4 manías inventadas): las 4 recuperadas (67-110 % del exceso en páginas no vistas). **Negativo** (latín
+  normal): ninguna regla en los sitios de línea; tras -d inventa una floja (6 %, y baja las palabras conocidas).
+- **Voynich** (`results/manias.md`, `manias_equiv.md`; % = exceso quitado en páginas no vistas): inicial de párrafo, quitar p (B 50 %, A 44 %)
+  y t; 1.ª línea p→k (34 %, 47 %), f y cph también; fin de línea m→r (21 %, 10 %; l casi empata, `in` también en B); inicio de línea, quitar y
+  (22 %, 19 %) y s (B 21 %). Quitar d al inicio: B flojo, A NO (−14 %). Son fenómenos conocidos en la literatura; lo nuestro es la regla y su
+  validación. **Detrás de cada final (-y, -n, -l, -r…) ninguna regla sencilla lo explica** (como en el latín, donde ese enlace es lengua).
+- **Texto limpio** (`VMS_LIMPIO=1` → `*_lim.jsonl`): toca 7,9 % (A) y 10,8 % (B) de las palabras; sin reglas sale idéntico al original. Tipos
+  −7 % / −10 %; h2 2,343→2,289 (A) y 2,108→2,043 (B): queda AÚN más predecible, no más parecido a una lengua.
+- **Límite**: E54 aguanta 20-30 % de símbolos equivocados, así que un 8-11 % de palabras tocadas no explica por sí solo que no salga nada.
+- Primeras 7 configuraciones (esq, fwd, la/it/fr): Δ −0,06…+0,06, como el original. Acuerdo 0,987 en verbose/A/fwd/fr: NO es señal (en los
+  312 esq originales hay acuerdo ≥ 0,95 en 38 reales, 38 wshuf y 37 markov; texto sin sentido).
+- Octava cola `scripts/cola_limpio.sh`: espera a la 3.ª y va DELANTE de la 7.ª (bolsa), que ahora la espera.
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).

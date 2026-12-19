@@ -439,3 +439,9 @@ manifiesto).
   sin empezar; termin rev/wordrev (E55) y parte ini/fin_palabra (E67) a medias (reanudables); corte cruzado (E66) terminado
   sin señal (mejor +0,089; ac2 alto también en su control wshuf). Hallazgos vigentes: 0. Al reanudar: vigía, cola.sh GPU y
   CPU (`transp pum`), autosave y colas 3.ª-7.ª (la 7.ª, bolsa, espera a la 3.ª).
+
+## 2026-12-19 · Nuevas ideas y manías del escriba
+- Usuario: pide nuevas formas de afrontarlo. Propuestas: (1) examen con un cifrado tipo Naibbe por toda la cadena ("siembra"); (2) buscar
+  agrupación y clave a la vez; (3) deshacer las manías del escriba; (4) misma planta en herbario y farmacia; (5) forma de las recetas frente a
+  libros conocidos; (6) nomenclátor; (7) transcripción de Takahashi; (8) imágenes de los glifos.
+- Usuario: "Me fiaría más de la 3 que del resto. De momento plantéate la 3" → E73: reglas validadas, texto limpio y octava cola.

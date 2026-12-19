@@ -3,7 +3,7 @@
 # palabras (por si el texto es un puzzle de trozos). Arranca cuando acaba la tercera cola (cola_texto.sh), para no añadir
 # carga a la CPU. Reanudable (salta lo hecho): results/bolsa.jsonl. Para parar: matar este bash y su python por PID.
 cd "$(dirname "$0")/.."
-while ps -eo args | grep -q "^bash scripts/cola_texto\.sh"; do sleep 60; done
+while ps -eo args | grep -q "^bash scripts/cola_\(texto\|limpio\)\.sh"; do sleep 60; done
 [ -e state/EMERGENCIA ] && exit 1
 PY="nice -n 5 .venv/bin/python -W ignore"
 echo "== cola_bolsa $(date '+%F %T')"

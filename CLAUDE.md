@@ -318,7 +318,10 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 - **Sexta cola, `scripts/cola_frase.sh`** (2026-12-12): E70, frase probable que CRECE (`scripts/frase.py`; control positivo: rescata
   claves que el solver libre no encuentra). Espera a la quinta. Parar y reanudar igual que la quinta.
 - **Séptima cola, `scripts/cola_bolsa.sh`** (2026-12-13): E72, "bolsa de palabras" (clave única sin mirar el orden de las palabras,
-  `scripts/bolsa.py`). Espera a que acabe la TERCERA (cola_texto). Parar y reanudar igual que la quinta.
+  `scripts/bolsa.py`). Espera a que acabe la TERCERA (cola_texto) y la OCTAVA (cola_limpio). Parar y reanudar igual que la quinta.
+- **Octava cola, `scripts/cola_limpio.sh`** (2026-12-19): E73, ataques de clave única sobre el texto LIMPIO, sin las manías del escriba
+  (`VMS_LIMPIO=1`, `voynich/limpia.py`; resultados en `*_lim.jsonl`). Espera a la tercera y va antes que la séptima. Al reanudar, lanzarla
+  ANTES que `cola_bolsa.sh`.
 
 ## Notas de corpus
 

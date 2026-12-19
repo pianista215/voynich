@@ -1,7 +1,7 @@
 # Hallazgo #98548 — osp_med · f58v · homo
 
 **Estado: ACTIVO**
-· primera vez: 2026-12-13 19:05 · última comprobación: 2026-12-19 19:28
+· primera vez: 2026-12-13 19:05 · última comprobación: 2026-12-19 20:29
 
 **Motivo:** palabras z=5.5 (+4.3 sobre control, 3 largas)
 

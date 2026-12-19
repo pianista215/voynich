@@ -445,3 +445,8 @@ manifiesto).
   agrupación y clave a la vez; (3) deshacer las manías del escriba; (4) misma planta en herbario y farmacia; (5) forma de las recetas frente a
   libros conocidos; (6) nomenclátor; (7) transcripción de Takahashi; (8) imágenes de los glifos.
 - Usuario: "Me fiaría más de la 3 que del resto. De momento plantéate la 3" → E73: reglas validadas, texto limpio y octava cola.
+- Propuesta tras E73: buscar agrupación y clave a la vez sobre el texto limpio. Usuario: "Primero dame el estado y anótalo como idea pero
+  por ahora no la programes" → anotada en BITACORA (Pendiente / ideas). Sin código ni cola.
+- Estado 20:37: `transp` 9008/9504, `pum` 15620 sin empezar, E55 138/156, E67 301/390; sin señal. Revisados 6 hallazgos automáticos sin
+  veredicto (9155, 97492, 97840, 98548, 99336, 99910): descartados. **Corrección**: el "Hallazgos vigentes: 0" del 13-12 no era exacto;
+  los cuatro primeros ya estaban activos y sin revisar.

@@ -936,6 +936,13 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 
 ## Pendiente / ideas
 
+- **IDEA ANOTADA, SIN PROGRAMAR (2026-12-19; el usuario: "anótalo como idea pero por ahora no la programes"): buscar la AGRUPACIÓN de
+  glifos y la CLAVE a la vez, sobre el texto limpio (E73).** Hoy la agrupación se fija antes (`verbose`, `glyph_i`, `apr_todo`…) y luego se
+  busca la clave: si la agrupación es mala, ninguna clave puede salir. Esbozo: recocido con dos tipos de movimiento, (a) cambiar la
+  letra de un grupo y (b) unir o separar grupos de glifos, con clave única para todo el manuscrito y `VMS_LIMPIO=1`. Riesgos: más libertad =
+  más sobreajuste (hay que penalizar el número de grupos y dar la misma libertad a los controles `wshuf`/`markov`) y la puntuación debe ser
+  comparable entre agrupaciones de distinta longitud. Antes de gastar horas: control positivo con latín cifrado con grupos inventados
+  que el programa no conozca. No implementar ni encolar sin que el usuario lo pida.
 - **Ideas 2026-12-10 para el motor de clave única** (propuestas al usuario, sin decidir): (1) **nulos**: letras altas de
   adorno (E58) y glifos sin valor; (2) **clave por mano** (los 5 escribas, `$H`) en vez de por Currier A/B; (3) **palabra =
   número** (estructura rígida tipo numeral romano; cada número, una letra o entrada de un libro de claves); (4) **sin

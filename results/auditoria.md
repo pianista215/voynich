@@ -1,4 +1,4 @@
-# Auditoría de cobertura (2026-12-13 19:24)
+# Auditoría de cobertura (2026-12-19 22:43)
 
 ## 1. Pendientes sin modelo de lengua
 - ninguno ✅
@@ -52,7 +52,7 @@
 - transp: faltan oc, dum
 - transp_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
 
-## 5. Casi hallazgos (≥ mitad de un umbral, word_z ≥ 1): 540
+## 5. Casi hallazgos (≥ mitad de un umbral, word_z ≥ 1): 611
 Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbral.
 
 | job | campaña | página | esquema | dir | lengua | modo | pos/crib | ΔL | Δwz | wz | largas | inicio |
@@ -70,8 +70,10 @@ Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbr
 | #64001 | anillos | f111r | eva | fwd | osp_xv | homo p4 | alt:e3/none | +0.336 | +2.6 | 2.6 | 3 | `euideuidenbienellauilauildauileeebiabillebilenbilandnenbiladellabillea` |
 | #97492 | transp | f58r | glyph | rev | osp_med | homo p1 | none/none | +0.033 | +5.6 | 3.7 | 3 | `osnnerralonanaemasasrseteanriomelnonaietateorcesurnenosuaetaaseiosenas` |
 | #47618 | anillos_brutal | f108r | glyph | rev | gl_pt_xv | mono p4 | alt/none | +0.356 | +2.4 | 1.8 | 3 | `peradedeumpederaoutraotranoumersoutmsouttranoutrsoutrsottranotranoutms` |
+| #99968 | transp | f111r | glyph | rev | enm | homo p1 | none/none | +0.084 | +5.0 | 2.9 | 1 | `hheresieeemeeesrileseseeteheeeeieehteeeuelehenhhntelteeeireereeehiseer` |
 | #9155 | transp | f105r | glyph_i | fwd | osp_xv | homo p1 | none/none | +0.016 | +5.6 | 6.0 | 7 | `scounodemaraadeconuneeeanottlocoisaucoeanosestaseeeeauconuladesasaeunn` |
 | #34702 | anillos | f105r | glyph | rev | osp_xv | homo p1 | alt/none | +0.533 | +0.4 | 2.5 | 0 | `charauenenhrranenueenenhrraraparepparaunanrenharasarecnenunharaueenare` |
+| #100030 | transp | f111r | glyph | rev | gl_pt_xv | homo p1 | none/none | +0.455 | +1.2 | 1.3 | 4 | `osesueensesoemdoenretieeueemreenntlaseeeeadososdeeneenteeaseadseosdree` |
 | #123924 | anillos_brutal_nuevas | f86v6 | glyph | rev | oc | homo p4 | alt/none | +0.229 | +3.3 | 3.3 | 0 | `delesedeusarsenedeautresatrsenedeneesseraluraesssedeesseesesserseesess` |
 | #9671 | transp | f111r | glyph | fwd | gl_pt_xv | homo p1 | none/none | +0.367 | +1.8 | 2.0 | 4 | `oeaeeedoepraaareeausrseeereeueosemaereenameimeeerdesueseuesesaesneeeos` |
 | #29689 | explore | f111r | glyph | fwd | la_rit | homo p1 | none/none | +0.017 | +5.3 | 6.3 | 2 | `uiinitatiataeedisdisteisuanieissuisatisetitalisetaeetissueiusseiussera` |
@@ -82,6 +84,7 @@ Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbr
 | #1242 | explore | f105r | verbose | rev | gp | homo p1 | none/none | +0.001 | +5.2 | 4.6 | 3 | `arentendeseiaanendenoseaquenaensenaereseoseuaendesenaseoaelnaseaueeere` |
 | #49421 | anillos_brutal | f111v | eva | fwd | la | homo p1 | alt/none | +0.365 | +1.5 | 1.8 | 2 | `erquaeterraquqeuaenedhneeraeeneenzdhnerramquareernraquareeradhrquaaeaa` |
 | #67038 | anillos_espacio | f111r | glyph | rev | gl_pt_xv | mono p2 | esp:alt:e3/none | +0.422 | +0.9 | 1.0 | 2 | `mqhrdqcmqhuyndannxhynuiwhmlpqiwwhrclgdrdhiwwhqiwhlquwqiaseerquyanrseer` |
+| #99642 | transp | f105r | glyph_i | rev | la_rit | homo p1 | none/none | +0.014 | +4.9 | 4.3 | 2 | `misumisetineelsainemtuemcumanemiaetiinemtremtumaessaeminatiniuemutumeb` |
 | #130107 | pum_nuevas | f58r | eva | wordrev | dum | homo p1 | none/none | +0.170 | +3.4 | 2.4 | 4 | `ttieeduleereeeeeieineeeeseereeestedrdneretedneetisenleeneennteeereenes` |
 | #114359 | transp_nuevas | f111r | glyph | rev | dum | homo p1 | none/none | +0.174 | +3.3 | 3.7 | 5 | `teneeeerneneetenennenneneeateernreseeensneneeennnilrreneelnnneeeeeennn` |
 | #5791 | transp | f58r | glyph | fwd | enm | homo p1 | none/none | +0.076 | +4.1 | 3.7 | 1 | `ntiteeeteeemdeeyeeetrweeeehseehneeeehshteseeueueweetehepteyenuntdeeere` |
@@ -90,12 +93,9 @@ Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbr
 | #66274 | anillos_espacio | f105r | glyph | rev | gp | mono p2 | esp:alt/none | +0.232 | +2.5 | 1.8 | 0 | `womqanrwfneerfimzzuemddqueseotckozlkszeozlkozbseotsehmzlkozfyykseoztee` |
 | #61010 | anillos | f105r | glyph | rev | osp_med | homo p3 | alt:e2/none | +0.048 | +4.3 | 2.9 | 3 | `ecaraclaraellallacllaraellaraellreparacalalracararllrellacacaraellallr` |
 | #113818 | transp_nuevas | f105r | glyph | fwd | dum | homo p1 | none/none | +0.134 | +3.4 | 1.2 | 5 | `tmeteeneeetedeeennettedeedtnreeehieteoeunneteeueslteeneeeeeierseneemee` |
+| #100364 | transp | f111r | glyph_i | rev | enm | homo p1 | none/none | +0.108 | +3.6 | 3.1 | 1 | `neettreeeeseeeneeeltleleeneeseeeeteeeeeeesetehtedslteewseeeeeeeereeewt` |
 | #131627 | pum_nuevas | f105r | glyph | wordrev | dum | homo p1 | none/none | +0.005 | +4.6 | 3.1 | 6 | `teerheeeneeeteeseedesneenteeeeltesetteemetenneeeinneetuseeeseneeekeeee` |
 | #46630 | anillos_brutal | f107v | glyph | rev | la | homo p2 | odo/none | +0.407 | +0.6 | 1.2 | 0 | `aamneabbanabbramnonabrbagrrenonnarteernonterranooenaramnonaraaneooenza` |
 | #60314 | anillos | f58v | eva | rev | gp | homo p1 | alt:e2/none | +0.229 | +2.3 | 2.4 | 3 | `inadeideusqrrhwgranfrenasdeuiarhrwrarhfdananenaananfrrraenasdenasrhnrr` |
-| #124680 | anillos_brutal_nuevas | f104r | glyph | rev | dum | homo p1 | alt/none | +0.274 | +1.9 | 1.9 | 3 | `allenenyyrarallererharetenyraralleidrrreqrallenzrerallenenyyreretlerde` |
-| #38574 | anillos_brutal | f85r1 | eva | rev | la_rit | mono p3 | alt/none | +0.250 | +2.1 | 2.6 | 2 | `romaedeaerodetuomtustutuaerastuieroeaeromidoeteteiermmsirommsrrommidet` |
-| #112518 | explore_nuevas | f105r | glyph_i | rev | dum | homo p1 | none/none | +0.003 | +4.6 | 1.8 | 5 | `edeneuenemenesdenemeneenenedeneteneenetenennenenesdetenemeneneeenenete` |
-| #62014 | anillos | f105r | eva | rev | osp_xv | mono p2 | alt:e4/none | +0.146 | +3.0 | 2.2 | 2 | `adenosuenotuuefisuuonotuuenoafinapenosefoinosenorfinafidosenotuuefinoa` |
 
 **Problemas de cobertura: 6**

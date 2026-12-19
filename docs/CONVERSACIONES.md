@@ -450,3 +450,8 @@ manifiesto).
 - Estado 20:37: `transp` 9008/9504, `pum` 15620 sin empezar, E55 138/156, E67 301/390; sin señal. Revisados 6 hallazgos automáticos sin
   veredicto (9155, 97492, 97840, 98548, 99336, 99910): descartados. **Corrección**: el "Hallazgos vigentes: 0" del 13-12 no era exacto;
   los cuatro primeros ya estaban activos y sin revisar.
+- Usuario: "Para y mañana seguimos" (22:43). Parada limpia: `transp` TERMINADA (9504; 0 hallazgos sin veredicto, los que saltaron, descartados);
+  `pum` 608 hechos, 32 a medias con checkpoint GPU y CPU, 14980 pendientes; E55 150/156 (mejor +0,048), E67 324/390. El +0,216 de
+  fin_palabra/todo/fwd/oc (E67) es degenerado ("cccccc…"), no señal. Texto limpio (8.ª cola) sin empezar, salvo las 7 pruebas. CPU a
+  82-85 °C entre 22:06 y 22:08 (aviso del vigía, sin emergencia). Al reanudar: vigía, cola.sh GPU y CPU (`transp pum`), autosave,
+  colas 3.ª-6.ª, 8.ª y después 7.ª.

@@ -1,6 +1,7 @@
 // E75 · Homofónico con reparto DE ÉPOCA: cada letra admite entre mn[l] y mx[l] signos distintos (vocales varios, consonantes 1-2).
 // Como pareja_sa (una sola tabla), pero: (1) solo movimientos que respetan el reparto; (2) ventanas de 4 signos agrupadas con su
 // número de apariciones. g: ng*4 signos; w: ng apariciones; f: apariciones de cada signo. key entra ya válida.
+// fijo (o nulo): símbolos cuya letra no cambia (E84). pswap: fracción de intercambios.
 #include <cmath>
 #include <cstdint>
 #include <vector>
@@ -11,7 +12,7 @@ struct Rng {
     float unif() { return (next() & 0xFFFFFF) / 16777216.f; }
 };
 extern "C" double epoca_sa(int ng, const int *g, const float *w, int nsym, const double *f, const float *Q, const int *mn,
-                           const int *mx, uint8_t *key, long iters, float T0, float T1, unsigned seed)
+                           const int *mx, uint8_t *key, long iters, float T0, float T1, unsigned seed, const uint8_t *fijo, float pswap)
 {
     std::vector<std::vector<int>> win(nsym);
     for (int a = 0; a < ng; a++) for (int d = 0; d < 4; d++) {
@@ -31,7 +32,8 @@ extern "C" double epoca_sa(int ng, const int *g, const float *w, int nsym, const
     for (long it = 0; it < iters; it++) {
         float T = T0 * powf(T1 / T0, (float)it / iters);
         int s = r.next() % nsym, t = -1, o = key[s], p;
-        if (r.unif() < 0.5f) { t = r.next() % nsym; p = key[t]; if (p == o) continue; }
+        if (fijo && fijo[s]) continue;
+        if (r.unif() < pswap) { t = r.next() % nsym; p = key[t]; if (p == o || (fijo && fijo[t])) continue; }
         else { p = r.next() % 24; if (p == o || nt[p] >= mx[p] || nt[o] <= mn[o]) continue; }
         double d = 0, m = f[s] - (t >= 0 ? f[t] : 0);
         auto suma = [&](double sg) {

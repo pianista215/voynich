@@ -24,7 +24,7 @@ def _lib():
         _L = p.compila("epoca")
         f, v, i = ctypes.c_float, ctypes.c_void_p, ctypes.c_int
         _L.epoca_sa.restype = ctypes.c_double
-        _L.epoca_sa.argtypes = [i, v, v, i, v, v, v, v, v, ctypes.c_long, f, f, ctypes.c_uint]
+        _L.epoca_sa.argtypes = [i, v, v, i, v, v, v, v, v, ctypes.c_long, f, f, ctypes.c_uint, v, f]
     return _L
 
 
@@ -47,7 +47,7 @@ def clave_azar(nsym, mn, mx, u, rng):
     return rng.permutation(np.array(k, np.uint8))
 
 
-def solve(seq, nsym, lm, reparto, iters=300_000, restarts=8, threads=4, T0=None, T1=None, seed=0):
+def solve(seq, nsym, lm, reparto, iters=300_000, restarts=8, threads=4, T0=None, T1=None, seed=0, fija=None, pswap=0.5):
     """[(puntuación, clave)] de mejor a peor. Mismo objetivo que pareja.solve (cuadrigramas condicionales + emisión)."""
     seq = np.asarray(seq)
     w = np.lib.stride_tricks.sliding_window_view(seq, 4)
@@ -56,13 +56,16 @@ def solve(seq, nsym, lm, reparto, iters=300_000, restarts=8, threads=4, T0=None,
     f = np.bincount(seq[seq >= 0], minlength=nsym).astype(np.float64)
     mn, mx = limites(reparto); Q, L = lm["cond"], _lib()
     m = f.sum() / nsym / 190
+    fijo = np.zeros(nsym, np.uint8)                    # fija: {símbolo: letra} congelados (E84; usar con reparto 'libre')
+    for s in (fija or {}): fijo[s] = 1
     T0, T1 = T0 or max(30 * m, 6.0), T1 or max(m, 0.3)
 
     def one(r):
         rng = np.random.default_rng([seed, r])
         key = clave_azar(nsym, mn, mx, lm["u"], rng).astype(np.uint8)
+        for s, l in (fija or {}).items(): key[s] = l
         s = L.epoca_sa(len(g), g.ctypes.data, c.ctypes.data, nsym, f.ctypes.data, Q.ctypes.data, mn.ctypes.data,
-                       mx.ctypes.data, key.ctypes.data, iters, T0, T1, int(rng.integers(1, 2**31)))
+                       mx.ctypes.data, key.ctypes.data, iters, T0, T1, int(rng.integers(1, 2**31)), fijo.ctypes.data, pswap)
         return s, key
     with ThreadPoolExecutor(threads) as ex:
         return sorted(ex.map(one, range(restarts)), key=lambda x: -x[0])

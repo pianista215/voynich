@@ -978,6 +978,12 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Propuesto, SIN programar**: fijar `daiin` = palabra de enlace de cada lengua (et/e/y/de/in…) en el solver de clave única y ver si el resto
   mejora más que fijando otra palabra igual de frecuente (control).
 
+### E83 · ¿`daiin` es un signo de cierre o de relleno? (2026-12-20) · `scripts/analisis/cierre.py`, `results/cierre.md`
+- **Cierre**: en A cierra 24 de 234 párrafos, pero ya se esperan 14 por su gusto por el FIN DE LÍNEA (p = 0,015, sin corregir por probar varias
+  palabras). En B no destaca. El argumento de E82 "cierra párrafos, 24 frente a 11" era demasiado fuerte: buena parte es efecto de la línea.
+- **Relleno**: si sobrara, sus vecinas casarían como contiguas (1). Sale 0,00 ± 0,11 en B y +0,15 ± 0,09 en A → **no es relleno**.
+- **Trampa**: `qokeedy`/`qokedy` dan +0,7 en esa prueba, pero lo produce su forma (q- tras -y): no contarlo como señal.
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).

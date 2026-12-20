@@ -30,12 +30,13 @@ def texto(sec: str) -> list:
 
 
 def unidades(T, unidad: str) -> list:
-    """Lista de listas de palabras: una por línea, párrafo o página."""
-    if unidad == "linea":
-        return [ln for pg in T for pa in pg for ln in pa]
+    """Listas de palabras: una por línea, párrafo o página (ahí empieza de cero la cuenta). None = corte del mensaje: al final de cada
+    párrafo o página, NUNCA al final de cada línea (con un corte por línea casi no quedaban 4 letras seguidas que puntuar: E79)."""
+    if unidad == "pagina":
+        return [x for pg in T for x in ([w for pa in pg for ln in pa for w in ln], None)]
     if unidad == "parrafo":
-        return [[w for ln in pa for w in ln] for pg in T for pa in pg]
-    return [[w for pa in pg for ln in pa for w in ln] for pg in T]
+        return [x for pg in T for pa in pg for x in ([w for ln in pa for w in ln], None)]
+    return [x for pg in T for pa in pg for x in [*pa, None]]
 
 
 # ---------------------------------------------------------------- E76: solo cuentan ciertas palabras
@@ -52,10 +53,11 @@ def steganographia(U, desfase: int, letras: str, paso: int = 2) -> list:
     """Glifos (None = corte/ilegible) de las palabras desfase, desfase+paso, ... de cada unidad."""
     out = []
     for u in U:
+        if u is None:
+            out.append(None); continue
         for w in u[desfase::paso]:
             g = tokenize(w, "glyph")
             out += [None] if "?" in w or not g else [g[i] for i in elegidas(w, letras)]
-        out.append(None)
     return out
 
 
@@ -80,6 +82,8 @@ def bacon(U, canal: dict, fase: int = 0) -> list:
     """Grupos de 5 bits seguidos dentro de cada unidad (0..31; None = corte)."""
     out = []
     for u in U:
+        if u is None:
+            out.append(None); continue
         b = bits(u, canal)[fase:]
-        out += [sum(x << k for k, x in enumerate(b[i:i + 5])) for i in range(0, len(b) - 4, 5)] + [None]
+        out += [sum(x << k for k, x in enumerate(b[i:i + 5])) for i in range(0, len(b) - 4, 5)]
     return out

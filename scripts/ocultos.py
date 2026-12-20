@@ -60,11 +60,13 @@ def letras_de(lang):
 
 def esconde_stegano(U, d, letras, it, rng):
     """Cambia los glifos que cuentan por latín cifrado con homófonos (tantos signos como glifos tiene el Voynich)."""
-    G = [g for g, _ in Counter(x for u in U for w in u for x in tokenize(w, "glyph")).most_common(22) if g != "?"]
+    G = [g for g, _ in Counter(x for u in U if u for w in u for x in tokenize(w, "glyph")).most_common(22) if g != "?"]
     orden = [langmodel.A2I[c] for c in "eiatnusrocmldpqbfghxyzkw"]         # las letras frecuentes llevan 1 signo; las raras se quedan sin él
     glifo = {l: G[i] for i, l in enumerate(rng.permutation(orden[:len(G)]))}
     verdad = {g: l for l, g in glifo.items()}; V = []
     for u in U:
+        if u is None:
+            V.append(None); continue
         u = list(u)
         for j in range(d, len(u), 2):
             g = list(tokenize(u[j], "glyph"))
@@ -81,6 +83,8 @@ def esconde_bacon(U, canal, it):
     """Elige k/t, ch/sh, l/r, a/o según los 5 bits de cada letra; el resto del Voynich queda igual."""
     inv = {v: k for k, v in oc.PARES.items()}; V = []
     for u in U:
+        if u is None:
+            V.append(None); continue
         n = len(oc.bits(u, canal)) // 5; b = iter([l >> k & 1 for l in (next(it) for _ in range(n)) for k in range(5)])
         def cambia(m):
             q = oc.PARES[m.group()][0]
@@ -104,10 +108,11 @@ def controles():
                     V, verdad = esconde_stegano(U, x[2], x[0], letras_de(lang), rng)
                     S = []                                  # las palabras cifradas ya vienen en glifos
                     for u in V:
+                        if u is None:
+                            S.append(None); continue
                         for w in u[x[2]::2]:
                             S += [w[i] for i in {"inicial": range(1), "todas": range(len(w)), "impares": range(0, len(w), 2),
                                                  "pares": range(1, len(w), 2)}[x[0]]]
-                        S.append(None)
                 else:
                     canal = oc.canales()[x[0]]
                     V, verdad = esconde_bacon(U, canal, letras_de(lang)); S = oc.bacon(V, canal)

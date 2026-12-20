@@ -590,16 +590,15 @@ def verify(job_id: int, folios: list[str] | None = None) -> list[dict]:
     out = []
     klw = load_cfg("search")["engine"]["kl_weight"]
     scorer = j["scorer"] or "quad"
-    idx = {t: i for i, t in enumerate(vocab)}
     for f in folios:
         words = [w.replace("?", "") for w in pages()[f].text_spaced.split()]
         words = [w for w in words if w]
         if scorer == "anagram":
-            toks = []
-            for w in page_word_tokens(words, j["scheme"], j["direction"]):
-                toks += [idx[t] for t in w if t in idx] + [substitution.WB]
+            # misma preparación que en la búsqueda (incluida la conjunción separada de los cribs; E79)
+            crib = j["crib"] or "none"
+            ct, _, _ = build_cipher(words, j["scheme"], j["direction"], "none", j["mode"], scorer, vocab=vocab,
+                                    clitic=crib.split("=")[0] if crib != "none" else None)
             ntoks_all = sum(len(w) for w in page_word_tokens(words, j["scheme"], j["direction"]))
-            ct = np.array(toks, dtype=np.uint8)
             dw = substitution.decrypt_words(ct, key, shifts, j["period"], lm["units"])
             ev = scoring.evaluate_anagram(dw, lm, klw)
             sample = " ".join(substitution.ids_to_str(w) for w in dw)[:200]
@@ -614,8 +613,9 @@ def verify(job_id: int, folios: list[str] | None = None) -> list[dict]:
             sample = substitution.ids_to_str(plain[:200])
             cov = len(ct) / max(1, sum(len(w) for w in page_word_tokens(words, j["scheme"], j["direction"])))
         else:
+            # build_cipher también quita el primer/último glifo en `wdrop:` (antes aquí no se quitaba: E79)
+            ct, _, _ = build_cipher(words, j["scheme"], j["direction"], j["transp"], j["mode"], vocab=vocab)
             toks = page_tokens(words, j["scheme"], j["direction"])
-            ct = np.array([idx[t] for t in toks if t in idx], dtype=np.uint8)
             ct = transposition.apply(ct, j["transp"])
             plain = substitution.decrypt(ct, key, shifts, j["period"], lm["units"])
             ev = scoring.evaluate(plain, lm, klw, _kl2(load_cfg("search"), j["campaign"]))

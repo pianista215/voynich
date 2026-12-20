@@ -51,7 +51,7 @@ o = ["# E77 · ¿\"Ave María\" de Tritemio? (una tabla de palabras por posició
 for sec in ("B", "A"):
     T = oc.texto(sec)
     for un in oc.UNIDADES:
-        U = oc.unidades(T, un); rng = np.random.default_rng(3)
+        U = [u for u in oc.unidades(T, un) if u]; rng = np.random.default_rng(3)
         casos = [(f"**Voynich {sec}**", U)]
         if un != "linea" or sec == "B":
             casos += [("control +, tablas propias (P=12)", cifra(U, 12, False, rng)), ("control +, tablas con palabras compartidas (P=12)", cifra(U, 12, True, rng)),

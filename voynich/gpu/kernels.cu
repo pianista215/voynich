@@ -77,11 +77,12 @@ __device__ float score_text(const unsigned char *ct, int n, const unsigned char 
     float s = 0.f, total;
     // KL de BIGRAMAS: sin ella, con unidades multiletra el optimizador fabrica sílabas
     // frecuentes en bucle ("eriteratisent...") que puntúan MÁS que el texto real.
-    // 1 byte por bigrama (satura en 255), puesto a cero de 4 en 4: mucho más barato.
-    unsigned int c2w[NL * NL / 4];
-    unsigned char *counts2 = (unsigned char *)c2w;
+    // 2 bytes por bigrama, puesto a cero de 2 en 2. (Con 1 byte saturaba en 255 y los bucles "ententent..." dejaban de
+    // pagar: puntuaban más que un texto real y podían taparlo. Corregido 2026-12-20, E79.)
+    unsigned int c2w[NL * NL / 2];
+    unsigned short *counts2 = (unsigned short *)c2w;
     int nbig = 0;
-    if (c.scorer == 0 && c.kl2_w > 0.f) for (int k = 0; k < NL * NL / 4; k++) c2w[k] = 0u;
+    if (c.scorer == 0 && c.kl2_w > 0.f) for (int k = 0; k < NL * NL / 2; k++) c2w[k] = 0u;
     if (c.scorer == 0) {
         int w0 = 0, w1 = 0, w2 = 0, filled = 0, cnt = 0, pl = -1;
         for (int i = 0; i < n; i++) {
@@ -96,7 +97,7 @@ __device__ float score_text(const unsigned char *ct, int n, const unsigned char 
                 int l = u[1 + k] + shv; if (l >= NL) l -= NL;
                 counts[l]++; nlet++;
                 if (c.kl2_w > 0.f) {
-                    if (pl >= 0) { unsigned char &q = counts2[pl * NL + l]; if (q < 255) q++; nbig++; }
+                    if (pl >= 0) { counts2[pl * NL + l]++; nbig++; }
                     pl = l;
                 }
                 if (filled >= 3) { s += __ldg(&c.lm[((w0 * NL + w1) * NL + w2) * NL + l]); cnt++; }
@@ -144,12 +145,12 @@ __device__ float score_text(const unsigned char *ct, int n, const unsigned char 
     }
     if (c.scorer == 0 && c.kl2_w > 0.f && nbig > 0) {
         float kl2 = 0.f, inv = 1.f / nbig;
-        for (int w = 0; w < NL * NL / 4; w++) {
+        for (int w = 0; w < NL * NL / 2; w++) {
             unsigned int x = c2w[w];
             if (!x) continue;
-            for (int j = 0; j < 4; j++) {
-                unsigned int q = (x >> (8 * j)) & 255u;
-                if (q) { float p = q * inv; kl2 += p * (__log10f(p) - c.logq2[w * 4 + j]); }
+            for (int j = 0; j < 2; j++) {
+                unsigned int q = (x >> (16 * j)) & 65535u;
+                if (q) { float p = q * inv; kl2 += p * (__log10f(p) - c.logq2[w * 2 + j]); }
             }
         }
         total -= c.kl2_w * kl2 * ntoks;
@@ -466,9 +467,9 @@ extern "C" __global__ void beam_score(
     const int vnew = cands[ci];
     int counts[NL];
     for (int k = 0; k < NL; k++) counts[k] = 0;
-    unsigned int c2w[NL * NL / 4];
-    unsigned char *counts2 = (unsigned char *)c2w;
-    for (int k = 0; k < NL * NL / 4; k++) c2w[k] = 0u;
+    unsigned int c2w[NL * NL / 2];
+    unsigned short *counts2 = (unsigned short *)c2w;
+    for (int k = 0; k < NL * NL / 2; k++) c2w[k] = 0u;
     int w0 = 0, w1 = 0, w2 = 0, filled = 0, cnt = 0, nlet = 0, pl = -1, nbig = 0;
     float s = 0.f;
     for (int i = 0; i < n; i++) {
@@ -481,7 +482,7 @@ extern "C" __global__ void beam_score(
         for (int k = 0; k < len; k++) {
             int l = u[1 + k];
             counts[l]++; nlet++;
-            if (pl >= 0) { unsigned char &q = counts2[pl * NL + l]; if (q < 255) q++; nbig++; }
+            if (pl >= 0) { counts2[pl * NL + l]++; nbig++; }
             pl = l;
             if (filled >= 3) { s += __ldg(&lm[((w0 * NL + w1) * NL + w2) * NL + l]); cnt++; }
             else filled++;

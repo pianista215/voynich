@@ -927,12 +927,35 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   No cubre nulos, sílabas, nomenclátor ni otras agrupaciones. Una prueba previa (1 de 8 reinicios, acuerdo 0) usaba `epoca` sin
   restricciones, no el programa de E56: no valía como indicio de hueco.
 
+### E76-E78 · Tritemio y Bacon (2026-12-20) · `voynich/ocultos.py`, `scripts/ocultos.py`, `scripts/analisis/avemaria.py`
+- **E77 "Ave María"** (cada palabra = una letra, tabla por posición): coincidencia en columna / global 0,99-1,19 (B) y 1,05-1,13 (A); controles
+  cifrados 8-28. Primera posición de línea: 1.159 / 854 palabras distintas (control 20). **Descartado** (P = 2-60 y varios hasta 400).
+- **E78 Bacon** (mensaje en elegir k/t, ch/sh, l/r, a/o; grupos de 5) y **E76 Steganographia** (cuentan palabras alternas): novena cola. Control dentro
+  del propio Voynich: 20/20 y 10/10. Límite: un glifo ilegible descoloca la cuenta hasta el final de la unidad (49 de 83 páginas B tienen alguno:
+  contar por página vale poco; por línea, 96 de 2.478).
+
+### E79 · Revisión de los algoritmos (petición del usuario, 2026-12-20)
+- **FALLO GRAVE, corregido**: en `kernels.cu` el contador de bigramas de la penalización KL2 era de 1 byte y saturaba en 255. Los bucles
+  ("ententent…") dejaban de pagar y puntuaban más que un texto real. De 36.044 resultados `quad`, ~6.500 están inflados y **3.019 por encima de 0,9
+  de legibilidad interna: ahí una solución real podía quedar tapada. NO cuentan como descartados** (casi todo `multi`/`multinull`, también en
+  `brutal*` y `aprendido*`; algo en `slots_nuevas` y `comun_nuevas`). Control latín multi 3.800 letras: viejo 10 %, nuevo 76 %.
+- **`verify` corregido**: no quitaba el glifo en `wdrop:` ni separaba la conjunción en `cribs_anagram`. Repetida la 17947: sigue descartada.
+- **`ocultos.py`**: cortaba el mensaje en cada línea (Bacon 6/10 → 20/20). Resultados viejos apartados en `state/invalidos/`.
+- **Controles con poca potencia**: `word:free` (posicional) recupera solo 1 de 4 mensajes; el "100 %" anotado era UNA semilla. `multi` en francés
+  falla (0/2 con el motor nuevo): su óptimo puntúa más que el texto real. En ambos, "sin señal" no descarta. En estudio: temperatura inicial fija (t0 = 8).
+- **Bien**: lector (1 signo descartado en todo el manuscrito), transposiciones (1.254/1.254 ida y vuelta), decimación, y puntuación de pareja, frase,
+  nulos, época y termin = recuento independiente. **Sin revisar**: rings.cpp, syllab, plantas, bolsa (solo leída). 11 trabajos de
+  `posicional` con diferencia de 0,03-0,07 entre motor y recuento, sin explicar.
+- **Norma nueva**: antes de lanzar nada, recuento independiente + control positivo con VARIAS semillas y el largo real + mirar los primeros resultados.
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).
 
 | trampa | síntoma | solución |
 |---|---|---|
+| contador de 1 byte en el kernel (E79) | bucles que puntúan más que el texto real | 2 bytes; comparar motor y recuento independiente |
+| control positivo con una sola semilla (E79) | "100 %" por suerte | varias semillas y el largo real |
 | cuadrigramas condicionales add-k | galimatías de letras raras, cadenas aleatorias no convergen | probabilidad conjunta con suelo |
 | homofónico sin KL | colapso a 3-4 letras frecuentes | `kl_weight` |
 | multiletra sin KL de bigramas | sílabas en bucle que superan al texto real | `kl2_weight` |

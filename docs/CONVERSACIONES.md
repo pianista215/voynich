@@ -465,3 +465,6 @@ manifiesto).
   la variante con nulos como hueco abierto.
 - Usuario: "Adelante prueba homófonos" y después "¿No lo habíamos hecho ya?" → tenía razón: E75 comprueba que E56 encuentra 12 de 12 claves de
   época. No se lanza campaña.
+- Usuario: "mete el tritemio, tritemio ave María y bacon a la cola" → E76-E78.
+- Usuario: "Revisa que estén bien implementados todos los algoritmos" y "quiero que seas muy muy cuidadoso… siempre los revises bien antes de lanzarlos" →
+  E79: fallo grave en el motor. `pum` parada (14:22) hasta validar la corrección; los 32 trabajos a medias se repetirán.

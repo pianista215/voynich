@@ -68,6 +68,8 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    DESECHADA; no proponerla ni gastar cálculo en ella.
 13. **Campañas aparcadas** (aprobado 2026-12-10): `alberti`, `posicional_progresivo(_nuevas)`, `anillos_brutal` (Kasiski, E63) y `comun`
    (cubierta por E56/E60): `jobs.status='aparcado'`. No replanificar ni relanzar sin preguntar; se recuperan con `UPDATE ... 'pending'`.
+15. **Revisar SIEMPRE antes de lanzar** (usuario 2026-12-20, E79): recuento independiente de la puntuación, control positivo con varias semillas
+   y el largo real, y mirar los primeros resultados. Lo que su control no recupera NO se cuenta como descartado.
 14. **NUNCA asumir que el manuscrito está bien ordenado** (usuario 2026-12-12): hay bifolios cambiados. Las pruebas de
    continuidad o secuencia entre párrafos/páginas deben ser independientes del orden (todas las parejas) o limitarse a lo seguro
    (líneas y párrafos dentro de la misma página).

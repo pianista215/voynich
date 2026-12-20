@@ -1,7 +1,7 @@
 # Hallazgo #97492 — osp_med · f58r · homo
 
 **Estado: ACTIVO**
-· primera vez: 2026-12-13 17:29 · última comprobación: 2026-12-20 19:02
+· primera vez: 2026-12-13 17:29 · última comprobación: 2026-12-20 19:10
 
 **Veredicto manual:** descartado — texto sin sentido y la misma clave no se sostiene en las 7 páginas de verificación: sobreajuste a una página (revisado 2026-12-19) (2026-12-19 20:37)
 

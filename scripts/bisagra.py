@@ -36,9 +36,9 @@ def prueba(seq, nsym, cand, foco, txt, lang):
     cf = next((c for w, c, s in cand if w == foco), None); ok = [x for x in cand if x[0] != foco and val(x[2])]
     otras = sorted(ok, key=lambda x: abs(np.log(x[1] / cf)))[:a.otras]; R = {}
     for w, c, s in [x for x in cand if x[0] == foco] + otras:
-        sc, key = crece(dict(zip(s, map(int, L)))); R["+".join(w)] = (round(sc - libre, 4), c)
+        sc, key = crece(dict(zip(s, map(int, L)))); R["+".join(w)] = (round(float(sc - libre), 4), int(c))
         if w == foco: texto, leg = p.text(seq, key)[:160], p.leg(seq, key, lm)
-    g = R["+".join(foco)][0]; return {"libre": round(libre, 4), "gan": g, "puesto": 1 + sum(v[0] > g for k, v in R.items() if k != "+".join(foco)), "de": len(R), "mejor_otra": max(v[0] for k, v in R.items() if k != "+".join(foco)), "leg": round(leg, 3), "texto": texto, "todas": R}
+    g = R["+".join(foco)][0]; return {"libre": round(float(libre), 4), "gan": g, "puesto": 1 + sum(v[0] > g for k, v in R.items() if k != "+".join(foco)), "de": len(R), "mejor_otra": max(v[0] for k, v in R.items() if k != "+".join(foco)), "leg": round(float(leg), 3), "texto": texto, "todas": R}
 
 if a.cp:
     for lang, txt, n in (("la", "et", 12000), ("la", "in", 12000), ("it", "che", 12000), ("osp_xv", "de", 12000), ("fr", "et", 12000), ("gmh", "und", 12000), ("it", "e", 12000)):
@@ -62,5 +62,5 @@ for sec in "AB":
             if (ROOT / "state/EMERGENCIA").exists(): sys.exit("EMERGENCIA")
             t = time.time(); W = [None if w is None else ["daiin"] if n == 1 and w == "daiin" else tokenize(w, SCH[n]) for w in flat]
             foco = ("daiin",) if n == 1 else tuple(tokenize("daiin", SCH[n])); seq, ns, cand = prepara(W, SCH[n], n); r = {"id": cid, **prueba(seq, ns, cand, foco, txt, lang)}
-            with OUT.open("a") as fh: fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+            with OUT.open("a") as fh: fh.write(json.dumps(r, ensure_ascii=False, default=float) + "\n")
             print(f"{cid:18s} puesto {r['puesto']}/{r['de']} pérdida {r['gan']} mejor otra {r['mejor_otra']} leg {r['leg']} {time.time()-t:.0f}s {r['texto'][:50]}", flush=True); guard.after_launch(time.time() - t, lambda: False)

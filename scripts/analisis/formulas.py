@@ -1,98 +1,31 @@
-"""Fórmulas: secuencias de 3-4 palabras que se repiten en el Voynich, cuántas veces, en cuántas páginas y en qué
-posición (inicio de párrafo / inicio de línea / final de línea / dentro). Comparado con un control (mismas palabras
-barajadas dentro de cada página). Prepara el ataque con frases probables (2026-12-08).
-Reproducir: nice .venv/bin/python -I scripts/analisis/formulas.py -> results/formulas.md"""
-import re, sys
-from collections import Counter, defaultdict
+"""E87 (usuario, 2026-12-20): como los «cribs» de Turing, ¿empiezan igual los párrafos o las páginas (Recipe, Item, In nomine…)? -> results/formulas.md
+Se compara cuánto se parecen entre sí los comienzos (sin espacios): % de parejas con los mismos N primeros signos, y cuántas veces sale el comienzo más
+común. Referencia: comienzos de las demás líneas de los mismos párrafos. También sin la letra alta inicial (p, t, k, f), que puede ser adorno."""
+import sys
+from collections import Counter
+from pathlib import Path
 import numpy as np
-sys.path.insert(0, ".")
-from voynich.search import TRANSCRIPTION
-from voynich.ivtff import clean_line
-LR = re.compile(r"^<(f\w+)\.(\d+),([^>]*)>\s*(.*)$")
-lines = []  # (folio, sección, es_inicio_parrafo, palabras)
-cur_sec = {}
-for raw in open(TRANSCRIPTION, encoding="latin-1"):
-    m = LR.match(raw.rstrip())
-    if not m or "P" not in m.group(3):
-        continue
-    ws = [w for w in clean_line(m.group(4)).replace(",", ".").split(".") if w and "?" not in w]
-    if ws:
-        lines.append((m.group(1), "<%>" in m.group(4), ws))
-
-def grams(ln_list, n):
-    occ = defaultdict(list)
-    for f, par, ws in ln_list:
-        for i in range(len(ws) - n + 1):
-            pos = "inicio de párrafo" if par and i == 0 else "inicio de línea" if i == 0 else \
-                  "final de línea" if i == len(ws) - n else "dentro"
-            occ[tuple(ws[i:i + n])].append((f, pos))
-    return occ
-
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT))
+from voynich import ocultos as oc  # noqa: E402
+from voynich.tokenize import tokenize  # noqa: E402
 rng = np.random.default_rng(0)
-by_f = defaultdict(list)
-for l in lines:
-    by_f[l[0]].append(l)
-shuf = []
-for f, ls in by_f.items():
-    allw = [w for _, _, ws in ls for w in ws]; rng.shuffle(allw); k = 0
-    for _, par, ws in ls:
-        shuf.append((f, par, allw[k:k + len(ws)])); k += len(ws)
-out = ["# Fórmulas repetidas (secuencias de palabras)", ""]
-for n in (3, 4):
-    real, ctl = grams(lines, n), grams(shuf, n)
-    rep_r = {g: o for g, o in real.items() if len(o) >= 3}
-    rep_c = {g: o for g, o in ctl.items() if len(o) >= 3}
-    out += [f"## {n} palabras: {len(rep_r)} secuencias repetidas ≥ 3 veces (control barajado: {len(rep_c)})", "",
-            "| secuencia | veces | páginas | posición más frecuente |", "|---|---|---|---|"]
-    for g, o in sorted(rep_r.items(), key=lambda kv: -len(kv[1]))[:15]:
-        pos = Counter(p for _, p in o).most_common(1)[0]
-        out.append(f"| `{' '.join(g)}` | {len(o)} | {len(set(f for f, _ in o))} | {pos[0]} ({pos[1]}) |")
-    out.append("")
-# palabras que abren párrafo: ¿se repiten (una fórmula tipo "Recipe")?
-first = Counter(ws[0] for f, par, ws in lines if par)
-out += ["## Primera palabra de párrafo", "", f"Párrafos: {sum(first.values())}; primeras palabras distintas: {len(first)}; "
-        f"las 10 más frecuentes: " + ", ".join(f"`{w}`×{c}" for w, c in first.most_common(10)), ""]
-open("results/formulas.md", "w").write("\n".join(out) + "\n")
-print("\n".join(out))
-
-# ---- comparación: secuencias repetidas en lenguas (palabras y SÍLABAS) con el mismo número de unidades
-N = sum(len(ws) for _, _, ws in lines)
-src = open("scripts/analisis/generador.py").read()
-ns = {}; exec(src[src.index("import re  # noqa: E402"):src.index("rows += [\"\", \"### ¿Cada")], ns)
-def reps(units, n):
-    c = Counter(tuple(units[i:i + n]) for i in range(len(units) - n + 1)); return sum(v >= 3 for v in c.values())
-vw = [w for _, _, ws in lines for w in ws]
-out += [f"## Comparación con el mismo número de unidades ({N})", "",
-        "| texto | 3-gramas repetidos ≥ 3 | 4-gramas repetidos ≥ 3 |", "|---|---|---|",
-        f"| **Voynich (palabras)** | **{reps(vw,3)}** | **{reps(vw,4)}** |"]
-for lang in ("la", "la_rit", "osp_xv", "it", "fr", "oc", "gmh"):
-    ws = open(f"data/lang/{lang}/corpus.txt").read().split(); ws = ws[len(ws)//3: len(ws)//3 + N]
-    sy = [s for w in ws for s in ns["syllables"](w)][:N]
-    out.append(f"| {lang} palabras / sílabas | {reps(ws,3)} / {reps(sy,3)} | {reps(ws,4)} / {reps(sy,4)} |")
-open("results/formulas.md", "w").write("\n".join(out) + "\n")
-print("\n".join(out[-12:]))
-
-# ---- ¿aparecen más frases repetidas si agrupamos las variantes a 1 glifo (familias, E41)?
-fsrc = open("scripts/analisis/familias.py").read()
-fns = {"Counter": Counter}; exec(fsrc[fsrc.index("def neighbors"):fsrc.index("def stats")], fns)
-out += ["", "## Agrupando variantes a 1 glifo (cabeza de familia, ≥ 3× más frecuente)", "",
-        "| texto | 3-gramas repetidos ≥ 3 | 4-gramas repetidos ≥ 3 |", "|---|---|---|"]
-for name, units in (("Voynich", vw),) + tuple((l, open(f"data/lang/{l}/corpus.txt").read().split()[len(open(f'data/lang/{l}/corpus.txt').read().split())//3:][:N]) for l in ("la", "osp_xv", "fr")):
-    fam, nf, nt = fns["families"](units)
-    out.append(f"| {name}: sin agrupar → agrupado ({nt}→{nf} tipos) | {reps(units,3)} → **{reps(fam,3)}** | {reps(units,4)} → **{reps(fam,4)}** |")
-open("results/formulas.md", "w").write("\n".join(out) + "\n")
-print("\n".join(out[-7:]))
-
-# ---- control decisivo: texto sintético Markov-2 de glifos (sin frases reales) agrupado igual
-gsrc = open("scripts/analisis/generador.py").read(); gns = {"Counter": Counter, "defaultdict": defaultdict, "np": np}
-exec(gsrc[gsrc.index("def markov2"):gsrc.index("rows = [")], gns)
-out += ["", "### Control: sintético Markov-2 de glifos del Voynich (mismas transiciones, sin frases), agrupado igual", ""]
-for s in (1, 2):
-    syn = gns["markov2"](" ".join(vw), s)[:N]
-    fam, nf, nt = fns["families"](syn)
-    out.append(f"- sintético {s}: {reps(syn,3)} → **{reps(fam,3)}** (3-gramas) · {reps(syn,4)} → **{reps(fam,4)}** (4-gramas) · tipos {nt}→{nf}")
-# y palabras del Voynich BARAJADAS (mismo vocabulario, sin orden) agrupadas
-vs = list(vw); rng.shuffle(vs); fam, nf, nt = fns["families"](vs)
-out.append(f"- Voynich con las palabras barajadas: {reps(vs,3)} → **{reps(fam,3)}** · {reps(vs,4)} → **{reps(fam,4)}**")
-open("results/formulas.md", "w").write("\n".join(out) + "\n")
-print("\n".join(out[-4:]))
+def ini(ws, quita):
+    if "?" in "".join(ws[:3]): return None
+    g = tuple(x for w in ws for x in tokenize(w, "glyph"))
+    return g[1:] if quita and g and g[0] in "ptkf" else g
+def par(X, n):
+    c = Counter(x[:n] for x in X if len(x) >= n); m = sum(c.values()); return 100 * sum(k * (k - 1) for k in c.values()) / max(1, m * (m - 1))
+o = ["# E87 · ¿Hay una fórmula de arranque?", "", "| dónde | letra alta inicial | comienzos | signos | parejas iguales | en las otras líneas | p | comienzo más común |", "|---|---|---|---|---|---|---|---|"]; det = []
+for s in "AB":
+    T = oc.texto(s); pa = [p for pg in T for p in pg if len(p) > 1]; G = {"párrafo": [p[0] for p in pa], "página": [pg[0][0] for pg in T if pg and pg[0]]}; otras = [l for p in pa for l in p[1:]]
+    for d, L in G.items():
+        for q in (False, True):
+            X = [x for x in (ini(l, q) for l in L) if x]; R = [x for x in (ini(l, q) for l in otras) if x]
+            for n in (3, 5, 8):
+                v = par(X, n); z = np.array([par([R[i] for i in rng.choice(len(R), len(X), replace=False)], n) for _ in range(500)]); c, k = Counter(x[:n] for x in X).most_common(1)[0]
+                o.append(f"| {s}, {d} | {'quitada' if q else 'puesta'} | {len(X)} | {n} | {v:.2f} % | {z.mean():.2f} ± {z.std():.2f} % | {(1+(z>=v).sum())/501:.3f} | {''.join(c)} ×{k} |")
+        for j in range(3):
+            C = Counter(l[j] for l in L if len(l) > j and "?" not in l[j]); det.append(f"- {s}, {d}, palabra {j+1}: " + ", ".join(f"`{w}` {k}" for w, k in C.most_common(5)) + f" (de {sum(C.values())}; {len(C)} distintas)")
+        C = Counter(tuple(l[:2]) for l in L if "?" not in "".join(l[:2])); det.append(f"- {s}, {d}, dos primeras palabras repetidas: " + (", ".join(f"`{' '.join(w)}` {k}" for w, k in C.most_common(4) if k > 1) or "ninguna"))
+        C = Counter(l[0][0] for l in L); det.append(f"- {s}, {d}, primer signo: " + ", ".join(f"{w} {100*k/len(L):.0f} %" for w, k in C.most_common(6)))
+o += ["", "## Palabras", ""] + det; (ROOT / "results/formulas.md").write_text("\n".join(o) + "\n"); print("\n".join(o))

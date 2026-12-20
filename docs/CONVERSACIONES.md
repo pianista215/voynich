@@ -471,3 +471,8 @@ manifiesto).
 - Usuario: página con las 30 palabras más frecuentes y las repetidas seguidas → `results/palabras_repetidas.html`.
 - Usuario: "Las repeticiones en vez de conjuros podría ser un verbo repetitivo (machacar machacar) o un plural (flor flor = flores)" → E80.
 - Usuario: "Adelante" → E81. "Prueba a ver si [daiin] como conjunción tendría sentido en base a lo que sabemos" → E82.
+- Usuario (2026-12-20): ¿las repeticiones serían "amen amen" de un libro de salmos? Comparar estructuras; también cantigas y otros cantos → E85.
+- Usuario: combinaciones de 2, 3 y 4 palabras repetidas, en una página → E86, `results/combinaciones_repetidas.html`.
+- Usuario: después de las colas, centrarse en **equivalencias por fragmentos** (una frase identificada ayudaría a deducir el resto) → anotado como siguiente línea en BITACORA, "Pendiente".
+- Usuario: como Turing con las frases fijas de los alemanes, ¿había fórmulas de arranque en lenguas romances y encajan con nuestros comienzos? → E87. Fechas "X del mes del año… de nuestro señor", dedicatorias, en TODOS los comienzos → E88.
+- Usuario: apuntar para la cola, si lo anterior falla o mientras se computa: buscar en todas las fuentes posibles frases de la época en todas las lenguas de referencia → BITACORA, "equivalencias por fragmentos", punto 5.

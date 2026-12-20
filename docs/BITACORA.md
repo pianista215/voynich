@@ -991,6 +991,31 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   >= 0,11 (latín) y >= 0,07 (alemán). Los empates son la misma palabra con otros signos. Puntuación = recuento independiente.
 - **Cómo leerlo**: indicio solo si `daiin` pierde ~0, las demás pierden claramente y el texto se lee. Azar del solver en el Voynich: ~0,01-0,02.
 
+### E85 · ¿Un salterio, unas cantigas o un rezo detrás de las repeticiones? (2026-12-20) · `scripts/analisis/salmos.py`, `cantos.py` → `results/salmos.md`, `cantos.md`
+- **Pregunta** (usuario): las palabras seguidas repetidas serían "amen amen" y el texto seguiría un libro de salmos, cantigas u otros cantos.
+- **Perfil**: seguidas por 1000 palabras: Voynich 8,4 (A) y 8,2 (B); salmos 1,1; letanías 17,2; prosa 0,3-0,5. En el Voynich las reparten 45-75 palabras distintas; en
+  salmos y letanías, 13-15. `daiin` cierra el 10 % de los párrafos de A (no "casi todos") y en B ninguna palabra pasa del 2 %.
+- **Huella de repeticiones** (sin clave): distancia de cada palabra a su aparición anterior, alineada con el texto candidato. Supone una palabra = una palabra.
+  Control: tramos cifrados de 120 palabras recuperados 8/8 incluso con un 40 % escrito de otra forma; con 60 palabras, 8/8, 7/8 y 3/8 (0, 20, 40 %).
+- **Resultado parcial** (sigue calculando): Voynich A contra salmos 18,0 (barajado 17,7 ± 1,7; p = 0,39); A contra cantigas 19,7 (20,4 ± 1,7; p = 0,69); B contra cantigas 23,1 (20,8 ± 1,5; p = 0,15). Sin señal.
+- **No cubre**: palabras que no correspondan una a una, espacios falsos, otra obra o traducción distinta de las probadas.
+
+### E86 · Combinaciones de 2, 3 y 4 palabras repetidas (2026-12-20) · `scripts/analisis/frases.py` → `results/combinaciones_repetidas.html`, `results/frases.md`
+- Todo el manuscrito: 2 palabras 2.677 (azar 2.349 ± 33); 3 palabras 186 (41 ± 7); 4 palabras 8 (0 ± 1), de las que 7 son la serie de signos sueltos de f57v.
+- **Sí hay combinaciones por encima del azar** (`s aiin`, `or aiin`, `ol shedy qokedy`), pero muchas menos que en cualquier texto comparado. Con 11.000 palabras, combinaciones de 3:
+  Voynich 28-39; italiano 202; salmos 486; cantigas 551; letanías 884. De 4: Voynich 0-1; resto 36-762.
+- **Sin estribillos**: ninguna combinación de 3 sale 3+ veces en una página de texto (cantigas: 357; 178 sin desplegar los estribillos abreviados por la edición).
+  La escritura variable no lo explica sola: cantigas con un 40 % escrito de otra forma conservan 191. Uniendo variantes, Voynich B llega a 3.
+
+### E87 · ¿Fórmula de arranque común? (2026-12-20) · `scripts/analisis/formulas.py` → `results/formulas.md`
+- Párrafos cuyas dos primeras palabras son iguales a las de otro: Voynich 0-1 %; salmos 85 %; cantigas 91 %. Los comienzos se parecen entre sí MENOS que las demás líneas (5 signos, sin letra alta: A 0,12 frente a 0,35 %; B 0,27 frente a 0,65 %).
+- Lo único común es la **letra alta inicial**: p/t/k/f abren el 82 % (A) y 87 % (B) de los párrafos, y solo el 7-9 % de las demás líneas. Si hay fórmula, cabe en ese signo (¿calderón, "Recipe", "Item"?) o la clave cambia en cada párrafo.
+
+### E88 · Fórmulas de época contra todos los comienzos (2026-12-20) · `config/formulas_arranque.yaml`, `scripts/analisis/arranques.py` → `results/arranques.md`
+- 118 fórmulas (fechas "año de nuestro señor…", invocaciones, dedicatorias, "aquí comienza", recetas) en 7 lenguas, por estructura de letras repetidas, sin usar el orden de páginas.
+- **Un signo = una letra**: 0 encajes de 12+ letras. **Con homófonos**: 181 frente a 240 esperados por las otras líneas; ninguno de 20+ letras. Sin señal.
+- Controles: todas las fórmulas cifradas por nosotros encajan. **No cubre** otra grafía, abreviaturas (*dñi*, *xpi*), nulos, un signo con varias letras o clave cambiante. Una fecha en cifras tampoco.
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).
@@ -1021,6 +1046,15 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 
 ## Pendiente / ideas
 
+- **SIGUIENTE LÍNEA DE TRABAJO (usuario 2026-12-20): equivalencias por FRAGMENTOS. Empezar cuando acaben las colas actuales; sin programar.** "Es difícil que un libro no use ni una sola
+  frase repetida de otro, y menos en aquella época. Si identificamos una frase, nos ayudaría a deducir el resto y cómo funciona" (como los cribs de Turing). Propuesta:
+  1. Biblioteca de fragmentos que se copiaban de libro en libro: salmos, Padrenuestro, Ave María, Credo, bendiciones y conjuros; herbarios (Macer, Circa instans, Dioscórides), regímenes de salud, recetas, lunarios.
+  2. Huella por PALABRAS (E85) para tramos de 60-120 palabras; huella por LETRAS (E88) para frases cortas, contra todo el texto y no solo los comienzos.
+  3. Cada encaje da una clave parcial: aplicarla SIN ajustar al resto y ver si aparecen palabras; comparar con encajes en texto barajado. Enlaza con E70 (frase que crece).
+  5. **Ampliar la biblioteca de frases (usuario 2026-12-20), mientras se computa lo anterior o si falla**: buscar en todas las fuentes posibles frases de la época en TODAS las lenguas de
+     referencia (la, la_rit, it, osp_med, osp_xv, ca, gp, gl_pt_xv, fr, oc, enm, gmh, dum): incipits y explicits de catálogos de manuscritos, formularios notariales, oraciones, refranes, recetarios,
+     herbarios, dedicatorias y colofones. Anotar fuente, fecha y grafía original de cada una; marcar las dudosas.
+  4. Añadir abreviaturas de época y clave cambiante por párrafo. Nunca asumir el orden de las páginas. Control positivo antes de lanzar (decisión 15).
 - **Hueco abierto: regla florentina CON nulos** (E74 solo descarta la variante sin nulos; 2026-12-20). Sin medir; no contarla como descartada.
 - **E67 (`parte.py`), corregir y repetir**: en osp_xv, oc y ca varias configuraciones de `fin_linea`/`fin_palabra` colapsan a una sola letra
   ("iiiiii", "cccccc") y dan Δ falsos de hasta +0,366. No son señal, pero esas configuraciones tampoco quedan descartadas.

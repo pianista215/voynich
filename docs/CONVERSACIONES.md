@@ -468,3 +468,5 @@ manifiesto).
 - Usuario: "mete el tritemio, tritemio ave María y bacon a la cola" → E76-E78.
 - Usuario: "Revisa que estén bien implementados todos los algoritmos" y "quiero que seas muy muy cuidadoso… siempre los revises bien antes de lanzarlos" →
   E79: fallo grave en el motor. `pum` parada (14:22) hasta validar la corrección; los 32 trabajos a medias se repetirán.
+- Usuario: página con las 30 palabras más frecuentes y las repetidas seguidas → `results/palabras_repetidas.html`.
+- Usuario: "Las repeticiones en vez de conjuros podría ser un verbo repetitivo (machacar machacar) o un plural (flor flor = flores)" → E80.

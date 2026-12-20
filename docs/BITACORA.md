@@ -948,6 +948,15 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   `posicional` con diferencia de 0,03-0,07 entre motor y recuento, sin explicar.
 - **Norma nueva**: antes de lanzar nada, recuento independiente + control positivo con VARIAS semillas y el largo real + mirar los primeros resultados.
 
+### E80 · ¿Repetir una palabra = plural o intensidad? (idea del usuario, 2026-12-20) · `scripts/analisis/reduplicacion.py`, `results/reduplicacion.md`
+- **Idea**: "machacar machacar" = machacar mucho; "flor flor" = flores. Predicción: se repiten solo ciertas palabras.
+- **Resultado**: la repetición es SELECTIVA (p = 0,001 en B, 0,002 en A, frente a barajar el párrafo). Más de lo esperado: B `qokeedy` 18 (8,1), `qokedy`
+  16 (7,6), `qotedy` 4 (0,6); A `chol` 23 (7,7). Menos: A `daiin` 7 (24,3); B `aiin` 0 (7,8).
+- **En contra**: en total no hay más parejas que barajando cada línea (B 189 / 190; A 95 / 90). Las lenguas las evitan (latín 8 / 208, italiano 15 / 184).
+- **Lectura**: compatible con palabras "de contenido" que se repiten y palabras "de enlace" que no; no demuestra plural ni intensidad.
+- **Ataque propuesto, SIN programar**: (1) ¿los vecinos de `X X` se parecen a los de `X` sola?; (2) clasificar palabras en contenido / enlace por esta
+  medida y comparar `daiin`, `aiin` con las palabras de enlace de cada lengua; (3) fundir `X X` en `X` + marca y repetir los ataques de clave única.
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).

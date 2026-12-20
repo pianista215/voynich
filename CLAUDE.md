@@ -73,6 +73,8 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
 14. **NUNCA asumir que el manuscrito está bien ordenado** (usuario 2026-12-12): hay bifolios cambiados. Las pruebas de
    continuidad o secuencia entre párrafos/páginas deben ser independientes del orden (todas las parejas) o limitarse a lo seguro
    (líneas y párrafos dentro de la misma página).
+16. **La letra alta inicial de párrafo (p/t/k/f, "mayúscula") puede no significar nada** (usuario 2026-12-20; E71b, E87): todo experimento nuevo se hace
+   CON y SIN ella, y se informa de las dos versiones. Para quitarla: `quita` en `formulas.py`/`arranques.py`; `VMS_LIMPIO=1` la quita junto con otras manías del escriba.
 12. **Tres ataques nuevos a la cola** (usuario 2026-12-09): (a) cada palabra = 1-2 letras, clave única para todo el
    manuscrito (E54, `voynich/pareja.py`); (b) grupo final = terminación abreviada (E51); (c) primera palabra de cada
    página de herbario = nombre de planta. Cada uno con su control positivo antes de gastar horas.
@@ -121,6 +123,8 @@ results/hallazgos/      ARCHIVO PERMANENTE: un .md por hallazgo (configuración,
                         transcripción EVA, texto descifrado, controles, verificación, JSON para
                         recuperarlo sin la DB) + INDEX.md. Nunca se borra: los que caen se marcan
                         "retirado"; `vms verdict <id> descartado "nota"` anota el veredicto manual
+results/*.html          páginas para consultar en el navegador: palabras_repetidas.html (30 más frecuentes y seguidas) y
+                        combinaciones_repetidas.html (2, 3 y 4 palabras). Las genera scripts/analisis/{repetidas,frases}.py
 results/verificaciones.md  análisis manual de cada hallazgo
 results/eyeball/        galerías César y derivados; results/espacios_*.md prueba glifo-espacio
 results/campanas/       CSV por campaña (configuración, métricas, clave, inicio del descifrado)

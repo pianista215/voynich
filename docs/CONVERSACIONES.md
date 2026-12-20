@@ -476,3 +476,4 @@ manifiesto).
 - Usuario: después de las colas, centrarse en **equivalencias por fragmentos** (una frase identificada ayudaría a deducir el resto) → anotado como siguiente línea en BITACORA, "Pendiente".
 - Usuario: como Turing con las frases fijas de los alemanes, ¿había fórmulas de arranque en lenguas romances y encajan con nuestros comienzos? → E87. Fechas "X del mes del año… de nuestro señor", dedicatorias, en TODOS los comienzos → E88.
 - Usuario: apuntar para la cola, si lo anterior falla o mientras se computa: buscar en todas las fuentes posibles frases de la época en todas las lenguas de referencia → BITACORA, "equivalencias por fragmentos", punto 5.
+- Usuario: guardar los HTML en el proyecto (ya están en `results/`) y hacer los experimentos con y sin la mayúscula inicial → decisión 16 en CLAUDE.md.

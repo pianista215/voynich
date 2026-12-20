@@ -1006,6 +1006,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   Voynich 28-39; italiano 202; salmos 486; cantigas 551; letanías 884. De 4: Voynich 0-1; resto 36-762.
 - **Sin estribillos**: ninguna combinación de 3 sale 3+ veces en una página de texto (cantigas: 357; 178 sin desplegar los estribillos abreviados por la edición).
   La escritura variable no lo explica sola: cantigas con un 40 % escrito de otra forma conservan 191. Uniendo variantes, Voynich B llega a 3.
+- **Sin la letra alta inicial** (decisión 16): 2 palabras 2.704 (azar 2.401 ± 31); 3 palabras 188 (43 ± 8); 4 palabras 8. Mismo resultado.
 
 ### E87 · ¿Fórmula de arranque común? (2026-12-20) · `scripts/analisis/formulas.py` → `results/formulas.md`
 - Párrafos cuyas dos primeras palabras son iguales a las de otro: Voynich 0-1 %; salmos 85 %; cantigas 91 %. Los comienzos se parecen entre sí MENOS que las demás líneas (5 signos, sin letra alta: A 0,12 frente a 0,35 %; B 0,27 frente a 0,65 %).

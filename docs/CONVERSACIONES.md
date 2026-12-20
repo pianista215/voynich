@@ -470,3 +470,4 @@ manifiesto).
   E79: fallo grave en el motor. `pum` parada (14:22) hasta validar la corrección; los 32 trabajos a medias se repetirán.
 - Usuario: página con las 30 palabras más frecuentes y las repetidas seguidas → `results/palabras_repetidas.html`.
 - Usuario: "Las repeticiones en vez de conjuros podría ser un verbo repetitivo (machacar machacar) o un plural (flor flor = flores)" → E80.
+- Usuario: "Adelante" → E81. "Prueba a ver si [daiin] como conjunción tendría sentido en base a lo que sabemos" → E82.

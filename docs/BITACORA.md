@@ -967,6 +967,17 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   demuestra. A: la prueba no distingue (suelta −1,40 ± 0,16, azar −1,48 ± 0,22).
 - **Conclusión**: no da para un ataque que fije significados. Queda una pista suelta: `daiin` como palabra de enlace.
 
+### E82 · ¿`daiin` es una conjunción? (pregunta del usuario, 2026-12-20) · `scripts/analisis/conjuncion.py`, `results/conjuncion.md`
+- **Método**: perfil de 7 rasgos (frecuencia, reparto, variedad de vecinas, X X, X a X, vecinas parecidas) aprendido en 11 lenguas y probado en la 12.ª.
+  **Control**: la conjunción verdadera queda 1.ª de 60 (mediana) y entre las 5 primeras el 93 % de las veces, con los moldes de B y de A.
+- **A favor**: `daiin` queda 1.ª de 60 en B y en A por separado. En A es el 4,4 % de las palabras (conjunciones reales: mediana 4,3 %). Vecinas
+  parecidas entre sí en B (+2,5; reales +2,3 ± 0,9).
+- **En contra**: termina párrafo 24 veces en A (esperadas 11) y línea 103 (71): una conjunción no puede cerrar un texto. Se repite seguida 12 veces
+  en el manuscrito. En B es solo el 1,3 %. También queda 1.ª como "de": el detector dice "palabra de enlace", no cuál. Siempre hay un primero de 60.
+- **Conclusión**: buena candidata a palabra de enlace; como conjunción pura no encaja con los finales de párrafo.
+- **Propuesto, SIN programar**: fijar `daiin` = palabra de enlace de cada lengua (et/e/y/de/in…) en el solver de clave única y ver si el resto
+  mejora más que fijando otra palabra igual de frecuente (control).
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).

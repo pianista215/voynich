@@ -957,6 +957,16 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Ataque propuesto, SIN programar**: (1) ¿los vecinos de `X X` se parecen a los de `X` sola?; (2) clasificar palabras en contenido / enlace por esta
   medida y comparar `daiin`, `aiin` con las palabras de enlace de cada lengua; (3) fundir `X X` en `X` + marca y repetir los ataques de clave única.
 
+### E81 · Pasos 1 y 2 de E80: vecinos de las repetidas y palabras de enlace (2026-12-20) · `scripts/analisis/enlace.py`, `results/enlace.md`
+- **Control** (reparto por páginas + variedad de vecinos; entrenado con 4 lenguas, probado en la 5.ª): acierto 0,72-0,82 con el molde de B y 0,65-0,77
+  con el de A (0,5 = azar). Sirve para el conjunto, no para decidir palabra a palabra.
+- **Enlace**: `daiin` sale como enlace en las dos secciones (puesto 3 y 13 de 60); `qokeedy` y `qokedy`, como contenido (57 y 50). Pero `aiin` sale
+  como contenido (29 y 60) y `chol` cambia (2 en B, 59 en A). **Entre las 60 palabras no hay relación entre «enlace» y repetirse poco** (B −0,04, p = 0,35;
+  A +0,11, p = 0,80): la predicción general de la idea NO se cumple.
+- **Vecinos**: B: la racha `X X` va rodeada de lo propio de `X` (−0,88; X suelta −1,22 ± 0,13; sitio al azar −1,41 ± 0,16). Compatible con "más X", no lo
+  demuestra. A: la prueba no distingue (suelta −1,40 ± 0,16, azar −1,48 ± 0,22).
+- **Conclusión**: no da para un ataque que fije significados. Queda una pista suelta: `daiin` como palabra de enlace.
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).

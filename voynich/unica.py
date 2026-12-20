@@ -10,7 +10,21 @@ from . import langmodel, pareja as p
 from .gpu.safety import CpuGuard
 
 
-def ataca(out, configs, threads=8, restarts=8, iters=1_500_000):
+_SR: dict = {}
+
+
+def modelo_sin_rachas(lang):
+    """Modelo de la lengua sin premio a 4 letras iguales seguidas: los números romanos del corpus ("iiii", "cccc") hacían
+    que el solver se atascara repitiendo una letra (E67, 2026-12-20)."""
+    if lang not in _SR:
+        lm = dict(p.lang_model(lang)); c = lm["cond"].copy()
+        for a in range(24):
+            c[((a * 24 + a) * 24 + a) * 24 + a] = -5.0
+        lm["cond"] = np.ascontiguousarray(c, np.float32); _SR[lang] = lm
+    return _SR[lang]
+
+
+def ataca(out, configs, threads=8, restarts=8, iters=1_500_000, modelo=p.lang_model):
     """configs: iterador de (id, seq, ws, cls, vocab, lang). ws = trozos (arrays) que baraja el control wshuf."""
     f = p.ROOT / "results" / out
     done = {json.loads(x)["id"] for x in f.read_text().splitlines()} if f.exists() else set()
@@ -20,7 +34,7 @@ def ataca(out, configs, threads=8, restarts=8, iters=1_500_000):
             continue
         if (p.ROOT / "state" / "EMERGENCIA").exists():
             sys.exit("state/EMERGENCIA: parada")
-        lm, t = p.lang_model(lang), time.time(); n = int((seq >= 0).sum()); rec = {"id": cid, "n": n, "nsym": len(voc)}
+        lm, t = modelo(lang), time.time(); n = int((seq >= 0).sum()); rec = {"id": cid, "n": n, "nsym": len(voc)}
         for kind in ("real", "wshuf", "markov"):
             s = seq if kind == "real" else p.control_seq(seq, ws, kind, 1)
             r = p.solve(s, cls, lm, threads=threads, restarts=restarts, iters=iters); x = s[s >= 0]

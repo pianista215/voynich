@@ -25,6 +25,7 @@ ap.add_argument("--directions", default="fwd,rev")
 ap.add_argument("--langs")
 ap.add_argument("--threads", type=int, default=8)
 ap.add_argument("--cp", action="store_true", help="control positivo")
+ap.add_argument("--repite", action="store_true", help="repite solo lo atascado, sin premio a las rachas -> parte_bis.jsonl")
 a = ap.parse_args()
 LANGS = derivadas.TODAS if a.langs == "derivadas" else a.langs.split(",") if a.langs else derivadas.BASE
 ALTAS = {"k", "t", "p", "f", "ckh", "cth", "cph", "cfh"}
@@ -63,7 +64,28 @@ def configs():
                     yield f"{parte}/{sec}/{d}/{lang}", seq, ws, np.zeros(len(voc), np.int32), voc, lang
 
 
-if a.cp:
+def atascadas():
+    """Configuraciones de parte.jsonl cuya letra más usada supera en > 0,10 a la de la lengua, sin que lo obligue el recuento
+    (si UN símbolo ya supera a toda letra de la lengua en > 0,10, la configuración es imposible y no se repite)."""
+    import json
+    n = {}
+    for x in (ROOT / "results/parte.jsonl").read_text().splitlines():
+        r = json.loads(x); parte, sec, _, lang = r["id"].split("/")
+        if (parte, sec) not in n:
+            n[parte, sec] = Counter(simbolos(parte, sec))
+        c = n[parte, sec]; tot = sum(c.values()); u = Counter()
+        for g, l in r["clave"].items():
+            u[l] += c[g] / tot
+        tope = float(unica.p.lang_model(lang)["u"].max()) + .10
+        if max(u.values()) > tope >= max(c.values()) / tot:
+            yield r["id"]
+
+
+if a.repite:
+    ids = set(atascadas()); print(len(ids), "configuraciones atascadas", flush=True)
+    unica.ataca("parte_bis.jsonl", (c for c in configs() if c[0] in ids), threads=a.threads, iters=600_000,
+                modelo=unica.modelo_sin_rachas)
+elif a.cp:
     for cid, seq, ws, cls, voc, lang in configs():
         unica.control_positivo(cid, seq, voc, lang, threads=a.threads)
 else:

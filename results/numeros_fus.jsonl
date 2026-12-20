@@ -1,0 +1,5 @@
+{"id": "cp/todo/sep/3/la", "n": 35077, "tipos": 1382, "acierto": 0.989, "real": {"sc": 0.5695, "sc2": 0.5694, "leg": 1.016, "ac2": 0.994, "ac4": 0.994}}
+{"id": "cp/todo/sep/3/osp_med", "n": 35186, "tipos": 1425, "acierto": 0.992, "real": {"sc": 0.62, "sc2": 0.6199, "leg": 1.047, "ac2": 0.995, "ac4": 0.995}}
+{"id": "cp/todo/sep/3/osp_xv", "n": 35138, "tipos": 1393, "acierto": 0.982, "real": {"sc": 0.5429, "sc2": 0.5429, "leg": 1.068, "ac2": 0.989, "ac4": 0.989}}
+{"id": "cp/todo/sep/3/ca", "n": 35122, "tipos": 1415, "acierto": 0.991, "real": {"sc": 0.6128, "sc2": 0.6128, "leg": 1.045, "ac2": 0.995, "ac4": 0.995}}
+{"id": "cp/todo/sep/3/gp", "n": 35064, "tipos": 1390, "acierto": 0.991, "real": {"sc": 0.6128, "sc2": 0.6126, "leg": 1.036, "ac2": 0.995, "ac4": 0.995}}

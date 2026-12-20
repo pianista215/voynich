@@ -908,6 +908,14 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   312 esq originales hay acuerdo ≥ 0,95 en 38 reales, 38 wshuf y 37 markov; texto sin sentido).
 - Octava cola `scripts/cola_limpio.sh`: espera a la 3.ª y va DELANTE de la 7.ª (bolsa), que ahora la espera.
 
+### E74 · ¿Cada signo depende del signo cifrado anterior? Regla florentina (2026-12-20) · `scripts/analisis/estado.py`, `results/estado.md`
+- **Origen**: clave de Piero Capponi (Florencia, h. 1487; M. Vito, HistoCrypt 2025): tras cifrar una letra, el signo siguiente del alfabeto pasa a
+  ser la "a" (c_i = c_{i-1} + 1 + p_i), con nulos y nomenclátor de 13 nombres. Es posterior al Voynich, pero la idea es de la época.
+- **Huella**: con esa regla todas las filas P(signo | anterior) son la misma distribución cambiada de sitio, sea cual sea el alfabeto → misma
+  entropía en todas. **Control positivo** (latín cifrado así): dispersión 0,01 bits, filas 3,85-3,90. Latín sin cifrar: 0,52.
+- **Voynich**: dispersión 0,72 / 0,70 (A / B, glyph) y 0,36 / 0,51 (verbose); filas de 0,19 a 3,41 → **descartada** como cifrado único con esas
+  agrupaciones. Con nulos metidos a mano la huella se emborrona: esa variante no está medida.
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).
@@ -936,6 +944,15 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 
 ## Pendiente / ideas
 
+- **Cifrados reales de 1400-1450 (2026-12-20; propuesto al usuario, SIN programar)**, por orden de preferencia:
+  1. **Homófonos como los de la época**: en las claves italianas de h. 1400 las VOCALES tienen varios signos y las consonantes uno. Nuestro solver deja
+     homófonos en cualquier letra. Imponer ese reparto (vocales 2-4, consonantes 1-2) quita libertad y falsas soluciones. Control positivo fácil.
+  2. **Signos de sílaba** (MA, ME, TRA…) mezclados con letras, con descomposición al azar o "la más larga primero", y sílabas a caballo entre dos
+     palabras (Lasry, HistoCrypt: su método intercambia signos manteniendo fijo el número de homófonos). Continúa E41/E44.
+  3. **Nomenclátor**: las palabras más frecuentes = palabra entera o nulo, el resto deletreado.
+  4. **Siembra con claves de época**: cifrar una receta latina con (1)-(3), escribir cada signo con varios glifos y pasarla por toda la cadena.
+  Comparable histórico: Heidelberg, Cod. Pal. germ. 597 (desde 1426; medicina, astrología y alquimia; tres alfabetos cifrados, palabras sueltas o recetas
+  enteras; Lang, Zotov y Piorko, "Sources of Alchemical Cryptography").
 - **IDEA ANOTADA, SIN PROGRAMAR (2026-12-19; el usuario: "anótalo como idea pero por ahora no la programes"): buscar la AGRUPACIÓN de
   glifos y la CLAVE a la vez, sobre el texto limpio (E73).** Hoy la agrupación se fija antes (`verbose`, `glyph_i`, `apr_todo`…) y luego se
   busca la clave: si la agrupación es mala, ninguna clave puede salir. Esbozo: recocido con dos tipos de movimiento, (a) cambiar la

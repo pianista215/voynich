@@ -455,3 +455,9 @@ manifiesto).
   fin_palabra/todo/fwd/oc (E67) es degenerado ("cccccc…"), no señal. Texto limpio (8.ª cola) sin empezar, salvo las 7 pruebas. CPU a
   82-85 °C entre 22:06 y 22:08 (aviso del vigía, sin emergencia). Al reanudar: vigía, cola.sh GPU y CPU (`transp pum`), autosave,
   colas 3.ª-6.ª, 8.ª y después 7.ª.
+
+## 2026-12-20 · Cifrados de 1400-1450
+- Usuario: "Adelante y sigue pensando opciones… infórmate en internet sobre cosas de la época". Reanudado todo a las 11:15.
+- Usuario: "Cuéntame más sobre los cifrados de 1400-1450, cómo podemos analizarlos por ese lado y dime el estado actual" → E74 (regla florentina
+  descartada) y lista de ataques con cifrados de época en BITACORA (Pendiente / ideas), sin programar. E55 terminada (156/156, sin señal); 8.ª cola en
+  marcha. Hallazgo automático 17947 (pum) revisado y descartado.

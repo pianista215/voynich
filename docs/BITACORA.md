@@ -984,6 +984,13 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Relleno**: si sobrara, sus vecinas casarían como contiguas (1). Sale 0,00 ± 0,11 en B y +0,15 ± 0,09 en A → **no es relleno**.
 - **Trampa**: `qokeedy`/`qokedy` dan +0,7 en esa prueba, pero lo produce su forma (q- tras -y): no contarlo como señal.
 
+### E84 · `daiin` fijada como palabra de enlace y resolver el resto (2026-12-20) · `scripts/bisagra.py`, `scripts/cola_bisagra.sh`, `results/bisagra.jsonl`
+- **Método**: `daiin` = et/e/y/de/in/que… (2 letras en `verbose` d+aiin; 3 en `glyph_i` d+a+iin; 1 como signo entero); homofónico de clave única, A y B,
+  13 lenguas. Control: otras 20 palabras de frecuencia parecida fijadas a lo mismo. ~146 pruebas, 10-12 h.
+- **Controles**: 7 de 7 textos recuperados (la, it, osp_xv, fr, gmh). La palabra verdadera pierde 0,00 frente al solver libre; las equivocadas,
+  >= 0,11 (latín) y >= 0,07 (alemán). Los empates son la misma palabra con otros signos. Puntuación = recuento independiente.
+- **Cómo leerlo**: indicio solo si `daiin` pierde ~0, las demás pierden claramente y el texto se lee. Azar del solver en el Voynich: ~0,01-0,02.
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).

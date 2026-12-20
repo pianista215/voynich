@@ -916,6 +916,17 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Voynich**: dispersión 0,72 / 0,70 (A / B, glyph) y 0,36 / 0,51 (verbose); filas de 0,19 a 3,41 → **descartada** como cifrado único con esas
   agrupaciones. Con nulos metidos a mano la huella se emborrona: esa variante no está medida.
 
+### E75 · Homófonos con reparto de época: ya cubiertos por E56 (2026-12-20) · `voynich/epoca.py`, `scripts/analisis/epoca_vs_libre.py`, `results/epoca_controles.md`
+- **Pregunta**: las claves de h. 1400 (Mantua 1401) dan varios signos a las vocales y uno a las consonantes. ¿Imponer ese reparto encuentra
+  claves que el homofónico libre de clave única (E56) deja escapar? El usuario: "¿No lo habíamos hecho ya esto de los homófonos?".
+- **Método**: solver nuevo con mínimo y máximo de signos por letra (`cpu/epoca.cpp`). 12 claves falsas (la/it/fr, 24 y 34 signos, 0 y 15 % de
+  errores, 35.000 letras), las mismas para los dos programas, 8 reinicios.
+- **Resultado**: el solver de E56 recupera **12 de 12** (99-100 % de las letras, acuerdo 1,00). El nuevo también 12 de 12, sin ventaja (reinicios
+  buenos 56/96 frente a 66/96). Con 15 % de errores la legibilidad baja a 0,64-0,70, por DEBAJO de muchos controles falsos: ahí decide el acuerdo.
+- **Conclusión**: sin campaña sobre el manuscrito. E56 (312/312 sin señal) ya cubre estas claves para las 4 agrupaciones y 13 lenguas probadas.
+  No cubre nulos, sílabas, nomenclátor ni otras agrupaciones. Una prueba previa (1 de 8 reinicios, acuerdo 0) usaba `epoca` sin
+  restricciones, no el programa de E56: no valía como indicio de hueco.
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).
@@ -944,8 +955,12 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 
 ## Pendiente / ideas
 
+- **Hueco abierto: regla florentina CON nulos** (E74 solo descarta la variante sin nulos; 2026-12-20). Sin medir; no contarla como descartada.
+- **E67 (`parte.py`), corregir y repetir**: en osp_xv, oc y ca varias configuraciones de `fin_linea`/`fin_palabra` colapsan a una sola letra
+  ("iiiiii", "cccccc") y dan Δ falsos de hasta +0,366. No son señal, pero esas configuraciones tampoco quedan descartadas.
+
 - **Cifrados reales de 1400-1450 (2026-12-20; propuesto al usuario, SIN programar)**, por orden de preferencia:
-  1. **Homófonos como los de la época**: en las claves italianas de h. 1400 las VOCALES tienen varios signos y las consonantes uno. Nuestro solver deja
+  1. **HECHO, ya cubierto por E56 (ver E75).** **Homófonos como los de la época**: en las claves italianas de h. 1400 las VOCALES tienen varios signos y las consonantes uno. Nuestro solver deja
      homófonos en cualquier letra. Imponer ese reparto (vocales 2-4, consonantes 1-2) quita libertad y falsas soluciones. Control positivo fácil.
   2. **Signos de sílaba** (MA, ME, TRA…) mezclados con letras, con descomposición al azar o "la más larga primero", y sílabas a caballo entre dos
      palabras (Lasry, HistoCrypt: su método intercambia signos manteniendo fijo el número de homófonos). Continúa E41/E44.

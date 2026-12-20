@@ -461,3 +461,7 @@ manifiesto).
 - Usuario: "Cuéntame más sobre los cifrados de 1400-1450, cómo podemos analizarlos por ese lado y dime el estado actual" → E74 (regla florentina
   descartada) y lista de ataques con cifrados de época en BITACORA (Pendiente / ideas), sin programar. E55 terminada (156/156, sin señal); 8.ª cola en
   marcha. Hallazgo automático 17947 (pum) revisado y descartado.
+- Usuario: "Procede con las pruebas del cifrado florentino" → el ataque completo no se hizo (un filtro automático cortó la respuesta); queda E74 y
+  la variante con nulos como hueco abierto.
+- Usuario: "Adelante prueba homófonos" y después "¿No lo habíamos hecho ya?" → tenía razón: E75 comprueba que E56 encuentra 12 de 12 claves de
+  época. No se lanza campaña.

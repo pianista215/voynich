@@ -477,3 +477,4 @@ manifiesto).
 - Usuario: como Turing con las frases fijas de los alemanes, ¿había fórmulas de arranque en lenguas romances y encajan con nuestros comienzos? → E87. Fechas "X del mes del año… de nuestro señor", dedicatorias, en TODOS los comienzos → E88.
 - Usuario: apuntar para la cola, si lo anterior falla o mientras se computa: buscar en todas las fuentes posibles frases de la época en todas las lenguas de referencia → BITACORA, "equivalencias por fragmentos", punto 5.
 - Usuario: guardar los HTML en el proyecto (ya están en `results/`) y hacer los experimentos con y sin la mayúscula inicial → decisión 16 en CLAUDE.md.
+- Usuario: "Descansamos por hoy. Mira a ver si hay algo digno de mención" → hallazgos #21239 y #22411 revisados y descartados; huella E85 sin señal (los dos p = 0,03 son artefacto). Todo parado ~22:00 con checkpoint.

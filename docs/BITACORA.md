@@ -997,7 +997,10 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   salmos y letanías, 13-15. `daiin` cierra el 10 % de los párrafos de A (no "casi todos") y en B ninguna palabra pasa del 2 %.
 - **Huella de repeticiones** (sin clave): distancia de cada palabra a su aparición anterior, alineada con el texto candidato. Supone una palabra = una palabra.
   Control: tramos cifrados de 120 palabras recuperados 8/8 incluso con un 40 % escrito de otra forma; con 60 palabras, 8/8, 7/8 y 3/8 (0, 20, 40 %).
-- **Resultado parcial** (sigue calculando): Voynich A contra salmos 18,0 (barajado 17,7 ± 1,7; p = 0,39); A contra cantigas 19,7 (20,4 ± 1,7; p = 0,69); B contra cantigas 23,1 (20,8 ± 1,5; p = 0,15). Sin señal.
+- **Resultado**: sin señal en 22 de 24 comparaciones (A y B; salmos, letanías, italiano, cantigas, occitano; tal cual y con variantes unidas). Las dos con p = 0,03 (letanías, variantes
+  unidas) son ARTEFACTO: al unir o=a, sh=ch, r=l, `chol shol chal…` se vuelven la misma palabra repetida 7 veces y encajan con la serie «or or or…» del corpus (abreviatura de
+  *ora pro nobis*); el tramo de B coincide solo en 6 posiciones sueltas. Además, barajar destruye la repetición local del Voynich (E80) y favorece estos casos: la referencia
+  correcta para la huella es un barajado que conserve las parejas seguidas. Mejorar antes de las equivalencias por fragmentos.
 - **No cubre**: palabras que no correspondan una a una, espacios falsos, otra obra o traducción distinta de las probadas.
 
 ### E86 · Combinaciones de 2, 3 y 4 palabras repetidas (2026-12-20) · `scripts/analisis/frases.py` → `results/combinaciones_repetidas.html`, `results/frases.md`

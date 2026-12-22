@@ -482,3 +482,8 @@ manifiesto).
 ### 2026-12-22 · Parada
 - Usuario: "Paramos". Parada ordenada: cadenas, solvers (pareja tri,apr; bolsa_lim; stegano), SIGINT a las dos búsquedas `pum` (checkpoints 11:17), autosave y vigía.
   `pum` 6.720/15.620. E84 terminado sin señal. E85 sin letra alta (`SIN_ALTA=1 salmos.py`) se cortó a mitad (iba por la sección A, igual que con ella): relanzarlo al reanudar.
+
+### 2026-12-22 · Reanudado; ideas de un monje del s. XV
+- Usuario: "Continua" → todo relanzado (pum desde checkpoint; E85 sin letra alta otra vez desde cero). "Una vez arranques, sigue pensando en ideas que
+  pudiera usar un monje o alguien culto del siglo XV para ocultar información en el códice." → 6 ideas nuevas en BITACORA (Pendiente): macarrónico,
+  lengua de juego/jerga, combinatoria de Llull, vocabulario inventado con sufijos por tema, notarikon, clave corrida con un rezo.

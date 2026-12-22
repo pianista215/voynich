@@ -1064,6 +1064,25 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
      referencia (la, la_rit, it, osp_med, osp_xv, ca, gp, gl_pt_xv, fr, oc, enm, gmh, dum): incipits y explicits de catálogos de manuscritos, formularios notariales, oraciones, refranes, recetarios,
      herbarios, dedicatorias y colofones. Anotar fuente, fecha y grafía original de cada una; marcar las dudosas.
   4. Añadir abreviaturas de época y clave cambiante por párrafo. Nunca asumir el orden de las páginas. Control positivo antes de lanzar (decisión 15).
+- **Ideas nuevas: cómo ocultaría algo un monje o un erudito del s. XV (usuario 2026-12-22: "sigue pensando"; SIN programar).** Excluye lo ya probado
+  (sustitución, homófonos, nulos, verboso, Alberti, transposiciones, Bacon, Tritemio, florentino sin nulos, Polibio, acróstico, números, abreviaturas, sílabas,
+  anagramas, anillos). Todas con control positivo (decisión 15) y con/sin letra alta (decisión 16). Por orden de preferencia:
+  1. **Texto macarrónico** (latín mezclado con lengua vulgar, lo normal en recetarios y tratados médicos del s. XV): nuestros modelos son de UNA lengua; una
+     clave correcta sobre un texto mixto puntuaría mal en las dos. Prueba: modelos mezclados (la+it, la+gmh, la+osp_xv, la+ca, la+fr) con corpus reales de
+     recetas mixtas si se encuentran, y los ataques de clave única más rápidos (pareja/bolsa). Barato: mismo motor, solo modelos nuevos.
+  2. **Lengua de juego o jerga** (jerigonza castellana: sílaba + "p" + vocal repetida; furbesco italiano; Rotwelsch alemán): añadir sílabas de relleno
+     predecibles BAJA la entropía y crea repeticiones, justo lo raro del Voynich. Prueba barata sin GPU: aplicar cada juego a los corpus y comparar h2,
+     repeticiones seguidas y largo de palabra con el Voynich (como E19); solo si alguno se acerca, atacar quitando el relleno.
+  3. **Combinatoria de Llull** (Ars, muy leída en Cataluña, Italia y Bohemia en el s. XV): letras B-K = conceptos, combinadas en tablas fijas de 2-3
+     elementos. Encajaría con la estructura rígida de casillas de las palabras del Voynich. Prueba barata: ¿el vocabulario se explica como producto de
+     pocas casillas con alfabetos pequeños, y las combinaciones usadas se parecen a una tabla completa (todas las de 3 de 9) más que a una lengua?
+  4. **Vocabulario inventado con sufijos por tema** (como la Lingua Ignota de Hildegarda, s. XII: los árboles acababan en -buz): palabras = códigos y la
+     terminación marca la clase (planta, parte del cuerpo, astro…). Prueba barata: ¿las terminaciones cambian con la sección del dibujo más que los comienzos
+     y más que en una lengua real repartida por temas? Ojo: Currier A/B también cambia por sección; comparar dentro del mismo dialecto.
+  5. **Notarikon** (cábala, conocida por eruditos cristianos a finales del s. XV): cada glifo = inicial de una palabra del texto. Prueba de 5 minutos: la
+     sucesión de iniciales de una lengua tiene entropía ALTA y el Voynich baja → seguramente se descarta con E19; comprobarlo y anotarlo.
+  6. **Clave corrida con un rezo** (desplazamiento = letra del Padrenuestro/Ave María repetido): cabe en el kernel (clases de posición con desplazamiento
+     fijo). Prioridad baja: un polialfabético SUBE la entropía y el Voynich la tiene baja.
 - **Hueco abierto: regla florentina CON nulos** (E74 solo descarta la variante sin nulos; 2026-12-20). Sin medir; no contarla como descartada.
 - **E67 (`parte.py`), corregir y repetir**: en osp_xv, oc y ca varias configuraciones de `fin_linea`/`fin_palabra` colapsan a una sola letra
   ("iiiiii", "cccccc") y dan Δ falsos de hasta +0,366. No son señal, pero esas configuraciones tampoco quedan descartadas.

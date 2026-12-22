@@ -498,3 +498,7 @@ manifiesto).
 ### 2026-12-22 · Noche: estado y casos de la Steganographia
 - Usuario: "Estado?" → pum 10.432/15.620, Steganographia 335/416 con dos casos sobre +0,15 (fr y gl_pt_xv, sección A; textos de bucles).
   Propuesta: repetirlos con 3 semillas de control al acabar esa cola. Usuario: "Me parece bien. Apunta para repetirlo" → anotado en BITACORA (Pendiente).
+- Usuario: "Tengo una duda… si se descubriera el método tendríamos las palabras no?" / "Pero ningún método hasta ahora ha sacado una hoja entera" → sí: ningún
+  desciframiento publicado se sostiene; con un libro de códigos el texto ya son las palabras pero sin diccionario. "Estamos buscando ataques con frases
+  conocidas…?" → E70, E85, E88; falta tolerar abreviaturas. Usuario: "abreviaría algo, no todo… es muy largo como para abreviar en toooodo" (CoMMA lo
+  confirma: 30-34 % de palabras latinas, 9 % francesas). "Me parece bien. Hazlo" → E91 preparado y revisado; cola `cola_fragmentos.sh` sin lanzar.

@@ -1063,7 +1063,29 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **No cubre**: las campañas página a página de la GPU (claves en `state/search.db`, sin re-puntuar), `bolsa` y `frase`; mezclas con otra proporción
   o con tramos de 1-3 palabras (términos latinos sueltos dentro del texto vulgar).
 
+### E91 · Frases conocidas CON ABREVIATURAS contra TODO el texto (2026-12-22) · `voynich/fragmentos.py`, `voynich/cpu/huella.cpp`, `scripts/fragmentos.py` → `results/fragmentos.md`
+- **Pregunta** (usuario): "abreviaría algo, no todo". E88 exigía la frase entera letra a letra y solo en comienzos: una palabra abreviada la rompía.
+- **Datos reales de abreviatura** (CoMMA, 1401-1500): llevan abreviatura el 30-34 % de las palabras latinas (82 códices) y el 9 % de las francesas (13).
+  Las más comunes: ⁊ (et), ẽ (est), ĩ (in), ꝙ (quod), nõ, cũ, ꝑ, uł, q̃, suꝑ, eiꝰ, autẽ, sũt, dñs.
+- **Método**: 321 piezas de <= 6 palabras (`config/fragmentos.yaml` de confianza alta o media + las 118 fórmulas de E88; 8 lenguas). Cada palabra va entera o
+  abreviada con reglas FIJAS (léxico de Cappelli/CoMMA + -us→ꝰ, -rum→ꝵ, con-→ꝯ, per-→ꝑ, pro-→ꝓ, nasal→raya); todas las combinaciones, con la raya como
+  signo propio o perdida. Encaje por estructura (como E88: sin clave), con hasta K = 0-3 fallos, en TODAS las posiciones de cada página (nunca entre páginas).
+  Azar: 100 trozos del corpus de la misma lengua con el mismo nº de palabras, el mismo largo entero y abreviado, y las palabras repetidas en los mismos sitios.
+  Señal fuerte: **coherencia** = dos piezas distintas de la misma frase halladas en la misma página y a la distancia que les toca.
+- **Revisión antes de lanzar** (decisión 15): recuento independiente C/Python 0 diferencias; igual que E88 a K=0 (0 diferencias). Control positivo con el largo real
+  (piezas abreviadas al 30 %, homófonos sobre los signos reales, insertadas en el texto; 3 semillas × 8 piezas): limpias 20/24 (glyph) y 18/24 (verbose);
+  con una errata 17/24; con una abreviatura no prevista (letra perdida) 10/24 y 8/24. Fallan sobre todo las fórmulas cortas (14-19 letras): poca potencia.
+  **Oración entera** (18 palabras, abreviada al 30 %, con una abreviatura no prevista Y una errata): hallada 12/12 en glyph y en verbose; 10/12 con 2+ piezas.
+- **Trampa detectada al mirar los primeros resultados**: las piezas con una palabra repetida dentro ("quod est superius et quod est superius") encajaban 3 veces
+  más que su azar por las repeticiones del propio Voynich (`qokain … qokain`); sin ellas, azar. Y las llenas de "est, et, quod" encogen al abreviarse y encajan
+  más fácil. Corregido igualando el azar en las dos cosas.
+- **Primeros resultados** (glyph/fwd, con y sin letra alta): piezas mejores que todo su azar 0-4 por casilla frente a 3,2 esperadas; **coherencia 0**. Sin señal.
+- **Cola preparada, SIN LANZAR**: `scripts/cola_fragmentos.sh` (24 configuraciones: glyph/glyph_i/verbose/apr_todo × fwd/rev/wordrev × con/sin letra alta;
+  ~8 min cada una con 3 hilos, menos con 8). No cubre: un signo = varias letras (salvo verbose/apr_todo), nulos intercalados, clave que cambia dentro de la
+  frase, otra traducción u orden de palabras, abreviaturas fuera de las reglas (solo una por frase entera se tolera bien).
+
 ## Trampas conocidas (no volver a caer)
+- **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).
 

@@ -1025,6 +1025,19 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Un signo = una letra**: 0 encajes de 12+ letras. **Con homófonos**: 181 frente a 240 esperados por las otras líneas; ninguno de 20+ letras. Sin señal.
 - Controles: todas las fórmulas cifradas por nosotros encajan. **No cubre** otra grafía, abreviaturas (*dñi*, *xpi*), nulos, un signo con varias letras o clave cambiante. Una fecha en cifras tampoco.
 
+### E89 · Ideas de un monje del s. XV: lengua de juego, notarikon y sufijos por tema (2026-12-22) · `scripts/analisis/monje.py` → `results/monje.md`
+- **Pregunta** (usuario): qué técnicas de un erudito del s. XV quedaban sin probar. Comprobaciones baratas, sin GPU, de las ideas 2, 4 y 5 de "Pendiente".
+- **Recuento independiente**: h1-h2 latín 0,46 y Voynich EVA 1,53 (E19: 0,45 y 1,50). Transformaciones comprobadas a ojo (`autor` → `auputorpo` / `afaufutofor`).
+- **Lengua de juego** (jerigonza: sílaba + "p" + vocal; farfallino: vocal + "f" + vocal; 7 lenguas): h1-h2 sube de 0,46-0,65 a 0,59-0,86, lejos del Voynich
+  (1,38 glifos, 1,53 EVA); no crea repeticiones seguidas (siguen en 0,3-2,0 frente a 8,4) y casi DUPLICA el largo de palabra (6,7-10,5 frente a 4,5-5,0).
+  **No explica el Voynich como capa única.** El furbesco y el Rotwelsch cambian palabras enteras (jerga de vocabulario): eso es el caso del nomenclátor, no este.
+- **Notarikon** (cada signo = inicial de una palabra): h1-h2 0,02-0,14 frente a 1,4-1,5. Perfil opuesto: **descartado como capa única.**
+- **Sufijo por tema** (Lingua Ignota): exceso de información mutua tema-final / tema-comienzo (2 signos; temas barajados entre páginas como referencia).
+  Voynich A (herbario/farmacia) 1,06; B (herbario/estrellas/biológica) 0,62. Lenguas con obras distintas: latín 0,63, neerlandés 0,84, francés 0,98.
+  **Control positivo**: la Vulgata con un sufijo propio de cada libro en el 10 % de las palabras de 4+ letras da 2,05; en el 30 %, 4,92.
+  **Sin señal**: el Voynich está dentro de lo que da una lengua. Sin letra alta: 1,08 y 0,62 (igual).
+- **No cubre**: un juego con relleno distinto o combinado con cifrado verboso; sufijos de tema en menos del ~10 % de las palabras.
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).
@@ -1070,16 +1083,16 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   1. **Texto macarrónico** (latín mezclado con lengua vulgar, lo normal en recetarios y tratados médicos del s. XV): nuestros modelos son de UNA lengua; una
      clave correcta sobre un texto mixto puntuaría mal en las dos. Prueba: modelos mezclados (la+it, la+gmh, la+osp_xv, la+ca, la+fr) con corpus reales de
      recetas mixtas si se encuentran, y los ataques de clave única más rápidos (pareja/bolsa). Barato: mismo motor, solo modelos nuevos.
-  2. **Lengua de juego o jerga** (jerigonza castellana: sílaba + "p" + vocal repetida; furbesco italiano; Rotwelsch alemán): añadir sílabas de relleno
+  2. **HECHO (E89): no encaja como capa única.** **Lengua de juego o jerga** (jerigonza castellana: sílaba + "p" + vocal repetida; furbesco italiano; Rotwelsch alemán): añadir sílabas de relleno
      predecibles BAJA la entropía y crea repeticiones, justo lo raro del Voynich. Prueba barata sin GPU: aplicar cada juego a los corpus y comparar h2,
      repeticiones seguidas y largo de palabra con el Voynich (como E19); solo si alguno se acerca, atacar quitando el relleno.
   3. **Combinatoria de Llull** (Ars, muy leída en Cataluña, Italia y Bohemia en el s. XV): letras B-K = conceptos, combinadas en tablas fijas de 2-3
      elementos. Encajaría con la estructura rígida de casillas de las palabras del Voynich. Prueba barata: ¿el vocabulario se explica como producto de
      pocas casillas con alfabetos pequeños, y las combinaciones usadas se parecen a una tabla completa (todas las de 3 de 9) más que a una lengua?
-  4. **Vocabulario inventado con sufijos por tema** (como la Lingua Ignota de Hildegarda, s. XII: los árboles acababan en -buz): palabras = códigos y la
+  4. **HECHO (E89): sin señal.** **Vocabulario inventado con sufijos por tema** (como la Lingua Ignota de Hildegarda, s. XII: los árboles acababan en -buz): palabras = códigos y la
      terminación marca la clase (planta, parte del cuerpo, astro…). Prueba barata: ¿las terminaciones cambian con la sección del dibujo más que los comienzos
      y más que en una lengua real repartida por temas? Ojo: Currier A/B también cambia por sección; comparar dentro del mismo dialecto.
-  5. **Notarikon** (cábala, conocida por eruditos cristianos a finales del s. XV): cada glifo = inicial de una palabra del texto. Prueba de 5 minutos: la
+  5. **HECHO (E89): descartado como capa única.** **Notarikon** (cábala, conocida por eruditos cristianos a finales del s. XV): cada glifo = inicial de una palabra del texto. Prueba de 5 minutos: la
      sucesión de iniciales de una lengua tiene entropía ALTA y el Voynich baja → seguramente se descarta con E19; comprobarlo y anotarlo.
   6. **Clave corrida con un rezo** (desplazamiento = letra del Padrenuestro/Ave María repetido): cabe en el kernel (clases de posición con desplazamiento
      fijo). Prioridad baja: un polialfabético SUBE la entropía y el Voynich la tiene baja.

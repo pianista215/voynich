@@ -487,3 +487,5 @@ manifiesto).
 - Usuario: "Continua" → todo relanzado (pum desde checkpoint; E85 sin letra alta otra vez desde cero). "Una vez arranques, sigue pensando en ideas que
   pudiera usar un monje o alguien culto del siglo XV para ocultar información en el códice." → 6 ideas nuevas en BITACORA (Pendiente): macarrónico,
   lengua de juego/jerga, combinatoria de Llull, vocabulario inventado con sufijos por tema, notarikon, clave corrida con un rezo.
+- Usuario: "Adelante" (comprobaciones baratas 2, 4 y 5) → E89: lengua de juego no encaja (entropía, largo de palabra, sin repeticiones); notarikon descartado;
+  sufijo por tema sin señal (control positivo al 10 % lo detecta). Pendientes de esta lista: macarrónico (1), Llull (3), clave corrida (6).

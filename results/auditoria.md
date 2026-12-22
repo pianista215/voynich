@@ -1,4 +1,4 @@
-# Auditoría de cobertura (2026-12-20 21:51)
+# Auditoría de cobertura (2026-12-22 11:17)
 
 ## 1. Pendientes sin modelo de lengua
 - ninguno ✅
@@ -52,7 +52,7 @@
 - transp: faltan oc, dum
 - transp_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
 
-## 5. Casi hallazgos (≥ mitad de un umbral, word_z ≥ 1): 701
+## 5. Casi hallazgos (≥ mitad de un umbral, word_z ≥ 1): 715
 Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbral.
 
 | job | campaña | página | esquema | dir | lengua | modo | pos/crib | ΔL | Δwz | wz | largas | inicio |
@@ -85,6 +85,7 @@ Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbr
 | #1242 | explore | f105r | verbose | rev | gp | homo p1 | none/none | +0.001 | +5.2 | 4.6 | 3 | `arentendeseiaanendenoseaquenaensenaereseoseuaendesenaseoaelnaseaueeere` |
 | #49421 | anillos_brutal | f111v | eva | fwd | la | homo p1 | alt/none | +0.365 | +1.5 | 1.8 | 2 | `erquaeterraquqeuaenedhneeraeeneenzdhnerramquareernraquareeradhrquaaeaa` |
 | #67038 | anillos_espacio | f111r | glyph | rev | gl_pt_xv | mono p2 | esp:alt:e3/none | +0.422 | +0.9 | 1.0 | 2 | `mqhrdqcmqhuyndannxhynuiwhmlpqiwwhrclgdrdhiwwhqiwhlquwqiaseerquyanrseer` |
+| #22619 | pum | f111r | glyph | fwd | osp_xv | homo p1 | none/none | +0.058 | +4.5 | 2.7 | 3 | `ralniuiiamomonseuluueruicesacousnaauersresaeetilunsresaeeuesosleaauein` |
 | #99642 | transp | f105r | glyph_i | rev | la_rit | homo p1 | none/none | +0.014 | +4.9 | 4.3 | 2 | `misumisetineelsainemtuemcumanemiaetiinemtremtumaessaeminatiniuemutumeb` |
 | #130107 | pum_nuevas | f58r | eva | wordrev | dum | homo p1 | none/none | +0.170 | +3.4 | 2.4 | 4 | `ttieeduleereeeeeieineeeeseereeestedrdneretedneetisenleeneennteeereenes` |
 | #17947 | pum | f58r | eva | fwd | gp | homo p1 | none/none | +0.018 | +4.9 | 4.6 | 4 | `auranporaparosauenaroraparanranosenoeneratenudronaraeureuensenseunarad` |
@@ -96,6 +97,5 @@ Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbr
 | #18751 | pum | f58v | eva | fwd | enm | homo p1 | none/none | +0.076 | +4.1 | 1.6 | 0 | `euleseddeneeeetttteneeeesedteeerreteeneeedeeseyleteestseeeneeereentees` |
 | #66274 | anillos_espacio | f105r | glyph | rev | gp | mono p2 | esp:alt/none | +0.232 | +2.5 | 1.8 | 0 | `womqanrwfneerfimzzuemddqueseotckozlkszeozlkozbseotsehmzlkozfyykseoztee` |
 | #61010 | anillos | f105r | glyph | rev | osp_med | homo p3 | alt:e2/none | +0.048 | +4.3 | 2.9 | 3 | `ecaraclaraellallacllaraellaraellreparacalalracararllrellacacaraellallr` |
-| #113818 | transp_nuevas | f105r | glyph | fwd | dum | homo p1 | none/none | +0.134 | +3.4 | 1.2 | 5 | `tmeteeneeetedeeennettedeedtnreeehieteoeunneteeueslteeneeeeeierseneemee` |
 
 **Problemas de cobertura: 6**

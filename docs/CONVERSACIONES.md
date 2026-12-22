@@ -478,3 +478,7 @@ manifiesto).
 - Usuario: apuntar para la cola, si lo anterior falla o mientras se computa: buscar en todas las fuentes posibles frases de la época en todas las lenguas de referencia → BITACORA, "equivalencias por fragmentos", punto 5.
 - Usuario: guardar los HTML en el proyecto (ya están en `results/`) y hacer los experimentos con y sin la mayúscula inicial → decisión 16 en CLAUDE.md.
 - Usuario: "Descansamos por hoy. Mira a ver si hay algo digno de mención" → hallazgos #21239 y #22411 revisados y descartados; huella E85 sin señal (los dos p = 0,03 son artefacto). Todo parado ~22:00 con checkpoint.
+
+### 2026-12-22 · Parada
+- Usuario: "Paramos". Parada ordenada: cadenas, solvers (pareja tri,apr; bolsa_lim; stegano), SIGINT a las dos búsquedas `pum` (checkpoints 11:17), autosave y vigía.
+  `pum` 6.720/15.620. E84 terminado sin señal. E85 sin letra alta (`SIN_ALTA=1 salmos.py`) se cortó a mitad (iba por la sección A, igual que con ella): relanzarlo al reanudar.

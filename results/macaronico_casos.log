@@ -1,0 +1,11 @@
+esq:glyph/B/wordrev/la + it | wshuf  sem 0: leg 0.71 mixta 0.77 | tramos -0.01 | mejor 0.72 / 21%
+esq:glyph/B/wordrev/la + it | markov sem 0: leg 0.69 mixta 0.74 | tramos 0.01 | mejor 0.69 / 16%
+esq:glyph_i/B/wordrev/la_rit lim + dum | real   sem 0: leg 0.79 mixta 0.91 | tramos 0.31 | mejor 0.82 / 57%
+esq:glyph_i/B/wordrev/la_rit lim + dum | wshuf  sem 0: leg 0.74 mixta 0.75 | tramos -0.00 | mejor 0.74 / 34%
+esq:glyph_i/B/wordrev/la_rit lim + dum | markov sem 0: leg 0.75 mixta 0.79 | tramos -0.03 | mejor 0.75 / 33%
+esq:apr_todo/B/rev/la_rit real   sem 0: solo 0.63 | +oc +0.157 (mejor 0.78) +fr +0.132 (mejor 0.76) +la +0.042 (mejor 0.67) +it +0.007 (mejor 0.63) | eauilesttesttitintoiiaraaletuiletuitedicieiumumeue
+esq:apr_todo/B/rev/la_rit real   sem 1: solo 0.67 | +oc +0.148 (mejor 0.82) +fr +0.123 (mejor 0.79) +la +0.055 (mejor 0.73) +it +0.010 (mejor 0.68) | eaiimesttesttitintaiuouaametuimetiusedirieuiciceie
+esq:apr_todo/B/rev/la_rit wshuf  sem 0: solo 0.61 | +oc +0.041 (mejor 0.65) +fr +0.030 (mejor 0.64) +la +0.036 (mejor 0.65) +it +0.005 (mejor 0.62) | isuanstmisuinueiaaeatessruuiacmuicaeeeriticensutic
+esq:apr_todo/B/rev/la_rit wshuf  sem 1: solo 0.67 | +oc +0.133 (mejor 0.80) +fr +0.123 (mejor 0.79) +la +0.052 (mejor 0.72) +it +0.003 (mejor 0.67) | enstmentetiettantuentuentcentadasersententmenstent
+esq:apr_todo/B/rev/la_rit markov sem 0: solo 0.65 | +oc +0.023 (mejor 0.67) +fr +0.017 (mejor 0.67) +la +0.028 (mejor 0.68) +it +0.002 (mejor 0.65) | incmmamissoransidinteadntinsuhaeacitusitisintinstm
+esq:apr_todo/B/rev/la_rit markov sem 1: solo 0.63 | +oc +0.037 (mejor 0.67) +fr +0.032 (mejor 0.66) +la +0.032 (mejor 0.66) +it +0.005 (mejor 0.64) | increanindidinuiantitincatinceuantditsintotetoreii

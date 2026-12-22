@@ -489,3 +489,8 @@ manifiesto).
   lengua de juego/jerga, combinatoria de Llull, vocabulario inventado con sufijos por tema, notarikon, clave corrida con un rezo.
 - Usuario: "Adelante" (comprobaciones baratas 2, 4 y 5) → E89: lengua de juego no encaja (entropía, largo de palabra, sin repeticiones); notarikon descartado;
   sufijo por tema sin señal (control positivo al 10 % lo detecta). Pendientes de esta lista: macarrónico (1), Llull (3), clave corrida (6).
+- Usuario: "Adelante. Prepara todo el trabajo que sea posible antes de lanzarlo. Y revisa por favor que la implementación sea perfecta. Que no tengamos
+  problemas como la otra vez." → E90 (macarrónico): modelos mixtos con separación estricta de reservas, recuento independiente, controles positivos con
+  varias semillas y largo real; el control mostró que el hueco era de DETECCIÓN, no de recuperación → re-puntuación de las 1.339 claves guardadas con una
+  medida calibrada (ganancia de la segunda lengua): sin señal; los casos altos caen ante sus controles re-resueltos. Campaña mixta preparada y no lanzada.
+  Biblioteca de fragmentos iniciada (`config/fragmentos.yaml`).

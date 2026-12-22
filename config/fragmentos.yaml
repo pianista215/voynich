@@ -1,0 +1,185 @@
+# BIBLIOTECA DE FRAGMENTOS (usuario 2026-12-20/22, línea "equivalencias por fragmentos"): textos que se copiaban de libro en libro
+# en 1350-1500. Para la huella por PALABRAS (60-120 palabras, E85) y por LETRAS (frases cortas, E88), contra TODO el texto y sin
+# suponer el orden de las páginas (decisión 14).
+# Campos: lengua, tipo, fuente (edición o tradición), fecha, confianza:
+#   alta  = texto canónico fijado desde antes de 1400 (Vulgata, liturgia) o copiado de una fuente citada aquí;
+#   media = la tradición tiene variantes de orden o de palabra entre manuscritos (se da la forma más común);
+#   dudosa = de memoria o reconstruido: NO usar sin comprobar en una edición.
+# Grafía: la de la tradición manuscrita (ae/e, ti/ci, y/i se normalizan al cargar: 24 letras, i=j, u=v, sin acentos).
+# Pendiente: versiones VULGARES atestiguadas (catalán de Antoni Canals 1395-1406, italiano, castellano, francés, occitano, alemán y
+# neerlandés medios) desde ediciones; no escribirlas de memoria.
+
+fragmentos:
+  # ------------------------------------------------------------------ oraciones
+  - id: pater_la
+    lengua: la
+    tipo: oración
+    fuente: Vulgata Mt 6,9-13, con "quotidianum" de la liturgia (paternosters.yole.page/romance/latin-vulgata, Rocca)
+    fecha: liturgia, antes de 1400
+    confianza: alta
+    texto: pater noster qui es in celis sanctificetur nomen tuum adveniat regnum tuum fiat voluntas tua sicut in celo et in terra panem nostrum quotidianum da nobis hodie et dimitte nobis debita nostra sicut et nos dimittimus debitoribus nostris et ne nos inducas in temptationem sed libera nos a malo amen
+  - id: ave_la
+    lengua: la
+    tipo: oración
+    fuente: Lc 1,28 y 1,42; forma del s. XIV-XV (la segunda mitad "sancta maria mater dei ora pro nobis..." se generaliza a finales del s. XV)
+    fecha: s. XIII-XV
+    confianza: alta
+    texto: ave maria gratia plena dominus tecum benedicta tu in mulieribus et benedictus fructus ventris tui iesus amen
+  - id: ave_la_larga
+    lengua: la
+    tipo: oración
+    fuente: forma larga (finales s. XV; Breviario de Pío V, 1568)
+    fecha: finales s. XV
+    confianza: media
+    texto: ave maria gratia plena dominus tecum benedicta tu in mulieribus et benedictus fructus ventris tui iesus sancta maria mater dei ora pro nobis peccatoribus nunc et in hora mortis nostre amen
+  - id: credo_la
+    lengua: la
+    tipo: oración
+    fuente: Símbolo de los Apóstoles (textus receptus)
+    fecha: liturgia, antes de 1400
+    confianza: alta
+    texto: credo in deum patrem omnipotentem creatorem celi et terre et in iesum christum filium eius unicum dominum nostrum qui conceptus est de spiritu sancto natus ex maria virgine passus sub pontio pilato crucifixus mortuus et sepultus descendit ad inferos tertia die resurrexit a mortuis ascendit ad celos sedet ad dexteram dei patris omnipotentis inde venturus est iudicare vivos et mortuos credo in spiritum sanctum sanctam ecclesiam catholicam sanctorum communionem remissionem peccatorum carnis resurrectionem et vitam eternam amen
+  - id: salve_la
+    lengua: la
+    tipo: oración
+    fuente: antífona mariana (s. XI)
+    fecha: liturgia, antes de 1400
+    confianza: alta
+    texto: salve regina mater misericordie vita dulcedo et spes nostra salve ad te clamamus exules filii eve ad te suspiramus gementes et flentes in hac lacrimarum valle eya ergo advocata nostra illos tuos misericordes oculos ad nos converte et iesum benedictum fructum ventris tui nobis post hoc exilium ostende o clemens o pia o dulcis virgo maria
+  - id: gloria_patri_la
+    lengua: la
+    tipo: oración
+    fuente: doxología menor
+    fecha: liturgia
+    confianza: alta
+    texto: gloria patri et filio et spiritui sancto sicut erat in principio et nunc et semper et in secula seculorum amen
+  - id: magnificat_la
+    lengua: la
+    tipo: oración
+    fuente: Vulgata Lc 1,46-55
+    fecha: liturgia
+    confianza: alta
+    texto: magnificat anima mea dominum et exultavit spiritus meus in deo salutari meo quia respexit humilitatem ancille sue ecce enim ex hoc beatam me dicent omnes generationes quia fecit mihi magna qui potens est et sanctum nomen eius et misericordia eius a progenie in progenies timentibus eum fecit potentiam in brachio suo dispersit superbos mente cordis sui deposuit potentes de sede et exaltavit humiles esurientes implevit bonis et divites dimisit inanes suscepit israel puerum suum recordatus misericordie sue sicut locutus est ad patres nostros abraham et semini eius in secula
+  - id: miserere_la
+    lengua: la
+    tipo: salmo
+    fuente: Vulgata Sal 50,3-5
+    fecha: liturgia
+    confianza: alta
+    texto: miserere mei deus secundum magnam misericordiam tuam et secundum multitudinem miserationum tuarum dele iniquitatem meam amplius lava me ab iniquitate mea et a peccato meo munda me quoniam iniquitatem meam ego cognosco et peccatum meum contra me est semper
+  - id: in_principio_la
+    lengua: la
+    tipo: evangelio usado como amuleto
+    fuente: Vulgata Jn 1,1-5 (muy copiado en amuletos y ensalmos)
+    fecha: antes de 1400
+    confianza: alta
+    texto: in principio erat verbum et verbum erat apud deum et deus erat verbum hoc erat in principio apud deum omnia per ipsum facta sunt et sine ipso factum est nihil quod factum est in ipso vita erat et vita erat lux hominum et lux in tenebris lucet et tenebre eam non comprehenderunt
+  - id: pater_enm_wycliffe
+    lengua: enm
+    tipo: oración
+    fuente: Wycliffe h. 1380, según Chamberlayne (paternosters.yole.page/germanic/middle-english-wycliffe)
+    fecha: h. 1380
+    confianza: alta
+    texto: oure fadir that art in hevenes halowid be thi name thi kingdom come to be thi will doon in erthe as in hevene geve to us this dai our breed over othir substance and forgeve to us our dettis as we forgeven to our dettouris and lede us not into temptacioun but deliver us from yvel amen
+  # ------------------------------------------------------------------ ensalmos y amuletos
+  - id: ensalmo_lucas_la
+    lengua: la
+    tipo: ensalmo
+    fuente: Vulgata Lc 4,30 (fórmula de protección muy frecuente)
+    fecha: s. XIII-XV
+    confianza: alta
+    texto: iesus autem transiens per medium illorum ibat
+  - id: christus_vincit_la
+    lengua: la
+    tipo: ensalmo / aclamación
+    fuente: Laudes regiae
+    fecha: antes de 1400
+    confianza: alta
+    texto: christus vincit christus regnat christus imperat
+  - id: reyes_magos_la
+    lengua: la
+    tipo: ensalmo contra la epilepsia
+    fuente: dístico de los Reyes Magos (amuletos)
+    fecha: s. XIV-XV
+    confianza: media
+    texto: caspar fert mirram thus melchior balthasar aurum hec tria qui secum portabit nomina regum solvitur a morbo christi pietate caduco
+  - id: sator_la
+    lengua: la
+    tipo: cuadrado mágico
+    fuente: cuadrado SATOR
+    fecha: antigüedad-s. XV
+    confianza: alta
+    texto: sator arepo tenet opera rotas
+  # ------------------------------------------------------------------ medicina y herbarios
+  - id: aforismo_1_la
+    lengua: la
+    tipo: medicina
+    fuente: Hipócrates, Aforismos I,1 (versión latina medieval)
+    fecha: s. XII-XV
+    confianza: media
+    texto: vita brevis ars vero longa tempus autem acutum experimentum vero fallax iudicium autem difficile
+  - id: regimen_salerno_la
+    lengua: la
+    tipo: medicina (verso)
+    fuente: Regimen sanitatis Salernitanum, comienzo (el orden de los versos cambia entre manuscritos)
+    fecha: s. XIII-XV
+    confianza: media
+    texto: anglorum regi scripsit schola tota salerni si vis incolumem si vis te reddere sanum curas tolle graves irasci crede prophanum parce mero cenato parum non sit tibi vanum surgere post epulas somnum fuge meridianum
+  - id: circa_instans_la
+    lengua: la
+    tipo: herbario (incipit)
+    fuente: Circa instans (Mateo Plateario, Salerno)
+    fecha: s. XII-XV
+    confianza: alta
+    texto: circa instans negotium in simplicibus medicinis nostrum versatur propositum
+  - id: macer_la
+    lengua: la
+    tipo: herbario (incipit)
+    fuente: Macer floridus, De viribus herbarum, verso 1
+    fecha: s. XI-XV
+    confianza: alta
+    texto: herbarum quasdam dicturus carmine vires
+  - id: antidotario_nicolai_la
+    lengua: la
+    tipo: farmacia (incipit)
+    fuente: Antidotarium Nicolai
+    fecha: s. XII-XV
+    confianza: media
+    texto: ego nicolaus rogatus a quibusdam in practica medicine studere volentibus
+  - id: receta_formula_la
+    lengua: la
+    tipo: receta (fórmulas sueltas)
+    fuente: fórmulas habituales de recetario
+    fecha: s. XIII-XV
+    confianza: alta
+    texto: recipe ana misce fiat pulvis probatum est
+  # ------------------------------------------------------------------ alquimia
+  - id: tabula_smaragdina_la
+    lengua: la
+    tipo: alquimia
+    fuente: Tabula smaragdina, versión latina vulgata (s. XII); hay variantes de palabra entre manuscritos
+    fecha: s. XII-XV
+    confianza: media
+    texto: verum sine mendacio certum et verissimum quod est inferius est sicut quod est superius et quod est superius est sicut quod est inferius ad perpetranda miracula rei unius et sicut omnes res fuerunt ab uno meditatione unius sic omnes res nate fuerunt ab hac una re adaptatione pater eius est sol mater eius luna portavit illud ventus in ventre suo nutrix eius terra est
+  # ------------------------------------------------------------------ colofones de copista
+  - id: colofon_finito_la
+    lengua: la
+    tipo: colofón
+    fuente: fórmula de copista
+    fecha: s. XIII-XV
+    confianza: alta
+    texto: finito libro sit laus et gloria christo
+  - id: colofon_explicit_la
+    lengua: la
+    tipo: colofón
+    fuente: fórmula de copista
+    fecha: s. XIII-XV
+    confianza: alta
+    texto: explicit expliceat ludere scriptor eat
+  - id: colofon_qui_scripsit_la
+    lengua: la
+    tipo: colofón
+    fuente: fórmula de copista
+    fecha: s. XIII-XV
+    confianza: alta
+    texto: qui scripsit scribat semper cum domino vivat

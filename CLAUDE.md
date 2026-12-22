@@ -329,6 +329,7 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
   (`VMS_LIMPIO=1`, `voynich/limpia.py`; resultados en `*_lim.jsonl`). Espera a la tercera y va antes que la séptima. Al reanudar, lanzarla
   ANTES que `cola_bolsa.sh`.
 
+- **Undécima cola, `scripts/cola_macaronico.sh`** (2026-12-22, E90): PREPARADA, SIN LANZAR (poco valor: ver E90). Modelos `mx_*` de `voynich/macaronico.py`.
 - **Novena cola, `scripts/cola_ocultos.sh`** (2026-12-20): Bacon (terminada) y Steganographia (E76/E78). **Décima, `scripts/cola_bisagra.sh`**: E84, `daiin` fijada.
   No esperan a ninguna otra. Parar y reanudar igual que la quinta.
 

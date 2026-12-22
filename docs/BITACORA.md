@@ -1038,6 +1038,29 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   **Sin señal**: el Voynich está dentro de lo que da una lengua. Sin letra alta: 1,08 y 0,62 (igual).
 - **No cubre**: un juego con relleno distinto o combinado con cifrado verboso; sufijos de tema en menos del ~10 % de las palabras.
 
+### E90 · Texto macarrónico: latín mezclado con lengua vulgar (2026-12-22) · `voynich/macaronico.py`, `scripts/analisis/macaronico_rescore.py`, `scripts/analisis/macaronico/` → `results/macaronico*.{md,json,jsonl,log}`
+- **Pregunta**: idea 1 del "monje del s. XV" (lo normal en recetarios médicos). Con modelos de UNA lengua, ¿se nos habría escapado un texto mixto?
+- **Modelos** `mx_<v>` (11: latín + cada lengua vulgar, a partes iguales, tramos alternos de 1-40 palabras). Separación estricta: cada fuente aporta solo
+  lo que su propio modelo usó para entrenar; la reserva sale de lo que hay detrás de LOS DOS cortes al 90 % (letras y palabras) y todos los cortes del
+  modelo mixto caen dentro de ella (assert). El primer intento lo paró el assert (en osp_xv el corte por letras cae más tarde): corregido.
+  **Recuento independiente**: techo a mano −4,098 frente a −4,119 guardado (mx_it). El modelo mixto lee latín y lengua vulgar a ~1,0; cada modelo solo, la otra a 0,1-0,5.
+- **Control positivo** (texto mixto nunca visto, cifrado como E54, 24.000 palabras; y homofónico corto de 2.500 y 6.000 letras; 2-3 semillas):
+  el solver con UNA lengua recupera el 96-99,8 % de la clave (mixto: 100 %). **Recuperar, recupera; lo que falla es DETECTARLO**: la legibilidad
+  con una lengua queda en 0,57-0,79 (mixto ~1,0), al nivel de los controles del Voynich (0,6-0,7). Solo lo salvaba el acuerdo entre arranques o leer el texto.
+- **Por eso, en vez de lanzar una campaña nueva, se re-puntuaron las 1.339 claves ya guardadas** (`results/pareja*.jsonl`; 39 no se reproducen y se
+  descartan; en las demás el texto y la legibilidad reconstruidos coinciden con los guardados). Medidas:
+  1. Legibilidad con el modelo mixto: NO discrimina (el modelo mixto es más permisivo: galimatías como «eauilesttestt…» sube de 0,70 a 0,91, como el control 0,96).
+  2. Autocorrelación por tramos (ventanas de 30 letras, latín − vulgar): mixto 0,39-0,44, puro 0,03-0,12; pero el Voynich da 0,12 de base por su
+     estructura local y los controles barajados la destruyen (trampa conocida): no sirve sola.
+  3. **Ganancia de permitir la segunda lengua** (media del mejor de los dos modelos por ventana de 60 letras − media con una): mixto **+0,13…+0,25**,
+     puro +0,00. Voynich, 3.399 comparaciones: mediana +0,002, p99 +0,10, máx. +0,165. Los más altos: troceo `palabra` con legibilidad negativa (sin
+     sentido en cualquier modelo) y `esq:apr_todo` latín ritual + occitano/francés (+0,15; mejor 0,79). Re-resuelto con sus controles: el control de
+     palabras barajadas (semilla 1) también gana +0,133 con occitano («enstmentetiettantuentuent…»): son bucles -ent/-est que el occitano y el francés aceptan.
+- **Conclusión: sin señal de texto macarrónico en ninguna clave de clave única guardada.** La campaña con modelos mixtos (`scripts/cola_macaronico.sh`,
+  preparada, SIN lanzar) encontraría casi las mismas claves (el solver ya recupera el 96-99 %): poco valor; mejor no gastar ~16 h.
+- **No cubre**: las campañas página a página de la GPU (claves en `state/search.db`, sin re-puntuar), `bolsa` y `frase`; mezclas con otra proporción
+  o con tramos de 1-3 palabras (términos latinos sueltos dentro del texto vulgar).
+
 ## Trampas conocidas (no volver a caer)
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).
@@ -1073,14 +1096,15 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   1. Biblioteca de fragmentos que se copiaban de libro en libro: salmos, Padrenuestro, Ave María, Credo, bendiciones y conjuros; herbarios (Macer, Circa instans, Dioscórides), regímenes de salud, recetas, lunarios.
   2. Huella por PALABRAS (E85) para tramos de 60-120 palabras; huella por LETRAS (E88) para frases cortas, contra todo el texto y no solo los comienzos.
   3. Cada encaje da una clave parcial: aplicarla SIN ajustar al resto y ver si aparecen palabras; comparar con encajes en texto barajado. Enlaza con E70 (frase que crece).
-  5. **Ampliar la biblioteca de frases (usuario 2026-12-20), mientras se computa lo anterior o si falla**: buscar en todas las fuentes posibles frases de la época en TODAS las lenguas de
+  5. **EN CURSO (2026-12-22): `config/fragmentos.yaml`** (24 fragmentos latinos —oraciones, ensalmos, medicina, herbarios, alquimia, colofones— y el
+     Padrenuestro de Wycliffe; con fuente, fecha y confianza). Falta: versiones vulgares atestiguadas desde ediciones. **Ampliar la biblioteca de frases (usuario 2026-12-20), mientras se computa lo anterior o si falla**: buscar en todas las fuentes posibles frases de la época en TODAS las lenguas de
      referencia (la, la_rit, it, osp_med, osp_xv, ca, gp, gl_pt_xv, fr, oc, enm, gmh, dum): incipits y explicits de catálogos de manuscritos, formularios notariales, oraciones, refranes, recetarios,
      herbarios, dedicatorias y colofones. Anotar fuente, fecha y grafía original de cada una; marcar las dudosas.
   4. Añadir abreviaturas de época y clave cambiante por párrafo. Nunca asumir el orden de las páginas. Control positivo antes de lanzar (decisión 15).
 - **Ideas nuevas: cómo ocultaría algo un monje o un erudito del s. XV (usuario 2026-12-22: "sigue pensando"; SIN programar).** Excluye lo ya probado
   (sustitución, homófonos, nulos, verboso, Alberti, transposiciones, Bacon, Tritemio, florentino sin nulos, Polibio, acróstico, números, abreviaturas, sílabas,
   anagramas, anillos). Todas con control positivo (decisión 15) y con/sin letra alta (decisión 16). Por orden de preferencia:
-  1. **Texto macarrónico** (latín mezclado con lengua vulgar, lo normal en recetarios y tratados médicos del s. XV): nuestros modelos son de UNA lengua; una
+  1. **HECHO (E90): sin señal; campaña preparada sin lanzar (poco valor).** **Texto macarrónico** (latín mezclado con lengua vulgar, lo normal en recetarios y tratados médicos del s. XV): nuestros modelos son de UNA lengua; una
      clave correcta sobre un texto mixto puntuaría mal en las dos. Prueba: modelos mezclados (la+it, la+gmh, la+osp_xv, la+ca, la+fr) con corpus reales de
      recetas mixtas si se encuentran, y los ataques de clave única más rápidos (pareja/bolsa). Barato: mismo motor, solo modelos nuevos.
   2. **HECHO (E89): no encaja como capa única.** **Lengua de juego o jerga** (jerigonza castellana: sílaba + "p" + vocal repetida; furbesco italiano; Rotwelsch alemán): añadir sílabas de relleno

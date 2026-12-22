@@ -502,3 +502,11 @@ manifiesto).
   desciframiento publicado se sostiene; con un libro de códigos el texto ya son las palabras pero sin diccionario. "Estamos buscando ataques con frases
   conocidas…?" → E70, E85, E88; falta tolerar abreviaturas. Usuario: "abreviaría algo, no todo… es muy largo como para abreviar en toooodo" (CoMMA lo
   confirma: 30-34 % de palabras latinas, 9 % francesas). "Me parece bien. Hazlo" → E91 preparado y revisado; cola `cola_fragmentos.sh` sin lanzar.
+
+### 2026-12-23 · Parada
+- Usuario: "Paramos por hoy". Parada ordenada (00:21): cadenas, solvers (frase glyph_i/tri, bolsa, stegano), SIGINT a las dos búsquedas `pum`
+  (checkpoint GPU; los 16 de CPU vuelven a 'pending'), autosave y vigía; refind/export/auditoría. `pum` 11.744/15.620. Steganographia 378/416.
+- Pendiente al reanudar: (1) acabar la Steganographia y repetir con 3 semillas de control sus dos casos altos (fr y gl_pt_xv, sección A);
+  (2) revisar y dar veredicto a 3 hallazgos nuevos de `pum` sin veredicto (101806 osp_xv f58v, 102520 enm f58v, 103324 osp_xv f105r): legibilidad
+  absoluta 0,08-0,30 (galimatías; la diferencia sale de controles muy negativos), como los anteriores ya descartados;
+  (3) preguntar si se lanza `cola_fragmentos.sh` (E91, preparada).

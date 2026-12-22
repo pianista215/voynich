@@ -1093,6 +1093,11 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 
 ## Pendiente / ideas
 
+- **REPETIR AL ACABAR LA STEGANOGRAPHIA (usuario 2026-12-22, decisión 15)**: dos configuraciones de E76 superan +0,15 sobre su control:
+  `todas/linea/0/A/fr` (real 0,964 · markov 0,762 · wshuf 0,486 → +0,202) y `todas/parrafo/0/A/gl_pt_xv` (0,948 · 0,748 · 0,466 → +0,200).
+  Textos de bucles ("econdeneeconsdecon…", "ellasellaenaescleserella…"), pero no se dan por descartados sin más: re-resolver cada uno con
+  3 semillas de control markov y wshuf (como E90) y comparar. Hacerlo cuando acabe la novena cola (no cargar más la CPU). Siguientes, por si acaso:
+  `todas/parrafo/1/A/gmh` (+0,159), `todas/linea/1/A/gmh` (+0,158), `todas/linea/0/A/la` (+0,151), `todas/parrafo/1/B/fr` (+0,142).
 - **SIGUIENTE LÍNEA DE TRABAJO (usuario 2026-12-20): equivalencias por FRAGMENTOS. Empezar cuando acaben las colas actuales; sin programar.** "Es difícil que un libro no use ni una sola
   frase repetida de otro, y menos en aquella época. Si identificamos una frase, nos ayudaría a deducir el resto y cómo funciona" (como los cribs de Turing). Propuesta:
   1. Biblioteca de fragmentos que se copiaban de libro en libro: salmos, Padrenuestro, Ave María, Credo, bendiciones y conjuros; herbarios (Macer, Circa instans, Dioscórides), regímenes de salud, recetas, lunarios.

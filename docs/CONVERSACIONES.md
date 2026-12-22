@@ -494,3 +494,7 @@ manifiesto).
   varias semillas y largo real; el control mostró que el hueco era de DETECCIÓN, no de recuperación → re-puntuación de las 1.339 claves guardadas con una
   medida calibrada (ganancia de la segunda lengua): sin señal; los casos altos caen ante sus controles re-resueltos. Campaña mixta preparada y no lanzada.
   Biblioteca de fragmentos iniciada (`config/fragmentos.yaml`).
+
+### 2026-12-22 · Noche: estado y casos de la Steganographia
+- Usuario: "Estado?" → pum 10.432/15.620, Steganographia 335/416 con dos casos sobre +0,15 (fr y gl_pt_xv, sección A; textos de bucles).
+  Propuesta: repetirlos con 3 semillas de control al acabar esa cola. Usuario: "Me parece bien. Apunta para repetirlo" → anotado en BITACORA (Pendiente).

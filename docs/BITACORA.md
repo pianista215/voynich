@@ -990,6 +990,9 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Controles**: 7 de 7 textos recuperados (la, it, osp_xv, fr, gmh). La palabra verdadera pierde 0,00 frente al solver libre; las equivocadas,
   >= 0,11 (latín) y >= 0,07 (alemán). Los empates son la misma palabra con otros signos. Puntuación = recuento independiente.
 - **Cómo leerlo**: indicio solo si `daiin` pierde ~0, las demás pierden claramente y el texto se lee. Azar del solver en el Voynich: ~0,01-0,02.
+- **Resultado (completo 2026-12-22, 146/146)**: SIN SEÑAL. `daiin` queda primera en 7 de 146 (lo que da el azar: 146/21 ≈ 7) y siempre empatada o casi
+  (margen máximo 0,005, `A/gmh/er`; el criterio pedía ≥ 0,03 y texto legible). En 103 de 146 queda del puesto 6 en adelante. Ningún texto se lee.
+  Pendiente por la decisión 16: repetir sin la letra alta inicial.
 
 ### E85 · ¿Un salterio, unas cantigas o un rezo detrás de las repeticiones? (2026-12-20) · `scripts/analisis/salmos.py`, `cantos.py` → `results/salmos.md`, `cantos.md`
 - **Pregunta** (usuario): las palabras seguidas repetidas serían "amen amen" y el texto seguiría un libro de salmos, cantigas u otros cantos.

@@ -510,3 +510,4 @@ manifiesto).
   (2) revisar y dar veredicto a 3 hallazgos nuevos de `pum` sin veredicto (101806 osp_xv f58v, 102520 enm f58v, 103324 osp_xv f105r): legibilidad
   absoluta 0,08-0,30 (galimatías; la diferencia sale de controles muy negativos), como los anteriores ya descartados;
   (3) preguntar si se lanza `cola_fragmentos.sh` (E91, preparada).
+- Usuario: "Anota para mañana esto para el final de la cola: ¿Lanzo la campaña completa de frases (las 24 configuraciones)…?" → anotado: E91 va al final de la cola.

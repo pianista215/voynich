@@ -1115,6 +1115,8 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 
 ## Pendiente / ideas
 
+- **LANZAR E91 AL FINAL DE LA COLA (usuario 2026-12-23)**: `scripts/cola_fragmentos.sh` (24 configuraciones de frases con abreviaturas) cuando acaben
+  `pum` y la Steganographia y se hayan repetido los dos casos altos de esta. Informar con y sin letra alta, y de la coherencia.
 - **REPETIR AL ACABAR LA STEGANOGRAPHIA (usuario 2026-12-22, decisión 15)**: dos configuraciones de E76 superan +0,15 sobre su control:
   `todas/linea/0/A/fr` (real 0,964 · markov 0,762 · wshuf 0,486 → +0,202) y `todas/parrafo/0/A/gl_pt_xv` (0,948 · 0,748 · 0,466 → +0,200).
   Textos de bucles ("econdeneeconsdecon…", "ellasellaenaescleserella…"), pero no se dan por descartados sin más: re-resolver cada uno con

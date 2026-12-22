@@ -10,6 +10,13 @@ from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT))
 from voynich import ocultos as oc  # noqa: E402
+import os
+SIN_ALTA = bool(os.environ.get("SIN_ALTA"))   # decisión 16: sin la letra alta inicial de párrafo
+def texto(s):
+    T = oc.texto(s)
+    if SIN_ALTA:
+        T = [[[[w[1:] if (i == 0 and j == 0 and len(w) > 1 and w[0] in "ptkf") else w for j, w in enumerate(l)] for i, l in enumerate(pa)] for pa in pg] for pg in T]
+    return T
 rng = np.random.default_rng(0); D = 60; E = .3; NSH = 30
 def salterio():
     L = (ROOT / "data/raw/corpus/la/vulgata.txt").read_text(errors="replace").split("\n")
@@ -51,7 +58,7 @@ def perfil(nom, L, fin):
 if __name__ == "__main__":
     Q = salterio(); sal = [[w for v in p for w in v] for p in Q]; nv = sum(map(len, sal)); print(len(Q), "salmos", nv, "palabras", sal[0][:8], sal[-1][-6:])
     rit = (ROOT / "data/lang/la_rit/corpus.txt").read_text().split(); la = (ROOT / "data/lang/la/corpus.txt").read_text().split(); it = (ROOT / "data/lang/it/corpus.txt").read_text().split()
-    V = {s: oc.texto(s) for s in "AB"}; o = ["# E85 · ¿Un salterio o un rezo detrás de las repeticiones?", "", "## Perfil", "",
+    V = {s: texto(s) for s in "AB"}; o = ["# E85 · ¿Un salterio o un rezo detrás de las repeticiones?", "", "## Perfil", "",
          "| texto | palabras | repetidas seguidas por 1000 | palabras distintas que se repiten | triples | las que más | cierre de párrafo más común |", "|---|---|---|---|---|---|---|"]
     tro = lambda w: [w[i:i + 9] for i in range(0, len(w), 9)]  # noqa: E731
     for s in "AB": o.append(perfil(f"Voynich {s}", [l for pg in V[s] for pa in pg for l in pa], [pa[-1][-1] for pg in V[s] for pa in pg if len(pa) > 1]))
@@ -77,4 +84,4 @@ if __name__ == "__main__":
             for t, ht in H.items():
                 b = alinea(h, ht); z = np.array([alinea(x, ht)[0] for x in sh])
                 o.append(f"| {s} | {nom} | {t} | {b[0]:.1f} | {z.mean():.1f} ± {z.std():.1f}, {z.max():.1f} | {(1+(z>=b[0]).sum())/(NSH+1):.2f} | {b[3]} |"); print(o[-1], flush=True)
-    (ROOT / "results/salmos.md").write_text("\n".join(o) + "\n")
+    (ROOT / ("results/salmos_sin_alta.md" if SIN_ALTA else "results/salmos.md")).write_text("\n".join(o) + "\n")

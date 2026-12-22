@@ -1004,6 +1004,8 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   unidas) son ARTEFACTO: al unir o=a, sh=ch, r=l, `chol shol chal…` se vuelven la misma palabra repetida 7 veces y encajan con la serie «or or or…» del corpus (abreviatura de
   *ora pro nobis*); el tramo de B coincide solo en 6 posiciones sueltas. Además, barajar destruye la repetición local del Voynich (E80) y favorece estos casos: la referencia
   correcta para la huella es un barajado que conserve las parejas seguidas. Mejorar antes de las equivalencias por fragmentos.
+- **Sin letra alta inicial** (decisión 16; `SIN_ALTA=1`, `results/salmos_sin_alta.md`, 2026-12-22): lo mismo. 10 de 12 sin señal (p 0,10-1,00); las dos con
+  p = 0,03 son otra vez letanías con variantes unidas (A 26,8; B 24,6), el artefacto «or or or» descrito arriba.
 - **No cubre**: palabras que no correspondan una a una, espacios falsos, otra obra o traducción distinta de las probadas.
 
 ### E86 · Combinaciones de 2, 3 y 4 palabras repetidas (2026-12-20) · `scripts/analisis/frases.py` → `results/combinaciones_repetidas.html`, `results/frases.md`

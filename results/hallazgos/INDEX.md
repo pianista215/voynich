@@ -28,6 +28,7 @@ Ver también `results/verificaciones.md` (análisis manual de cada caso).
 | 98548 | activo | descartado | [98548_osp_med_f58v.md](98548_osp_med_f58v.md) | palabras z=5.5 (+4.3 sobre control, 3 largas) | 2026-12-13 19:05 |  |
 | 99336 | activo | descartado | [99336_fr_f105r.md](99336_fr_f105r.md) | legibilidad +0.213 sobre control | 2026-12-19 19:22 |  |
 | 99910 | activo | descartado | [99910_la_f111r.md](99910_la_f111r.md) | palabras z=3.2 (+4.1 sobre control, 7 largas) | 2026-12-19 20:26 |  |
+| 101806 | activo |  | [101806_osp_xv_f58v.md](101806_osp_xv_f58v.md) | palabras z=4.2 (+4.4 sobre control, 4 largas) | 2026-12-22 18:23 |  |
 | 113327 | activo | descartado | [113327_dum_f58r.md](113327_dum_f58r.md) | legibilidad +0.432 sobre control | 2026-12-09 21:01 |  |
 | 123924 | activo | descartado | [123924_oc_f86v6.md](123924_oc_f86v6.md) | legibilidad +0.229 sobre control | 2026-12-08 10:39 |  |
 | 126360 | activo | descartado | [126360_dum_f108r.md](126360_dum_f108r.md) | legibilidad +0.508 sobre control | 2026-12-08 10:46 |  |

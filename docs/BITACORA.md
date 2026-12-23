@@ -788,6 +788,10 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Tanda real**: sexta cola `scripts/cola_frase.sh` (espera a la quinta): esq:verbose y par, sin y con alfabeto reducido;
   después esq:glyph_i y tri. B/A × fwd/rev × 13 lenguas, 5 colocaciones por texto, 8 hilos. → `results/frase{_fus}.jsonl`.
 
+- **Resultado (2026-12-23, sin reducir 208 configuraciones completas; reducido 164, falta acabar glyph_i/tri)**: la ganancia real (frase
+  − sin frase) máxima es +0,014 sin reducir y +0,023 reducido (en el control positivo una frase verdadera daba +0,533). Los delta altos
+  del reducido (esq:glyph_i/A/rev/ca +0,40, fr +0,21, esq:verbose/B/rev/fr +0,20) tienen ganancia real NEGATIVA (−0,19, −0,26, −0,03):
+  la frase estropea la clave y la de los controles la estropea todavía más. No es señal. Textos: "homoseleslenshonlens…". **Sin señal hasta ahora.**
 ### E71 · ¿Clave por LÍNEA o elegida por la "MAYÚSCULA"? (usuario 2026-12-12) · `scripts/analisis/clases.py`
 - **Idea**: (a) todas las primeras líneas con una clave, las segundas con otra… (en el párrafo o en la página); (b) el glifo
   "mayúscula" con que empieza el párrafo decide la clave; (c) lo mismo con la inicial de CADA línea.

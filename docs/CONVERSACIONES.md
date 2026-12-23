@@ -527,3 +527,10 @@ manifiesto).
 - 2026-12-23, regla nueva del usuario (decisión 17 en CLAUDE.md): "Me refiero a la transcripción de glifos. Tengamos en cuenta que podemos
   estar leyendo homlre en lugar de hombre y desecharlo. Yo no me fiaría para nada y anotaría como hipótesis en nuestras reglas a seguir que
   la transcripción puede tener errores." → todo encaje debe tolerar ≥ 1 glifo mal leído y usar las lecturas alternativas (ZL [a:b], Takahashi).
+
+- 2026-12-23 23:10: `pum` acabó a las 17:23 (15.620 hechos) y la campaña de frases E91 estaba "para lanzar a mano": nadie la lanzó y la máquina
+  estuvo ~6 h parada. Usuario: "Ya seguimos mañana. Pero por favor, la siguiente sé proactivo. No estés pendiente de mí que hemos perdido 6
+  horas a lo tonto". → Regla: toda cola aprobada para "después de X" lleva un programador automático. La E91 se arrancó 7 s y se paró (no
+  escribió nada). Parada nocturna: vigía y autosave parados; 4 hallazgos nuevos de pum descartados (104962, 105292, 105230, 106848: caen en
+  otras páginas); 105464 (pum, dec:120, f58v) queda pendiente: `vms verify` falla ("index 177 is out of bounds") — revisar mañana.
+  Mañana, al reanudar: lanzar E91 (cola_fragmentos.sh) lo primero y dejar encadenado lo siguiente.

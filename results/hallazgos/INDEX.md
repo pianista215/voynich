@@ -31,11 +31,11 @@ Ver también `results/verificaciones.md` (análisis manual de cada caso).
 | 101806 | activo | descartado | [101806_osp_xv_f58v.md](101806_osp_xv_f58v.md) | palabras z=4.2 (+4.4 sobre control, 4 largas) | 2026-12-22 18:23 |  |
 | 102520 | activo | descartado | [102520_enm_f58v.md](102520_enm_f58v.md) | legibilidad +0.276 sobre control | 2026-12-22 19:39 |  |
 | 103324 | activo | descartado | [103324_osp_xv_f105r.md](103324_osp_xv_f105r.md) | legibilidad +0.160 sobre control | 2026-12-22 21:20 |  |
-| 104962 | activo |  | [104962_enm_f58r.md](104962_enm_f58r.md) | legibilidad +0.202 sobre control | 2026-12-23 10:26 |  |
-| 105230 | activo |  | [105230_la_rit_f58r.md](105230_la_rit_f58r.md) | palabras z=4.4 (+4.0 sobre control, 4 largas) | 2026-12-23 12:08 |  |
-| 105292 | activo |  | [105292_enm_f58v.md](105292_enm_f58v.md) | legibilidad +0.227 sobre control | 2026-12-23 11:01 |  |
+| 104962 | activo | descartado | [104962_enm_f58r.md](104962_enm_f58r.md) | legibilidad +0.202 sobre control | 2026-12-23 10:26 |  |
+| 105230 | activo | descartado | [105230_la_rit_f58r.md](105230_la_rit_f58r.md) | palabras z=4.4 (+4.0 sobre control, 4 largas) | 2026-12-23 12:08 |  |
+| 105292 | activo | descartado | [105292_enm_f58v.md](105292_enm_f58v.md) | legibilidad +0.227 sobre control | 2026-12-23 11:01 |  |
 | 105464 | activo |  | [105464_gl_pt_xv_f58v.md](105464_gl_pt_xv_f58v.md) | palabras z=3.2 (+4.1 sobre control, 4 largas) | 2026-12-23 11:30 |  |
-| 106848 | activo |  | [106848_gp_f105r.md](106848_gp_f105r.md) | palabras z=3.7 (+4.9 sobre control, 5 largas) | 2026-12-23 14:27 |  |
+| 106848 | activo | descartado | [106848_gp_f105r.md](106848_gp_f105r.md) | palabras z=3.7 (+4.9 sobre control, 5 largas) | 2026-12-23 14:27 |  |
 | 113327 | activo | descartado | [113327_dum_f58r.md](113327_dum_f58r.md) | legibilidad +0.432 sobre control | 2026-12-09 21:01 |  |
 | 123924 | activo | descartado | [123924_oc_f86v6.md](123924_oc_f86v6.md) | legibilidad +0.229 sobre control | 2026-12-08 10:39 |  |
 | 126360 | activo | descartado | [126360_dum_f108r.md](126360_dum_f108r.md) | legibilidad +0.508 sobre control | 2026-12-08 10:46 |  |

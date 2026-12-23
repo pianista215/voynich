@@ -515,3 +515,6 @@ manifiesto).
 ### 2026-12-23 · Reanudado
 - Usuario: "Continuamos" → todo relanzado (08:16): pum GPU+CPU desde checkpoint, frase (glyph_i/tri), bolsa (par/glyph/tri), Steganographia, autosave, vigía.
 - Hallazgos nuevos de pum 101806, 102520, 103324: DESCARTADOS (galimatías; con la misma clave en otras 7 páginas la legibilidad cae a negativa).
+
+- 2026-12-23 (mañana): repetición de los casos altos de la Steganographia (E76) con semillas nuevas → ninguno aguanta +0,15 frente
+  a los controles (un markov de fr llega a 0,951). Sin señal. E91 sigue esperando a que acabe `pum` (lanzarla a mano).

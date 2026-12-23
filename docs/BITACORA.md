@@ -934,6 +934,12 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   del propio Voynich: 20/20 y 10/10. Límite: un glifo ilegible descoloca la cuenta hasta el final de la unidad (49 de 83 páginas B tienen alguno:
   contar por página vale poco; por línea, 96 de 2.478).
 
+- **E76 repetición (2026-12-23, decisión 15)** · `scripts/analisis/stegano_repite.py` → `results/stegano_repite.md`. Los 6 casos más altos
+  (≥ +0,14), con el real re-resuelto con semillas 0/1/2 (la 0 reproduce el original: 0,964 y 0,948 → reconstrucción correcta) y controles
+  wshuf/markov con semillas 2/3/4. Peor caso real − mejor control: fr/linea −0,162 (un markov llega a 0,951), gl_pt_xv +0,097, gmh +0,116 y
+  +0,149, la +0,080, fr/B −0,065. **Ninguno aguanta +0,15** y los textos son bucles de sílabas ("ellasellaena…", "alleralle…"): el +0,20
+  original era suerte de la semilla del control. **E76 queda sin señal** (lo que cubre su control: 20/20 y 10/10).
+
 ### E79 · Revisión de los algoritmos (petición del usuario, 2026-12-20)
 - **FALLO GRAVE, corregido**: en `kernels.cu` el contador de bigramas de la penalización KL2 era de 1 byte y saturaba en 255. Los bucles
   ("ententent…") dejaban de pagar y puntuaban más que un texto real. De 36.044 resultados `quad`, ~6.500 están inflados y **3.019 por encima de 0,9
@@ -1117,11 +1123,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 
 - **LANZAR E91 AL FINAL DE LA COLA (usuario 2026-12-23)**: `scripts/cola_fragmentos.sh` (24 configuraciones de frases con abreviaturas) cuando acaben
   `pum` y la Steganographia y se hayan repetido los dos casos altos de esta. Informar con y sin letra alta, y de la coherencia.
-- **REPETIR AL ACABAR LA STEGANOGRAPHIA (usuario 2026-12-22, decisión 15)**: dos configuraciones de E76 superan +0,15 sobre su control:
-  `todas/linea/0/A/fr` (real 0,964 · markov 0,762 · wshuf 0,486 → +0,202) y `todas/parrafo/0/A/gl_pt_xv` (0,948 · 0,748 · 0,466 → +0,200).
-  Textos de bucles ("econdeneeconsdecon…", "ellasellaenaescleserella…"), pero no se dan por descartados sin más: re-resolver cada uno con
-  3 semillas de control markov y wshuf (como E90) y comparar. Hacerlo cuando acabe la novena cola (no cargar más la CPU). Siguientes, por si acaso:
-  `todas/parrafo/1/A/gmh` (+0,159), `todas/linea/1/A/gmh` (+0,158), `todas/linea/0/A/la` (+0,151), `todas/parrafo/1/B/fr` (+0,142).
+- ~~Repetir los casos altos de la Steganographia~~: HECHO (2026-12-23), sin señal. Ver E76 (repetición).
 - **SIGUIENTE LÍNEA DE TRABAJO (usuario 2026-12-20): equivalencias por FRAGMENTOS. Empezar cuando acaben las colas actuales; sin programar.** "Es difícil que un libro no use ni una sola
   frase repetida de otro, y menos en aquella época. Si identificamos una frase, nos ayudaría a deducir el resto y cómo funciona" (como los cribs de Turing). Propuesta:
   1. Biblioteca de fragmentos que se copiaban de libro en libro: salmos, Padrenuestro, Ave María, Credo, bendiciones y conjuros; herbarios (Macer, Circa instans, Dioscórides), regímenes de salud, recetas, lunarios.

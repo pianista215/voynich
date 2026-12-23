@@ -511,3 +511,7 @@ manifiesto).
   absoluta 0,08-0,30 (galimatías; la diferencia sale de controles muy negativos), como los anteriores ya descartados;
   (3) preguntar si se lanza `cola_fragmentos.sh` (E91, preparada).
 - Usuario: "Anota para mañana esto para el final de la cola: ¿Lanzo la campaña completa de frases (las 24 configuraciones)…?" → anotado: E91 va al final de la cola.
+
+### 2026-12-23 · Reanudado
+- Usuario: "Continuamos" → todo relanzado (08:16): pum GPU+CPU desde checkpoint, frase (glyph_i/tri), bolsa (par/glyph/tri), Steganographia, autosave, vigía.
+- Hallazgos nuevos de pum 101806, 102520, 103324: DESCARTADOS (galimatías; con la misma clave en otras 7 páginas la legibilidad cae a negativa).

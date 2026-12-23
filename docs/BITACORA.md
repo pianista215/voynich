@@ -891,6 +891,10 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   esq:verbose/B/fwd/la: leg 0.726 (m1 0.628, m2 0.682), diccionario 0.238 (m2 0.204), acuerdo 0.21 (m2 0.05).
   esq:verbose/B/fwd/it: leg 0.714 (m1 0.691, m2 0.724), diccionario 0.360 (m2 0.370), acuerdo 0.38 (m2 0.67).
 
+- **Resultado completo (cola terminada 2026-12-23 11:13, 312 configuraciones)**: mejor legibilidad real − mejor control markov +0,117
+  (esq:glyph_i/A/rev/fr), después +0,100 (tri/A/rev/la: "uis a ego elo a ei pro ero ei a a ui ex ego ex et et et") y +0,097; ninguna
+  llega a +0,15. Diccionario real − m2 máximo +0,225 (esq:verbose/B/rev/la_rit, con legibilidad POR DEBAJO del control). Todo son
+  sílabas cortas repetidas. **Sin señal** (dentro de lo que cubre su control: homofónico de 40-80 símbolos con palabras barajadas).
 ### E73 · Deshacer las "manías del escriba" (idea elegida por el usuario, 2026-12-19) · `scripts/analisis/manias.py`, `manias_equiv.py`, `voynich/limpia.py`
 - **Pregunta**: ¿hay glifos que dependen del SITIO y no del mensaje, y se pueden deshacer con reglas sencillas? Referencia = palabras
   interiores de líneas normales; por sitio, JS de bigramas de glifos; reglas voraces (cambiar/quitar/añadir) aprendidas en media muestra

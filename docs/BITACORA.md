@@ -1129,6 +1129,17 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 
 ## Pendiente / ideas
 
+- **IDEA (usuario 2026-12-23, sin programar): PALABRAS LARGAS como cribs, con transcripción que "baila".** Coger las palabras más largas del Voynich
+  y encajarlas con palabras de la misma longitud (aprox.) de las lenguas candidatas; ver si la clave parcial de cada encaje ESCALA al resto
+  del texto. Suponer que la transcripción puede fallar: algún glifo mal leído. Datos (texto de párrafos A+B, sin '?'): 34.315 palabras,
+  6.906 tipos; ≥ 10 glifos: 253 apariciones / 242 tipos (casi todas únicas); ≥ 12: 28; la más larga, `cheoltchedaiin` (14).
+  Ojo: muchas largas parecen DOS palabras pegadas (`oksheyqolkeey` = okshey+qolkeey, `shkeyqokeaiin`) → probar también partidas.
+  Esbozo: (1) firma estructural (patrón de repeticiones de glifo/token, como E88/E91) contra palabras largas de cada corpus, en
+  glyph/verbose/apr_todo; (2) "baile": tolerar 1 glifo distinto (K=1, como la errata de E91) y usar las lecturas alternativas de ZL
+  (`[a:b]`) y de Takahashi (IT2a) como variantes; (3) escalar: clave parcial de cada encaje, aplicada SIN ajustar a todas las demás
+  palabras (¿aparecen palabras del diccionario?) y congelada en el solver (como E70), frente a encajes en texto barajado/markov.
+  Decisión 15 (control positivo con palabras largas cifradas y 1 glifo cambiado) y decisión 16 (con y sin letra alta) antes de lanzar.
+  Riesgo: las palabras largas son pocas y casi todas únicas → poca potencia por encaje; el peso lo tiene el paso (3).
 - **LANZAR E91 AL FINAL DE LA COLA (usuario 2026-12-23)**: `scripts/cola_fragmentos.sh` (24 configuraciones de frases con abreviaturas) cuando acaben
   `pum` y la Steganographia y se hayan repetido los dos casos altos de esta. Informar con y sin letra alta, y de la coherencia.
 - ~~Repetir los casos altos de la Steganographia~~: HECHO (2026-12-23), sin señal. Ver E76 (repetición).

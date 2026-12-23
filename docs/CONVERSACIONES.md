@@ -518,3 +518,8 @@ manifiesto).
 
 - 2026-12-23 (mañana): repetición de los casos altos de la Steganographia (E76) con semillas nuevas → ninguno aguanta +0,15 frente
   a los controles (un markov de fr llega a 0,951). Sin señal. E91 sigue esperando a que acabe `pum` (lanzarla a mano).
+
+- 2026-12-23 (mediodía), idea del usuario: "Coger las palabras más largas del voynich e intentar matchearlas con algunas palabras de esa
+  longitud y en las lenguas que estamos explorando y ver si escala. Asumir además que la transcripción que estamos usando puede ser
+  incorrecta y algún carácter puede bailar." → anotada en BITACORA (Pendiente), sin programar. Dato: muchas de las más largas parecen
+  dos palabras pegadas.

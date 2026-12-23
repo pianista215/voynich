@@ -523,3 +523,7 @@ manifiesto).
   longitud y en las lenguas que estamos explorando y ver si escala. Asumir además que la transcripción que estamos usando puede ser
   incorrecta y algún carácter puede bailar." → anotada en BITACORA (Pendiente), sin programar. Dato: muchas de las más largas parecen
   dos palabras pegadas.
+
+- 2026-12-23, regla nueva del usuario (decisión 17 en CLAUDE.md): "Me refiero a la transcripción de glifos. Tengamos en cuenta que podemos
+  estar leyendo homlre en lugar de hombre y desecharlo. Yo no me fiaría para nada y anotaría como hipótesis en nuestras reglas a seguir que
+  la transcripción puede tener errores." → todo encaje debe tolerar ≥ 1 glifo mal leído y usar las lecturas alternativas (ZL [a:b], Takahashi).

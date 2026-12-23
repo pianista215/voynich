@@ -75,6 +75,11 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    (líneas y párrafos dentro de la misma página).
 16. **La letra alta inicial de párrafo (p/t/k/f, "mayúscula") puede no significar nada** (usuario 2026-12-20; E71b, E87): todo experimento nuevo se hace
    CON y SIN ella, y se informa de las dos versiones. Para quitarla: `quita` en `formulas.py`/`arranques.py`; `VMS_LIMPIO=1` la quita junto con otras manías del escriba.
+17. **La transcripción de glifos PUEDE TENER ERRORES** (usuario 2026-12-23): "podemos estar leyendo homlre en lugar de hombre y desecharlo".
+   No fiarse de ningún glifo concreto: los transcriptores pueden confundir glifos parecidos (a/o, e/c, r/s, ch/ee, k/t, el número de `i` en
+   `aiin`/`aiiin`, espacios y medios espacios). Todo encaje estructural o por diccionario debe TOLERAR al menos un glifo mal leído (K ≥ 1) y,
+   donde se pueda, usar las lecturas alternativas de ZL (`[a:b]`) y la transcripción de Takahashi (IT2a) como variantes. Un encaje que falla
+   por un solo glifo NO cuenta como descartado; informar también del resultado tolerante.
 12. **Tres ataques nuevos a la cola** (usuario 2026-12-09): (a) cada palabra = 1-2 letras, clave única para todo el
    manuscrito (E54, `voynich/pareja.py`); (b) grupo final = terminación abreviada (E51); (c) primera palabra de cada
    página de herbario = nombre de planta. Cada uno con su control positivo antes de gastar horas.

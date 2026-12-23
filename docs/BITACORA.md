@@ -1129,6 +1129,9 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 
 ## Pendiente / ideas
 
+- **DECISIÓN 17 (usuario 2026-12-23): la transcripción de glifos puede tener errores.** Revisar qué experimentos hechos exigían encaje
+  EXACTO de glifos (p. ej. E88, E91 con K=0, búsquedas de palabras clave literales) y anotar que no descartan lecturas con un glifo mal
+  transcrito. Medir la tasa de discrepancia ZL vs Takahashi (IT2a) por glifo para saber cuánto "baila" de verdad y qué parejas se confunden.
 - **IDEA (usuario 2026-12-23, sin programar): PALABRAS LARGAS como cribs, con transcripción que "baila".** Coger las palabras más largas del Voynich
   y encajarlas con palabras de la misma longitud (aprox.) de las lenguas candidatas; ver si la clave parcial de cada encaje ESCALA al resto
   del texto. Suponer que la transcripción puede fallar: algún glifo mal leído. Datos (texto de párrafos A+B, sin '?'): 34.315 palabras,

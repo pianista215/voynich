@@ -1098,6 +1098,18 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   ~8 min cada una con 3 hilos, menos con 8). No cubre: un signo = varias letras (salvo verbose/apr_todo), nulos intercalados, clave que cambia dentro de la
   frase, otra traducción u orden de palabras, abreviaturas fuera de las reglas (solo una por frase entera se tolera bien).
 
+### E92 · ¿Cuánto "baila" la transcripción? ZL3b frente a Takahashi (decisión 17, 2026-12-24) · `scripts/analisis/transcripciones.py` → `results/transcripciones.md`
+- Pregunta (usuario): "podemos estar leyendo homlre en lugar de hombre". Medir cuánto difieren dos lecturas independientes del mismo manuscrito.
+- Método: 5.214 líneas con el mismo locus; glifos EVA sin espacios alineados con difflib; '?' no cuenta.
+- **Resultado**: 191.893 glifos, **1,86 % distintos**; **36 % de las líneas** y **13,8 % de las palabras** tienen alguna diferencia. Parejas:
+  **a↔o 614**, **r↔s 315**, **e↔c 241 y e↔h 262** (ch/ee/eh), **k↔t 152**, y↔o 104, c↔s 112, g↔m 52, p↔f 22; glifos `i` y `e` de más o de menos
+  (~100 cada uno: aiin/aiiin). Espacios: en líneas con los mismos glifos, 565 fronteras que ZL pone e IT no y 288 al revés. ZL declara 817 dudas `[a:b]`.
+- Lectura: una palabra de cada 7 podría estar mal en ALGUNA de las dos → todo recuento EXACTO de palabras pierde mucho. Las confusiones
+  coinciden con el alfabeto reducido de `VMS_FUSION` (k=t, a=o; además r=s y c/e/h que no estaban): esas tandas ya absorben parte.
+- Siguiente: control positivo con ruido (`scripts/analisis/ruido_control.py`, `scripts/cola_ruido.sh`, espera sola a E91): homofónico 30 símbolos,
+  2000 letras, la/it × 3 semillas × {sust, parejas, indel} × {2, 5, 10 %} + 0 %, con su control markov1; mide clave recuperada, Δ frente al
+  control y palabras ≥ 5 exactas vs tolerantes (a una letra).
+
 ## Trampas conocidas (no volver a caer)
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado

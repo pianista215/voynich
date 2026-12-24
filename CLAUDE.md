@@ -336,6 +336,8 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 
 - **Repetición del fallo KL2 (2026-12-24, aprobada)**: `cola.sh` GPU y CPU (THREADS=22) con 6.598 trabajos reencolados en 19 campañas
   (posicional_fr … brutal, de la más corta a la más larga; ~140 h). Parada y reanudación como cualquier `cola.sh` (misma lista).
+- **Decimotercera cola, `scripts/cola_ruido.sh`** (2026-12-24, E92, aprobada): control positivo con errores de transcripción
+  (`scripts/analisis/ruido_control.py`, CPU 8 hilos, ~6-7 h). ESPERA SOLA a que acabe `cola_fragmentos.sh`. Reanudable; parar: matar su bash y su python por PID.
 - **Duodécima cola, `scripts/cola_fragmentos.sh`** (2026-12-22, E91): frases conocidas con abreviaturas contra todo el texto. Aprobada por el usuario (2026-12-23): lanzarla AL FINAL de la cola (cuando acaben `pum` y la Steganographia y se hayan repetido sus dos casos altos). NO se lanzó a mano al acabar `pum` (17:23) y la máquina estuvo 6 h parada: **toda cola aprobada para "después de X" lleva un programador automático que espera a X**, nunca "a mano" (usuario 2026-12-23: "sé proactivo"). Al reanudar, lanzarla la primera.
 - **Undécima cola, `scripts/cola_macaronico.sh`** (2026-12-22, E90): PREPARADA, SIN LANZAR (poco valor: ver E90). Modelos `mx_*` de `voynich/macaronico.py`.
 - **Novena cola, `scripts/cola_ocultos.sh`** (2026-12-20): Bacon (terminada) y Steganographia (E76/E78). **Décima, `scripts/cola_bisagra.sh`**: E84, `daiin` fijada.

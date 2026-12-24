@@ -336,7 +336,9 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 
 - **RELEVO AUTOMÁTICO, `scripts/relevo.sh`** (usuario 2026-12-24: "si la CPU o la GPU se quedan sin trabajo, ir lanzando siguientes"): cada 5 min
   recorre `config/relevo.txt` (trabajos APROBADOS, por prioridad) y lanza el primero de cada tipo cuyo recurso esté libre (GPU: nada la usa;
-  CPU: carga < 12 y < 72 °C), que no esté en marcha y no haya terminado. Log `state/relevo.log` (avisa si la GPU queda libre sin nada aprobado).
+  CPU: carga < 12 y < 72 °C), que no esté en marcha y no haya terminado.
+  **Cortos antes que largos** (usuario 2026-12-24: "prioriza siempre los algoritmos cortos sobre los largos"): las cadenas largas (`cpu_larga`, el KL2) son
+  relleno; los trabajos finitos `cpu` corren UNO A LA VEZ por encima de ellas (< 80 °C), del más corto al más largo, sin esperar a que acaben. Campo 6 = requisito. Log `state/relevo.log` (avisa si la GPU queda libre sin nada aprobado).
   **Al aprobar algo nuevo, añadirlo a `config/relevo.txt`.** Parada nocturna: matar `relevo.sh` el PRIMERO. Al reanudar: lanzarlo el último.
 - **Tras el KL2 (aprobado 2026-12-24, en `config/relevo.txt`, los lanza el relevo al quedar libre la CPU)**: `scripts/cola_tolerante.sh` (recuento
   tolerante de todos los resultados, espera sola a que no quede KL2), `scripts/cola_bisagra_sm.sh` (E84 sin letra alta, ~3 h) y `scripts/cola_fusx.sh`

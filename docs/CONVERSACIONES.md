@@ -556,3 +556,7 @@ manifiesto).
   ordenador local (falsificables); GitHub registra los push, pero lo sólido es un archivo externo. Aprobado: petición a Software Heritage
   ("Save code now", gratis, permanente), n.º 2799658, 2026-12-24 10:48 UTC. Repetirla de vez en cuando (p. ej. al acabar cada campaña grande);
   Zenodo (DOI) el día que haya un resultado que aguante la verificación, antes de escribir a nadie.
+
+- 2026-12-24: E95 preparado y revisado (control positivo 20/20 con la clave correcta). Usuario: "Me parece bien. Prioriza siempre los algoritmos
+  cortos sobre los largos." → relevo: los trabajos finitos aprobados corren de uno en uno por encima de las cadenas largas (KL2), del más corto al
+  más largo; E95 arranca solo al acabar el control con ruido, después E84b (~3 h) y E94 (~13 h); el recuento tolerante espera al KL2.

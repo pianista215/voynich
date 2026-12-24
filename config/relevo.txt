@@ -1,13 +1,15 @@
 # Lista de trabajos APROBADOS para scripts/relevo.sh (de arriba abajo = prioridad). Solo entran cosas aprobadas por el usuario
 # y revisadas según la decisión 15.
 # tipo | nombre | EN MARCHA (shell: cierto = ya corre, no lanzar) | FIN (shell: cierto = terminado, no lanzar) | comando
-# gpu: se lanza si nada usa la GPU. cpu: si la carga de 1 min < 12 (24 núcleos) y la CPU < 72 °C, dos vueltas seguidas.
+# [| requisito]  (campo 6 opcional: shell, cierto = se puede lanzar)
+# gpu: si nada usa la GPU. cpu_larga: si la CPU está libre (carga < 12, < 72 °C). cpu: UNO A LA VEZ por encima de las cadenas largas
+# (< 80 °C), del más corto al más largo (usuario 2026-12-24: "prioriza siempre los algoritmos cortos sobre los largos").
 gpu|kl2_gpu|scripts/en_marcha_cola.sh gpu|.venv/bin/python scripts/kl2_pendientes.py|scripts/cola.sh posicional_fr posicional_nuevas aprendido_nuevas posicional aprendido cribs_nuevas cribs multi_fr pum brutal_fr slots_nuevas multi_nuevas transp_nuevas pum_nuevas slots brutal_nuevas transp multi brutal
-cpu|kl2_cpu|scripts/en_marcha_cola.sh cpu|.venv/bin/python scripts/kl2_pendientes.py|WORKER=cpu THREADS=22 scripts/cola.sh posicional_fr posicional_nuevas aprendido_nuevas posicional aprendido cribs_nuevas cribs multi_fr pum brutal_fr slots_nuevas multi_nuevas transp_nuevas pum_nuevas slots brutal_nuevas transp multi brutal
+cpu_larga|kl2_cpu|scripts/en_marcha_cola.sh cpu|.venv/bin/python scripts/kl2_pendientes.py|WORKER=cpu THREADS=22 scripts/cola.sh posicional_fr posicional_nuevas aprendido_nuevas posicional aprendido cribs_nuevas cribs multi_fr pum brutal_fr slots_nuevas multi_nuevas transp_nuevas pum_nuevas slots brutal_nuevas transp multi brutal
 cpu|fragmentos|pgrep -f "^bash scripts/cola_fragmentos.sh"|test $(grep -c . results/fragmentos.jsonl) -ge 24|scripts/cola_fragmentos.sh
 cpu|ruido|pgrep -f "^bash scripts/cola_ruido.sh"|test -s results/ruido_control.md|scripts/cola_ruido.sh
 # Aprobados 2026-12-24 ("Sí perfecto"), de la más corta a la más larga:
-cpu|tolerante|pgrep -f "^bash scripts/cola_tolerante.sh"|test -e state/tolerante_postkl2.ok|scripts/cola_tolerante.sh
+cpu|tolerante|pgrep -f "^bash scripts/cola_tolerante.sh"|test -e state/tolerante_postkl2.ok|scripts/cola_tolerante.sh|.venv/bin/python scripts/kl2_pendientes.py
 cpu|familias|pgrep -f "^bash scripts/cola_familias.sh"|grep -q "fin cola_familias" state/relevo_familias.log|scripts/cola_familias.sh
 cpu|bisagra_sm|pgrep -f "^bash scripts/cola_bisagra_sm.sh"|grep -q "fin cola_bisagra_sm" state/relevo_bisagra_sm.log|scripts/cola_bisagra_sm.sh
 cpu|fusx|pgrep -f "^bash scripts/cola_fusx.sh"|grep -q "fin cola_fusx" state/relevo_fusx.log|scripts/cola_fusx.sh

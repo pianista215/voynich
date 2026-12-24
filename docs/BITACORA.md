@@ -1174,6 +1174,11 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **DECISIÓN 17 (usuario 2026-12-23): la transcripción de glifos puede tener errores.** Revisar qué experimentos hechos exigían encaje
   EXACTO de glifos (p. ej. E88, E91 con K=0, búsquedas de palabras clave literales) y anotar que no descartan lecturas con un glifo mal
   transcrito. Medir la tasa de discrepancia ZL vs Takahashi (IT2a) por glifo para saber cuánto "baila" de verdad y qué parejas se confunden.
+- **LENGUAS PARA CUANDO SE VACÍE LA COLA (usuario 2026-12-24, "anota esos idiomas para cuando nos quedemos sin trabajos")**: zona de Flandes.
+  Ya están `dum` (neerlandés medio, casi todo s. XIII: Maerlant, Reynaerde, Elegast, abele spelen), `fr` (Froissart, de Valenciennes) y `la`. Faltan:
+  (1) **neerlandés del s. XV**, (2) **bajo alemán medio** (lengua de la Hansa, muy usada en Brujas; `gmh` es alto alemán), (3) **picardo** (francés del
+  norte). Cada lengua nueva = buscar corpus de dominio público, modelo, control positivo y replanificar TODAS las campañas (~10.000 trabajos por lengua).
+- **IDEA (usuario 2026-12-24): palabras MEDIANAS (6-8 glifos) en vez de las gigantes**, ver la nota de abajo y E95 cuando se prepare.
 - **IDEA (usuario 2026-12-23, sin programar): PALABRAS LARGAS como cribs, con transcripción que "baila".** Coger las palabras más largas del Voynich
   y encajarlas con palabras de la misma longitud (aprox.) de las lenguas candidatas; ver si la clave parcial de cada encaje ESCALA al resto
   del texto. Suponer que la transcripción puede fallar: algún glifo mal leído. Datos (texto de párrafos A+B, sin '?'): 34.315 palabras,

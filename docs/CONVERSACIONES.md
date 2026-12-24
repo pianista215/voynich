@@ -563,3 +563,9 @@ manifiesto).
 
 - 2026-12-24 17:10: E95 casi acabado: sección B con margen real − pseudo de +14 (it, gmh), sospechoso de artefacto. Propuesto un control negativo
   (texto sintético que imita B, Markov de orden 1-3, sin significado). Usuario: "Me parece bien" → E95b en el relevo, delante de E84b.
+
+- 2026-12-24 19:15: E95b → el margen de E95 es un artefacto; sin señal ni hallazgo vigente. Usuario: "Anota pensar si esas terminaciones podrían
+  tener un sentido morfológico-sintáctico. Funcionar como verbos. O plurales… compararlo con las terminaciones más comunes de los lenguajes que
+  tenemos." → anotado en BITACORA (pendientes, sin aprobar). "Acabamos por hoy, páralo todo después de anotar. Mañana más." → parada completa
+  (relevo, E84b a medias, cadenas KL2, búsquedas con checkpoint, autosave y vigía). Al reanudar: vigía, autosave, las dos cadenas KL2 y el relevo
+  el último (relanzará E84b, que retoma por results/bisagra_sm.jsonl).

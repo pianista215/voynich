@@ -1221,6 +1221,14 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   (1) **neerlandés del s. XV**, (2) **bajo alemán medio** (lengua de la Hansa, muy usada en Brujas; `gmh` es alto alemán), (3) **picardo** (francés del
   norte). Cada lengua nueva = buscar corpus de dominio público, modelo, control positivo y replanificar TODAS las campañas (~10.000 trabajos por lengua).
 - **IDEA (usuario 2026-12-24): palabras MEDIANAS (6-8 glifos) en vez de las gigantes**, ver la nota de abajo y E95 cuando se prepare.
+- **IDEA (usuario 2026-12-24, tras E95b): ¿las terminaciones del Voynich (-edy, -eedy, -dy, -aiin, -ain, -ey, -ol) tienen sentido
+  MORFOSINTÁCTICO?** (desinencias verbales, plurales, casos). E95b mostró que esas familias "encajan" con la morfología de las lenguas reales.
+  Pensar cómo sacar algo: (a) separar raíz + terminación en las palabras del Voynich y medir si la terminación depende de la palabra ANTERIOR o
+  SIGUIENTE (concordancia, como adjetivo-sustantivo o sujeto-verbo) o solo de la raíz; (b) comparar el perfil de terminaciones (número de
+  terminaciones distintas, su frecuencia, cuántas raíces admiten cada una, si se alternan en paradigmas tipo -a/-ae/-am) con el de las 13 lenguas,
+  usando sus corpus con las desinencias más comunes; (c) ver si la posición en la línea/frase (inicio, final) prefiere unas terminaciones, como los
+  verbos al final en latín; (d) si una terminación se comporta como plural, sus raíces deberían aparecer también sin ella. Siempre con control
+  (texto sintético tipo Markov de orden 3, E95b) y con y sin letra alta. PENDIENTE DE PENSAR Y PROPONER (no aprobado).
 - **IDEA (usuario 2026-12-23, sin programar): PALABRAS LARGAS como cribs, con transcripción que "baila".** Coger las palabras más largas del Voynich
   y encajarlas con palabras de la misma longitud (aprox.) de las lenguas candidatas; ver si la clave parcial de cada encaje ESCALA al resto
   del texto. Suponer que la transcripción puede fallar: algún glifo mal leído. Datos (texto de párrafos A+B, sin '?'): 34.315 palabras,

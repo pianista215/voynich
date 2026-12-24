@@ -24,23 +24,15 @@ Ver también `results/verificaciones.md` (análisis manual de cada caso).
 | 64001 | activo | descartado | [64001_osp_xv_f111r.md](64001_osp_xv_f111r.md) | legibilidad +0.336 sobre control | 2026-12-06 14:22 |  |
 | 72729 | activo | descartado | [72729_fr_f111r.md](72729_fr_f111r.md) | legibilidad +0.164 sobre control | 2026-12-06 12:49 |  |
 | 97492 | activo | descartado | [97492_osp_med_f58r.md](97492_osp_med_f58r.md) | palabras z=3.7 (+5.6 sobre control, 3 largas) | 2026-12-13 17:29 |  |
-| 97840 | activo | descartado | [97840_fr_f58r.md](97840_fr_f58r.md) | legibilidad +0.192 sobre control | 2026-12-13 18:04 |  |
 | 98548 | activo | descartado | [98548_osp_med_f58v.md](98548_osp_med_f58v.md) | palabras z=5.5 (+4.3 sobre control, 3 largas) | 2026-12-13 19:05 |  |
-| 99336 | activo | descartado | [99336_fr_f105r.md](99336_fr_f105r.md) | legibilidad +0.213 sobre control | 2026-12-19 19:22 |  |
 | 99910 | activo | descartado | [99910_la_f111r.md](99910_la_f111r.md) | palabras z=3.2 (+4.1 sobre control, 7 largas) | 2026-12-19 20:26 |  |
 | 101806 | activo | descartado | [101806_osp_xv_f58v.md](101806_osp_xv_f58v.md) | palabras z=4.2 (+4.4 sobre control, 4 largas) | 2026-12-22 18:23 |  |
-| 102520 | activo | descartado | [102520_enm_f58v.md](102520_enm_f58v.md) | legibilidad +0.276 sobre control | 2026-12-22 19:39 |  |
 | 103324 | activo | descartado | [103324_osp_xv_f105r.md](103324_osp_xv_f105r.md) | legibilidad +0.160 sobre control | 2026-12-22 21:20 |  |
-| 104962 | activo | descartado | [104962_enm_f58r.md](104962_enm_f58r.md) | legibilidad +0.202 sobre control | 2026-12-23 10:26 |  |
 | 105230 | activo | descartado | [105230_la_rit_f58r.md](105230_la_rit_f58r.md) | palabras z=4.4 (+4.0 sobre control, 4 largas) | 2026-12-23 12:08 |  |
-| 105292 | activo | descartado | [105292_enm_f58v.md](105292_enm_f58v.md) | legibilidad +0.227 sobre control | 2026-12-23 11:01 |  |
 | 105464 | activo | descartado | [105464_gl_pt_xv_f58v.md](105464_gl_pt_xv_f58v.md) | palabras z=3.2 (+4.1 sobre control, 4 largas) | 2026-12-23 11:30 |  |
 | 106848 | activo | descartado | [106848_gp_f105r.md](106848_gp_f105r.md) | palabras z=3.7 (+4.9 sobre control, 5 largas) | 2026-12-23 14:27 |  |
-| 113327 | activo | descartado | [113327_dum_f58r.md](113327_dum_f58r.md) | legibilidad +0.432 sobre control | 2026-12-09 21:01 |  |
 | 123924 | activo | descartado | [123924_oc_f86v6.md](123924_oc_f86v6.md) | legibilidad +0.229 sobre control | 2026-12-08 10:39 |  |
 | 126360 | activo | descartado | [126360_dum_f108r.md](126360_dum_f108r.md) | legibilidad +0.508 sobre control | 2026-12-08 10:46 |  |
-| 130107 | activo | descartado | [130107_dum_f58r.md](130107_dum_f58r.md) | legibilidad +0.170 sobre control | 2026-12-10 21:36 |  |
-| 130394 | activo | descartado | [130394_dum_f58r.md](130394_dum_f58r.md) | legibilidad +0.160 sobre control | 2026-12-10 21:58 |  |
 | 131773 | activo | descartado | [131773_oc_f105r.md](131773_oc_f105r.md) | legibilidad +0.156 sobre control | 2026-12-11 17:07 |  |
 | 131777 | activo | descartado | [131777_oc_f105r.md](131777_oc_f105r.md) | legibilidad +0.165 sobre control | 2026-12-11 17:07 |  |
 | 1730 | retirado | descartado | [1730_la_f58r.md](1730_la_f58r.md) | legibilidad +0.159 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
@@ -62,5 +54,13 @@ Ver también `results/verificaciones.md` (análisis manual de cada caso).
 | 65310 | retirado |  | [65310_enm_f58r.md](65310_enm_f58r.md) | legibilidad +0.339 sobre control | 2026-12-06 11:32 | 2026-12-06 11:41 |
 | 65318 | retirado |  | [65318_enm_f58r.md](65318_enm_f58r.md) | legibilidad +0.702 sobre control | 2026-12-06 11:32 | 2026-12-06 11:41 |
 | 65326 | retirado |  | [65326_enm_f58r.md](65326_enm_f58r.md) | legibilidad +0.522 sobre control | 2026-12-06 11:32 | 2026-12-06 11:41 |
+| 97840 | retirado | descartado | [97840_fr_f58r.md](97840_fr_f58r.md) | legibilidad +0.192 sobre control | 2026-12-13 18:04 | 2026-12-24 09:39 |
+| 99336 | retirado | descartado | [99336_fr_f105r.md](99336_fr_f105r.md) | legibilidad +0.213 sobre control | 2026-12-19 19:22 | 2026-12-24 09:39 |
+| 102520 | retirado | descartado | [102520_enm_f58v.md](102520_enm_f58v.md) | legibilidad +0.276 sobre control | 2026-12-22 19:39 | 2026-12-24 09:39 |
+| 104962 | retirado | descartado | [104962_enm_f58r.md](104962_enm_f58r.md) | legibilidad +0.202 sobre control | 2026-12-23 10:26 | 2026-12-24 09:39 |
+| 105292 | retirado | descartado | [105292_enm_f58v.md](105292_enm_f58v.md) | legibilidad +0.227 sobre control | 2026-12-23 11:01 | 2026-12-24 09:39 |
+| 113327 | retirado | descartado | [113327_dum_f58r.md](113327_dum_f58r.md) | legibilidad +0.432 sobre control | 2026-12-09 21:01 | 2026-12-24 09:39 |
 | 121476 | retirado |  | [121476_oc_f105r.md](121476_oc_f105r.md) | legibilidad +0.235 sobre control | 2026-12-07 18:33 | 2026-12-08 09:39 |
 | 121830 | retirado |  | [121830_oc_f105r.md](121830_oc_f105r.md) | legibilidad +0.168 sobre control | 2026-12-07 18:34 | 2026-12-08 09:44 |
+| 130107 | retirado | descartado | [130107_dum_f58r.md](130107_dum_f58r.md) | legibilidad +0.170 sobre control | 2026-12-10 21:36 | 2026-12-24 09:39 |
+| 130394 | retirado | descartado | [130394_dum_f58r.md](130394_dum_f58r.md) | legibilidad +0.160 sobre control | 2026-12-10 21:58 | 2026-12-24 09:39 |

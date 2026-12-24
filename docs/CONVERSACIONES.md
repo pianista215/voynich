@@ -538,3 +538,7 @@ manifiesto).
 - 2026-12-24: "Continuamos" → E91 lanzada la primera; 105464 descartado. Medidos los trabajos del fallo KL2 (6.755 con controles, ~140 h);
   el usuario aprueba ("Me parece bien. Dale"): copia de la DB, resultados viejos a `results_kl2_viejo`, 6.598 trabajos reencolados (sin
   comun_nuevas, aparcada) y colas GPU+CPU lanzadas de la más corta a la más larga.
+
+- 2026-12-24: E92 (ZL vs Takahashi: 1,86 % de glifos distintos, 14 % de palabras; a↔o, r↔s, e↔c/h, k↔t) y control con ruido preparado y
+  programado tras E91. Usuario: "Asegúrate que si la CPU o la gpu se quedan sin trabajo ir lanzando siguientes" → `scripts/relevo.sh` +
+  `config/relevo.txt` (lista de aprobados). Visto de paso: el trabajador CPU estaba en pausa térmica (82 °C con E91 + GPU; reanuda a 72 °C).

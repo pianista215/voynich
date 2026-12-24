@@ -1,0 +1,8 @@
+# Lista de trabajos APROBADOS para scripts/relevo.sh (de arriba abajo = prioridad). Solo entran cosas aprobadas por el usuario
+# y revisadas según la decisión 15.
+# tipo | nombre | EN MARCHA (shell: cierto = ya corre, no lanzar) | FIN (shell: cierto = terminado, no lanzar) | comando
+# gpu: se lanza si nada usa la GPU. cpu: si la carga de 1 min < 12 (24 núcleos) y la CPU < 72 °C, dos vueltas seguidas.
+gpu|kl2_gpu|scripts/en_marcha_cola.sh gpu|.venv/bin/python scripts/kl2_pendientes.py|scripts/cola.sh posicional_fr posicional_nuevas aprendido_nuevas posicional aprendido cribs_nuevas cribs multi_fr pum brutal_fr slots_nuevas multi_nuevas transp_nuevas pum_nuevas slots brutal_nuevas transp multi brutal
+cpu|kl2_cpu|scripts/en_marcha_cola.sh cpu|.venv/bin/python scripts/kl2_pendientes.py|WORKER=cpu THREADS=22 scripts/cola.sh posicional_fr posicional_nuevas aprendido_nuevas posicional aprendido cribs_nuevas cribs multi_fr pum brutal_fr slots_nuevas multi_nuevas transp_nuevas pum_nuevas slots brutal_nuevas transp multi brutal
+cpu|fragmentos|pgrep -f "^bash scripts/cola_fragmentos.sh"|test $(grep -c . results/fragmentos.jsonl) -ge 24|scripts/cola_fragmentos.sh
+cpu|ruido|pgrep -f "^bash scripts/cola_ruido.sh"|test -s results/ruido_control.md|scripts/cola_ruido.sh

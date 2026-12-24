@@ -334,6 +334,10 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
   (`VMS_LIMPIO=1`, `voynich/limpia.py`; resultados en `*_lim.jsonl`). Espera a la tercera y va antes que la séptima. Al reanudar, lanzarla
   ANTES que `cola_bolsa.sh`.
 
+- **RELEVO AUTOMÁTICO, `scripts/relevo.sh`** (usuario 2026-12-24: "si la CPU o la GPU se quedan sin trabajo, ir lanzando siguientes"): cada 5 min
+  recorre `config/relevo.txt` (trabajos APROBADOS, por prioridad) y lanza el primero de cada tipo cuyo recurso esté libre (GPU: nada la usa;
+  CPU: carga < 12 y < 72 °C), que no esté en marcha y no haya terminado. Log `state/relevo.log` (avisa si la GPU queda libre sin nada aprobado).
+  **Al aprobar algo nuevo, añadirlo a `config/relevo.txt`.** Parada nocturna: matar `relevo.sh` el PRIMERO. Al reanudar: lanzarlo el último.
 - **Repetición del fallo KL2 (2026-12-24, aprobada)**: `cola.sh` GPU y CPU (THREADS=22) con 6.598 trabajos reencolados en 19 campañas
   (posicional_fr … brutal, de la más corta a la más larga; ~140 h). Parada y reanudación como cualquier `cola.sh` (misma lista).
 - **Decimotercera cola, `scripts/cola_ruido.sh`** (2026-12-24, E92, aprobada): control positivo con errores de transcripción

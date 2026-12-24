@@ -199,3 +199,34 @@ Señal = el real supera claramente al mejor pseudo. «acierto» (solo control po
 - glyph_i/B/sin/gmh: real 32 / pseudo 19; mejores parejas: 32 `olkchedy`=geisten; 30 `olkchedy`=sternen; 26 `olkchedy`=starken; 25 `olkchedy`=sterben; 25 `olkchedy`=stellen
 - glyph/B/con/osp_med: real 32 / pseudo 22; mejores parejas: 32 `olkchedy`=acuerdo; 25 `olkchedy`=estando; 24 `qokedar`=faredes; 24 `qolkeedy`=cabellos; 23 `qokaldy`=paresce
 - glyph/B/sin/osp_med: real 32 / pseudo 22; mejores parejas: 32 `olkchedy`=acuerdo; 25 `qokedar`=faredes; 25 `olkchedy`=estando; 24 `qolkeedy`=cabellos; 23 `qokaldy`=paresce
+
+## E95b · Control negativo: texto sintético que imita la sección B (Markov de orden k sobre glifos, sin significado)
+
+Si el margen real − pseudo de la sección B (+10/+14) sale también aquí, es un artefacto de la estructura de las palabras del Voynich.
+
+| id | V | U | máx real | máx pseudo | Δmáx | mejor pareja |
+|---|---|---|---|---|---|---|
+| neg/m1/s1/gmh | 127 | 452 | 22 | 17 | +5 | 22, `qolkedy` = uersten |
+| neg/m1/s1/it | 127 | 452 | 25 | 23 | +2 | 25, `chokedy` = auendo |
+| neg/m1/s1/la | 127 | 452 | 23 | 23 | +0 | 23, `qolkedy` = quaeris |
+| neg/m1/s1/osp_med | 127 | 452 | 19 | 21 | -2 | 19, `qokchedy` = piedras |
+| neg/m1/s2/gmh | 136 | 448 | 21 | 18 | +3 | 21, `qolchedy` = uersten |
+| neg/m1/s2/it | 136 | 448 | 19 | 25 | -6 | 19, `qokchedy` = maestro |
+| neg/m1/s2/la | 136 | 448 | 24 | 27 | -3 | 24, `qolkedy` = quaeris |
+| neg/m1/s2/osp_med | 136 | 448 | 20 | 25 | -5 | 20, `qolkedy` = quieras |
+| neg/m2/s1/gmh | 135 | 515 | 29 | 20 | +9 | 29, `qolkeedy` = geritten |
+| neg/m2/s1/it | 135 | 515 | 30 | 25 | +5 | 30, `qotchedy` = diuenta |
+| neg/m2/s1/la | 135 | 515 | 31 | 28 | +3 | 31, `qotchedy` = quaeris |
+| neg/m2/s1/osp_med | 135 | 515 | 26 | 22 | +4 | 26, `qotchedy` = piedras |
+| neg/m2/s2/gmh | 125 | 508 | 25 | 18 | +7 | 25, `qokshedy` = trosten |
+| neg/m2/s2/it | 125 | 508 | 24 | 21 | +3 | 24, `qokchedy` = parenti |
+| neg/m2/s2/la | 125 | 508 | 23 | 26 | -3 | 23, `okchedy` = melius |
+| neg/m2/s2/osp_med | 125 | 508 | 22 | 22 | +0 | 22, `qokedar` = faredes |
+| neg/m3/s1/gmh | 142 | 600 | 30 | 21 | +9 | 30, `olkchedy` = geisten |
+| neg/m3/s1/it | 142 | 600 | 36 | 25 | +11 | 36, `olkchedy` = tornata |
+| neg/m3/s1/la | 142 | 600 | 31 | 28 | +3 | 31, `qokshedy` = quaeris |
+| neg/m3/s1/osp_med | 142 | 600 | 28 | 21 | +7 | 28, `olkchedy` = acuerdo |
+| neg/m3/s2/gmh | 156 | 571 | 31 | 22 | +9 | 31, `olkchedy` = gmainen |
+| neg/m3/s2/it | 156 | 571 | 35 | 26 | +9 | 35, `qokechdy` = uentura |
+| neg/m3/s2/la | 156 | 571 | 29 | 25 | +4 | 29, `qokshedy` = quaeris |
+| neg/m3/s2/osp_med | 156 | 571 | 29 | 22 | +7 | 29, `olkchedy` = acuerdo |

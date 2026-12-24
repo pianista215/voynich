@@ -551,3 +551,8 @@ manifiesto).
   nada en privado antes; después expertos (Fagin Davis, Beinecke, René Zandbergen, foro voynich.ninja) y revista (Cryptologia); prensa lo último.
   Ojo: el repositorio de GitHub es PÚBLICO y el autoguardado sube cada hallazgo al momento.
 
+
+- 2026-12-24: el usuario prefiere mantener el repositorio PÚBLICO como prueba de prioridad. Aclarado: las fechas de los commits las pone el
+  ordenador local (falsificables); GitHub registra los push, pero lo sólido es un archivo externo. Aprobado: petición a Software Heritage
+  ("Save code now", gratis, permanente), n.º 2799658, 2026-12-24 10:48 UTC. Repetirla de vez en cuando (p. ej. al acabar cada campaña grande);
+  Zenodo (DOI) el día que haya un resultado que aguante la verificación, antes de escribir a nadie.

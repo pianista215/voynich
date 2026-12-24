@@ -1129,6 +1129,14 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 
 ## Pendiente / ideas
 
+- **REPETIR LOS TRABAJOS DEL FALLO KL2 (E79), medido 2026-12-24**: criterio EXACTO = trabajos `quad` con KL2 > 0 terminados antes del arreglo
+  (2026-12-20 14:56) cuyo texto tiene alguna pareja de letras > 255 veces (solo ahí saturaba el contador): **6.595** (coincide con los ~6.500
+  inflados). Con sus controles/reales del mismo grupo: **6.755 trabajos en 3.864 configuraciones**. Estimación (ritmos medidos, GPU+CPU), de la
+  más corta a la más larga: aprendido/cribs/posicional ~5 h; + multi_fr, pum, brutal_fr ~15 h; + slots_nuevas, multi_nuevas, transp_nuevas,
+  comun_nuevas, pum_nuevas ~45 h; + slots, brutal_nuevas ~62 h; + transp 77 h; + multi 106 h; + brutal **~140 h en total**. Lista de ids:
+  se regenera con el criterio de arriba. PREGUNTAR antes de reencolar y copiar `state/search.db`.
+- **`vms verify` falla con tokenización `eva`** si la otra página tiene glifos fuera del vocabulario de la clave ("index 177 is out of bounds",
+  hallazgo 105464 y otros 13 del archivo). Arreglar: glifos desconocidos → '?' (cobertura < 1).
 - **DECISIÓN 17 (usuario 2026-12-23): la transcripción de glifos puede tener errores.** Revisar qué experimentos hechos exigían encaje
   EXACTO de glifos (p. ej. E88, E91 con K=0, búsquedas de palabras clave literales) y anotar que no descartan lecturas con un glifo mal
   transcrito. Medir la tasa de discrepancia ZL vs Takahashi (IT2a) por glifo para saber cuánto "baila" de verdad y qué parejas se confunden.

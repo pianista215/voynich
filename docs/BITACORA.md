@@ -1154,6 +1154,17 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   la 43-49/9, it 41-49/11-14, fr 26-33/9-11, dum 40-51/15-22; **clave de la mejor pareja 100 % correcta en los 20 casos**. Cruce de lenguas (la↔it, fr↔dum):
   real ≈ pseudo (9/8, 13/13, 10/11, 17/15) → sin falsas alarmas. Primer resultado real: glyph/B/con/la 31 frente a 24 (`olkchedy` = tertius), la_rit 11/11.
 - Lanzamiento: lo lanza el relevo (`config/relevo.txt`, antes que E84b y E94). No cubre: varias letras por unidad salvo verbose, espacios falsos, nulos.
+- **Resultado provisional (155/156, 2026-12-24 17:10)**: sección A nada (real ≈ pseudo). Sección B: margen real − pseudo de hasta +14 (glyph/B it 40/26, gmh 35/21,
+  osp_med 32/22; igual con y sin letra alta); media de todas las configuraciones +2,8 (sd 3,9). Sospechoso: en el control positivo el real saca 3-5 veces el pseudo
+  y aquí 1,5; la pareja ganadora es casi siempre `olkchedy` con una palabra distinta en cada lengua (tornata, geisten, tertius) → posible artefacto de las familias
+  y terminaciones del Voynich (-edy) frente a la morfología real (-ata, -ten), que el control positivo (texto real cifrado) no pone a prueba.
+
+### E95b · Control negativo de E95: texto sintético que imita la sección B (aprobado por el usuario 2026-12-24) · `familias.py --neg`, `scripts/cola_familias_neg.sh` → `results/familias_neg.jsonl`
+- Texto: cadena de Markov de orden k = 1, 2, 3 sobre los glifos de las palabras de B (con frontera de palabra), mismo nº de palabras (23.949), 2 semillas;
+  glyph, con letra alta; diccionarios it, gmh, la, osp_med (24 tareas). Es un CONTROL, no la hipótesis del sinsentido (decisión 11).
+- Parecido con B: real V=158 U=609; orden 3 V=142-156 U=571-600 (mismas palabras más frecuentes: chedy, shedy, ol, aiin, daiin); orden 2 V≈130 U≈510; orden 1 V≈130 U≈450.
+- Prueba suelta: m3/s1/la real 31 / pseudo 28 (la sección B real: 31/24). Criterio: si el orden 3 da márgenes de +10/+14 como B → artefacto; si ≈ 0 → mirar la clave de B.
+- Lo lanza el relevo detrás de E95 y delante de E84b.
 
 ## Trampas conocidas (no volver a caer)
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.

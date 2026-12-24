@@ -344,7 +344,7 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
   tolerante de todos los resultados, espera sola a que no quede KL2), `scripts/cola_bisagra_sm.sh` (E84 sin letra alta, ~3 h) y `scripts/cola_fusx.sh`
   (E94, alfabeto ampliado con y sin letra alta, ~13 h). Variables: `VMS_SIN_MAYUS=1` (solo quita la letra alta; sufijo `_sm`, también en `numeros.py`),
   `VMS_FUSION_SUF` (sufijo propio para otra fusión: `_fusx`). Parar: matar su bash y su python por PID.
-  También `scripts/cola_familias.sh` (E95, ~30 min, 4 procesos), antes que E84b.
+  También `scripts/cola_familias.sh` (E95, ~30 min, 4 procesos) y `scripts/cola_familias_neg.sh` (E95b, control negativo con texto sintético tipo B), antes que E84b.
 - **Todo script nuevo de CPU lleva `CpuGuard`** (2026-12-24: `ruido_control.py` no lo tenía y con 8 hilos + GPU mantuvo la CPU a 84-86 °C).
 - **Repetición del fallo KL2 (2026-12-24, aprobada)**: `cola.sh` GPU y CPU (THREADS=22) con 6.598 trabajos reencolados en 19 campañas
   (posicional_fr … brutal, de la más corta a la más larga; ~140 h). Parada y reanudación como cualquier `cola.sh` (misma lista).

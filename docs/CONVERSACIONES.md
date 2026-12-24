@@ -560,3 +560,6 @@ manifiesto).
 - 2026-12-24: E95 preparado y revisado (control positivo 20/20 con la clave correcta). Usuario: "Me parece bien. Prioriza siempre los algoritmos
   cortos sobre los largos." → relevo: los trabajos finitos aprobados corren de uno en uno por encima de las cadenas largas (KL2), del más corto al
   más largo; E95 arranca solo al acabar el control con ruido, después E84b (~3 h) y E94 (~13 h); el recuento tolerante espera al KL2.
+
+- 2026-12-24 17:10: E95 casi acabado: sección B con margen real − pseudo de +14 (it, gmh), sospechoso de artefacto. Propuesto un control negativo
+  (texto sintético que imita B, Markov de orden 1-3, sin significado). Usuario: "Me parece bien" → E95b en el relevo, delante de E84b.

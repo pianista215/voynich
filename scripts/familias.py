@@ -34,6 +34,7 @@ POW = 25 ** np.arange(LMAX, dtype=np.int64)
 LANGS = ["la", "la_rit", "it", "fr", "osp_med", "osp_xv", "ca", "gp", "gl_pt_xv", "enm", "gmh", "oc", "dum"]
 SCHEMES = {"glyph": 5, "glyph_i": 5, "verbose": 4}          # esquema -> largo mínimo (unidades) de las palabras de escalado
 OUT = ROOT / "results/familias.jsonl"
+OUT_NEG = ROOT / "results/familias_neg.jsonl"
 NPSEUDO, TOPW = 2, 3000
 
 
@@ -228,6 +229,46 @@ def tarea_cp(args):
     r["seg"] = round(time.time() - t); return r
 
 
+def sustituto_b(k, seed, sch="glyph"):
+    """CONTROL NEGATIVO (E95b): texto sintético que imita la sección B SIN significado: cadena de Markov de orden k sobre las unidades de las
+    palabras de B (con frontera de palabra), mismo nº de palabras. Conserva las familias y terminaciones (-edy, -eedy) si k >= 2."""
+    from voynich import pareja as p
+    from voynich.tokenize import tokenize
+    rng = np.random.default_rng(seed); W = []
+    for ln in p.voynich_lines("B"):
+        for w in ln:
+            W.append(tuple(tokenize(w, sch)) if w and "?" not in w else None)
+    T = defaultdict(Counter)
+    for w in W:
+        if w:
+            s = ("#",) * k + w + ("#",)
+            for i in range(k, len(s)):
+                T[s[i - k:i]][s[i]] += 1
+    P = {c: (list(n), np.array(list(n.values()), float) / sum(n.values())) for c, n in T.items()}
+    out = []
+    for w in W:
+        if w is None:
+            out.append(None); continue
+        ctx, g = ("#",) * k, []
+        while len(g) < 30:
+            us, pr = P[ctx]; u = us[rng.choice(len(us), p=pr)]
+            if u == "#":
+                break
+            g.append(u); ctx = (ctx + (u,))[-k:]
+        out.append(tuple(g) if g else None)
+    G = [len(w) if w else 0 for w in out]                     # en glyph, unidades = glifos
+    return out, G
+
+
+def tarea_neg(args):
+    cid, k, seed, lang = args
+    t = time.time(); g = guard(); W, G = sustituto_b(k, seed); tx = Texto(W, G, SCHEMES["glyph"]); r = {"id": cid, "nV": len(tx.V), "nU": tx.nU}
+    for var in range(NPSEUDO + 1):
+        D = dic_de(lang, var); S, mej = ataca(tx, D); r["real" if var == 0 else f"pseudo{var}"] = resumen(S, mej)
+        g.after_launch(time.time() - t, lambda: False)
+    r["seg"] = round(time.time() - t); return r
+
+
 def informe():
     R = [json.loads(x) for x in OUT.read_text().splitlines()] if OUT.exists() else []
     o = ["# E95 · Palabras medianas (6-8 glifos) como cribs + escalado tolerante", "",
@@ -247,16 +288,28 @@ def informe():
         for r in d:
             o.append(f"- {r['id']}: real {r['real']['max']} / pseudo {max(r[k]['max'] for k in r if k.startswith('pseudo'))}; mejores parejas: "
                      + "; ".join(f"{m[0]} `{m[1]}`={m[2]}" for m in r["real"]["mejores"][:5]))
+    if OUT_NEG.exists():
+        N = [json.loads(x) for x in OUT_NEG.read_text().splitlines()]
+        o += ["", "## E95b · Control negativo: texto sintético que imita la sección B (Markov de orden k sobre glifos, sin significado)", "",
+              "Si el margen real − pseudo de la sección B (+10/+14) sale también aquí, es un artefacto de la estructura de las palabras del Voynich.", "",
+              "| id | V | U | máx real | máx pseudo | Δmáx | mejor pareja |", "|---|---|---|---|---|---|---|"]
+        for r in sorted(N, key=lambda r: r["id"]):
+            mp = max(r[k]["max"] for k in r if k.startswith("pseudo")); b = r["real"]["mejores"][0]
+            o.append(f"| {r['id']} | {r['nV']} | {r['nU']} | {r['real']['max']} | {mp} | {r['real']['max'] - mp:+d} | {b[0]}, `{b[1]}` = {b[2]} |")
     (ROOT / "results/familias.md").write_text("\n".join(o) + "\n"); print("\n".join(o))
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--cp", action="store_true"); ap.add_argument("--procs", type=int, default=8)
+    ap = argparse.ArgumentParser(); ap.add_argument("--cp", action="store_true"); ap.add_argument("--neg", action="store_true"); ap.add_argument("--procs", type=int, default=8)
     ap.add_argument("--informe", action="store_true"); ap.add_argument("--solo", default=""); a = ap.parse_args()
     if a.informe:
         informe(); sys.exit()
+    if a.neg:
+        OUT = OUT_NEG
     done = {json.loads(x)["id"] for x in OUT.read_text().splitlines()} if OUT.exists() else set()
-    if a.cp:
+    if a.neg:
+        T = [(f"neg/m{k}/s{sd}/{l}", k, sd, l) for k in (1, 2, 3) for sd in (1, 2) for l in ("it", "gmh", "la", "osp_med")]; fn = tarea_neg
+    elif a.cp:
         T = [(f"cp/{l}/{d}", l, d) for l, d in (("la", "la"), ("it", "it"), ("fr", "fr"), ("osp_xv", "osp_xv"), ("la", "it"), ("it", "la"))]
         T += [(f"cp/{l}/{l}/s{sd}/n{nw}/r{int(100*rz)}", l, l, sd, nw, rz) for l in ("la", "it", "fr", "dum") for sd in (1, 2) for nw, rz in ((11600, .02), (11600, .05))]
         T += [(f"cp/{l}/{d}/s1/n11600/r2", l, d, 1, 11600, .02) for l, d in (("fr", "dum"), ("dum", "fr"))]; fn = tarea_cp

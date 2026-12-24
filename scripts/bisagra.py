@@ -53,7 +53,7 @@ if a.cp:
     sys.exit()
 OUT = ROOT / f"results/bisagra{p.sufijo_fusion()}.jsonl"  # VMS_SIN_MAYUS=1 -> bisagra_sm.jsonl
 done = {json.loads(x)["id"] for x in OUT.read_text().splitlines()} if OUT.exists() else set()
-guard = CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety")); SCH = {1: "verbose", 2: "verbose", 3: "glyph_i"}
+guard = CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"), aux=True); SCH = {1: "verbose", 2: "verbose", 3: "glyph_i"}
 for sec in "AB":
     flat = [w for ln in p.voynich_lines(sec) for w in ln]
     for lang in ENL:

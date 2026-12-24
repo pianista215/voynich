@@ -34,7 +34,7 @@ done = set()
 if OUT.exists():
     for ln in OUT.read_text().splitlines():
         done.add(json.loads(ln)["id"])
-guard = CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"))
+guard = CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"), aux=True)
 for split in a.splits.split(","):
     for sec in a.sections.split(","):
         lines = p.voynich_lines(sec)

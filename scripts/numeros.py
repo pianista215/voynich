@@ -36,7 +36,7 @@ a = ap.parse_args()
 LANGS = derivadas.TODAS if a.langs == "derivadas" else a.langs.split(",") if a.langs else derivadas.BASE
 OUT = ROOT / "results" / f"numeros{p.sufijo_fusion()}.jsonl"  # VMS_FUSION -> numeros_fus.jsonl (E69)
 done = {json.loads(x)["id"] for x in OUT.read_text().splitlines()} if OUT.exists() else set()
-guard = CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"))
+guard = CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"), aux=True)
 NL = langmodel.NL
 
 

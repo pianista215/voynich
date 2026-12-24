@@ -28,7 +28,7 @@ def ataca(out, configs, threads=8, restarts=8, iters=1_500_000, modelo=p.lang_mo
     """configs: iterador de (id, seq, ws, cls, vocab, lang). ws = trozos (arrays) que baraja el control wshuf."""
     f = p.ROOT / "results" / out
     done = {json.loads(x)["id"] for x in f.read_text().splitlines()} if f.exists() else set()
-    guard = CpuGuard(yaml.safe_load((p.ROOT / "config/search.yaml").read_text()).get("cpu_safety"))
+    guard = CpuGuard(yaml.safe_load((p.ROOT / "config/search.yaml").read_text()).get("cpu_safety"), aux=True)
     for cid, seq, ws, cls, voc, lang in configs:
         if cid in done:
             continue

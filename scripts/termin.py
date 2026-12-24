@@ -26,7 +26,7 @@ a = ap.parse_args()
 LANGS = list(yaml.safe_load((ROOT / "config/languages.yaml").read_text()))
 OUT = ROOT / "results" / "termin.jsonl"
 done = {json.loads(x)["id"] for x in OUT.read_text().splitlines()} if OUT.exists() else set()
-guard = CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"))
+guard = CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"), aux=True)
 for d in a.directions.split(","):
     for sec in a.sections.split(","):
         for kind in a.kinds.split(","):

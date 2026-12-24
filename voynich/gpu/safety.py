@@ -93,11 +93,13 @@ class CpuGuard:
     a max_temp se pausa (con checkpoint) hasta bajar a resume_temp. Si no hay lectura, va al
     ciclo de trabajo de seguridad."""
 
-    def __init__(self, cfg: dict | None):
+    def __init__(self, cfg: dict | None, aux: bool = False):
         cfg = cfg or {}
         self.duty = float(cfg.get("duty_cycle", 1.0))
         self.max_temp = int(cfg.get("max_temp", 85))
         self.resume_temp = int(cfg.get("resume_temp", self.max_temp - 10))
+        if aux:   # trabajos auxiliares encima del KL2: este los mantiene a ~77 °C y nunca bajarían a resume_temp (E95 atascado 2026-12-24)
+            self.resume_temp = int(cfg.get("resume_temp_aux", self.resume_temp))
         if cpu_temp() is None:
             self.duty = min(self.duty, float(cfg.get("blind_duty_cycle", 0.5)))
             print(f"[cpu-guard] sin lectura de temperatura: ciclo de trabajo {self.duty:.2f}")

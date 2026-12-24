@@ -31,7 +31,7 @@ a = ap.parse_args()
 LANGS = derivadas.TODAS if a.langs == "derivadas" else a.langs.split(",") if a.langs else derivadas.BASE
 OUT = ROOT / "results" / "nulos.jsonl"
 done = {json.loads(x)["id"] for x in OUT.read_text().splitlines()} if OUT.exists() else set()
-guard = CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"))
+guard = CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"), aux=True)
 for d in a.directions.split(","):
     for sch in a.schemes.split(","):
         for sec in a.sections.split(","):

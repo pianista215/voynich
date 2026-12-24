@@ -179,7 +179,7 @@ def resumen(S, mejores):
 # ---------------------------------------------------------------- tareas
 def guard():
     from voynich.gpu.safety import CpuGuard
-    return CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"))
+    return CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"), aux=True)
 
 
 def tarea_voynich(args):

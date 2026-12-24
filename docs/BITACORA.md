@@ -1183,6 +1183,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 | contar apariciones de palabras clave | "ella" ×27 | palabras DISTINTAS; word_z ≥ 2 obligatorio |
 | umbrales absolutos de legibilidad | todo homofónico llega a ~1 | siempre frente al control |
 | matar el `tail` de una cadena encadenada | arranca la siguiente campaña en paralelo (comparten checkpoint) | matar primero el bash de la cadena |
+| guardián CPU con la cadena KL2 encima (2026-12-24) | script auxiliar pausado a 82 °C que nunca reanuda (la CPU no baja de 77 con el KL2): E95 parado 1 h 20 | `CpuGuard(aux=True)` reanuda a `resume_temp_aux` 78 °C |
 | emparejar controles sin `pos`/`crib` | controles de otro esquema | `evaluate_findings` empareja todos los campos |
 | huella invariante como prueba "pum" en el Voynich | casi cualquier desorden "parece lengua" (exceso de orden de partida) | usarla solo para preseleccionar; decide la sustitución con controles |
 

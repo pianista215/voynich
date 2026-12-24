@@ -1165,6 +1165,12 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Parecido con B: real V=158 U=609; orden 3 V=142-156 U=571-600 (mismas palabras más frecuentes: chedy, shedy, ol, aiin, daiin); orden 2 V≈130 U≈510; orden 1 V≈130 U≈450.
 - Prueba suelta: m3/s1/la real 31 / pseudo 28 (la sección B real: 31/24). Criterio: si el orden 3 da márgenes de +10/+14 como B → artefacto; si ≈ 0 → mirar la clave de B.
 - Lo lanza el relevo detrás de E95 y delante de E84b.
+- **Resultado (2026-12-24 18:50, 24 tareas)**: margen real − pseudo (máx) del texto SINTÉTICO, sin significado:
+  orden 1: −6 a +5; orden 2: −3 a +9; **orden 3: it +11/+9, gmh +9/+9, osp_med +7/+7, la +3/+4**, con LAS MISMAS parejas ganadoras que la B real
+  (`olkchedy` = tornata / geisten / acuerdo). B real: it +14, gmh +14, osp_med +10, la +7. El margen crece con el parecido a B (orden 1 → 2 → 3) y el
+  orden 3 tiene algo menos de estructura que B (V 142-156 frente a 158, U 571-600 frente a 609), así que los 3-5 puntos que le faltan caben en esa diferencia.
+- **Conclusión: el margen de E95 en la sección B es un ARTEFACTO** de las familias y terminaciones de las palabras del Voynich, no una lengua. E95 sin señal.
+  Lección: los recuentos por diccionario necesitan también un control negativo con la ESTRUCTURA del Voynich (no solo pseudodiccionarios y cifrado de texto real).
 
 ## Trampas conocidas (no volver a caer)
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.
@@ -1183,6 +1189,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 | contar apariciones de palabras clave | "ella" ×27 | palabras DISTINTAS; word_z ≥ 2 obligatorio |
 | umbrales absolutos de legibilidad | todo homofónico llega a ~1 | siempre frente al control |
 | matar el `tail` de una cadena encadenada | arranca la siguiente campaña en paralelo (comparten checkpoint) | matar primero el bash de la cadena |
+| diccionario real frente a pseudodiccionario sobre el Voynich (E95b) | margen +14 que también da un texto sintético con la estructura de B | control negativo Markov de orden 3 sobre las palabras del Voynich |
 | guardián CPU con la cadena KL2 encima (2026-12-24) | script auxiliar pausado a 82 °C que nunca reanuda (la CPU no baja de 77 con el KL2): E95 parado 1 h 20 | `CpuGuard(aux=True)` reanuda a `resume_temp_aux` 78 °C |
 | emparejar controles sin `pos`/`crib` | controles de otro esquema | `evaluate_findings` empareja todos los campos |
 | huella invariante como prueba "pum" en el Voynich | casi cualquier desorden "parece lengua" (exceso de orden de partida) | usarla solo para preseleccionar; decide la sustitución con controles |

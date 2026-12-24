@@ -1097,6 +1097,10 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Cola preparada, SIN LANZAR**: `scripts/cola_fragmentos.sh` (24 configuraciones: glyph/glyph_i/verbose/apr_todo × fwd/rev/wordrev × con/sin letra alta;
   ~8 min cada una con 3 hilos, menos con 8). No cubre: un signo = varias letras (salvo verbose/apr_todo), nulos intercalados, clave que cambia dentro de la
   frase, otra traducción u orden de palabras, abreviaturas fuera de las reglas (solo una por frase entera se tolera bien).
+- **Resultado (2026-12-24 12:33, 24 configuraciones × mono/homo × K=0-3, con y sin letra alta)**: piezas que encajan mejor que TODOS sus trozos de azar:
+  30 / 32 / 49 / 57 (K = 0/1/2/3) frente a **154 esperadas por azar** en cada K → por DEBAJO del azar; la celda más alta, 5 frente a 3,2
+  (apr_todo/fwd/homo, K=0), normal entre 192 celdas. **Coherencia 0**: ninguna frase deja dos piezas en la misma página a su distancia. Con y
+  sin letra alta sale casi igual. Los mejores casos (`in principio` invertido en f50v, márgenes 5-9) son galimatías. Conclusión: **sin señal**.
 
 ### E92 · ¿Cuánto "baila" la transcripción? ZL3b frente a Takahashi (decisión 17, 2026-12-24) · `scripts/analisis/transcripciones.py` → `results/transcripciones.md`
 - Pregunta (usuario): "podemos estar leyendo homlre en lugar de hombre". Medir cuánto difieren dos lecturas independientes del mismo manuscrito.

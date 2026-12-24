@@ -2,7 +2,7 @@
  "1242": {
   "first_seen": "2026-12-03 22:17",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "palabras z=4.6 (+5.2 sobre control, 3 largas)",
   "file": "1242_gp_f105r.md",
   "verify": [
@@ -699,7 +699,7 @@
  "34685": {
   "first_seen": "2026-12-06 12:01",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.215 sobre control",
   "file": "34685_osp_xv_f105r.md",
   "verify": [
@@ -714,7 +714,7 @@
  "34702": {
   "first_seen": "2026-12-06 12:01",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.533 sobre control",
   "file": "34702_osp_xv_f105r.md",
   "verify": [
@@ -742,7 +742,7 @@
  "35958": {
   "first_seen": "2026-12-06 12:06",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.153 sobre control",
   "file": "35958_ca_f111r.md",
   "verify": [
@@ -757,7 +757,7 @@
  "57437": {
   "first_seen": "2026-12-06 12:09",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.206 sobre control",
   "file": "57437_gp_f58r.md",
   "verify": [
@@ -785,7 +785,7 @@
  "72729": {
   "first_seen": "2026-12-06 12:49",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.164 sobre control",
   "file": "72729_fr_f111r.md",
   "verify": [
@@ -800,7 +800,7 @@
  "60314": {
   "first_seen": "2026-12-06 14:06",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.229 sobre control",
   "file": "60314_gp_f58v.md",
   "verify": [
@@ -815,7 +815,7 @@
  "60801": {
   "first_seen": "2026-12-06 14:08",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.215 sobre control",
   "file": "60801_la_rit_f58v.md",
   "verify": [
@@ -843,7 +843,7 @@
  "62197": {
   "first_seen": "2026-12-06 14:14",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.234 sobre control",
   "file": "62197_gp_f105r.md",
   "verify": [
@@ -858,7 +858,7 @@
  "64001": {
   "first_seen": "2026-12-06 14:22",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.336 sobre control",
   "file": "64001_osp_xv_f111r.md",
   "verify": [
@@ -932,7 +932,7 @@
  "38381": {
   "first_seen": "2026-12-07 16:21",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.236 sobre control",
   "file": "38381_gp_f85r1.md",
   "verify": [
@@ -993,7 +993,7 @@
  "38574": {
   "first_seen": "2026-12-07 16:22",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.250 sobre control",
   "file": "38574_la_rit_f85r1.md",
   "verify": [
@@ -1054,7 +1054,7 @@
  "39386": {
   "first_seen": "2026-12-07 16:25",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.253 sobre control",
   "file": "39386_la_rit_f86v5.md",
   "verify": [
@@ -1115,7 +1115,7 @@
  "42074": {
   "first_seen": "2026-12-07 16:36",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.160 sobre control",
   "file": "42074_it_f104r.md",
   "verify": [
@@ -1294,7 +1294,7 @@
  "123924": {
   "first_seen": "2026-12-08 10:39",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.229 sobre control",
   "file": "123924_oc_f86v6.md",
   "verify": [
@@ -1355,7 +1355,7 @@
  "126360": {
   "first_seen": "2026-12-08 10:46",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.508 sobre control",
   "file": "126360_dum_f108r.md",
   "verify": [
@@ -1602,7 +1602,7 @@
  "131773": {
   "first_seen": "2026-12-11 17:07",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.156 sobre control",
   "file": "131773_oc_f105r.md",
   "verify": [
@@ -1663,7 +1663,7 @@
  "131777": {
   "first_seen": "2026-12-11 17:07",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.165 sobre control",
   "file": "131777_oc_f105r.md",
   "verify": [
@@ -1724,7 +1724,7 @@
  "9155": {
   "first_seen": "2026-12-13 12:24",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "palabras z=6.0 (+5.6 sobre control, 7 largas)",
   "file": "9155_osp_xv_f105r.md",
   "verify": [
@@ -1785,7 +1785,7 @@
  "97492": {
   "first_seen": "2026-12-13 17:29",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "palabras z=3.7 (+5.6 sobre control, 3 largas)",
   "file": "97492_osp_med_f58r.md",
   "verify": [
@@ -1908,7 +1908,7 @@
  "98548": {
   "first_seen": "2026-12-13 19:05",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "palabras z=5.5 (+4.3 sobre control, 3 largas)",
   "file": "98548_osp_med_f58v.md",
   "verify": [
@@ -2031,7 +2031,7 @@
  "99910": {
   "first_seen": "2026-12-19 20:26",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "palabras z=3.2 (+4.1 sobre control, 7 largas)",
   "file": "99910_la_f111r.md",
   "verify": [
@@ -2092,7 +2092,7 @@
  "17947": {
   "first_seen": "2026-12-20 11:21",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "palabras z=4.6 (+4.9 sobre control, 4 largas)",
   "file": "17947_gp_f58r.md",
   "verify": [
@@ -2153,7 +2153,7 @@
  "21239": {
   "first_seen": "2026-12-20 18:11",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.208 sobre control",
   "file": "21239_gmh_f105r.md",
   "verify": [
@@ -2214,7 +2214,7 @@
  "22411": {
   "first_seen": "2026-12-20 21:28",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "palabras z=3.5 (+4.0 sobre control, 5 largas)",
   "file": "22411_gp_f111r.md",
   "verify": [
@@ -2275,7 +2275,7 @@
  "101806": {
   "first_seen": "2026-12-22 18:23",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "palabras z=4.2 (+4.4 sobre control, 4 largas)",
   "file": "101806_osp_xv_f58v.md",
   "verify": [
@@ -2398,7 +2398,7 @@
  "103324": {
   "first_seen": "2026-12-22 21:20",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "legibilidad +0.160 sobre control",
   "file": "103324_osp_xv_f105r.md",
   "verify": [
@@ -2583,7 +2583,7 @@
  "105464": {
   "first_seen": "2026-12-23 11:30",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "palabras z=3.2 (+4.1 sobre control, 4 largas)",
   "file": "105464_gl_pt_xv_f58v.md",
   "verify": [
@@ -2598,7 +2598,7 @@
  "105230": {
   "first_seen": "2026-12-23 12:08",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "palabras z=4.4 (+4.0 sobre control, 4 largas)",
   "file": "105230_la_rit_f58r.md",
   "verify": [
@@ -2659,7 +2659,7 @@
  "106848": {
   "first_seen": "2026-12-23 14:27",
   "status": "activo",
-  "last_seen": "2026-12-24 09:53",
+  "last_seen": "2026-12-24 10:03",
   "reason": "palabras z=3.7 (+4.9 sobre control, 5 largas)",
   "file": "106848_gp_f105r.md",
   "verify": [

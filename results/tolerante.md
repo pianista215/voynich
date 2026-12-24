@@ -1,6 +1,6 @@
 # Recuento tolerante de palabras (decisión 17: un glifo mal leído = una letra cambiada)
 
-- Resultados repuntuados: **1500**; configuraciones con real y controles: **375**. Tiempo 15 s.
+- Resultados repuntuados: **104449**; configuraciones con real y controles: **21500**. Tiempo 1780 s.
 - `exactas` = palabras distintas del diccionario (5-9 letras) presentes tal cual; `tol5`/`tol6` = exactas o a UNA letra de distancia (≥ 5 / ≥ 6 letras).
 - Margen = real − el MEJOR de sus controles. Los resultados KL2 en repetición no están (se repuntúan al acabar).
 
@@ -9,12 +9,16 @@
 | lengua | palabras dicc. | real ex5 | real tol5 | real tol6 | markov ex5 | markov tol5 | markov tol6 |
 |---|---|---|---|---|---|---|---|
 | ca | 2998 | 156 | 686 | 267 | 16 | 417 | 84 |
+| dum | 3970 | 174 | 999 | 416 | 41 | 699 | 191 |
 | enm | 5329 | 132 | 816 | 282 | 27 | 571 | 119 |
+| fr | 8558 | 193 | 1184 | 524 | 25 | 754 | 191 |
 | gl_pt_xv | 4619 | 311 | 1375 | 608 | 34 | 729 | 136 |
 | gmh | 2662 | 154 | 715 | 352 | 25 | 437 | 143 |
 | gp | 3002 | 167 | 659 | 279 | 26 | 476 | 117 |
 | it | 7119 | 249 | 1328 | 538 | 30 | 777 | 158 |
 | la | 6619 | 172 | 891 | 436 | 21 | 562 | 132 |
+| la_rit | 1233 | 95 | 246 | 138 | 4 | 112 | 21 |
+| oc | 18826 | 281 | 2395 | 803 | 59 | 1635 | 301 |
 | osp_med | 4393 | 168 | 826 | 363 | 26 | 581 | 138 |
 | osp_xv | 5675 | 134 | 791 | 307 | 25 | 609 | 140 |
 
@@ -22,64 +26,97 @@
 
 | job | campaña | lengua | grupo | leg | Δleg | ex5 (ctrl) | tol6 (ctrl) | Δtol6 | fracción | Δex5 |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 49313 | anillos_brutal | enm | `f111v|glyph|fwd|none` | 0.623 | +0.084 | 29 (8) | 118 (45) | +73 | 0.45 | +21 |
+| 120401 | anillos_nuevas | dum | `f58r|eva|fwd|none` | 0.77 | -0.151 | 53 (28) | 189 (97) | +92 | 0.41 | +25 |
+| 57285 | anillos | osp_xv | `f58r|glyph|fwd|none` | 0.736 | +0.332 | 15 (13) | 99 (33) | +66 | 0.39 | +2 |
+| 120455 | anillos_nuevas | dum | `f58r|eva|fwd|none` | 0.7 | -0.148 | 39 (19) | 167 (80) | +87 | 0.39 | +20 |
+| 24645 | brutal | osp_med | `f104r|apr_todo|fwd|none` | 0.832 | -0.011 | 34 (25) | 240 (159) | +81 | 0.36 | +9 |
+| 59205 | anillos | osp_xv | `f58v|glyph|fwd|none` | 0.806 | +0.298 | 25 (22) | 121 (62) | +59 | 0.35 | +3 |
+| 7301 | transp | enm | `f58v|glyph|fwd|brev:5` | 0.196 | +0.039 | 9 (12) | 97 (42) | +55 | 0.34 | -3 |
+| 20495 | pum | osp_xv | `f105r|eva|fwd|nth:2:1` | 0.41 | +0.192 | 13 (3) | 95 (39) | +56 | 0.34 | +10 |
+| 120305 | anillos_nuevas | dum | `f58r|eva|fwd|none` | 0.24 | +0.104 | 26 (17) | 140 (66) | +74 | 0.33 | +9 |
+| 69113 | explore | fr | `f105r|glyph|fwd|none` | 0.976 | +0.088 | 36 (17) | 223 (119) | +104 | 0.31 | +19 |
+| 128639 | anillos_brutal_nuevas | dum | `f115r|eva|fwd|none` | 0.082 | +0.079 | 32 (18) | 139 (70) | +69 | 0.31 | +14 |
+| 126185 | anillos_brutal_nuevas | oc | `f107v|eva|fwd|none` | 0.453 | +0.065 | 56 (23) | 252 (99) | +153 | 0.30 | +33 |
+| 20515 | pum | enm | `f105r|eva|fwd|nth:2:1` | 0.311 | +0.103 | 25 (6) | 106 (57) | +49 | 0.30 | +19 |
+| 22853 | pum | enm | `f111r|glyph|fwd|snake:2` | 0.176 | +0.07 | 27 (9) | 118 (69) | +49 | 0.30 | +18 |
 | 1389 | explore | enm | `f111r|eva|fwd|none` | 0.935 | +0.011 | 24 (19) | 122 (74) | +48 | 0.29 | +5 |
 | 461 | explore | osp_xv | `f58v|eva|fwd|none` | 0.988 | +0.044 | 33 (24) | 154 (105) | +49 | 0.29 | +9 |
+| 9227 | transp | osp_xv | `f105r|glyph_i|fwd|brev:5` | 0.529 | -0.012 | 15 (13) | 126 (77) | +49 | 0.29 | +2 |
+| 125777 | anillos_brutal_nuevas | dum | `f106v|eva|fwd|none` | 0.732 | -0.091 | 38 (29) | 179 (113) | +66 | 0.29 | +9 |
+| 124325 | anillos_brutal_nuevas | dum | `f103r|eva|fwd|none` | 0.508 | -0.241 | 57 (25) | 182 (117) | +65 | 0.29 | +32 |
+| 34305 | anillos | osp_xv | `f58v|eva|fwd|none` | 0.757 | +0.283 | 23 (4) | 87 (39) | +48 | 0.29 | +19 |
+| 120413 | anillos_nuevas | dum | `f58r|eva|fwd|none` | 0.981 | -0.038 | 35 (15) | 135 (71) | +64 | 0.28 | +20 |
 | 1353 | explore | gp | `f111r|eva|fwd|none` | 0.83 | +0.012 | 30 (15) | 108 (62) | +46 | 0.28 | +15 |
-| 1065 | explore | enm | `f105r|glyph|fwd|none` | 0.864 | +0.043 | 24 (20) | 133 (92) | +41 | 0.25 | +4 |
-| 1105 | explore | osp_xv | `f105r|glyph_i|fwd|none` | 0.656 | +0.068 | 20 (11) | 113 (76) | +37 | 0.22 | +9 |
-| 97 | explore | gmh | `f58r|eva|fwd|none` | 0.623 | +0.014 | 15 (9) | 130 (94) | +36 | 0.17 | +6 |
-| 441 | explore | la | `f58v|eva|fwd|none` | 0.904 | -0.003 | 27 (19) | 159 (108) | +51 | 0.17 | +8 |
-| 429 | explore | gmh | `f58r|verbose|fwd|none` | 0.79 | +0.001 | 19 (20) | 110 (76) | +34 | 0.16 | -1 |
-| 341 | explore | osp_med | `f58r|verbose|fwd|none` | 0.682 | +0.024 | 17 (6) | 96 (60) | +36 | 0.16 | +11 |
-| 1101 | explore | osp_med | `f105r|glyph_i|fwd|none` | 0.814 | +0.001 | 20 (13) | 110 (74) | +36 | 0.16 | +7 |
-| 921 | explore | gp | `f105r|eva|fwd|none` | 0.796 | -0.006 | 13 (12) | 82 (57) | +25 | 0.15 | +1 |
-| 741 | explore | enm | `f58v|glyph_i|fwd|none` | 0.974 | +0.033 | 31 (21) | 134 (111) | +23 | 0.14 | +10 |
-| 677 | explore | osp_xv | `f58v|glyph_i|fwd|none` | 1.045 | -0.017 | 33 (35) | 175 (153) | +22 | 0.13 | -2 |
-| 41 | explore | ca | `f58r|eva|fwd|none` | 0.866 | +0.007 | 25 (30) | 124 (101) | +23 | 0.13 | -5 |
-| 861 | explore | gmh | `f58v|verbose|fwd|none` | 0.871 | +0.006 | 26 (24) | 109 (83) | +26 | 0.12 | +2 |
-| 1237 | explore | gp | `f105r|verbose|fwd|none` | 0.028 | +0.021 | 9 (9) | 43 (23) | +20 | 0.12 | +0 |
-| 5 | explore | la | `f58r|eva|fwd|none` | 0.848 | +0.005 | 14 (14) | 137 (100) | +37 | 0.12 | +0 |
-| 85 | explore | enm | `f58r|eva|fwd|none` | 0.643 | +0.012 | 16 (7) | 67 (47) | +20 | 0.12 | +9 |
-| 1317 | explore | osp_med | `f111r|eva|fwd|none` | 0.834 | +0.046 | 25 (18) | 117 (90) | +27 | 0.12 | +7 |
-| 785 | explore | osp_xv | `f58v|verbose|fwd|none` | 0.837 | -0.021 | 19 (12) | 96 (76) | +20 | 0.12 | +7 |
-| 201 | explore | enm | `f58r|glyph|fwd|none` | 0.895 | +0.005 | 23 (25) | 120 (101) | +19 | 0.12 | -2 |
-| 1493 | explore | enm | `f111r|glyph|fwd|none` | 0.909 | +0.031 | 27 (23) | 133 (114) | +19 | 0.12 | +4 |
-| 469 | explore | ca | `f58v|eva|fwd|none` | 0.657 | +0.021 | 23 (9) | 83 (63) | +20 | 0.11 | +14 |
-| 1233 | explore | ca | `f105r|verbose|fwd|none` | 0.817 | -0.001 | 25 (16) | 85 (65) | +20 | 0.11 | +9 |
-| 1121 | explore | ca | `f105r|glyph_i|fwd|none` | 0.845 | -0.008 | 14 (19) | 87 (68) | +19 | 0.10 | -5 |
-| 961 | explore | gmh | `f105r|eva|fwd|none` | 0.494 | +0.072 | 14 (6) | 63 (42) | +21 | 0.10 | +8 |
-| 1185 | explore | gmh | `f105r|glyph_i|fwd|none` | 0.839 | +0.017 | 26 (26) | 106 (85) | +21 | 0.10 | +0 |
-| 229 | explore | osp_med | `f58r|glyph_i|fwd|none` | 0.64 | -0.027 | 36 (22) | 131 (109) | +22 | 0.10 | +14 |
-| 145 | explore | ca | `f58r|glyph|fwd|none` | 0.601 | +0.018 | 18 (13) | 95 (78) | +17 | 0.09 | +5 |
-| 233 | explore | osp_med | `f58r|glyph_i|fwd|none` | 0.838 | -0.008 | 37 (27) | 153 (132) | +21 | 0.09 | +10 |
+| 7499 | transp | osp_xv | `f58v|glyph_i|fwd|col:2` | 0.13 | +0.029 | 12 (5) | 76 (29) | +47 | 0.28 | +7 |
+| 9897 | transp | gmh | `f111r|glyph|fwd|brev:5` | 0.121 | +0.024 | 17 (20) | 126 (68) | +58 | 0.28 | -3 |
+| 18283 | pum | enm | `f58r|glyph|fwd|dec:392` | 0.121 | +0.025 | 28 (14) | 120 (75) | +45 | 0.28 | +14 |
+| 39513 | anillos_brutal | osp_xv | `f86v6|glyph|fwd|none` | 0.598 | -0.005 | 14 (17) | 94 (48) | +46 | 0.28 | -3 |
+| 120365 | anillos_nuevas | dum | `f58r|eva|fwd|none` | 0.179 | +0.331 | 27 (26) | 137 (76) | +61 | 0.27 | +1 |
+| 128117 | anillos_brutal_nuevas | oc | `f114r|eva|fwd|none` | 0.659 | +0.415 | 34 (17) | 219 (83) | +136 | 0.27 | +17 |
+| 26817 | brutal | osp_xv | `f112r|apr_todo|fwd|none` | 0.925 | -0.01 | 38 (34) | 223 (178) | +45 | 0.27 | +4 |
+| 120395 | anillos_nuevas | dum | `f58r|eva|fwd|none` | 0.692 | -0.19 | 36 (19) | 145 (85) | +60 | 0.27 | +17 |
 
 ## Rescatados por la tolerancia (margen exacto ≤ 0 pero tolerante ≥ 6 letras > 0), los 20 mayores
 
 | job | campaña | lengua | grupo | Δleg | Δex5 | Δtol6 |
 |---|---|---|---|---|---|---|
-| 5 | explore | la | `f58r|eva|fwd|none` | +0.005 | +0 | +37 |
-| 189 | explore | it | `f58r|glyph|fwd|none` | +0.011 | +0 | +35 |
-| 429 | explore | gmh | `f58r|verbose|fwd|none` | +0.001 | -1 | +34 |
-| 621 | explore | it | `f58v|glyph|fwd|none` | -0.006 | -1 | +25 |
-| 41 | explore | ca | `f58r|eva|fwd|none` | +0.007 | -5 | +23 |
-| 677 | explore | osp_xv | `f58v|glyph_i|fwd|none` | -0.017 | -2 | +22 |
-| 1185 | explore | gmh | `f105r|glyph_i|fwd|none` | +0.017 | +0 | +21 |
-| 1209 | explore | osp_med | `f105r|verbose|fwd|none` | -0.008 | -7 | +21 |
-| 1237 | explore | gp | `f105r|verbose|fwd|none` | +0.021 | +0 | +20 |
-| 201 | explore | enm | `f58r|glyph|fwd|none` | +0.005 | -2 | +19 |
-| 1121 | explore | ca | `f105r|glyph_i|fwd|none` | -0.008 | -5 | +19 |
-| 865 | explore | la | `f105r|eva|fwd|none` | +0.064 | -2 | +17 |
-| 425 | explore | gmh | `f58r|verbose|fwd|none` | +0.004 | -9 | +16 |
-| 269 | explore | gp | `f58r|glyph_i|fwd|none` | -0.001 | +0 | +15 |
-| 569 | explore | osp_xv | `f58v|glyph|fwd|none` | +0.04 | -2 | +15 |
-| 333 | explore | la | `f58r|verbose|fwd|none` | +0.004 | -2 | +14 |
-| 761 | explore | la | `f58v|verbose|fwd|none` | +0.005 | -8 | +13 |
-| 33 | explore | osp_xv | `f58r|eva|fwd|none` | +0.003 | -4 | +11 |
-| 13 | explore | osp_med | `f58r|eva|fwd|none` | -0.012 | -5 | +10 |
-| 245 | explore | osp_xv | `f58r|glyph_i|fwd|none` | -0.008 | -7 | +10 |
+| 69463 | transp | fr | `f58r|glyph_i|fwd|brev:2` | +0.044 | -2 | +77 |
+| 119590 | comun_nuevas | oc | `C_farmaciaA|glyph_i|fwd|none` | -0.002 | +0 | +68 |
+| 75359 | pum | fr | `f58r|glyph|fwd|snake:26` | +0.027 | -3 | +66 |
+| 118377 | brutal_nuevas | oc | `f104r|glyph|fwd|none` | +0.029 | -8 | +59 |
+| 9897 | transp | gmh | `f111r|glyph|fwd|brev:5` | +0.024 | -3 | +58 |
+| 114457 | transp_nuevas | oc | `f111r|glyph_i|fwd|rail:3` | +0.036 | -2 | +58 |
+| 7301 | transp | enm | `f58v|glyph|fwd|brev:5` | +0.039 | -3 | +55 |
+| 113032 | transp_nuevas | oc | `f58r|glyph|fwd|col:6` | +0.028 | -5 | +54 |
+| 123083 | anillos_brutal_nuevas | oc | `f66r|eva|fwd|none` | +0.009 | -5 | +53 |
+| 119290 | comun_nuevas | oc | `C_recetas1|verbose|fwd|none` | -0.002 | +0 | +52 |
+| 71109 | brutal_fr | fr | `f105v|glyph|fwd|none` | +0.069 | -1 | +50 |
+| 57541 | anillos | gl_pt_xv | `f58r|glyph|fwd|none` | +0.091 | +0 | +49 |
+| 63781 | anillos | la | `f111r|eva|fwd|none` | -0.0 | -9 | +49 |
+| 132125 | pum_nuevas | oc | `f111r|eva|fwd|rail:4` | +0.032 | +0 | +49 |
+| 9467 | transp | gmh | `f111r|glyph|fwd|col:2` | +0.003 | -2 | +46 |
+| 39513 | anillos_brutal | osp_xv | `f86v6|glyph|fwd|none` | -0.005 | -3 | +46 |
+| 132337 | pum_nuevas | oc | `f111r|glyph|fwd|col:38` | -0.01 | -1 | +46 |
+| 112825 | alberti_nuevas | oc | `f105r|glyph|fwd|none` | -0.011 | -9 | +44 |
+| 113296 | transp_nuevas | oc | `f58r|glyph_i|fwd|col:12` | +0.053 | -3 | +44 |
+| 71045 | brutal_fr | fr | `f103v|glyph|fwd|none` | -0.002 | -7 | +43 |
 
 ## Por campaña: márgenes tolerantes (≥ 6 letras)
 
 | campaña | configs | Δtol6 medio | Δtol6 máx | fracción máx | % con Δtol6 > 0 |
 |---|---|---|---|---|---|
-| explore | 375 | -9.13 | +51 | 0.29 | 34 % |
+| alberti_nuevas | 96 | -16.03 | +79 | 0.16 | 30 % |
+| anagram | 360 | -12.23 | +18 | 0.11 | 11 % |
+| anagram_fr | 36 | -25.17 | +2 | 0.01 | 3 % |
+| anagram_nuevas | 72 | -29.97 | +34 | 0.15 | 14 % |
+| anillos | 2720 | -14.99 | +66 | 0.39 | 16 % |
+| anillos_brutal | 3564 | -13.73 | +73 | 0.45 | 18 % |
+| anillos_brutal_nuevas | 1040 | -32.88 | +153 | 0.31 | 17 % |
+| anillos_espacio | 792 | -1.93 | +11 | 0.06 | 14 % |
+| anillos_espacio_nuevas | 144 | -3.29 | +39 | 0.08 | 11 % |
+| anillos_fr | 272 | -24.68 | +76 | 0.23 | 17 % |
+| anillos_nuevas | 544 | -37.43 | +97 | 0.41 | 17 % |
+| aprendido | 176 | -12.03 | +48 | 0.15 | 22 % |
+| aprendido_nuevas | 32 | -25.34 | +23 | 0.05 | 12 % |
+| brutal | 1139 | -13.31 | +81 | 0.36 | 20 % |
+| brutal_fr | 137 | -16.15 | +50 | 0.15 | 32 % |
+| brutal_nuevas | 172 | -29.77 | +75 | 0.15 | 18 % |
+| comun_nuevas | 72 | -17.72 | +68 | 0.24 | 29 % |
+| cribs | 156 | -21.33 | +34 | 0.20 | 12 % |
+| cribs_anagram | 156 | -11.41 | +10 | 0.03 | 8 % |
+| cribs_anagram_nuevas | 48 | -30.83 | +10 | 0.04 | 2 % |
+| cribs_nuevas | 48 | -53.15 | +0 | 0.00 | 0 % |
+| explore | 528 | -8.29 | +104 | 0.31 | 36 % |
+| explore_nuevas | 96 | -16.94 | +94 | 0.19 | 32 % |
+| multi_fr | 24 | -41.08 | +42 | 0.13 | 8 % |
+| posicional | 240 | -14.25 | +28 | 0.16 | 18 % |
+| posicional_fr | 24 | -21.12 | +66 | 0.20 | 33 % |
+| posicional_nuevas | 48 | -18.06 | +71 | 0.20 | 25 % |
+| posicional_progresivo_nuevas | 357 | -3.73 | +30 | 0.13 | 29 % |
+| pum | 4290 | -0.08 | +74 | 0.34 | 49 % |
+| pum_nuevas | 499 | -0.00 | +87 | 0.24 | 49 % |
+| slots | 236 | -24.81 | +39 | 0.10 | 7 % |
+| slots_nuevas | 23 | -70.83 | +9 | 0.02 | 4 % |
+| transp | 2912 | -0.98 | +82 | 0.34 | 46 % |
+| transp_nuevas | 447 | -2.83 | +128 | 0.26 | 45 % |

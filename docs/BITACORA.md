@@ -1113,6 +1113,12 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Siguiente: control positivo con ruido (`scripts/analisis/ruido_control.py`, `scripts/cola_ruido.sh`, espera sola a E91): homofónico 30 símbolos,
   2000 letras, la/it × 3 semillas × {sust, parejas, indel} × {2, 5, 10 %} + 0 %, con su control markov1; mide clave recuperada, Δ frente al
   control y palabras ≥ 5 exactas vs tolerantes (a una letra).
+- **Resultado del control con ruido (2026-12-24 13:53, 60 casos)**: el solver aguanta los errores de transcripción. Clave recuperada 93-100 % incluso con un 10 %
+  de glifos mal leídos (la discrepancia medida entre ZL e IT es 1,86 %, así que el error de ZL será ~1 %). Pasa el criterio de hallazgo (Δ ≥ +0,15)
+  en **59 de 60** (falla it/parejas/10 %/semilla 2, +0,110). Las palabras EXACTAS sí caen mucho (latín con 10 % de sustituciones: 52-61 de ~130), pero las
+  TOLERANTES (a una letra) recuperan casi todas (125-148; control 9-34). Conclusión: con una sustitución homofónica, que no encontremos nada NO se explica
+  por errores de transcripción del nivel medido; y los recuentos de palabras deben ser tolerantes (E93 lo hizo: no rescata nada). No probado: verboso,
+  multiletra ni errores en los espacios.
 
 ### E93 · Recuento TOLERANTE de todos los resultados guardados (decisión 17, 2026-12-24) · `scripts/analisis/tolerante.py` → `results/tolerante.md`, `.csv`
 - Pregunta (usuario): "¿cómo afrontamos que una palabra se parezca a otra pero no lo sea (fallo de transcripción)?" ¿Hay algún descifrado guardado que

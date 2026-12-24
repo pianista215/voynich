@@ -51,7 +51,8 @@ if a.cp:
         t = time.time(); seq, ns, cand = prepara(W, None, len(txt)); r = prueba(seq, ns, cand, foco, txt, lang)
         print(f"CONTROL {lang} {txt}: puesto {r['puesto']} de {r['de']}, pérdida {r['gan']}, mejor otra {r['mejor_otra']}, leg {r['leg']} {time.time()-t:.0f}s {r['texto'][:60]}", flush=True)
     sys.exit()
-OUT = ROOT / "results/bisagra.jsonl"; done = {json.loads(x)["id"] for x in OUT.read_text().splitlines()} if OUT.exists() else set()
+OUT = ROOT / f"results/bisagra{p.sufijo_fusion()}.jsonl"  # VMS_SIN_MAYUS=1 -> bisagra_sm.jsonl
+done = {json.loads(x)["id"] for x in OUT.read_text().splitlines()} if OUT.exists() else set()
 guard = CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety")); SCH = {1: "verbose", 2: "verbose", 3: "glyph_i"}
 for sec in "AB":
     flat = [w for ln in p.voynich_lines(sec) for w in ln]

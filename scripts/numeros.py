@@ -10,6 +10,7 @@ Uso: nice -n 5 .venv/bin/python -W ignore scripts/numeros.py [--threads 8]
 """
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -21,7 +22,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from voynich import langmodel, pareja as p  # noqa: E402
+from voynich import langmodel, limpia, pareja as p  # noqa: E402
 from voynich import derivadas  # noqa: E402
 from voynich.gpu.safety import CpuGuard  # noqa: E402
 from voynich.search import pages  # noqa: E402
@@ -40,12 +41,15 @@ NL = langmodel.NL
 
 
 def palabras(sec, sep):
-    out = []
+    out = []; prim = limpia.primeras() if os.environ.get("VMS_SIN_MAYUS") else {}   # decisión 16: sin la letra alta inicial de párrafo
     for pg in pages().values():
         if pg.illustration == "combo" or (sec in "AB" and pg.currier != sec):
             continue
-        for ln in pg.lines:
-            out += [p.fusiona(w) if re.fullmatch("[a-z]+", w) else None for w in ln.replace(",", "." if sep else "").split(".") if w]
+        for k, ln in enumerate(pg.lines):
+            ws = [w for w in ln.replace(",", "." if sep else "").split(".") if w]
+            if ws and k in prim.get(pg.folio, ()):
+                ws[0] = limpia.sin_mayuscula(ws[0])
+            out += [p.fusiona(w) if re.fullmatch("[a-z]+", w) else None for w in ws]
     return out
 
 

@@ -1110,6 +1110,28 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   2000 letras, la/it × 3 semillas × {sust, parejas, indel} × {2, 5, 10 %} + 0 %, con su control markov1; mide clave recuperada, Δ frente al
   control y palabras ≥ 5 exactas vs tolerantes (a una letra).
 
+### E93 · Recuento TOLERANTE de todos los resultados guardados (decisión 17, 2026-12-24) · `scripts/analisis/tolerante.py` → `results/tolerante.md`, `.csv`
+- Pregunta (usuario): "¿cómo afrontamos que una palabra se parezca a otra pero no lo sea (fallo de transcripción)?" ¿Hay algún descifrado guardado que
+  no destacó porque un glifo mal leído rompe las palabras?
+- Método: en cada `results.plaintext`, palabras DISTINTAS de un diccionario de la lengua (5-9 letras: 90 % inicial del corpus, frecuencia ≥ 2, 4000 por
+  longitud, + palabras clave) presentes exactas o a UNA sustitución; real frente al MEJOR control (mismo jkey salvo el control). Vectorizado (claves en
+  base 25 con un comodín). **Revisión**: contrastado con búsqueda bruta letra a letra en 12 textos → idéntico (la primera versión contaba de menos: un
+  patrón con comodín puede encajar con varias palabras). Calibración: 2000 letras reales no vistas frente a su sustituto markov1 de letras.
+- **Resultado**: 104.289 resultados, 21.461 configuraciones con real y controles. Texto real da tol6 = 267-803 palabras (según lengua) y el markov
+  84-301. Mejor margen bruto +153 (oc, `anillos_brutal_nuevas` 126185: 252 frente a 99; un texto occitano real da 803). Normalizado por el salto
+  real − markov de su lengua: **máximo 0,45** (49313, anillos_brutal, enm), 14 configuraciones > 0,3, **ninguna > 0,5**, media −0,04. Los primeros son
+  bucles de sílabas (`thethether…`, `ghengher…`) que con tolerancia rozan muchas palabras cortas.
+- Conclusión: la tolerancia NO rescata nada: ningún resultado guardado se acerca a un texto real ni admitiendo una letra mal por palabra. Faltan los
+  6.598 trabajos de la repetición KL2: `scripts/cola_tolerante.sh` repite el recuento solo al acabar (relevo).
+
+### E84b y E94 · preparados 2026-12-24 (aprobados), los lanza el relevo tras el KL2
+- **E84b**: E84 SIN la letra alta inicial (decisión 16), `VMS_SIN_MAYUS=1` → `results/bisagra_sm.jsonl` (`scripts/cola_bisagra_sm.sh`, ~3 h). Revisión: con
+  `VMS_SIN_MAYUS` cambian solo las primeras palabras de párrafo (A 190, B 412; 0 mal); `daiin` casi no cambia (B 313 → 315): se espera lo mismo que E84.
+- **E94**: alfabeto reducido AMPLIADO con las confusiones de E92: `VMS_FUSION="k=t,p=f,ch=sh,l=r,l=s,a=o,e+,i+"` (nuevo: r=s, p=f, número de `i`), con
+  y sin letra alta, sobre E61 (`numeros.py`) y E54 (`pareja.py`) → `*_fusx(_sm).jsonl` (`scripts/cola_fusx.sh`, ~13 h). Tipos de palabra: 7.248 → 4.470
+  (fusión de E69) → 3.882. `ch`/`ee` NO se funde: choca con `e+` (que ya junta e/ee/eee). Revisión: `numeros.py` lee el texto por su cuenta; se le añadió
+  `VMS_SIN_MAYUS` y se comprobó que da las mismas palabras que `pareja.voynich_lines` en A y B, con y sin letra alta.
+
 ## Trampas conocidas (no volver a caer)
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado

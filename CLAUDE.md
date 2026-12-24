@@ -338,6 +338,10 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
   recorre `config/relevo.txt` (trabajos APROBADOS, por prioridad) y lanza el primero de cada tipo cuyo recurso esté libre (GPU: nada la usa;
   CPU: carga < 12 y < 72 °C), que no esté en marcha y no haya terminado. Log `state/relevo.log` (avisa si la GPU queda libre sin nada aprobado).
   **Al aprobar algo nuevo, añadirlo a `config/relevo.txt`.** Parada nocturna: matar `relevo.sh` el PRIMERO. Al reanudar: lanzarlo el último.
+- **Tras el KL2 (aprobado 2026-12-24, en `config/relevo.txt`, los lanza el relevo al quedar libre la CPU)**: `scripts/cola_tolerante.sh` (recuento
+  tolerante de todos los resultados, espera sola a que no quede KL2), `scripts/cola_bisagra_sm.sh` (E84 sin letra alta, ~3 h) y `scripts/cola_fusx.sh`
+  (E94, alfabeto ampliado con y sin letra alta, ~13 h). Variables: `VMS_SIN_MAYUS=1` (solo quita la letra alta; sufijo `_sm`, también en `numeros.py`),
+  `VMS_FUSION_SUF` (sufijo propio para otra fusión: `_fusx`). Parar: matar su bash y su python por PID.
 - **Repetición del fallo KL2 (2026-12-24, aprobada)**: `cola.sh` GPU y CPU (THREADS=22) con 6.598 trabajos reencolados en 19 campañas
   (posicional_fr … brutal, de la más corta a la más larga; ~140 h). Parada y reanudación como cualquier `cola.sh` (misma lista).
 - **Decimotercera cola, `scripts/cola_ruido.sh`** (2026-12-24, E92, aprobada): control positivo con errores de transcripción

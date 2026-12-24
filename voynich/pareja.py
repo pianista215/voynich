@@ -221,14 +221,20 @@ def fusiona(w: str, spec: str | None = None) -> str:
 
 
 def sufijo_fusion() -> str:
-    """'' sin fusión; '_fus' si VMS_FUSION está puesto (los resultados van a otro .jsonl para no mezclarse ni saltarse)."""
-    return ("_lim" if os.environ.get("VMS_LIMPIO") else "") + ("_fus" if os.environ.get("VMS_FUSION") else "")
+    """'' sin fusión; '_fus' si VMS_FUSION está puesto (los resultados van a otro .jsonl para no mezclarse ni saltarse).
+    VMS_FUSION_SUF cambia ese sufijo (alfabeto ampliado de E92: '_fusx'); VMS_SIN_MAYUS=1 añade '_sm' (sin la letra alta inicial)."""
+    return (("_lim" if os.environ.get("VMS_LIMPIO") else "")
+            + (os.environ.get("VMS_FUSION_SUF", "_fus") if os.environ.get("VMS_FUSION") else "")
+            + ("_sm" if os.environ.get("VMS_SIN_MAYUS") and not os.environ.get("VMS_LIMPIO") else ""))
 
 
 def voynich_lines(section: str) -> list:
     if os.environ.get("VMS_LIMPIO"):              # E73: texto sin las manías del escriba (limpia.py)
         from .limpia import lineas
         return [[fusiona(w) if re.fullmatch("[a-z]+", w) else None for w in ws] for ws in lineas(section)]
+    if os.environ.get("VMS_SIN_MAYUS"):           # decisión 16: solo sin la letra alta inicial de párrafo (VMS_LIMPIO ya la quita)
+        from .limpia import lineas
+        return [[fusiona(w) if re.fullmatch("[a-z]+", w) else None for w in ws] for ws in lineas(section, limpio=False, sin_mayus=True)]
     from .search import pages
     out = []
     for p in pages().values():

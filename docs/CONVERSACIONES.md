@@ -542,3 +542,12 @@ manifiesto).
 - 2026-12-24: E92 (ZL vs Takahashi: 1,86 % de glifos distintos, 14 % de palabras; a↔o, r↔s, e↔c/h, k↔t) y control con ruido preparado y
   programado tras E91. Usuario: "Asegúrate que si la CPU o la gpu se quedan sin trabajo ir lanzando siguientes" → `scripts/relevo.sh` +
   `config/relevo.txt` (lista de aprobados). Visto de paso: el trabajador CPU estaba en pausa térmica (82 °C con E91 + GPU; reanuda a 72 °C).
+
+- 2026-12-24: el usuario aprueba las tres propuestas ("Sí perfecto"): recuento tolerante (E93, hecho: no rescata nada, máximo 0,45 del salto de un texto
+  real), E84 sin letra alta (E84b) y alfabeto ampliado (E94), estas dos en el relevo tras el KL2. Relevo: la GPU debe verse libre dos vueltas seguidas
+  (avisó en falso a las 11:00, en el hueco de commit entre multi_fr y pum).
+  Pregunta: si llegáramos a una solución, ¿cómo comunicarla sin que le quiten el mérito (Lisa Fagin Davis, Yale, Xataka, arXiv)? Respuesta: primero un
+  depósito público con fecha (Zenodo, DOI gratis e inmediato; arXiv es gratis pero pide aval la primera vez), con método, clave y código reproducible;
+  nada en privado antes; después expertos (Fagin Davis, Beinecke, René Zandbergen, foro voynich.ninja) y revista (Cryptologia); prensa lo último.
+  Ojo: el repositorio de GitHub es PÚBLICO y el autoguardado sube cada hallazgo al momento.
+

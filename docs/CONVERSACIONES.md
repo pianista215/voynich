@@ -534,3 +534,7 @@ manifiesto).
   escribió nada). Parada nocturna: vigía y autosave parados; 4 hallazgos nuevos de pum descartados (104962, 105292, 105230, 106848: caen en
   otras páginas); 105464 (pum, dec:120, f58v) queda pendiente: `vms verify` falla ("index 177 is out of bounds") — revisar mañana.
   Mañana, al reanudar: lanzar E91 (cola_fragmentos.sh) lo primero y dejar encadenado lo siguiente.
+
+- 2026-12-24: "Continuamos" → E91 lanzada la primera; 105464 descartado. Medidos los trabajos del fallo KL2 (6.755 con controles, ~140 h);
+  el usuario aprueba ("Me parece bien. Dale"): copia de la DB, resultados viejos a `results_kl2_viejo`, 6.598 trabajos reencolados (sin
+  comun_nuevas, aparcada) y colas GPU+CPU lanzadas de la más corta a la más larga.

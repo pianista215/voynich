@@ -1134,7 +1134,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   inflados). Con sus controles/reales del mismo grupo: **6.755 trabajos en 3.864 configuraciones**. Estimación (ritmos medidos, GPU+CPU), de la
   más corta a la más larga: aprendido/cribs/posicional ~5 h; + multi_fr, pum, brutal_fr ~15 h; + slots_nuevas, multi_nuevas, transp_nuevas,
   comun_nuevas, pum_nuevas ~45 h; + slots, brutal_nuevas ~62 h; + transp 77 h; + multi 106 h; + brutal **~140 h en total**. Lista de ids:
-  se regenera con el criterio de arriba. PREGUNTAR antes de reencolar y copiar `state/search.db`.
+  se regenera con el criterio de arriba. **APROBADO Y LANZADO 2026-12-24 09:41**: copia `state/backup/search_antes_kl2_2026-12-24.db`; resultados viejos movidos a la tabla `results_kl2_viejo` (6.598); 6.598 trabajos a 'pending' (sin `comun_nuevas`, 157, por la decisión 13); colas GPU y CPU (22 hilos) con las 19 campañas de la más corta a la más larga (`state/cola_kl2_{gpu,cpu}.log`).
 - **`vms verify` falla con tokenización `eva`** si la otra página tiene glifos fuera del vocabulario de la clave ("index 177 is out of bounds",
   hallazgo 105464 y otros 13 del archivo). Arreglar: glifos desconocidos → '?' (cobertura < 1).
 - **DECISIÓN 17 (usuario 2026-12-23): la transcripción de glifos puede tener errores.** Revisar qué experimentos hechos exigían encaje

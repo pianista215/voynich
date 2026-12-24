@@ -9,6 +9,50 @@ Cada pieza (<= 6 palabras) se compara con trozos al azar de su lengua del mismo 
 | glyph/fwd/puesta | mono | 1 | 1 | 0 | 0 | 3.2 |
 | glyph/fwd/quitada | homo | 1 | 0 | 1 | 4 | 3.2 |
 | glyph/fwd/quitada | mono | 1 | 1 | 0 | 0 | 3.2 |
+| glyph/rev/puesta | homo | 0 | 0 | 0 | 0 | 3.2 |
+| glyph/rev/puesta | mono | 0 | 0 | 0 | 1 | 3.2 |
+| glyph/rev/quitada | homo | 0 | 0 | 0 | 0 | 3.2 |
+| glyph/rev/quitada | mono | 0 | 0 | 0 | 1 | 3.2 |
+| glyph/wordrev/puesta | homo | 1 | 3 | 3 | 2 | 3.2 |
+| glyph/wordrev/puesta | mono | 0 | 0 | 1 | 1 | 3.2 |
+| glyph/wordrev/quitada | homo | 1 | 3 | 3 | 2 | 3.2 |
+| glyph/wordrev/quitada | mono | 0 | 0 | 0 | 2 | 3.2 |
+| glyph_i/fwd/puesta | homo | 0 | 0 | 1 | 1 | 3.2 |
+| glyph_i/fwd/puesta | mono | 0 | 0 | 1 | 0 | 3.2 |
+| glyph_i/fwd/quitada | homo | 0 | 0 | 1 | 1 | 3.2 |
+| glyph_i/fwd/quitada | mono | 0 | 0 | 1 | 0 | 3.2 |
+| glyph_i/rev/puesta | homo | 0 | 2 | 1 | 2 | 3.2 |
+| glyph_i/rev/puesta | mono | 1 | 0 | 0 | 1 | 3.2 |
+| glyph_i/rev/quitada | homo | 0 | 2 | 1 | 2 | 3.2 |
+| glyph_i/rev/quitada | mono | 1 | 0 | 0 | 1 | 3.2 |
+| glyph_i/wordrev/puesta | homo | 0 | 1 | 3 | 3 | 3.2 |
+| glyph_i/wordrev/puesta | mono | 0 | 0 | 0 | 0 | 3.2 |
+| glyph_i/wordrev/quitada | homo | 0 | 1 | 3 | 3 | 3.2 |
+| glyph_i/wordrev/quitada | mono | 0 | 0 | 0 | 0 | 3.2 |
+| verbose/fwd/puesta | homo | 2 | 0 | 0 | 1 | 3.2 |
+| verbose/fwd/puesta | mono | 0 | 1 | 0 | 2 | 3.2 |
+| verbose/fwd/quitada | homo | 2 | 0 | 1 | 2 | 3.2 |
+| verbose/fwd/quitada | mono | 0 | 1 | 0 | 2 | 3.2 |
+| verbose/rev/puesta | homo | 0 | 0 | 3 | 2 | 3.2 |
+| verbose/rev/puesta | mono | 1 | 0 | 1 | 0 | 3.2 |
+| verbose/rev/quitada | homo | 0 | 0 | 3 | 2 | 3.2 |
+| verbose/rev/quitada | mono | 1 | 0 | 1 | 0 | 3.2 |
+| verbose/wordrev/puesta | homo | 0 | 1 | 3 | 2 | 3.2 |
+| verbose/wordrev/puesta | mono | 0 | 1 | 2 | 1 | 3.2 |
+| verbose/wordrev/quitada | homo | 0 | 1 | 3 | 2 | 3.2 |
+| verbose/wordrev/quitada | mono | 0 | 0 | 1 | 0 | 3.2 |
+| apr_todo/fwd/puesta | homo | 5 | 0 | 1 | 0 | 3.2 |
+| apr_todo/fwd/puesta | mono | 0 | 1 | 2 | 2 | 3.2 |
+| apr_todo/fwd/quitada | homo | 5 | 1 | 1 | 0 | 3.2 |
+| apr_todo/fwd/quitada | mono | 0 | 1 | 2 | 2 | 3.2 |
+| apr_todo/rev/puesta | homo | 1 | 2 | 0 | 1 | 3.2 |
+| apr_todo/rev/puesta | mono | 0 | 1 | 1 | 1 | 3.2 |
+| apr_todo/rev/quitada | homo | 1 | 2 | 0 | 1 | 3.2 |
+| apr_todo/rev/quitada | mono | 0 | 1 | 1 | 1 | 3.2 |
+| apr_todo/wordrev/puesta | homo | 1 | 1 | 0 | 1 | 3.2 |
+| apr_todo/wordrev/puesta | mono | 1 | 1 | 1 | 1 | 3.2 |
+| apr_todo/wordrev/quitada | homo | 1 | 1 | 0 | 1 | 3.2 |
+| apr_todo/wordrev/quitada | mono | 1 | 1 | 1 | 1 | 3.2 |
 
 ## Coherencia: piezas de la misma frase halladas en la misma página y a su distancia: 0
 
@@ -17,33 +61,33 @@ Cada pieza (<= 6 palabras) se compara con trozos al azar de su lengua del mismo 
 
 | margen | z | fuerza | máx. azar | K | modo | configuración | pieza | lugar | variante | signos |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 9 | None | 8 | -1 | 2 | homo | glyph/wordrev/puesta | in_principio_la@0 | f50v.0.0 | `ipricipioeratuerbuetuerbu` | `e ch p o l o k o q r o sh r a f o m a d r a f n i a` |
+| 9 | None | 8 | -1 | 2 | homo | glyph/wordrev/quitada | in_principio_la@0 | f50v.0.0 | `ipricipioeratuerbuetuerbu` | `e ch p o l o k o q r o sh r a f o m a d r a f n i a` |
 | 7 | None | 6 | -1 | 3 | homo | glyph/fwd/quitada | formula_ca_1@0 | f114v.6.2 | `ennodenresrdeuiesuchrist` | `d ckh y sh e d y q o p ch e o s o k a i i n q o t ch` |
+| 7 | None | 6 | -1 | 2 | mono | verbose/wordrev/puesta | in_principio_la@39 | f77r.0.5 | `eratluxhominu⁊luxin` | `ain s ol ee sh dy ee t qo aiin k qo dy e sh dy ee k qo` |
+| 7 | None | 6 | -1 | 2 | mono | verbose/wordrev/quitada | in_principio_la@39 | f77r.0.5 | `eratluxhominu⁊luxin` | `ain s ol ee sh dy ee t qo aiin k qo dy e sh dy ee k qo` |
+| 6 | None | 5 | -1 | 2 | mono | glyph_i/fwd/puesta | ave_la_larga@24 | f75v.0.6 | `nunc⁊ihoramortisnre` | `a l d a in sh ee k y q o k y s sh e d y t` |
+| 6 | None | 5 | -1 | 2 | mono | glyph_i/fwd/quitada | ave_la_larga@24 | f75v.0.6 | `nunc⁊ihoramortisnre` | `a l d a in sh ee k y q o k y s sh e d y t` |
+| 5 | None | 4 | -1 | 1 | mono | verbose/fwd/puesta | magnificat_la@33 | f102r2.1.1 | `⁊scmnomeiꝰetmia` | `dy qo k e ol sh e o y qo o ch e y ckh` |
+| 5 | None | 4 | -1 | 1 | mono | verbose/fwd/quitada | magnificat_la@33 | f102r2.1.1 | `⁊scmnomeiꝰetmia` | `dy qo k e ol sh e o y qo o ch e y ckh` |
+| 5 | None | 4 | -1 | 2 | mono | verbose/rev/puesta | ave_la_larga@24 | f1r.0.0 | `nuc⁊ihoramortisnre` | `k or sh ol dy s or y ckh ar or y k air ch t aiin sh` |
+| 5 | None | 4 | -1 | 0 | mono | verbose/wordrev/puesta | magnificat_la@33 | f53v.0.8 | `⁊scmnomeiꝰ⁊mia` | `d qo dy o cth s o e sh aiin d o sh y` |
+| 5 | None | 4 | -1 | 0 | mono | verbose/wordrev/quitada | magnificat_la@33 | f53v.0.8 | `⁊scmnomeiꝰ⁊mia` | `d qo dy o cth s o e sh aiin d o sh y` |
+| 5 | None | 4 | -1 | 2 | mono | apr_todo/wordrev/puesta | in_principio_la@39 | f58r.0.9 | `eratluxhominu⁊luxi` | `ot sy y od p c qo m l qok l r c n t c qo l` |
+| 5 | None | 4 | -1 | 2 | mono | apr_todo/wordrev/quitada | in_principio_la@39 | f58r.0.9 | `eratluxhominu⁊luxi` | `ot sy y od p c qo m l qok l r c n t c qo l` |
+| 4 | None | 3 | -1 | 1 | mono | glyph/rev/puesta | magnificat_la@33 | f80v.3.2 | `⁊scmnomeiꝰ⁊mia` | `k a l o t a m d ch e d y q o` |
+| 4 | None | 3 | -1 | 1 | homo | glyph/wordrev/puesta | formula_osp_xv_2@6 | f89r1.2.2 | `nrosoriesuxpodemill` | `q y d ch k y m a ch t o l o r sh s n i i` |
+| 4 | None | 3 | -1 | 1 | mono | glyph/wordrev/puesta | magnificat_la@33 | f54r.0.2 | `⁊scmnomeiꝰ⁊mia` | `l a t o y d o ch k e l o s r` |
+| 4 | None | 3 | -1 | 1 | homo | glyph/wordrev/quitada | formula_osp_xv_2@6 | f89r1.2.2 | `nrosoriesuxpodemill` | `q y d ch k y m a ch t o l o r sh s n i i` |
+| 4 | None | 3 | -1 | 3 | mono | glyph/wordrev/quitada | ave_la_larga@24 | f83r.2.1 | `nuc⁊ihoramortisnre` | `ckh o n i a s d e ch y d e sh l a t e q` |
+| 4 | None | 3 | -1 | 1 | mono | glyph/wordrev/quitada | magnificat_la@33 | f54r.0.2 | `⁊scmnomeiꝰ⁊mia` | `l a t o y d o ch k e l o s r` |
+| 4 | None | 3 | -1 | 2 | mono | apr_todo/fwd/puesta | in_principio_la@39 | f115r.10.0 | `eratluxhominu⁊luxi` | `sy qo s n ok c y pc r d or col c ot qot c y qok` |
+| 4 | None | 3 | -1 | 2 | mono | apr_todo/fwd/quitada | in_principio_la@39 | f115r.10.0 | `eratluxhominu⁊luxi` | `sy qo s n ok c y pc r d or col c ot qot c y qok` |
+| 3 | 11.55 | 5 | 2 | 0 | homo | glyph/wordrev/puesta | ave_la_larga@15 | f41v.0.0 | `ihsscamariamrdiora` | `t o q r a d y d e sh d y e ch t s n i` |
+| 3 | 20.0 | 5 | 2 | 2 | homo | glyph/wordrev/puesta | formula_la_1@0 | f75v.0.1 | `inoiedninriihuxpiamen` | `k l y ckh ch m o r l d y ckh sh n i a k y e ch l` |
+| 3 | 11.55 | 5 | 2 | 0 | homo | glyph/wordrev/quitada | ave_la_larga@15 | f41v.0.0 | `ihsscamariamrdiora` | `t o q r a d y d e sh d y e ch t s n i` |
+| 3 | 20.0 | 5 | 2 | 2 | homo | glyph/wordrev/quitada | formula_la_1@0 | f75v.0.1 | `inoiedninriihuxpiamen` | `k l y ckh ch m o r l d y ckh sh n i a k y e ch l` |
+| 3 | 17.49 | 6 | 3 | 2 | homo | verbose/wordrev/puesta | formula_la_3@0 | f86v5.1.1 | `inoiesceetidiuiduetrinitatis` | `p o y e sh or t ar ar t o aiin dy ch g ee ch ar t iin i a k l ain t o r` |
+| 3 | 17.49 | 6 | 3 | 2 | homo | verbose/wordrev/quitada | formula_la_3@0 | f86v5.1.1 | `inoiesceetidiuiduetrinitatis` | `p o y e sh or t ar ar t o aiin dy ch g ee ch ar t iin i a k l ain t o r` |
 | 2 | 12.82 | 8 | 6 | 1 | mono | glyph/fwd/puesta | tabula_smaragdina_la@12 | f80r.2.4 | `esuperiꝰ⁊ꝙesuperiꝰ` | `d y q o k a i n sh e k y q o k a i n` |
 | 2 | 12.82 | 8 | 6 | 3 | homo | glyph/fwd/quitada | in_principio_la@45 | f113v.14.0 | `tenebrislucetettenebreeano` | `sh e y q o t a i n a r a k a l sh e y q o p ch e d y l` |
-| 2 | 12.82 | 8 | 6 | 1 | mono | glyph/fwd/quitada | tabula_smaragdina_la@12 | f80r.2.4 | `esuperiꝰ⁊ꝙesuperiꝰ` | `d y q o k a i n sh e k y q o k a i n` |
-| 1 | 3.63 | 8 | 7 | 2 | homo | glyph/fwd/puesta | formula_la_0@0 | f78r.0.9 | `innominedominiamen` | `d y o t e d y o l t e d y ch ckh e d y` |
-| 1 | 3.6 | 8 | 7 | 3 | homo | glyph/fwd/puesta | formula_la_0@0 | f78r.0.9 | `innominedominiamen` | `d y o t e d y o l t e d y ch ckh e d y` |
-| 1 | 2.86 | 6 | 5 | 0 | homo | glyph/fwd/puesta | formula_la_4@0 | f27v.0.0 | `indeinomineamen` | `l y sh o l y t ch a r o p ch o r` |
-| 1 | 3.74 | 8 | 7 | 3 | homo | glyph/fwd/puesta | formula_osp_xv_3@0 | f113v.14.1 | `enelannodelsennorde` | `ch e o l ch e e y q o l l sh e e d y q o` |
-| 1 | 2.83 | 5 | 4 | 0 | mono | glyph/fwd/puesta | formula_la_0@0 | f104r.4.0 | `inoiedniamen` | `e o d e y q o e p ch y o` |
-| 1 | 3.55 | 8 | 7 | 2 | homo | glyph/fwd/quitada | formula_la_0@0 | f78r.0.9 | `innominedominiamen` | `d y o t e d y o l t e d y ch ckh e d y` |
-| 1 | 3.55 | 8 | 7 | 3 | homo | glyph/fwd/quitada | formula_la_0@0 | f78r.0.9 | `innominedominiamen` | `d y o t e d y o l t e d y ch ckh e d y` |
-| 1 | 2.88 | 6 | 5 | 0 | homo | glyph/fwd/quitada | formula_la_4@0 | f27v.0.0 | `indeinomineamen` | `l y sh o l y t ch a r o p ch o r` |
-| 1 | 3.73 | 8 | 7 | 3 | homo | glyph/fwd/quitada | formula_osp_xv_3@0 | f113v.14.1 | `enelannodelsennorde` | `ch e o l ch e e y q o l l sh e e d y q o` |
-| 1 | 2.83 | 5 | 4 | 0 | mono | glyph/fwd/quitada | formula_la_0@0 | f104r.4.0 | `inoiedniamen` | `e o d e y q o e p ch y o` |
-| 0 | 1.88 | 9 | 9 | 2 | homo | glyph/fwd/puesta | in_principio_la@3 | f113v.7.0 | `uerbuetuerbueratapuddm` | `e y p ch e o l q o p ch e y cth o l o p a i i n` |
-| 0 | 1.16 | 9 | 9 | 3 | homo | glyph/fwd/puesta | in_principio_la@3 | f113v.7.0 | `uerbuetuerbueratapuddm` | `e y p ch e o l q o p ch e y cth o l o p a i i n` |
-| 0 | 1.73 | 7 | 7 | 0 | homo | glyph/fwd/puesta | in_principio_la@9 | f108v.6.8 | `etdeuseratuerbuherat` | `y o t a m s a i n ch e y l k e d a i n ch` |
-| 0 | 7.83 | 8 | 8 | 3 | homo | glyph/fwd/puesta | in_principio_la@45 | f113v.14.0 | `tenebrislucetettenebreeano` | `sh e y q o t a i n a r a k a l sh e y q o p ch e d y l` |
-| 0 | 2.96 | 7 | 7 | 1 | homo | glyph/fwd/puesta | formula_la_0@0 | f78r.0.9 | `innominedominiamen` | `d y o t e d y o l t e d y ch ckh e d y` |
-| 0 | 2.42 | 6 | 6 | 1 | homo | glyph/fwd/puesta | formula_la_4@0 | f27v.0.0 | `indeinomineamen` | `l y sh o l y t ch a r o p ch o r` |
-| 0 | 2.4 | 6 | 6 | 2 | homo | glyph/fwd/puesta | formula_la_4@0 | f27v.0.0 | `indeinomineamen` | `l y sh o l y t ch a r o p ch o r` |
-| 0 | 2.35 | 6 | 6 | 3 | homo | glyph/fwd/puesta | formula_la_4@0 | f27v.0.0 | `indeinomineamen` | `l y sh o l y t ch a r o p ch o r` |
-| 0 | 2.43 | 6 | 6 | 0 | homo | glyph/fwd/puesta | formula_it_1@0 | f107r.12.0 | `innomedidioamen` | `k e e d y q o k o k i l y ch e` |
-| 0 | 2.79 | 6 | 6 | 1 | homo | glyph/fwd/puesta | formula_it_1@0 | f107r.12.0 | `innomedidioamen` | `k e e d y q o k o k i l y ch e` |
-| 0 | 2.38 | 6 | 6 | 2 | homo | glyph/fwd/puesta | formula_it_1@0 | f107r.12.0 | `innomedidioamen` | `k e e d y q o k o k i l y ch e` |
-| 0 | 1.99 | 6 | 6 | 3 | homo | glyph/fwd/puesta | formula_it_1@0 | f107r.12.0 | `innomedidioamen` | `k e e d y q o k o k i l y ch e` |
-| 0 | 1.56 | 6 | 6 | 2 | homo | glyph/fwd/puesta | formula_ca_6@0 | f84r.3.1 | `primerdiadelmesde` | `a r sh e o r sh cth y q o k e o r q o` |
-| 0 | 2.36 | 5 | 5 | 0 | homo | glyph/fwd/puesta | formula_oc_0@0 | f4r.1.6 | `ennomdedieuamen` | `o i i n sh e o r q o t y s o i` |
-| 0 | 1.78 | 6 | 6 | 2 | homo | glyph/fwd/puesta | formula_oc_6@0 | f104r.12.1 | `aissiꝯe~salolibre` | `o k e e y a r ch e o l o l k a i r` |
-| 0 | 1.61 | 6 | 6 | 3 | homo | glyph/fwd/puesta | formula_oc_6@0 | f104r.12.1 | `aissiꝯe~salolibre` | `o k e e y a r ch e o l o l k a i r` |

@@ -1136,6 +1136,19 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   (fusión de E69) → 3.882. `ch`/`ee` NO se funde: choca con `e+` (que ya junta e/ee/eee). Revisión: `numeros.py` lee el texto por su cuenta; se le añadió
   `VMS_SIN_MAYUS` y se comprobó que da las mismas palabras que `pareja.voynich_lines` en A y B, con y sin letra alta.
 
+### E95 · Palabras MEDIANAS (6-8 glifos) como cribs + escalado tolerante (idea del usuario, 2026-12-24) · `scripts/familias.py`, `scripts/cola_familias.sh` → `results/familias.jsonl`, `.md`
+- Pregunta (usuario): "en lugar de las ultra largas, las que son largas pero tienen pinta de normales, 7 caracteres o así". Datos: 6 glifos 1.776 tipos
+  (145 con ≥ 5 apariciones), 7 glifos 1.162 (52), 8 glifos 551 (8); `qokeedy` 307, `qokaiin` 265; forman FAMILIAS a un glifo (`qokeedy`/`qoteedy`/`okeedy`/`olkeedy`).
+- Método: unidad = letra, homofónico, espacios del manuscrito como fronteras. Cada pareja V (6-8 glifos, ≥ 5 apariciones) = W (palabra de la lengua del mismo
+  largo en unidades, compatible, ≥ 1/5 de la frecuencia de V) da una clave parcial; se aplica SIN reajustar a las demás palabras (≥ 3 apariciones) y se cuentan
+  las palabras distintas del diccionario con ≤ 1 letra libre o equivocada (decisión 17). Control de cada lengua: 2 PSEUDODICCIONARIOS (trigramas de letras,
+  mismo largo y frecuencia). glyph/glyph_i/verbose × A/B × con/sin letra alta × 13 lenguas = 156 tareas.
+- **Revisión**: escalado vectorizado = recuento bruto letra a letra en 8 claves al azar. **Control positivo** (texto no visto, homofónico 30 símbolos): con 35.000
+  palabras y 2 % de ruido, real/pseudo la 62/9, it 105/23, fr 108/33, osp_xv 28/6; con el largo de la sección A (11.600 palabras), 2 semillas y 2-5 % de ruido:
+  la 43-49/9, it 41-49/11-14, fr 26-33/9-11, dum 40-51/15-22; **clave de la mejor pareja 100 % correcta en los 20 casos**. Cruce de lenguas (la↔it, fr↔dum):
+  real ≈ pseudo (9/8, 13/13, 10/11, 17/15) → sin falsas alarmas. Primer resultado real: glyph/B/con/la 31 frente a 24 (`olkchedy` = tertius), la_rit 11/11.
+- Lanzamiento: lo lanza el relevo (`config/relevo.txt`, antes que E84b y E94). No cubre: varias letras por unidad salvo verbose, espacios falsos, nulos.
+
 ## Trampas conocidas (no volver a caer)
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado

@@ -8,6 +8,7 @@ cpu|fragmentos|pgrep -f "^bash scripts/cola_fragmentos.sh"|test $(grep -c . resu
 cpu|ruido|pgrep -f "^bash scripts/cola_ruido.sh"|test -s results/ruido_control.md|scripts/cola_ruido.sh
 # Aprobados 2026-12-24 ("Sí perfecto"), de la más corta a la más larga:
 cpu|tolerante|pgrep -f "^bash scripts/cola_tolerante.sh"|test -e state/tolerante_postkl2.ok|scripts/cola_tolerante.sh
+cpu|familias|pgrep -f "^bash scripts/cola_familias.sh"|grep -q "fin cola_familias" state/relevo_familias.log|scripts/cola_familias.sh
 cpu|bisagra_sm|pgrep -f "^bash scripts/cola_bisagra_sm.sh"|grep -q "fin cola_bisagra_sm" state/relevo_bisagra_sm.log|scripts/cola_bisagra_sm.sh
 cpu|fusx|pgrep -f "^bash scripts/cola_fusx.sh"|grep -q "fin cola_fusx" state/relevo_fusx.log|scripts/cola_fusx.sh
 # CUANDO SE VACÍE (pendiente de preparar, NO aprobado para lanzar aún): lenguas de Flandes — neerlandés s. XV, bajo alemán medio (Hansa), picardo.

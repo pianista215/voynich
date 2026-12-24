@@ -1,25 +1,39 @@
-# ¿Variantes a un glifo = la misma palabra?
+# E95 · Palabras medianas (6-8 glifos) como cribs + escalado tolerante
 
-Cada palabra se une a su vecina a 1 glifo/letra ≥ 3× más frecuente. `tipos` = tipos de palabra antes→después (% fusionado). Lengua típica (sin agrupar): top10 25-35 %, TTR 0,25-0,35 en 8000 palabras, Zipf ≈ −1.
+Por configuración: máximo de palabras distintas del diccionario que salen al aplicar SIN reajustar la clave parcial de una pareja V=W a las demás
+palabras (<= 1 letra libre o equivocada), con el diccionario REAL y con 2 pseudodiccionarios (mismo largo y frecuencia, palabras inventadas).
+Señal = el real supera claramente al mejor pseudo. «acierto» (solo control positivo) = fracción de la clave de la mejor pareja que es correcta.
 
-| texto (8000 palabras) | tipos | top10 % | TTR | Zipf | rep≤5 % |
-|---|---|---|---|---|---|
-| Voynich Currier A | 2753→1550 (44 %) | 16.7 → **32.7** | 0.34 → **0.19** | -0.87 → -1.29 | 4.1 → 11.1 |
-| Voynich Currier B | 2188→1156 (47 %) | 17.5 → **35.3** | 0.27 → **0.14** | -0.94 → -1.35 | 5.3 → 12.7 |
-| la | 2425→2153 (11 %) | 16.7 → **22.8** | 0.30 → **0.27** | -0.76 → -0.85 | 2.4 → 5.4 |
-| la_rit | 2347→2038 (13 %) | 18.1 → **24.7** | 0.29 → **0.25** | -0.75 → -0.81 | 4.4 → 6.7 |
-| osp_xv | 2191→1859 (15 %) | 23.6 → **31.2** | 0.27 → **0.23** | -0.96 → -0.99 | 5.2 → 7.4 |
-| it | 2335→1928 (17 %) | 24.3 → **37.2** | 0.29 → **0.24** | -0.95 → -0.98 | 3.7 → 8.9 |
-| fr | 1465→1193 (19 %) | 26.6 → **36.4** | 0.18 → **0.15** | -0.97 → -1.05 | 5.8 → 9.6 |
-| gmh | 1977→1497 (24 %) | 20.9 → **31.1** | 0.25 → **0.19** | -1.00 → -1.10 | 3.8 → 6.4 |
-| enm | 1374→1127 (18 %) | 26.4 → **33.9** | 0.17 → **0.14** | -0.99 → -1.10 | 6.3 → 8.7 |
-| ca | 1606→1188 (26 %) | 28.8 → **44.4** | 0.20 → **0.15** | -0.93 → -1.08 | 4.7 → 12.4 |
+| id | V | U | parejas | máx real | máx pseudo | Δmáx | top10 real | top10 pseudo | mejor pareja (puntos, V = W, acierto) |
+|---|---|---|---|---|---|---|---|---|---|
+| cp/dum/dum/s1/n11600/r2 | 43 | 330 | 2464 | 44 | 18 | +26 | 38.8 | 15.2 | 44, `3·21·11·13·14·4` = sonder, 1.0 |
+| cp/dum/dum/s1/n11600/r5 | 33 | 249 | 1655 | 40 | 15 | +25 | 33.2 | 13.7 | 40, `3·21·11·13·14·4` = sonder, 1.0 |
+| cp/dum/dum/s2/n11600/r2 | 72 | 377 | 4349 | 51 | 20 | +31 | 44.3 | 16.8 | 51, `2·21·29·17·9·14·21·8` = uerstaen, 1.0 |
+| cp/dum/dum/s2/n11600/r5 | 55 | 311 | 3656 | 51 | 22 | +29 | 36.2 | 15.8 | 51, `20·29·14·6·5·21·8` = draghen, 1.0 |
+| cp/dum/fr/s1/n11600/r2 | 43 | 330 | 1705 | 17 | 15 | +2 | 14.3 | 11.3 | 17, `8·21·4·13·14·11` = portes |
+| cp/fr/dum/s1/n11600/r2 | 29 | 229 | 2720 | 10 | 11 | -1 | 9.1 | 8.1 | 10, `19·21·23·4·14·3` = uoeten |
+| cp/fr/fr | 147 | 810 | 21231 | 108 | 33 | +75 | 96.9 | 23.7 | 108, `19·1·11·7·14·1·15·13` = seigneur, 1.0 |
+| cp/fr/fr/s1/n11600/r2 | 29 | 229 | 2069 | 28 | 9 | +19 | 16.6 | 7.3 | 28, `19·21·23·4·14·3` = poures, 1.0 |
+| cp/fr/fr/s1/n11600/r5 | 29 | 183 | 2709 | 26 | 9 | +17 | 15.5 | 6.4 | 26, `19·14·4·3·21·11·11·14` = personne, 1.0 |
+| cp/fr/fr/s2/n11600/r2 | 30 | 252 | 2565 | 33 | 11 | +22 | 20.5 | 7.4 | 33, `17·13·22·21·8·9` = soient, 1.0 |
+| cp/fr/fr/s2/n11600/r5 | 25 | 194 | 2439 | 26 | 10 | +16 | 16.6 | 6.9 | 26, `10·13·8·17·21·22·12` = conseil, 1.0 |
+| cp/it/it | 170 | 780 | 22040 | 105 | 23 | +82 | 71.2 | 17.5 | 105, `20·1·14·19·11·1·13·16` = pensiero, 1.0 |
+| cp/it/it/s1/n11600/r2 | 75 | 352 | 3592 | 45 | 11 | +34 | 34.1 | 9.0 | 45, `23·14·4·22·21·22·11·17` = uergogna, 1.0 |
+| cp/it/it/s1/n11600/r5 | 56 | 285 | 2378 | 41 | 12 | +29 | 29.9 | 9.2 | 41, `23·14·4·22·21·22·11·17` = uergogna, 1.0 |
+| cp/it/it/s2/n11600/r2 | 85 | 388 | 4357 | 49 | 14 | +35 | 37.2 | 11.4 | 49, `10·22·14·17·10·2·8·13` = ciascuno, 1.0 |
+| cp/it/it/s2/n11600/r5 | 66 | 305 | 3573 | 44 | 12 | +32 | 32.2 | 10.4 | 44, `10·22·14·17·10·2·8·13` = ciascuno, 1.0 |
+| cp/it/la | 170 | 780 | 25156 | 13 | 13 | +0 | 11.4 | 10.9 | 13, `9·1·14·0·13·16` = uestra |
+| cp/la/it | 106 | 443 | 4406 | 9 | 8 | +1 | 7.4 | 7.5 | 9, `15·1·13·11·0·27·19` = uentura |
+| cp/la/la | 106 | 443 | 6340 | 62 | 9 | +53 | 43.3 | 7.3 | 62, `16·20·1·13·11·22·15·19` = operibus, 1.0 |
+| cp/la/la/s1/n11600/r2 | 91 | 355 | 5515 | 44 | 9 | +35 | 36.3 | 6.8 | 44, `13·21·9·16·11·23·3` = dominus, 1.0 |
+| cp/la/la/s1/n11600/r5 | 60 | 303 | 3132 | 43 | 9 | +34 | 31.1 | 6.6 | 43, `13·21·9·16·11·23·3` = dominus, 1.0 |
+| cp/la/la/s2/n11600/r2 | 99 | 416 | 5957 | 49 | 9 | +40 | 40.7 | 7.0 | 49, `20·13·11·22·8·2·17` = dominus, 1.0 |
+| cp/la/la/s2/n11600/r5 | 74 | 329 | 5160 | 43 | 9 | +34 | 37.4 | 6.8 | 43, `20·13·11·22·8·2·17` = dominus, 1.0 |
+| cp/osp_xv/osp_xv | 26 | 169 | 916 | 28 | 6 | +22 | 14.7 | 4.6 | 28, `18·16·13·0·15·14·26·1` = fortunae, 1.0 |
+| glyph/B/con/la | 158 | 609 | 17290 | 31 | 24 | +7 | 27.9 | 20.9 | 31, `olkchedy` = tertius |
+| glyph/B/con/la_rit | 158 | 609 | 13092 | 11 | 11 | +0 | 10.4 | 8.4 | 11, `qokchedy` = dominus |
 
-### Control: texto sintético Markov-1 (mismas transiciones glifo→glifo y longitudes que el Voynich)
+## Las 10 configuraciones del Voynich con más margen sobre los pseudodiccionarios
 
-| texto (8000 palabras) | tipos | top10 % | TTR | Zipf | rep≤5 % |
-|---|---|---|---|---|---|
-| sintético Markov-1 de Voynich A | 3224→2297 (29 %) | 24.3 → **42.2** | 0.40 → **0.29** | -1.02 → -1.30 | 3.8 → 11.2 |
-| sintético Markov-2 de Voynich A | 2779→1739 (37 %) | 18.9 → **35.3** | 0.35 → **0.22** | -0.90 → -1.32 | 2.7 → 7.9 |
-| sintético Markov-1 de Voynich B | 2883→2059 (29 %) | 24.5 → **34.9** | 0.36 → **0.26** | -1.07 → -1.41 | 4.1 → 8.4 |
-| sintético Markov-2 de Voynich B | 2278→1375 (40 %) | 18.7 → **35.1** | 0.28 → **0.17** | -0.95 → -1.44 | 3.1 → 9.1 |
+- glyph/B/con/la: real 31 / pseudo 24; mejores parejas: 31 `olkchedy`=tertius; 30 `olkchedy`=alterum; 29 `qokshedy`=quaeris; 29 `olkchedy`=angulis; 28 `olkchedy`=uestram
+- glyph/B/con/la_rit: real 11 / pseudo 11; mejores parejas: 11 `qokchedy`=dominus; 11 `qokchedy`=dominum; 11 `qotchedy`=dominus; 11 `qokshedy`=dominum; 10 `qokchedy`=nostris

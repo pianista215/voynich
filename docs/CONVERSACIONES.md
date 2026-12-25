@@ -577,3 +577,7 @@ manifiesto).
 - 2026-12-25: usuario: dos ideas "aunque no podemos atacarlas sin imagen": (1) un prisma/lente que convierta los glifos en letras latinas; (2) una
   plantilla (rejilla) sobre el texto, quizá sobre varias líneas, con la letra alta como apoyo. "Anota estas ideas y dale una vuelta a cómo podríamos
   abordarlas" → anotadas en BITACORA (pendientes), cada una con una vía SIN imagen y otra CON imagen.
+
+- 2026-12-25: E96 completo (concordancia de terminaciones con tamaño de lengua en B). Usuario: "Me parece bien. Prepara eso [E96b] y anota a la lista ver
+  cómo podemos hacer lo que te comenté antes de las imágenes. Piensa más tareas y añádelas para hacerlas cuando tengamos hueco." → E96b preparado y lanzado;
+  tarea de imágenes (catálogo Yale 2002046, licencia por confirmar, pedir permiso antes de descargar) y tareas T1-T8 en BITACORA.

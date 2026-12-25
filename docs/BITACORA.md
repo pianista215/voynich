@@ -1256,6 +1256,27 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   (1) **neerlandés del s. XV**, (2) **bajo alemán medio** (lengua de la Hansa, muy usada en Brujas; `gmh` es alto alemán), (3) **picardo** (francés del
   norte). Cada lengua nueva = buscar corpus de dominio público, modelo, control positivo y replanificar TODAS las campañas (~10.000 trabajos por lengua).
 - **IDEA (usuario 2026-12-24): palabras MEDIANAS (6-8 glifos) en vez de las gigantes**, ver la nota de abajo y E95 cuando se prepare.
+- **TAREA (usuario 2026-12-25): ver cómo conseguir y usar las IMÁGENES** (para el prisma y la plantilla, y para revisar la transcripción). Lo encontrado:
+  el catálogo de Yale (collections.library.yale.edu/catalog/2002046, Beinecke MS 408) marca el manuscrito como digitalizado entero y de acceso público,
+  con enlace a manifiesto IIIF; una FAQ de la biblioteca dice que el visor permite descargar todos los archivos. LICENCIA SIN CONFIRMAR. Plan: (1) leer
+  la licencia y pedir permiso al usuario antes de descargar nada (cientos de imágenes, varios GB); (2) empezar con 4-6 páginas (las sosas f58r/v, f105r,
+  f111r); (3) segmentar líneas y glifos alineándolos con la transcripción ZL → posición x-y de cada palabra y glifo; (4) prisma: forma de cada glifo
+  frente a la minúscula latina del s. XV bajo una transformación común; (5) plantilla: agujeros por posición física; (6) decisión 17: medir la forma de
+  los glifos dudosos (a/o, e/c, r/s, número de `i`, espacios) para saber cuánto se equivoca la transcripción.
+- **TAREAS PARA LOS HUECOS (usuario 2026-12-25: "piensa más tareas y añádelas para hacerlas cuando tengamos hueco")**; cada una se prepara y revisa
+  (decisión 15) antes de lanzarla, de la más corta a la más larga:
+  - T1 · Concordancia A TRAVÉS del salto de línea (última palabra de una línea ↔ primera de la siguiente, y de párrafo a párrafo): en una lengua la frase
+    sigue y la dependencia se mantiene; si el Voynich trata cada línea como unidad, desaparece. Minutos.
+  - T2 · Por ESCRIBA (las 5 manos de Lisa Fagin Davis; mirar si ZL trae la mano en la cabecera de página) y por SECCIÓN (herbario, biológica, recetas,
+    estrellas): terminaciones, concordancia (E96/E96b) y léxico. ¿Una mano o sección se comporta distinto? Minutos.
+  - T3 · CLASES de concordancia: qué parejas de terminaciones empujan la dependencia (información mutua puntual) → agrupar las terminaciones que
+    "concuerdan" entre sí (¿género o número?) y comparar el número de clases con las lenguas. Minutos.
+  - T4 · E96/E96b con la transcripción de Takahashi (IT2a) como variante (decisión 17). Minutos.
+  - T5 · Final de párrafo y de línea: qué terminaciones prefieren (¿verbo al final, como en latín?) frente al final de frase de las lenguas. Minutos.
+  - T6 · Plantilla SIN imagen: detección del "peine" de posiciones (anotada abajo). Minutos-horas.
+  - T7 · Prisma SIN imagen: gramáticas trazo → letra (anotada abajo). Minutos-horas.
+  - T8 · Re-archivar el repositorio en Software Heritage tras cada resultado grande (pedir el OK antes: es un envío a un servicio externo).
+  - (Ya anotadas: lenguas de Flandes; imágenes.)
 - **IDEA (usuario 2026-12-25): un PRISMA o una LENTE que convierta los glifos en letras latinas** ("algunas se parecen mucho y otras quizás con
   difracción o refracción de una lente podrían alterarse"). Física: un prisma, una lente o un espejo cambian la GEOMETRÍA (voltear, girar, estirar o
   comprimir en un eje, desplazar, bordes de color); la difracción no cambia la forma de una letra. Clave del análisis: si el aparato convierte cada glifo

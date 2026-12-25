@@ -296,8 +296,127 @@ def nombre(s):
 
 
 # ---------------------------------------------------------------- principal
+# ---------------------------------------------------------------- E96b: concordancia CONDICIONADA a la raíz
+def markov_x(lines, k=3, seed=1):
+    """Control NEGATIVO de E96b: cadena de Markov de orden k que CRUZA las fronteras de palabra (el final de una palabra condiciona el principio de
+    la siguiente, efecto conocido del Voynich) pero sin concordancia: la terminación de la segunda palabra solo depende de la primera A TRAVÉS de
+    sus primeras unidades (su raíz). Mismas líneas y largos de línea; las palabras salen de la cadena (cortadas en el símbolo de frontera)."""
+    rng = np.random.default_rng(seed); T = defaultdict(Counter)
+    for ln in lines:
+        s = ("#",) * k
+        for w in ln:
+            if w:
+                s += w + ("#",)
+        for i in range(k, len(s)):
+            T[s[i - k:i]][s[i]] += 1
+    P = {c: (list(n), np.array(list(n.values()), float) / sum(n.values())) for c, n in T.items()}
+    out = []
+    for ln in lines:
+        ctx, o, g = ("#",) * k, [], []
+        while len(o) < len(ln):
+            us, pr = P.get(ctx, P[("#",) * k]); u = us[rng.choice(len(us), p=pr)]
+            if u == "#":
+                if g:
+                    o.append(tuple(g)); g = []
+            else:
+                g.append(u)
+                if len(g) > 30:
+                    o.append(tuple(g)); g = []
+            ctx = (ctx + (u,))[-k:]
+        out.append(o)
+    return out
+
+
+def _mi_cond(x, y, z):
+    """Información mutua condicionada I(X;Y|Z) (plug-in), bits."""
+    x, y, z = np.asarray(x), np.asarray(y), np.asarray(z)
+    iz = np.unique(z, return_inverse=True)[1]; tot = 0.0; n = len(x)
+    orden = np.argsort(iz, kind="stable"); cortes = np.flatnonzero(np.diff(iz[orden])) + 1
+    for g in np.split(orden, cortes):
+        if len(g) > 1:
+            tot += len(g) / n * _mi(x[g], y[g])
+    return tot
+
+
+def concordancia_cond(lines, seed=0, bloque=20):
+    """I(term_i ; term_i+1 | raíz_i+1) y I(term_i ; term_i+1 | raíz_i), sin parejas de copia (distancia <= 1), frente a barajar la terminación de la
+    palabra NO condicionada... exactamente: «cond2» baraja term_i+1 entre parejas con la MISMA raíz_i+1 (y clase de posición, y bloque de líneas):
+    conserva term_i ↔ raíz_i+1 (el efecto final→principio) y term_i+1 ↔ raíz_i+1; solo rompe lo que term_i dice de term_i+1 más allá de su raíz.
+    «cond1», igual con la raíz de la primera palabra. La concordancia (rosa alba) sobrevive; un efecto final→principio da ≈ 0 en «cond2»."""
+    parse, eleg, sig, C = segmenta(lines)
+    sid = {s: i for i, s in enumerate(sorted(eleg, key=lambda x: (len(x), str(x))))}
+    toks = {}
+    for li, ln in enumerate(lines):
+        n = len(ln)
+        for j, w in enumerate(ln):
+            if w and parse[w]:
+                toks[(li, j)] = (parse[w][0], sid[parse[w][1]], 0 if j == 0 else (2 if j == n - 1 else 1), w, li // bloque)
+    pares = [(a, toks[(a[0], a[1] + 1)]) for a in toks if (a[0], a[1] + 1) in toks]
+    pares = [(toks[a], b) for a, b in pares if not _cerca(toks[a][3], b[3])]
+    if len(pares) < 100:
+        return {"pares": len(pares)}
+    rng = np.random.default_rng(seed); X = np.array([a[1] for a, b in pares]); Y = np.array([b[1] for a, b in pares]); r = {"pares": len(pares)}
+    for nom, Z, cual in (("cond2", [(b[0], b[2], b[4]) for a, b in pares], "y"), ("cond1", [(a[0], a[2], a[4]) for a, b in pares], "x")):
+        zk = {}; zid = np.array([zk.setdefault(z, len(zk)) for z in Z]); base = np.argsort(zid, kind="stable")
+        real = _mi_cond(X, Y, zid); perm = []
+        for _ in range(NPERM):
+            o = np.lexsort((rng.random(len(zid)), zid))
+            if cual == "y":
+                Y2 = np.empty_like(Y); Y2[base] = Y[o]; perm.append(_mi_cond(X, Y2, zid))
+            else:
+                X2 = np.empty_like(X); X2[base] = X[o]; perm.append(_mi_cond(X2, Y, zid))
+        sd = float(np.std(perm)) or 1e-9
+        r[nom] = {"exceso": round(real - float(np.mean(perm)), 4), "z": round((real - float(np.mean(perm))) / sd, 1)}
+    r["sin_cond"] = concordancia(lines, seed).get("d1/sinvar/local", {})
+    return r
+
+
+def main_cond():
+    g = guard(); t0 = time.time(); R = {}; textos = {}
+    for sec in "AB":
+        for sm in (0, 1):
+            for fus in (0, 1):
+                textos[f"V/{sec}/{'sin' if sm else 'con'}{'/fus' if fus else ''}"] = voynich(sec, sm, fus)
+    largos = [len(ln) for ln in textos["V/B/con"]]
+    for l in LANGS:
+        textos[f"L/{l}"] = lengua(l, largos)
+    for l in ("la", "it", "gmh", "fr"):
+        textos[f"CP/{l}/homo30"], _ = cifra(textos[f"L/{l}"], 30, seed=7)
+        textos[f"CP/{l}/homo40"], _ = cifra(textos[f"L/{l}"], 40, seed=7)
+        textos[f"CP/{l}/verboso"] = cifra_verbosa(textos[f"L/{l}"], seed=7)
+    for nom in [n for n in textos if n.startswith("V/")] + ["L/la", "L/it", "L/gmh", "L/fr"]:
+        for sd in (1, 2):
+            textos[f"MX/{nom}/s{sd}"] = markov_x(textos[nom], 3, sd)
+    print(f"{len(textos)} textos ({time.time() - t0:.0f}s)", flush=True)
+    for nom, tx in textos.items():
+        R[nom] = concordancia_cond(tx); g.after_launch(1.0, lambda: False)
+        c = R[nom]; print(f"  {nom:24s} pares {c['pares']} " + " ".join(f"{k} {c[k]['exceso']:+.4f} ({c[k]['z']})" for k in ("sin_cond", "cond2", "cond1") if c.get(k)), flush=True)
+    R["seg"] = round(time.time() - t0)
+    (ROOT / "results/morfologia_cond.json").write_text(json.dumps(R, ensure_ascii=False, indent=1)); informe_cond(R)
+
+
+def informe_cond(R):
+    o = ["# E96b · Concordancia de terminaciones CONDICIONADA a la raíz", "",
+         "¿La dependencia entre terminaciones vecinas de E96 es concordancia (rosa alba) o un efecto «el final de una palabra condiciona el PRINCIPIO de la",
+         "siguiente»? **cond2** = I(term₁ ; term₂ | raíz₂) frente a barajar term₂ entre parejas con la misma raíz₂ (y posición de línea y bloque de 20 líneas):",
+         "conserva el efecto final→principio, solo mide lo que term₁ dice de term₂ MÁS ALLÁ de su raíz. **cond1**, igual con la raíz₁. «sin cond» = la medida",
+         "de E96 (d1, sin copias, local). Sin parejas de copia (un glifo de diferencia). Exceso en bits (z frente a 20 barajadas).", "",
+         "Control negativo **MX** = cadena de Markov de orden 3 que cruza las palabras (efecto final→principio SIN concordancia): debe dar «sin cond» > 0 y",
+         "cond2 ≈ 0. Control positivo: lenguas y lenguas cifradas (CP): cond2 > 0.", "",
+         "| texto | pares | sin cond | cond2 (raíz₂) | cond1 (raíz₁) |", "|---|---|---|---|---|"]
+
+    def ez(c, k):
+        return f"{c[k]['exceso']:+.4f} ({c[k]['z']})" if c.get(k) else ""
+    for nom, c in R.items():
+        if isinstance(c, dict) and "pares" in c:
+            o.append(f"| {nom} | {c['pares']} | {ez(c, 'sin_cond')} | {ez(c, 'cond2')} | {ez(c, 'cond1')} |")
+    o += ["", f"Tiempo: {R.get('seg', 0)} s."]
+    (ROOT / "results/morfologia_cond.md").write_text("\n".join(o) + "\n"); print("\n".join(o))
+
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--rapido", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--rapido", action="store_true"); ap.add_argument("--cond", action="store_true"); a = ap.parse_args()
     g = guard(); t0 = time.time(); R = {"paradigmas": {}, "concordancia": {}, "empareja": {}}; textos = {}
 
     def paso():
@@ -418,4 +537,7 @@ def informe(R, rapido=False):
 
 
 if __name__ == "__main__":
-    main()
+    if "--cond" in sys.argv:
+        main_cond()
+    else:
+        main()

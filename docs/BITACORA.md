@@ -1239,7 +1239,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Trampa encontrada por el control positivo**: la primera versión de `gml` recuperaba solo el 76-78 % con homófonos y su texto real puntuaba 0,415: la
   edición de Valentin und Namelos trae también la prosa en alemán CENTRAL, extractos en sueco y fragmentos en neerlandés, y el texto de prueba
   ("dirsywasalleynebeyirdos…") era alto alemán. Recortado al poema (líneas 3779-9661) → 100 % / 98,9 % / 95,5 %.
-- **Controles positivos** (largo 2000; homo30 también con 3000): mono 100 % en las tres; homo30 nl_xv 98,6 %/98,6 %, gml 98,9 %/99,4 %, pcd 98,2 %;
+- **Controles positivos** (largo 2000; homo30 también con 3000): mono 100 % en las tres; homo30 nl_xv 98,6 %/98,6 %, gml 98,9 %/99,4 %, pcd 98,2 %/97,9 %;
   homo40 98,4 / 95,5 / 97,8 %; anagrama 99,8 / 100 / 95,0 %. **`multi` beam+sa FALLA: nl_xv 20 %, gml 14 %, pcd 13 %** — y comparando, también
   `dum` 20 %, `fr` 20 %, `gmh` 19 % (solo `la` 96 %): el óptimo con unidades multiletra (bucles "datendenghinenschen…") puntúa más que el texto real en
   las lenguas no latinas. Ya se sabía para el francés (E79); ahora consta que es general. **Un "sin señal" en `multi` (y en el modo multi de `brutal`)

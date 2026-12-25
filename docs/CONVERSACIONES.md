@@ -591,3 +591,7 @@ manifiesto).
   medio (con recetarios médicos) y picardo desde archive.org (DBNL prohíbe bots: no usado), limpiados y revisados; controles positivos OK salvo `multi`
   (que tampoco funciona en dum/fr/gmh: solo latín; anotado que ahí no descarta); el control destapó un corpus contaminado con alto alemán (corregido).
   13 campañas `<c>_flandes` (17.436 trabajos, ~570 h) en el relevo: la GPU entra sola al acabar el KL2.
+
+- 2026-12-25: usuario: "Sí por favor" (preparar T9, la lupa que se desplaza). → E98: `lupa.py`, controles positivos muy potentes (z 28-119, también con
+  errores de transcripción y códigos con aspecto de Voynich); Voynich sin efecto de fase (z ≤ 3,5, como su Markov). Descartada una ventana fija de 2-4
+  glifos que arranque en cada línea; no cubre unidades de largo variable ni ventana de corrido.

@@ -1252,6 +1252,24 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Lanzamiento**: `config/relevo.txt` (`flandes_gpu`, `flandes_cpu` como cadena larga), delante de `kl2_*`, con requisito "no queda ningún trabajo KL2
   sin empezar" (`scripts/sin_pendientes.py kl2 --solo-pending`) y fin "no queda nada `_flandes` pendiente". Así la GPU entra sola en cuanto acaba el KL2.
 
+### E98 · T9 «Lupa que se desplaza»: ¿bloques de k glifos alineados con el principio de línea? (2026-12-25) · `scripts/analisis/lupa.py` → `results/lupa.md`, `.json`
+- Idea del usuario: un aparato o plantilla que recorre la línea y convierte cada letra en k glifos seguidos, con espacios falsos. Si la ventana arranca
+  en cada principio de línea, los bloques de k glifos ALINEADOS con ella son las unidades del cifrado y tienen menos entropía que los desalineados.
+- Método: por línea, glifos seguidos sin espacios; una palabra ilegible corta la línea; solo la zona interior [2k, L−2k) (sin los glifos especiales
+  de principio y final); entropía de los bloques en cada fase φ = 0..k−1 con las mismas unidades; S = cuánto destaca la fase más ordenada (no se supone
+  cuál); nulo = desfasar cada línea al azar (200 veces) → z. También desde el FINAL de línea y largo de línea mód k (χ²). k = 2, 3, 4; lecturas glyph,
+  eva y glyph_i; secciones todo/A/B; CON y SIN letra alta (108 pruebas: |z| ≥ 3,5 para contar).
+- **Controles positivos** (latín, italiano, alemán y francés cifrados con k glifos por letra, 3 semillas, largos de línea de B): z 76-118 con códigos al
+  azar; también con muchos homófonos (78-116), con códigos sacados de los propios k-gramas del Voynich (78-119), y con 1 % (44-98) o 3 % (28-77) de glifos
+  perdidos o añadidos (decisión 17). Si la ventana NO reinicia en cada línea: z −1…3 (ciega, por construcción). **Negativos**: Markov 3 del Voynich
+  z −1,2…+3,5; lengua sin cifrar −1,3…+2,1.
+- **Resultado: no hay efecto de fase.** Voynich z −1,4…+3,5 (el máximo, glyph_i/A/sin letra alta/k3, z 3,53 y S 0,066 bits, está en el borde y dentro
+  de lo que da su propio Markov, 3,47; los positivos dan S 0,4-4,3 bits). Largo de línea mód k: χ² máx. 13,5 (eva/A/k4; ~27 pruebas distintas: no
+  significativo; los positivos dan miles).
+- **Conclusión**: se DESCARTA una ventana de ancho fijo (2, 3 o 4 glifos por letra) que arranque en cada línea, incluso con errores de transcripción. No
+  cubre (sin señal NO descarta): unidades de largo variable (verboso clásico), ventana que siga de corrido sin reiniciar en la línea, ventana alineada
+  con otra cosa (palabra, párrafo), ni anchos físicos de glifo (eso necesita las imágenes).
+
 ## Trampas conocidas (no volver a caer)
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
@@ -1325,7 +1343,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   - T6 · Plantilla SIN imagen: detección del "peine" de posiciones (anotada abajo). Minutos-horas.
   - T7 · Prisma SIN imagen: gramáticas trazo → letra (anotada abajo). Minutos-horas.
   - T8 · Re-archivar el repositorio en Software Heritage tras cada resultado grande (pedir el OK antes: es un envío a un servicio externo).
-  - T9 · "LUPA QUE SE DESPLAZA" (usuario 2026-12-25: quizá lo cifraron en un borrador con un aparato o una plantilla y luego lo copiaron en limpio, lo
+  - **[HECHO → E98: sin efecto de fase]** T9 · "LUPA QUE SE DESPLAZA" (usuario 2026-12-25: quizá lo cifraron en un borrador con un aparato o una plantilla y luego lo copiaron en limpio, lo
     que explicaría que no haya correcciones; al mover la lupa varios glifos darían una letra y los espacios cambiarían de sitio). Lo que importa es la REGLA
     que aplicaba el aparato, que queda congelada en la copia: agrupación de glifos que depende de la POSICIÓN en la línea y espacios que no son fronteras.
     Prueba barata: si una ventana de ancho fijo recorre la línea (k glifos = 1 letra, ignorando espacios), los k-gramas alineados con el principio de línea

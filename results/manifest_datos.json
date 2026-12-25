@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-25T15:44:12+01:00",
- "commit": "f64ac194efc84ecfabec9ac225907eeec728dd13",
+ "generado": "2026-12-25T16:44:18+01:00",
+ "commit": "0c2f66535dd2ea9c9d0a88e00c833190865726b3",
  "python": "3.10.12",
  "numpy": "2.2.6",
  "cupy": "14.2.0",
@@ -117,6 +117,28 @@
     "bytes": 455451
    }
   },
+  "gml": {
+   "arzneibuecher_limpio.txt": {
+    "sha256": "9813d5108ea58a48b562217245cd700049b1c772aef29c2737c6bfb1e4922c68",
+    "bytes": 232268
+   },
+   "dodes_dantz_limpio.txt": {
+    "sha256": "35ebc3a886ab5b31344c6209fd1fbf1e0c8b527d158f94a654e74c002a209ec6",
+    "bytes": 48258
+   },
+   "redentin_limpio.txt": {
+    "sha256": "f0bf5c420ada176a04a82e9e4f6f2aa8ff325f7a7660a367f357ddc08cfea57d",
+    "bytes": 57107
+   },
+   "reinke_limpio.txt": {
+    "sha256": "acc1f6dc7e4c268b11df380c2ecfa11ab555eaf8a6e9b60f9bcb43195bf08dd2",
+    "bytes": 249541
+   },
+   "valentin_limpio.txt": {
+    "sha256": "c8dc3056f5bf65d3761b275cea15a4430524f04a289f19b9b3b61d1f250ac50d",
+    "bytes": 61526
+   }
+  },
   "gp": {
    "cantigas.txt": {
     "sha256": "2859e69f2c333eb6c48a94c5aa0041026e4fb194cc5b4c21fe98a6e81f9b05b3",
@@ -147,6 +169,32 @@
    "ritual.txt": {
     "sha256": "2ad93a5769f8f7901b5fd9fb9bdcd4cb9338a0f091e14412049c457c50b6cf8f",
     "bytes": 143295
+   }
+  },
+  "nl_xv": {
+   "antidotarium_limpio.txt": {
+    "sha256": "bfe38cb4eaf61f817a760b78840385faafa8cf77cbe530ad42ad597890a55ac7",
+    "bytes": 71476
+   },
+   "elckerlijc_limpio.txt": {
+    "sha256": "71dd81c2d4351b42ebb3baa95d4e193080437873f557b81d1faa2d63967eb1a1",
+    "bytes": 33250
+   },
+   "kaetspel_limpio.txt": {
+    "sha256": "6ce91395418bf242401553f660b6ddc83a08de459c0dda7c6a0cec4e72974b8f",
+    "bytes": 210087
+   },
+   "minnen_loep1_limpio.txt": {
+    "sha256": "8341732fc412e2675a13e9f6d94158fefac5c71fa97f6f748acf129a39cb5180",
+    "bytes": 78374
+   },
+   "minnen_loep2_limpio.txt": {
+    "sha256": "36d0467a1a34d48801d286fd2bd4efbdc0b51fdde1974d790373576f44f4b57a",
+    "bytes": 88862
+   },
+   "minnen_loep3_limpio.txt": {
+    "sha256": "ccf1a6f8e9d5c1ddc19d7b3acd900e04daaf20d1d64fa9ffdec7e487d4196a67",
+    "bytes": 101851
    }
   },
   "oc": {
@@ -181,6 +229,36 @@
    "celestina.txt": {
     "sha256": "77302c0954310ccc6add8668f8bd2dfcd74ba5ad35afd31a41abfc5778f95411",
     "bytes": 678454
+   }
+  },
+  "pcd": {
+   "aucassin_limpio.txt": {
+    "sha256": "2e29a0771be54509d906fe96e585298fe90987f69173237bc6207845c8b048d2",
+    "bytes": 65611
+   },
+   "chartes_ponthieu_limpio.txt": {
+    "sha256": "e7404c286683df95b22926cbf6991dbd21ee2bcb7342ca4d4c25282f7943be12",
+    "bytes": 98208
+   },
+   "feuillee_limpio.txt": {
+    "sha256": "199fc26c1bff831d9c9a13247bc56907e3275389affd4afd540b05448765a8c8",
+    "bytes": 36661
+   },
+   "istore_flandres2_limpio.txt": {
+    "sha256": "eda369c1af7d7b84a9d749a5b0efbdfb50e8ebf4e0e80aef2fbc0c2f08c54904",
+    "bytes": 595118
+   },
+   "manekine_limpio.txt": {
+    "sha256": "747e0f5ca8ab32c202b5122138599abf119564bbb2a0a9e72f94c40b3d8f743e",
+    "bytes": 222638
+   },
+   "robin_limpio.txt": {
+    "sha256": "e1a81844becd5ef4ae5e6c313430505779257e370670680179d022ae7c3db2ac",
+    "bytes": 33147
+   },
+   "saint_nicolas_limpio.txt": {
+    "sha256": "d91ae1ff8a799c5887e5b1a195e03fad17395740eb6ee52e90de753946433a5b",
+    "bytes": 40300
    }
   }
  },
@@ -808,6 +886,54 @@
     "mt"
    ],
    "model_sha256": "6c3eee1436bc8e3e07c2823c400bc5ccda792b5bef94931d3dc728f060aa3f02"
+  },
+  "gml": {
+   "n_words": 120227,
+   "n_letters": 504187,
+   "ceiling": -4.051032475062779,
+   "floor": -6.289093085697719,
+   "units": [
+    "ch",
+    "sch",
+    "ck",
+    "ng",
+    "nd",
+    "gh",
+    "ie",
+    "ei",
+    "ou",
+    "oe",
+    "ee",
+    "en",
+    "de",
+    "er",
+    "an",
+    "et",
+    "te",
+    "uor",
+    "ge",
+    "ik",
+    "he",
+    "dat",
+    "se",
+    "ed",
+    "un",
+    "es",
+    "da",
+    "ne",
+    "re",
+    "at",
+    "me",
+    "in",
+    "em",
+    "eu",
+    "le",
+    "el",
+    "ke",
+    "st",
+    "ue"
+   ],
+   "model_sha256": "7d5efc8a571cd144f9ac4cf5bba7c4799662880e418baecded8cbce8f2b0d297"
   },
   "gp": {
    "n_words": 122379,
@@ -1769,6 +1895,54 @@
    ],
    "model_sha256": "1b898246f1be869afcf9b6d02f3939ff2e80c7775007ec382946e4fad34b3d77"
   },
+  "nl_xv": {
+   "n_words": 97699,
+   "n_letters": 452221,
+   "ceiling": -3.956678662981306,
+   "floor": -6.178252969469343,
+   "units": [
+    "ch",
+    "sch",
+    "ii",
+    "ae",
+    "oe",
+    "ue",
+    "ie",
+    "ee",
+    "oo",
+    "ng",
+    "nd",
+    "gh",
+    "ck",
+    "en",
+    "de",
+    "er",
+    "an",
+    "et",
+    "te",
+    "uer",
+    "ge",
+    "die",
+    "dat",
+    "he",
+    "ed",
+    "ne",
+    "es",
+    "in",
+    "da",
+    "re",
+    "el",
+    "me",
+    "di",
+    "at",
+    "se",
+    "eu",
+    "ua",
+    "nt",
+    "st"
+   ],
+   "model_sha256": "b88f32b6c1e7639310b64e64246bbb00ef9b398ca9102b98e61bbc7291d9576b"
+  },
   "oc": {
    "n_words": 753923,
    "n_letters": 2911287,
@@ -2056,6 +2230,54 @@
     "cl"
    ],
    "model_sha256": "f59035bc6effa3937e3dd51e8d26affefd40501cbe6a3db89c3e8390c18c237b"
+  },
+  "pcd": {
+   "n_words": 179613,
+   "n_letters": 738388,
+   "ceiling": -4.129639602842785,
+   "floor": -6.0000589688618975,
+   "units": [
+    "qu",
+    "ch",
+    "ou",
+    "oi",
+    "ai",
+    "au",
+    "eu",
+    "an",
+    "en",
+    "on",
+    "es",
+    "er",
+    "re",
+    "nt",
+    "ent",
+    "gn",
+    "ill",
+    "ss",
+    "ll",
+    "que",
+    "les",
+    "de",
+    "le",
+    "li",
+    "ie",
+    "iu",
+    "et",
+    "se",
+    "te",
+    "is",
+    "ue",
+    "ur",
+    "el",
+    "ui",
+    "ne",
+    "st",
+    "me",
+    "ar",
+    "il"
+   ],
+   "model_sha256": "008789564108a590898256b1dfeda44ed70b2c8db04c8ea64282aa2027d64b88"
   }
  }
 }

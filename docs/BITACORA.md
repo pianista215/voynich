@@ -1313,6 +1313,15 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Conclusión: el clasificador sigue la ambigüedad visual real (débil; 9 páginas). Para medir errores de transcripción hacen falta más páginas y mejor
   clasificador. Sesgo conocido: el corte usa el ancho de la lectura ZL (favorece algo a ZL).
 
+### E102 · I1: variantes ocultas de glifo — NO CONCLUYENTE (herramienta ciega) · `scripts/analisis/variantes.py` → `results/imagenes/variantes.json`
+- Método: cada tipo frecuente en 2 grupos de forma (k-medias sobre su propio corte, media de la página restada; segunda versión en un espacio discriminante
+  entrenado con todos los tipos); ¿el grupo predice el glifo a dos posiciones, condicionado al vecino inmediato y a la página? (permutación por estratos).
+- **Control positivo FALLA**: juntando glifos que SÍ son distintos (ch+sh, k+t, a+o, r+s, e+i, d+l) los grupos no los separan (pureza 50-58 % píxeles;
+  51-57 % espacio discriminante entrenado con la pareja fusionada). Además hay FUGA: el corte de un glifo depende de los demás glifos de la palabra
+  (programación dinámica con anchos previstos), y hasta los grupos del control "predicen" el contexto (p < 0,05 en 5 de 12) sin separar nada.
+- Conclusión: con estas fotos y este corte NO se pueden buscar variantes ocultas; los "p < 0,05" del Voynich (a, d, r, t…) NO cuentan. NO descarta la idea.
+  Haría falta: más páginas, cortes independientes de la transcripción y un clasificador mejor (p. ej. red pequeña).
+
 ## Trampas conocidas (no volver a caer)
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.
@@ -1407,7 +1416,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   - (Ya anotadas: lenguas de Flandes; imágenes.)
 - **TAREAS DE IMAGEN (usuario 2026-12-25: "anota todas y vete procediendo conforme vaya habiendo huecos")**, sobre E99/E100, en este orden:
   - I0 [HECHO → E101: sí, débil, p = 0,04 con IT2a]: validar el clasificador de glifos donde se sabe que hay duda (lecturas `[a:b]` de ZL, discrepancias ZL/IT2a): ¿la imagen apoya una más que el azar?
-  - I1: VARIANTES OCULTAS de glifo: agrupar por forma cada tipo (o, e, y, a, d…); ¿salen subtipos? ¿predicen el glifo siguiente/anterior (información que la
+  - I1 [INTENTADO → E102: no concluyente, control falla] VARIANTES OCULTAS de glifo: agrupar por forma cada tipo (o, e, y, a, d…); ¿salen subtipos? ¿predicen el glifo siguiente/anterior (información que la
     transcripción pierde)? Control: subtipos al azar / por posición en la línea.
   - I2: RITMO DE PLUMA (mojadas): saltos de oscuridad de la tinta a lo largo de la línea = recargas. ¿Caen en fronteras concretas (qo|, |aiin, ch|e…)? Un
     cifrador que consulta su tabla pararía en las fronteras de unidad del cifrado verboso. Control: manuscrito latino de la época (dominio público). Antes:

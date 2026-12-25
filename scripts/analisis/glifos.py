@@ -233,8 +233,9 @@ def validar(tipos, y, meta, SC):
     return res
 
 
-def main():
-    datos, anch, A, yv, sol = I.procesa(I.FOLIOS, dibujar=False, guardar_tinta=True)
+def pipeline(folios=None):
+    """Palabras -> tiras -> cortes de glifo reajustados. Devuelve (T, segs, med)."""
+    datos, anch, A, yv, sol = I.procesa(folios or I.FOLIOS, dibujar=False, guardar_tinta=True)
     T = tiras(datos, anch)
     print(f"{len(T)} palabras con tira", flush=True)
     # anchos iniciales por glifo (px) = media global; luego se reajustan con las medianas medidas (en px/glifo de la página)
@@ -252,6 +253,11 @@ def main():
         med = nuevo
         print(f"vuelta {it}: {len(segs)} palabras cortadas; anchos (glifo/px-EVA): " +
               " ".join(f"{k}:{v:.2f}" for k, v in sorted(med.items(), key=lambda kv: -len(acum[kv[0]]))[:22]), flush=True)
+    return T, segs, med
+
+
+def main():
+    T, segs, med = pipeline()
     acc, azar, tipos, y, pred, meta = clasifica(segs)
     segs_u = segmenta(T, None, uniforme=True)
     acc_u, _, _, _, _, _ = clasifica(segs_u)

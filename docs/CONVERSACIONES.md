@@ -601,3 +601,5 @@ manifiesto).
   Commons (dominio público; Yale prohíbe a programas el manifiesto IIIF): f58r, f58v, f104v, f105r, f106v, f111r, f112v. Resolución baja (~1536 px de alto).
 - 2026-12-25: usuario: "Esa resolución no es bastante mala?" → sí para la forma de los trazos. Encontrada en archive.org una copia de las fotos Beinecke de
   2014 a ~2650×3750 px (2,4×): 9 páginas de texto bajadas (f58r, f58v, f104v, f105r, f106r, f106v, f107r, f111r, f112v).
+- 2026-12-25: usuario: "Perfecto. Adelante" (separar líneas y glifos y emparejar con ZL) → E99: líneas y palabras de las 9 fotos emparejadas con ZL
+  (3.934 palabras, 98 %; control de alineación desplazada 0,62 frente a 0,09). Glifos dentro de la palabra: siguiente paso.

@@ -5,3 +5,6 @@ requests
 tqdm
 pytest
 nvidia-ml-py
+scipy
+scikit-image
+pillow

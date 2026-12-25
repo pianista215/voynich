@@ -1274,6 +1274,22 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   cubre (sin señal NO descarta): unidades de largo variable (verboso clásico), ventana que siga de corrido sin reiniciar en la línea, ventana alineada
   con otra cosa (palabra, párrafo), ni anchos físicos de glifo (eso necesita las imágenes).
 
+### E99 · Imágenes, paso 3: líneas y palabras de la foto emparejadas con ZL (usuario 2026-12-25: "Perfecto. Adelante") · `scripts/analisis/imagen.py` → `results/imagenes/palabras.json`
+- Pregunta: ¿dónde está físicamente cada palabra de la transcripción? (base para la plantilla, el prisma y para medir errores de transcripción, decisión 17).
+- Método: tinta por umbral local (Sauvola) dentro del pergamino; bloque de texto = zona densa de trazos de tamaño de glifo. LÍNEAS con la página ENDEREZADA:
+  inclinación local en ventanas de 260×450 px (ángulo que hace más nítido el perfil de los centros del cuerpo de los glifos), integrada → y' = y − D(x, y);
+  líneas = picos del perfil de y'. (Probados antes y descartados: perfil horizontal simple —las letras altas y las patas lo emborronan—, picos por franjas
+  encadenados y vecinos mutuos —saltan de línea en las páginas curvadas—.) Cada trazo va a la línea con la que más solapa la franja del cuerpo. Líneas
+  imagen↔ZL por programación dinámica sobre la longitud (permite saltar sobrantes). PALABRAS: se conocen las de ZL (`.` y `,` como cortes); otra
+  programación dinámica elige los n−1 huecos que mejor cuadran (huecos grandes + ancho previsto por glifo EVA, reajustado por mínimos cuadrados no negativos).
+- Resultado: líneas detectadas = ZL exactas en 5 de 9 páginas (resto ±1-2: números de folio, líneas cortas); 3.934 palabras colocadas (98 %).
+  **Control (alineación falsa: palabras desplazadas una posición en su línea)**: correlación ancho medido-previsto real 0,62 frente a 0,09; por página
+  f58r 0,85/0,18, f58v 0,74/0,13, recetas 0,54-0,67 frente a −0,01…0,14; ancho razonable (0,6-1,6× lo previsto) 81-94 %. Revisado a ojo en f105r y f58r:
+  la mayoría de las cajas caen sobre su palabra; quedan errores locales (líneas apretadas de recetas, palabras pegadas).
+- Limitaciones: los anchos POR GLIFO no salen identificables a nivel de palabra (h≈0, i≈0,1: `ch`, `aiin` van siempre juntos) → hace falta segmentar
+  glifos dentro de la palabra (paso siguiente). `ancho_rel` en el JSON sirve para filtrar palabras dudosas. Muestras: `results/imagenes/palabras_f58r.jpg`, `palabras_f105r.jpg`.
+- Dependencias nuevas en `.venv`: scipy, scikit-image, pillow (`requirements.txt`).
+
 ## Trampas conocidas (no volver a caer)
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.

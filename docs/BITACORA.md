@@ -1292,6 +1292,18 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   glifos dentro de la palabra (paso siguiente). `ancho_rel` en el JSON sirve para filtrar palabras dudosas. Muestras: `results/imagenes/palabras_f58r.jpg`, `palabras_f105r.jpg`.
 - Dependencias nuevas en `.venv`: scipy, scikit-image, pillow (`requirements.txt`).
 
+### E100 · Imágenes, paso 3b: glifos dentro de la palabra (usuario 2026-12-25: "Sigue") · `scripts/analisis/glifos.py` → `results/imagenes/glifos.json`
+- Método: palabras de E99 cuyo ancho cuadra (0,75-1,33× lo previsto: 2.744 de 3.932), recentradas en su propia franja de cuerpo (la curva de línea se
+  desvía ±0,7 cuerpos localmente). Glifos = tokenización `glyph` (ch, sh, cth, ckh… = 1). Programación dinámica de cortes: columnas con poca tinta en la
+  franja del cuerpo + ancho típico de cada glifo, reajustado en 4 vueltas. 13.181 glifos colocados (folio, línea, palabra, x0-x1).
+- **Comprobación**: clasificador por forma (ventana de ancho fijo centrada + ancho del corte; discriminante lineal; validación cruzada por páginas, 18 tipos
+  con ≥ 40 ejemplos): **53,5 % con estos cortes, 39,6 % con cortes a partes iguales, 13,6 % azar**. Primera versión (ventana estirada, distancia simple, sin
+  recentrar) 22,6 / 18,3 / 13,2: descartada. Anchos relativos (glifo EVA = 1): i 0,56, e 0,67, h 0,64, a 0,95, o 0,86, r 1,00, ch 1,33, sh 1,49, cth 2,07, ckh 2,25.
+- Confusiones del clasificador (transcrito → parece): ch↔sh 17-18 %, s→r 19 %, k→t 13 %, i↔e 11-13 %, a↔o 7 %, a↔y 2 %. OJO: con un 53 % de acierto estas
+  confusiones son sobre todo del CLASIFICADOR, no de la transcripción; además la ventana ve a los vecinos (contexto). TODAVÍA NO mide los errores de ZL.
+- Siguiente paso propuesto: validarlo donde se sabe que hay duda (lecturas alternativas `[a:b]` de ZL y discrepancias ZL/IT2a: ¿la imagen apoya una de las
+  dos más que el azar?) y mejorar el clasificador (más páginas, rasgos de trazo).
+
 ## Trampas conocidas (no volver a caer)
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.

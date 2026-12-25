@@ -603,3 +603,5 @@ manifiesto).
   2014 a ~2650×3750 px (2,4×): 9 páginas de texto bajadas (f58r, f58v, f104v, f105r, f106r, f106v, f107r, f111r, f112v).
 - 2026-12-25: usuario: "Perfecto. Adelante" (separar líneas y glifos y emparejar con ZL) → E99: líneas y palabras de las 9 fotos emparejadas con ZL
   (3.934 palabras, 98 %; control de alineación desplazada 0,62 frente a 0,09). Glifos dentro de la palabra: siguiente paso.
+- 2026-12-25: usuario: "Sigue" (glifos dentro de la palabra) → E100: 13.181 glifos colocados; clasificador por forma 53,5 % (cortes a partes iguales 39,6 %,
+  azar 13,6 %). Aún no basta para medir errores de transcripción; propuesto validarlo con las lecturas dudosas de ZL y las discrepancias con IT2a.

@@ -291,7 +291,7 @@ def dibuja(im, caja, lins, paso, ruta):
 ALFA = "acdefghiklmnopqrsty?"
 
 
-def procesa(folios, dibujar=False, iters=3):
+def procesa(folios, dibujar=False, iters=3, guardar_tinta=False):
     """Pipeline completo: líneas, emparejamiento con ZL, cortes de palabra con anchos por glifo EVA reajustados (mínimos
     cuadrados no negativos sobre todas las páginas)."""
     from scipy.optimize import nnls
@@ -305,7 +305,7 @@ def procesa(folios, dibujar=False, iters=3):
         res = palabras(comps, lins, paso, Dxy, hcu, caja)
         zl = zl_lineas(f)
         pares, r = empareja_lineas(res, zl)
-        datos[f] = dict(im=im if dibujar else None, lins=lins, res=res, zl=zl, pares=pares, r=r, hcu=hcu, Dxy=Dxy, caja=caja)
+        datos[f] = dict(im=im if dibujar else None, ink=ink if guardar_tinta else None, lins=lins, res=res, zl=zl, pares=pares, r=r, hcu=hcu, Dxy=Dxy, caja=caja, paso=paso)
         print(f"{f}: líneas imagen {len(lins)} ZL {len(zl)} emparejadas {len(pares)}  {r:.1f} px/glifo EVA", flush=True)
     anch = {c: 1.0 for c in ALFA}     # en unidades de r (px/glifo de cada página)
     for it in range(iters):

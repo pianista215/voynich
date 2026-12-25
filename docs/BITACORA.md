@@ -1190,6 +1190,22 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   d1 +0,065 (sin copias; local +0,040), d2 +0,019, d3 +0,009 — mismo perfil de caída que el latín (+0,164 / local +0,083 / +0,045 / +0,009) a ~40 %;
   Markov ≈ 0. (3) **Emparejar NO supera su control** (Markov = Voynich ≈ 0,84-0,94; homofónico acierta 0-10 %): no cuenta.
 - Lanzado a mano por encima de E94 (corto antes que largo) y en el relevo por si se interrumpe.
+- **Corrección (2026-12-25)**: el filtro «sin variantes» se aplicaba solo al texto real → el sustituto de Markov con glifos unidos daba +0,02/+0,04 falso.
+  Ahora el mismo filtro se aplica a cada barajada; el sustituto de Markov queda en |exceso| ≤ 0,009 en todas las variantes.
+- **Resultado (completo, 13 lenguas, commit 031176e)**:
+  - **Concordancia (lo único que sale)**: Voynich B, dentro de bloques de 20 líneas y sin copias, **+0,040/+0,045 bits (z 17-24)** en las 4 variantes (con/sin
+    letra alta, con/sin glifos unidos): DENTRO del rango de las lenguas (mín. oc +0,010, mediana +0,048; ca +0,048, gp +0,045, gmh +0,031, enm +0,014).
+    Cae con la distancia como en ellas (d2/d1: B 0,08-0,21; lenguas mediana 0,27). Voynich A más débil: +0,011/+0,017 (z ≈ 3), como occitano o inglés.
+    Las copias con un glifo cambiado explican ~25 % del exceso bruto del Voynich (0,080 → 0,060); en las lenguas ≈ 0. Markov ≤ 0,009.
+  - **Léxico**: Voynich −0,055…+0,010 (= su Markov). Lenguas +0,17…+0,43 salvo **osp_med −0,08** (no es universal). Control positivo: verboso +0,22…+0,65,
+    homofónico 30 +0,04…+0,10, homofónico 40 entre −0,09 y +0,21 (ciego salvo en alemán). → El Voynich no lo tiene: compatible con muchos homófonos, no con
+    una sustitución sencilla o verbosa de una lengua con flexión de este tipo.
+  - Paradigmas (firmas, cobertura, plural «desnudo»): no separan las lenguas de su Markov → no informan. Emparejar: no supera su control (no cuenta).
+- **Conclusión**: las terminaciones del Voynich se COMPORTAN como gramática en un aspecto (dependen de la terminación de la palabra vecina, con tamaño y caída
+  de lengua real, sobre todo en B) y no en otro (la raíz entera no las decide, como pasa con mucha homofonía). No es un desciframiento; tampoco distingue aún
+  concordancia de otras dependencias entre vecinas (p. ej. el final de una palabra condiciona el principio de la siguiente, efecto conocido del Voynich).
+  Siguiente paso posible (E96b, sin aprobar): información mutua terminación-terminación CONDICIONADA a la raíz de la segunda palabra (la concordancia
+  rosa alba la conserva; un efecto final→principio, no).
 
 ## Trampas conocidas (no volver a caer)
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.

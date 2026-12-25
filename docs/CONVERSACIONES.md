@@ -610,3 +610,5 @@ manifiesto).
   vaya habiendo huecos" → tareas I0-I6 en BITACORA; orden: I0 (validación), I1, I2, I3, I4, I5, I6.
 - 2026-12-25 (tareas de imagen, sin pedir más): E101 (I0) el clasificador ve la duda ZL/IT2a (p = 0,04); E102 (I1) variantes ocultas no concluyente (el
   control positivo falla: la herramienta no separa glifos conocidos); E103 (I3) final de línea preliminar, la idea no discrimina copia/cifrado.
+- 2026-12-25: usuario: "Claro descarga" (manuscrito de control para I2) → Lewis E 246 (Filadelfia, latín, dominio público), 4 páginas. E104: la oscuridad de la
+  tinta del Voynich sube de golpe y baja poco a poco (6 de 9 páginas, como recargas); el control sale al revés: pendiente de revisar a ojo.

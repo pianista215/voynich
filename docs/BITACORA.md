@@ -1330,6 +1330,20 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Revisión de la idea: apretar al final NO distingue copiar de componer/cifrar (cualquiera ve llegar el margen palabra a palabra). Solo lo distinguiría
   la ANTICIPACIÓN (ajustar huecos al principio de la línea según el largo de las palabras finales). Sin manuscrito de control no sabemos si 0,8 es lo normal.
 
+### E104 · I2 paso 1: ritmo de pluma — la oscuridad de la tinta tiene orden, con signo distinto al del control · `scripts/analisis/pluma.py` → `results/imagenes/pluma.json`
+- Control (usuario: "Claro descarga"): Free Library of Philadelphia, Lewis E 246 (archive.org `lewis_e_246`, Alemania s. XIV-XV, latín, cursiva gótica, dominio
+  público), 4 páginas reducidas al 30 % (x-altura comparable). Su línea de base se detecta con líneas rectas (página pautada; la de E99 falla en cursiva).
+- Medida: oscuridad del NÚCLEO del trazo (media del 30 % de píxeles de tinta más oscuros por columna, franja del cuerpo); palabras por huecos de tinta
+  (umbral que da el nº real de palabras: Voynich ≈ ZL, control ≈ 9-10 por línea); oscuridad media por palabra; asimetría de las diferencias entre
+  palabras seguidas (recarga = sube de golpe y baja poco a poco → asimetría POSITIVA). Nulo: palabras barajadas dentro de la línea (500).
+- Resultado: **Voynich** +0,42…+1,06 en 6 de 9 páginas (f58r, f58v, f105r, f106v, f107r, f112v; nulo ±0,10-0,17, f105r ±0,47), ≈ 0 en f104v, NEGATIVA en
+  f106r (−0,53) y f111r (−0,49). **Control** NEGATIVA en las 4 (−0,37…−0,84; nulo ±0,20-0,28). Primera palabra de línea: en el Voynich más CLARA que el resto
+  en 7 de 9 (la línea no empieza tras recargar); en el control sin patrón.
+- Conclusión provisional: hay estructura de orden en la oscuridad en los dos (muy por encima del azar) con signo opuesto. El positivo del Voynich encaja
+  con recargas; el negativo del control no tiene explicación todavía (¿saturación de la tinta muy oscura, otra pluma/tinta, rúbricas en rojo?).
+  PENDIENTE antes de interpretar: revisar a ojo los saltos grandes (¿parecen recargas?), normalizar por tipo de glifo y bajar al nivel de glifo para ver
+  en qué fronteras caen (hipótesis del cifrado verboso).
+
 ## Trampas conocidas (no volver a caer)
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.
@@ -1426,7 +1440,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   - I0 [HECHO → E101: sí, débil, p = 0,04 con IT2a]: validar el clasificador de glifos donde se sabe que hay duda (lecturas `[a:b]` de ZL, discrepancias ZL/IT2a): ¿la imagen apoya una más que el azar?
   - I1 [INTENTADO → E102: no concluyente, control falla] VARIANTES OCULTAS de glifo: agrupar por forma cada tipo (o, e, y, a, d…); ¿salen subtipos? ¿predicen el glifo siguiente/anterior (información que la
     transcripción pierde)? Control: subtipos al azar / por posición en la línea.
-  - I2: RITMO DE PLUMA (mojadas): saltos de oscuridad de la tinta a lo largo de la línea = recargas. ¿Caen en fronteras concretas (qo|, |aiin, ch|e…)? Un
+  - I2 [EN CURSO → E104 paso 1: orden en la oscuridad, signo opuesto al control] RITMO DE PLUMA (mojadas): saltos de oscuridad de la tinta a lo largo de la línea = recargas. ¿Caen en fronteras concretas (qo|, |aiin, ch|e…)? Un
     cifrador que consulta su tabla pararía en las fronteras de unidad del cifrado verboso. Control: manuscrito latino de la época (dominio público). Antes:
     comprobar que el JPEG conserva los matices de tinta.
   - I3 [PRELIMINAR → E103: aprieta el último hueco; la idea no discrimina copia/cifrado salvo anticipación] FINAL DE LÍNEA: ¿se aprietan o estiran glifos y huecos al acercarse al margen? (planificar = copiar; no planificar = componer/cifrar al vuelo).

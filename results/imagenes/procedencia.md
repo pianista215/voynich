@@ -27,3 +27,13 @@ Misma numeración NNN que Commons en estas páginas; folio comprobado por el nú
 | f107r | 191 | 2641x3787 | 3f51e3a50785d854b056d708b339e6371dedb663a16fdad8f17ce9bad5bf3ee0 |
 | f111r | 195 | 2622x3783 | 4a61a4dd3c6bed6cbe4308b6df184667d51bb34bba900316d87c5fe221d953be |
 | f112v | 198 | 2664x3697 | 5797afbb3835e904e51b2e9e072f2af88897c583ac8efd5fbc4bf01b0848b1ed |
+
+## Control para I2 (ritmo de pluma): Free Library of Philadelphia, Lewis E 246 (archive.org «lewis_e_246»)
+Nicolás de Lira, De differentia translationis…; Alemania, s. XIV-XV; latín, cursiva gótica, una columna. Dominio público (Public Domain Mark 1.0). Descargadas 2026-12-25 las imágenes 0030, 0031, 0060, 0061 (jp2 11884×15001) y reducidas al 30 % (x-altura comparable a las fotos del Voynich) en data/raw/imagenes/control_lewis_e_246/r*.jpg.
+
+| archivo | px | sha256 |
+|---|---|---|
+| r0030.jpg | 3565x4500 | 993f22a7c2df10374f4b3b10a713b2174f9ee9f815717e4b588a094cd47a2ea8 |
+| r0031.jpg | 3565x4500 | 48cb0e417143f5592a33709d0bd9cec32cf69603eb200c8d247c49de2bfc1d05 |
+| r0060.jpg | 3565x4500 | 8c9f6c170c9581f5c94d828e4f77a648ccf12bee845babb68e820caac197ea3a |
+| r0061.jpg | 3565x4500 | 70f3f82f6050ea80279297f28686963c8bb35c2613b8d7f3548751498e43ad04 |

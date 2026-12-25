@@ -1255,6 +1255,8 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   cribs 5, multi 8, posicional 12, anillos 13 (CPU), slots 18, brutal 38, pum ~160, transp ~300 → ~570 h (~3,5 semanas).
 - **Lanzamiento**: `config/relevo.txt` (`flandes_gpu`, `flandes_cpu` como cadena larga), delante de `kl2_*`, con requisito "no queda ningún trabajo KL2
   sin empezar" (`scripts/sin_pendientes.py kl2 --solo-pending`) y fin "no queda nada `_flandes` pendiente". Así la GPU entra sola en cuanto acaba el KL2.
+- **Primeros resultados (2026-12-25 20:50, decisión 15)**: arrancó solo a las 19:15 (GPU) tras el KL2; terminadas explore, anagram, aprendido, cribs_anagram y
+  anillos_espacio (mucho más rápido de lo estimado). 344 configuraciones con control: 0 hallazgos; mejor delta de legibilidad +0,097 (pcd y gml, f105r), por debajo de 0,15; textos de bucle de sílabas.
 
 ### E98 · T9 «Lupa que se desplaza»: ¿bloques de k glifos alineados con el principio de línea? (2026-12-25) · `scripts/analisis/lupa.py` → `results/lupa.md`, `.json`
 - Idea del usuario: un aparato o plantilla que recorre la línea y convierte cada letra en k glifos seguidos, con espacios falsos. Si la ventana arranca

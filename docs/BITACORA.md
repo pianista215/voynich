@@ -1276,6 +1276,12 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   - T6 · Plantilla SIN imagen: detección del "peine" de posiciones (anotada abajo). Minutos-horas.
   - T7 · Prisma SIN imagen: gramáticas trazo → letra (anotada abajo). Minutos-horas.
   - T8 · Re-archivar el repositorio en Software Heritage tras cada resultado grande (pedir el OK antes: es un envío a un servicio externo).
+  - T9 · "LUPA QUE SE DESPLAZA" (usuario 2026-12-25: quizá lo cifraron en un borrador con un aparato o una plantilla y luego lo copiaron en limpio, lo
+    que explicaría que no haya correcciones; al mover la lupa varios glifos darían una letra y los espacios cambiarían de sitio). Lo que importa es la REGLA
+    que aplicaba el aparato, que queda congelada en la copia: agrupación de glifos que depende de la POSICIÓN en la línea y espacios que no son fronteras.
+    Prueba barata: si una ventana de ancho fijo recorre la línea (k glifos = 1 letra, ignorando espacios), los k-gramas alineados con el principio de línea
+    (desfase 0 mod k) tendrían menos tipos y más estructura que los desalineados (desfase 1..k−1): buscar ese efecto de FASE para k = 2, 3, 4, contando
+    glifos y también anchos aproximados; control: texto cifrado así (debe salir la fase) y su Markov (no debe). Minutos.
   - (Ya anotadas: lenguas de Flandes; imágenes.)
 - **IDEA (usuario 2026-12-25): un PRISMA o una LENTE que convierta los glifos en letras latinas** ("algunas se parecen mucho y otras quizás con
   difracción o refracción de una lente podrían alterarse"). Física: un prisma, una lente o un espejo cambian la GEOMETRÍA (voltear, girar, estirar o

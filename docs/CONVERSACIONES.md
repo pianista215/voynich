@@ -581,3 +581,8 @@ manifiesto).
 - 2026-12-25: E96 completo (concordancia de terminaciones con tamaño de lengua en B). Usuario: "Me parece bien. Prepara eso [E96b] y anota a la lista ver
   cómo podemos hacer lo que te comenté antes de las imágenes. Piensa más tareas y añádelas para hacerlas cuando tengamos hueco." → E96b preparado y lanzado;
   tarea de imágenes (catálogo Yale 2002046, licencia por confirmar, pedir permiso antes de descargar) y tareas T1-T8 en BITACORA.
+
+- 2026-12-25: usuario: "¿Cómo lo escribes [con aparato óptico o plantilla] para no liarte? Quizás lo hicieron primero en otra parte y lo copiaron y eso explica que
+  no haya correcciones. Igual desplazando la lupa varios glifos daban una letra o un espacio se movía de sitio." → respuesta: borrador + copia en limpio es la
+  práctica normal; el aparato solo actúa al cifrar y su regla queda congelada; se traduce en cifrado verboso con espacios falsos y agrupación por posición
+  (lo que más queda por probar). Anotada T9 (efecto de fase de una ventana fija).

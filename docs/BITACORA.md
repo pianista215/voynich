@@ -1240,6 +1240,27 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   (1) **neerlandés del s. XV**, (2) **bajo alemán medio** (lengua de la Hansa, muy usada en Brujas; `gmh` es alto alemán), (3) **picardo** (francés del
   norte). Cada lengua nueva = buscar corpus de dominio público, modelo, control positivo y replanificar TODAS las campañas (~10.000 trabajos por lengua).
 - **IDEA (usuario 2026-12-24): palabras MEDIANAS (6-8 glifos) en vez de las gigantes**, ver la nota de abajo y E95 cuando se prepare.
+- **IDEA (usuario 2026-12-25): un PRISMA o una LENTE que convierta los glifos en letras latinas** ("algunas se parecen mucho y otras quizás con
+  difracción o refracción de una lente podrían alterarse"). Física: un prisma, una lente o un espejo cambian la GEOMETRÍA (voltear, girar, estirar o
+  comprimir en un eje, desplazar, bordes de color); la difracción no cambia la forma de una letra. Clave del análisis: si el aparato convierte cada glifo
+  SIEMPRE en la misma letra, es una sustitución simple y no cambia la estadística: la entropía del Voynich (h2 2,3 frente a ~3 de las lenguas) la descarta
+  sea cual sea la forma, y la lectura directa por parecido (E46) da galimatías. Solo sobrevive si el aparato JUNTA o PARTE trazos (varios glifos → una
+  letra, como los palotes `i`/`in`/`iin` → m/n/u de la letra gótica, o `c`+`h` → otra letra): eso es un cifrado verboso hecho "de trazos".
+  Cómo abordarlo SIN imagen: (a) pasar EVA a trazos (EVA ya describe la forma: `i` = palote, `c`/`e` = curvas, `ch` = dos curvas unidas…) y probar
+  gramáticas trazo → letra al estilo de la letra gótica (contar palotes; curvas + palote = a/d…), midiendo si la entropía sube hacia la de una lengua
+  (como E16/E19) y, si sube, atacar con el solver; (b) usar esas lecturas como pistas (cribs) en el solver homofónico. CON imagen (hace falta descargar
+  los escaneos de la Beinecke: pedir permiso antes): comparar la forma de cada glifo con la minúscula latina del s. XV bajo una misma transformación
+  (espejo, giro, compresión en un eje); si una sola transformación acerca muchos glifos a letras distintas, sería un indicio. PENDIENTE DE PROPONER.
+- **IDEA (usuario 2026-12-25): una PLANTILLA (rejilla) que se pone sobre el texto y deja ver solo algunos glifos o palabras**, quizá sobre varias líneas
+  a la vez, con la letra alta inicial de párrafo como marca para apoyarla. Nota histórica: la rejilla documentada es la de Cardano (1550), posterior a
+  nuestra ventana, aunque una plantilla sencilla no exige teoría. Antecedente: E67 (mensaje solo en el primer/último glifo de línea, letras altas: nada).
+  Cómo abordarlo SIN imagen: (a) DETECTAR antes de atacar: si hay rejilla, unas posiciones fijas (línea k del párrafo × palabra j, o columna de glifo
+  aproximada sumando anchos típicos de glifo) llevan el mensaje y el resto es relleno; esas posiciones deberían tener estadística DISTINTA (entropía,
+  vocabulario) y repetirse igual en todos los párrafos contando desde la letra alta. Medir cada posición frente a las demás, separando los efectos ya
+  conocidos de principio y final de línea, con y sin letra alta, y con control (texto de lengua con un mensaje metido en posiciones fijas de una
+  plantilla inventada: debe salir el "peine" de posiciones). (b) Si aparece un peine, extraer esa secuencia y atacarla con el solver (como E67).
+  Dificultad: el texto rodea los dibujos y las líneas tienen largos distintos, y sin coordenadas la posición horizontal es aproximada. CON imagen:
+  posiciones x-y reales de cada glifo (de los escaneos) para buscar agujeros por posición física. PENDIENTE DE PROPONER.
 - **IDEA (usuario 2026-12-24, tras E95b): ¿las terminaciones del Voynich (-edy, -eedy, -dy, -aiin, -ain, -ey, -ol) tienen sentido
   MORFOSINTÁCTICO?** (desinencias verbales, plurales, casos). E95b mostró que esas familias "encajan" con la morfología de las lenguas reales.
   Pensar cómo sacar algo: (a) separar raíz + terminación en las palabras del Voynich y medir si la terminación depende de la palabra ANTERIOR o

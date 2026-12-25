@@ -212,7 +212,7 @@ def concordancia(lines, seed=0, bloque=20):
     las parejas de palabras a distancia de edición <= 1 (copias con un glifo cambiado). La concordancia gramatical cae con la distancia; un
     efecto de página o de tema, no."""
     parse, eleg, sig, C = segmenta(lines)
-    sid = {s: i for i, s in enumerate(sorted(eleg, key=lambda x: (len(x), str(x))))}
+    sid = {s: i for i, s in enumerate(sorted(eleg, key=lambda x: (len(x), str(x))))}; inv = {i: s for s, i in sid.items()}
     toks = []                      # (línea, posición, raíz, terminación, clase de posición, palabra)
     for li, ln in enumerate(lines):
         n = len(ln)
@@ -241,7 +241,11 @@ def concordancia(lines, seed=0, bloque=20):
                 gid, base = refs[ref]; real = _mi(suf[P[sel, 0]], suf[P[sel, 1]]); perm = []
                 for _ in range(NPERM):
                     s2 = np.empty_like(suf); s2[base] = suf[np.lexsort((rng.random(len(suf)), gid))]
-                    perm.append(_mi(s2[P[sel, 0]], s2[P[sel, 1]]))
+                    if sel_nom == "sinvar":   # el MISMO filtro en el texto barajado (si no, el filtro solo en el real fabrica exceso: revisión 2026-12-25)
+                        sel2 = ~np.array([_cerca(toks[i][2] + inv[s2[i]], toks[j][2] + inv[s2[j]]) for i, j in pares])
+                        perm.append(_mi(s2[P[sel2, 0]], s2[P[sel2, 1]]))
+                    else:
+                        perm.append(_mi(s2[P[sel, 0]], s2[P[sel, 1]]))
                 sd = float(np.std(perm)) or 1e-9
                 r[f"d{d}/{sel_nom}/{ref}"] = {"exceso": round(real - float(np.mean(perm)), 4), "z": round((real - float(np.mean(perm))) / sd, 1)}
     return r
@@ -325,7 +329,8 @@ def main():
     redes = {nom: red(tx, N_V) for nom, tx in textos.items() if not nom.endswith("/s2")}
     redL = {l: red(textos[f"L/{l}"], N_L) for l in langs}
     rng = np.random.default_rng(0)
-    fuentes = [n for n in redes if n.startswith(("V/", "CP/", "L/")) or (n.startswith("M3/V/") and n.endswith("/s1"))]
+    # la prueba 3 no supera su control (revisión 2026-12-25): solo se deja constancia con pocas fuentes y reinicios (era ~2 h)
+    fuentes = [n for n in redes if n.startswith("V/") or (n.startswith("M3/V/") and n.endswith("/s1")) or n in ("CP/la/mono", "CP/la/homo30", "CP/it/homo30")]
     for src in fuentes:
         topV, JV = redes[src]
         if len(topV) < N_V:
@@ -335,7 +340,7 @@ def main():
             topL, JL = redL[l]
             if len(topL) < N_L:
                 continue
-            s, pi = empareja(JV, JL, rng, reinicios=10 if a.rapido else 40)
+            s, pi = empareja(JV, JL, rng, reinicios=10)
             R["empareja"][src][l] = {"corr": round(s, 3), "mapa": {nombre(topV[i]): nombre(topL[j]) for i, j in enumerate(pi)}}
         paso()
         print(f"  {src}: " + " ".join(f"{l} {v['corr']:.2f}" for l, v in R["empareja"][src].items()), flush=True)

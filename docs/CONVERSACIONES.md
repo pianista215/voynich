@@ -573,3 +573,7 @@ manifiesto).
 - 2026-12-25: "Continuamos" → todo reanudado (vigía, autosave, cadenas KL2, relevo). Propuesto E96 (terminaciones como gramática: paradigmas, concordancia,
   emparejar con las lenguas). Usuario: "Adelante prepáralo" → preparado, revisado (emparejar no supera su control; léxico ciego con 40 homófonos) y lanzado.
   E84b terminado: sin señal, como E84.
+
+- 2026-12-25: usuario: dos ideas "aunque no podemos atacarlas sin imagen": (1) un prisma/lente que convierta los glifos en letras latinas; (2) una
+  plantilla (rejilla) sobre el texto, quizá sobre varias líneas, con la letra alta como apoyo. "Anota estas ideas y dale una vuelta a cómo podríamos
+  abordarlas" → anotadas en BITACORA (pendientes), cada una con una vía SIN imagen y otra CON imagen.

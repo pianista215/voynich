@@ -612,3 +612,8 @@ manifiesto).
   control positivo falla: la herramienta no separa glifos conocidos); E103 (I3) final de línea preliminar, la idea no discrimina copia/cifrado.
 - 2026-12-25: usuario: "Claro descarga" (manuscrito de control para I2) → Lewis E 246 (Filadelfia, latín, dominio público), 4 páginas. E104: la oscuridad de la
   tinta del Voynich sube de golpe y baja poco a poco (6 de 9 páginas, como recargas); el control sale al revés: pendiente de revisar a ojo.
+- 2026-12-25 22:45: usuario: "Paramos todo. Toca dormir" → parada nocturna: relevo (4628) primero, cadenas flandes GPU/CPU (98816, 98980), SIGINT a las dos
+  búsquedas de `posicional_flandes` (checkpoints batch.npz y batch_cpu.npz de 22:45; 32 'running' se retoman), autosave y vigía; refind/export/auditoría
+  (6 resultados con NaN ya conocidos). Flandes: hechas cribs_anagram, aprendido, anillos_espacio, explore, anagram, cribs, multi; posicional 160/288.
+  AL REANUDAR: vigía, autosave, las dos cadenas `cola.sh` de flandes (línea de config/relevo.txt; la GPU con `scripts/cola.sh …`, la CPU con
+  `WORKER=cpu THREADS=22 scripts/cola.sh …`) y el relevo el ÚLTIMO.

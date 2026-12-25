@@ -1,4 +1,4 @@
-# Auditoría de cobertura (2026-12-24 19:16)
+# Auditoría de cobertura (2026-12-25 22:45)
 
 ## 1. Pendientes sin modelo de lengua
 - ninguno ✅
@@ -6,57 +6,71 @@
 ## 2. Estados incoherentes
 - 'done' sin resultado: 0 ✅
 - resultados con NaN: 6 ❌ [66804, 66984, 75099, 82991, 83031, 129686]
-- 'running' ahora: {'gpu': 16} (≤ 16 por trabajador = 1 lote)
+- 'running' ahora: {'cpu': 16, 'gpu': 16} (≤ 16 por trabajador = 1 lote)
 
 ## 3. Reales sin control encolado (nunca podrían ser hallazgo)
 - ninguno ✅
 
 ## 4. Cobertura de lenguas por campaña
-- alberti: faltan oc, dum
-- alberti_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- anagram: faltan fr, oc, dum
-- anagram_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum
-- anagram_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- anillos: faltan fr, oc, dum
-- anillos_brutal: faltan oc, dum
-- anillos_brutal_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- anillos_espacio: faltan oc, dum
-- anillos_espacio_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- anillos_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum
-- anillos_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- aprendido: faltan oc, dum
-- aprendido_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- brutal: faltan fr, oc, dum
-- brutal_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum
-- brutal_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- comun: faltan oc, dum
-- comun_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- cribs: faltan oc, dum
-- cribs_anagram: faltan oc, dum
-- cribs_anagram_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- cribs_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- explore: faltan oc, dum
-- explore_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- multi: faltan fr, oc, dum
-- multi_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum
-- multi_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- posicional: faltan fr, oc, dum
-- posicional_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum
-- posicional_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- posicional_progresivo: faltan oc, dum
-- posicional_progresivo_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- pum: faltan oc, dum
-- pum_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- slots: faltan oc, dum
-- slots_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
-- transp: faltan oc, dum
-- transp_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr
+- alberti: faltan oc, dum, nl_xv, gml, pcd
+- alberti_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- anagram: faltan fr, oc, dum, nl_xv, gml, pcd
+- anagram_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
+- anagram_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum, nl_xv, gml, pcd
+- anagram_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- anillos: faltan fr, oc, dum, nl_xv, gml, pcd
+- anillos_brutal: faltan oc, dum, nl_xv, gml, pcd
+- anillos_brutal_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- anillos_espacio: faltan oc, dum, nl_xv, gml, pcd
+- anillos_espacio_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
+- anillos_espacio_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- anillos_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
+- anillos_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum, nl_xv, gml, pcd
+- anillos_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- aprendido: faltan oc, dum, nl_xv, gml, pcd
+- aprendido_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
+- aprendido_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- brutal: faltan fr, oc, dum, nl_xv, gml, pcd
+- brutal_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
+- brutal_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum, nl_xv, gml, pcd
+- brutal_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- comun: faltan oc, dum, nl_xv, gml, pcd
+- comun_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- cribs: faltan oc, dum, nl_xv, gml, pcd
+- cribs_anagram: faltan oc, dum, nl_xv, gml, pcd
+- cribs_anagram_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
+- cribs_anagram_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- cribs_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
+- cribs_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- explore: faltan oc, dum, nl_xv, gml, pcd
+- explore_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
+- explore_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- multi: faltan fr, oc, dum, nl_xv, gml, pcd
+- multi_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
+- multi_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum, nl_xv, gml, pcd
+- multi_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- posicional: faltan fr, oc, dum, nl_xv, gml, pcd
+- posicional_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
+- posicional_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum, nl_xv, gml, pcd
+- posicional_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- posicional_progresivo: faltan oc, dum, nl_xv, gml, pcd
+- posicional_progresivo_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- pum: faltan oc, dum, nl_xv, gml, pcd
+- pum_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
+- pum_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- slots: faltan oc, dum, nl_xv, gml, pcd
+- slots_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
+- slots_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- transp: faltan oc, dum, nl_xv, gml, pcd
+- transp_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
+- transp_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
 
-## 5. Casi hallazgos (≥ mitad de un umbral, word_z ≥ 1): 957
+## 5. Casi hallazgos (≥ mitad de un umbral, word_z ≥ 1): 986
 Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbral.
 
 | job | campaña | página | esquema | dir | lengua | modo | pos/crib | ΔL | Δwz | wz | largas | inicio |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| #134332 | anillos_espacio_flandes | f111r | eva | rev | pcd | mono p3 | esp:alt:e3/none | +0.936 | +2.3 | 2.3 | 0 | `cltxqlocltiuetleewhqwquemuoiclemeuooiryslenayaiuooie` |
 | #67378 | anillos_espacio | f111r | eva | rev | gp | mono p4 | esp:alt:e3/none | +0.562 | +3.3 | 3.3 | 0 | `omaunpaomarenfunnimhihengmerynagameerdsinawfsfrmeera` |
 | #66670 | anillos_espacio | f105r | eva | rev | gl_pt_xv | mono p2 | esp:alt/none | +0.618 | +1.2 | 1.2 | 0 | `khubiksxmyfgydannkcklltahiunaiftahztuhnahztahounaiunwbghztahylltunahin` |
 | #126360 | anillos_brutal_nuevas | f108r | glyph | rev | dum | homo p1 | alt/none | +0.508 | +2.3 | 2.1 | 4 | `hareinwaeruninerheereurerahersiineiheerwurrreraheerwurreiheerenurerahe` |
@@ -75,6 +89,7 @@ Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbr
 | #98469 | transp | f58v | glyph | rev | it | mono p1 | none/none | +0.143 | +4.0 | 2.0 | 2 | `arenbrdirbaqpiaatuelarselocoepdilobnelerenelaioselelolielarsiecosaroli` |
 | #106848 | pum | f105r | glyph | wordrev | gp | homo p1 | none/none | +0.052 | +4.9 | 3.7 | 5 | `eraauaessenrrmeosseodraaarrouserrouiassuoooserrioetieenseeosesseiueuee` |
 | #67398 | anillos_espacio | f111r | eva | rev | gl_pt_xv | mono p2 | esp:alt:e3/none | +0.439 | +0.9 | 1.3 | 0 | `xhwnahoxhwzmscessandadmsbaowzyxbxaoowinuyxpknkwaoowxsfnapaogpqogaesffn` |
+| #134377 | explore_flandes | f58r | eva | fwd | pcd | homo p1 | none/none | +0.023 | +5.1 | 1.5 | 2 | `lesuienaesieauieetesenuieuieauiensieneetenetenstsietenesulieenuilesuie` |
 | #61249 | anillos | f105r | glyph | fwd | gp | mono p3 | alt:e2/none | +0.388 | +1.4 | 1.1 | 5 | `assitanoyreduurepassirpouuurxanasxlassiouutrassianetrtquuxrurouurnassi` |
 | #19765 | pum | f58v | glyph | fwd | la | mono p1 | none/none | +0.103 | +4.2 | 2.7 | 3 | `depecabinobinoexuabiabueiubilinoinesyinoinamdielfinotrlaednssiesstdeiu` |
 | #63929 | anillos | f111r | eva | fwd | osp_xv | mono p2 | alt:e3/none | +0.383 | +1.4 | 1.2 | 1 | `emiunmicosdiosomirmircamirlondiadirredirosdirasusoydiracodirreauerraue` |
@@ -95,7 +110,5 @@ Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbr
 | #103851 | pum | f111r | eva | rev | osp_xv | mono p1 | none/none | +0.112 | +3.7 | 2.8 | 3 | `diasblciadsiatlmiulblisonomnlibcliruoconnbllistarepodaidblilonlbiseres` |
 | #104835 | pum | f58r | eva | wordrev | fr | mono p1 | none/none | +0.052 | +4.3 | 2.0 | 2 | `asgrantntgandntrecalaantgantrandrelaeueuanduansteintraenteleloeloesant` |
 | #105637 | pum | f58v | eva | wordrev | gp | mono p1 | none/none | +0.049 | +4.3 | 2.7 | 4 | `ramouidaapessyguyssepaorpeliuafeoreporepertessyapalsetlaliuuessysemoot` |
-| #102442 | pum | f58v | glyph | rev | osp_med | homo p1 | none/none | +0.056 | +4.2 | 3.4 | 2 | `eanlsunsinauntrodadeetuotanteaarssetrotaedsseoenetsustuelaenaeaunotass` |
-| #101805 | pum | f58v | eva | rev | osp_xv | mono p1 | none/none | +0.025 | +4.5 | 3.8 | 4 | `reenpasaanoirnemsnntendeesillegdiryearaotauppeirbraeliteuelbntriayauil` |
 
 **Problemas de cobertura: 6**

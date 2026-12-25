@@ -22,6 +22,11 @@ VMS = [RAIZ / f"data/raw/imagenes/ia_fhd/{f}.jpg" for f in I.FOLIOS]
 CTL = sorted((RAIZ / "data/raw/imagenes/control_lewis_e_246").glob("r*.jpg"))
 
 
+def ndi_dilata(m):
+    from scipy import ndimage as ndi
+    return ndi.binary_dilation(m, iterations=3)
+
+
 def lineas_rectas(ink, caja):
     """Control (página pautada, líneas rectas): ángulo global que hace más nítido el perfil horizontal de la tinta y picos del perfil."""
     from scipy import ndimage as ndi
@@ -56,6 +61,10 @@ def perfiles(ruta, recta=False):
     ink, g = I.tinta(im)
     lab, comps = I.componentes(ink)
     caja = I.bloque(ink, comps)
+    # tinta ROJA fuera (centros de las estrellas del Voynich, rúbricas y calderones del control): R-G por encima del p95 de la página + 12
+    rg = im[..., 0] - im[..., 1]
+    rojo = rg > (np.percentile(rg[ink], 95) + 12)
+    ink_osc = ink & ~ndi_dilata(rojo)
     if recta:
         lins, paso, hcu = lineas_rectas(ink, caja)
     else:
@@ -67,11 +76,11 @@ def perfiles(ruta, recta=False):
         v = np.full(len(xs), np.nan); n = np.zeros(len(xs))
         for k, x in enumerate(xs):
             t = int(yc[k] - 0.6 * hcu); b = int(yc[k] + 0.6 * hcu)
-            col = g[t:b, x][ink[t:b, x]]
+            col = g[t:b, x][ink_osc[t:b, x]]
             if len(col) >= 2:
                 q = np.sort(col)[: max(1, int(0.3 * len(col)))]
                 v[k] = 255 - q.mean(); n[k] = len(col)
-        out.append(dict(xs=xs, osc=v, n=n, hcu=hcu))
+        out.append(dict(xs=xs, osc=v, n=n, hcu=hcu, yc=yc))
     return out, hcu
 
 
@@ -124,6 +133,25 @@ def palabras_osc(perf, hcu, hueco=0.5):
     return lineas
 
 
+def palabras_e99(perf, folio):
+    """Voynich: oscuridad de las palabras de ZL colocadas en E99 (sin estrellas ni restos del margen)."""
+    d = json.load(open(RAIZ / "results/imagenes/palabras.json"))["paginas"][folio]["palabras"]
+    por = {}
+    for w in d:
+        if not (0.75 <= w["ancho_rel"] <= 1.33):
+            continue
+        por.setdefault(w["linea_img"], []).append(w)
+    lineas = []
+    for li in sorted(por):
+        p = perf[li - 1]
+        ws = sorted(por[li], key=lambda w: w["x0"])
+        vals = [float(np.nanmean(p["osc"][max(0, w["x0"] - p["xs"][0]):max(0, w["x1"] - p["xs"][0])])) for w in ws]
+        vals = [v for v in vals if np.isfinite(v)]
+        if len(vals) >= 3:
+            lineas.append(vals)
+    return lineas
+
+
 def asimetria(lineas):
     d = np.concatenate([np.diff(l) for l in lineas])
     d = d[np.isfinite(d)]
@@ -143,7 +171,7 @@ def main():
             print(f"{nombre} {r.stem}: líneas {len(perf)}, oscuridad media {np.nanmean(allv):.1f}, sd dentro de línea {dentro:.1f}, sd entre medias de línea {np.nanstd(medias):.1f}")
             if "--dibuja" in sys.argv:
                 dibuja(perf, hcu, SCR / f"pluma_{nombre}_{r.stem}.png")
-            L = palabras_osc(perf, hcu, hueco=0.5 if nombre == "voynich" else 0.12)  # umbral que da el nº de palabras real (Voynich ≈ ZL; control ≈ 9-10 por línea)
+            L = palabras_e99(perf, r.stem) if nombre == "voynich" else palabras_osc(perf, hcu, hueco=0.12)  # umbral que da el nº de palabras real (Voynich ≈ ZL; control ≈ 9-10 por línea)
             sk, d = asimetria(L)
             # nulo: asimetría de las diferencias con las palabras barajadas dentro de cada línea
             rng = np.random.default_rng(0); nul = []

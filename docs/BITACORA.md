@@ -1341,6 +1341,10 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   en 7 de 9 (la línea no empieza tras recargar); en el control sin patrón.
 - Conclusión provisional: hay estructura de orden en la oscuridad en los dos (muy por encima del azar) con signo opuesto. El positivo del Voynich encaja
   con recargas; el negativo del control no tiene explicación todavía (¿saturación de la tinta muy oscura, otra pluma/tinta, rúbricas en rojo?).
+  **Revisión a ojo (f107r)**: 2 de los 5 mayores saltos eran las ESTRELLAS del margen (centro rojo) tomadas por palabras. Corregido: tinta roja fuera
+  (R−G > p95 de la página + 12; también rúbricas del control) y, en el Voynich, solo las palabras ZL de E99 (ancho 0,75-1,33×). **Resultado corregido**:
+  Voynich +0,29…+0,64 en las mismas 6 páginas (nulo ±0,12-0,17; z ≈ 2-5), ≈ 0 en f104v, f106r, f111r (los negativos eran artefactos); control
+  −1,18 / −0,36 / −0,23 / +0,06. La primera palabra de línea ya no sale más clara (era la estrella). Sigue: ¿por qué el control no da positivo?
   PENDIENTE antes de interpretar: revisar a ojo los saltos grandes (¿parecen recargas?), normalizar por tipo de glifo y bajar al nivel de glifo para ver
   en qué fronteras caen (hipótesis del cifrado verboso).
 

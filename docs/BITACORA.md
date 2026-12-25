@@ -1141,6 +1141,8 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   y sin letra alta, sobre E61 (`numeros.py`) y E54 (`pareja.py`) → `*_fusx(_sm).jsonl` (`scripts/cola_fusx.sh`, ~13 h). Tipos de palabra: 7.248 → 4.470
   (fusión de E69) → 3.882. `ch`/`ee` NO se funde: choca con `e+` (que ya junta e/ee/eee). Revisión: `numeros.py` lee el texto por su cuenta; se le añadió
   `VMS_SIN_MAYUS` y se comprobó que da las mismas palabras que `pareja.voynich_lines` en A y B, con y sin letra alta.
+- **Resultado E84b (2026-12-25 10:36, 146/146, commit a53a895)**: SIN SEÑAL, igual que E84. Sin letra alta `daiin` queda primera en 9 de 146 (azar ≈ 7;
+  con letra alta 7), margen máximo 0,0036 (`A/gmh/und`; el criterio pedía ≥ 0,03 y texto legible), 102 de 146 del puesto 6 en adelante (con letra alta 103).
 
 ### E95 · Palabras MEDIANAS (6-8 glifos) como cribs + escalado tolerante (idea del usuario, 2026-12-24) · `scripts/familias.py`, `scripts/cola_familias.sh` → `results/familias.jsonl`, `.md`
 - Pregunta (usuario): "en lugar de las ultra largas, las que son largas pero tienen pinta de normales, 7 caracteres o así". Datos: 6 glifos 1.776 tipos
@@ -1171,6 +1173,23 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   orden 3 tiene algo menos de estructura que B (V 142-156 frente a 158, U 571-600 frente a 609), así que los 3-5 puntos que le faltan caben en esa diferencia.
 - **Conclusión: el margen de E95 en la sección B es un ARTEFACTO** de las familias y terminaciones de las palabras del Voynich, no una lengua. E95 sin señal.
   Lección: los recuentos por diccionario necesitan también un control negativo con la ESTRUCTURA del Voynich (no solo pseudodiccionarios y cifrado de texto real).
+
+### E96 · ¿Las terminaciones del Voynich son GRAMÁTICA? (idea del usuario 2026-12-24, aprobada 2026-12-25) · `scripts/analisis/morfologia.py`, `scripts/cola_morfologia.sh` → `results/morfologia.md`, `.json`
+- Pregunta (usuario): "pensar si esas terminaciones podrían tener un sentido morfológico-sintáctico. Funcionar como verbos. O plurales… compararlo con las
+  terminaciones más comunes de los lenguajes que tenemos". Ya hecho antes: E50 (vecinas con el mismo final, exceso 1,05-1,12, no discriminaba), E51 (la
+  unidad es la rima -dy/-aiin), E55 (terminación = desinencia abreviada: nada), E89 (sufijos por tema: nada).
+- Método (igual para Voynich y lenguas): raíz + terminación (las 20 terminaciones de 0-4 unidades que más raíces comparten). (1) PARADIGMAS y **léxico** =
+  H(term | 2 últimas unidades de la raíz) − H(term | raíz entera): la raíz entera decide la terminación (domin-us/femin-a); (2) CONCORDANCIA: exceso de
+  información mutua terminación-terminación a distancia 1-3 en la línea, frente a barajar las terminaciones entre apariciones de la misma raíz y posición
+  de línea (global y dentro de bloques de 20 líneas), sin las parejas a un glifo de distancia (copias); (3) EMPAREJAR la red de terminaciones con cada lengua.
+  Controles: sustituto de Markov de orden 3 de cada texto (estructura sin gramática, E95b), control positivo cifrado (mono, homofónico 30 y 40, verboso;
+  2 semillas los duros), cruces entre lenguas. Voynich A y B × con/sin letra alta × con/sin glifos confundibles unidos.
+- **Revisión (versión rápida, 3 lenguas)**: segmentación sensata (latín -us -um -is -am -em -nt; Voynich -edy -dy -aiin -ain -ol -ar). Permutación por grupos
+  comprobada a mano. (1) Las medidas de paradigma NO separan latín de su Markov (el Markov da tantos paradigmas); **léxico sí**: Δ la +0,19, it +0,27, gmh +0,23,
+  latín verboso +0,59, homofónico 30 +0,09, **pero homofónico 40 +0,01** (no detecta con muchos homófonos); Voynich −0,05…+0,01. (2) Concordancia Voynich B
+  d1 +0,065 (sin copias; local +0,040), d2 +0,019, d3 +0,009 — mismo perfil de caída que el latín (+0,164 / local +0,083 / +0,045 / +0,009) a ~40 %;
+  Markov ≈ 0. (3) **Emparejar NO supera su control** (Markov = Voynich ≈ 0,84-0,94; homofónico acierta 0-10 %): no cuenta.
+- Lanzado a mano por encima de E94 (corto antes que largo) y en el relevo por si se interrumpe.
 
 ## Trampas conocidas (no volver a caer)
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.

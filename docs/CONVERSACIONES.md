@@ -569,3 +569,7 @@ manifiesto).
   tenemos." → anotado en BITACORA (pendientes, sin aprobar). "Acabamos por hoy, páralo todo después de anotar. Mañana más." → parada completa
   (relevo, E84b a medias, cadenas KL2, búsquedas con checkpoint, autosave y vigía). Al reanudar: vigía, autosave, las dos cadenas KL2 y el relevo
   el último (relanzará E84b, que retoma por results/bisagra_sm.jsonl).
+
+- 2026-12-25: "Continuamos" → todo reanudado (vigía, autosave, cadenas KL2, relevo). Propuesto E96 (terminaciones como gramática: paradigmas, concordancia,
+  emparejar con las lenguas). Usuario: "Adelante prepáralo" → preparado, revisado (emparejar no supera su control; léxico ciego con 40 homófonos) y lanzado.
+  E84b terminado: sin señal, como E84.

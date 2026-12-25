@@ -1304,6 +1304,15 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Siguiente paso propuesto: validarlo donde se sabe que hay duda (lecturas alternativas `[a:b]` de ZL y discrepancias ZL/IT2a: ¿la imagen apoya una de las
   dos más que el azar?) y mejorar el clasificador (más páginas, rasgos de trazo).
 
+### E101 · I0: ¿el clasificador de glifos ve la duda de los transcriptores? · `scripts/analisis/glifos.py` (`validar`) → `results/imagenes/glifos.json`
+- Pregunta: en las lecturas dudosas no se sabe cuál es la buena; la prueba es si la imagen es MÁS AMBIGUA entre las dos lecturas donde los transcriptores
+  dudan que en los glifos sin duda del mismo par. Margen = puntuación discriminante(lectura usada) − (la otra). Base: glifos sin disputa del mismo tipo frente
+  al mismo rival (mismo reparto de pares). Permutación de medianas (2000).
+- Resultado: **ZL frente a Takahashi (IT2a)**: 50 glifos (a/o 15, r/s 5, o/a 5, s/r 4, ch/sh 6, k/t 2…): margen 0,35 frente a 0,84, **p = 0,04**; la imagen
+  prefiere la otra lectura en el 40 % (base 30 %). **Alternativas `[a:b]` de ZL**: 21 glifos: 0,52 frente a 1,17, p = 0,14 (misma dirección, pocos casos).
+- Conclusión: el clasificador sigue la ambigüedad visual real (débil; 9 páginas). Para medir errores de transcripción hacen falta más páginas y mejor
+  clasificador. Sesgo conocido: el corte usa el ancho de la lectura ZL (favorece algo a ZL).
+
 ## Trampas conocidas (no volver a caer)
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.
@@ -1397,7 +1406,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
     glifos y también anchos aproximados; control: texto cifrado así (debe salir la fase) y su Markov (no debe). Minutos.
   - (Ya anotadas: lenguas de Flandes; imágenes.)
 - **TAREAS DE IMAGEN (usuario 2026-12-25: "anota todas y vete procediendo conforme vaya habiendo huecos")**, sobre E99/E100, en este orden:
-  - I0 [aprobada]: validar el clasificador de glifos donde se sabe que hay duda (lecturas `[a:b]` de ZL, discrepancias ZL/IT2a): ¿la imagen apoya una más que el azar?
+  - I0 [HECHO → E101: sí, débil, p = 0,04 con IT2a]: validar el clasificador de glifos donde se sabe que hay duda (lecturas `[a:b]` de ZL, discrepancias ZL/IT2a): ¿la imagen apoya una más que el azar?
   - I1: VARIANTES OCULTAS de glifo: agrupar por forma cada tipo (o, e, y, a, d…); ¿salen subtipos? ¿predicen el glifo siguiente/anterior (información que la
     transcripción pierde)? Control: subtipos al azar / por posición en la línea.
   - I2: RITMO DE PLUMA (mojadas): saltos de oscuridad de la tinta a lo largo de la línea = recargas. ¿Caen en fronteras concretas (qo|, |aiin, ch|e…)? Un

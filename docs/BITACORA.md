@@ -1396,6 +1396,17 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
     (desfase 0 mod k) tendrían menos tipos y más estructura que los desalineados (desfase 1..k−1): buscar ese efecto de FASE para k = 2, 3, 4, contando
     glifos y también anchos aproximados; control: texto cifrado así (debe salir la fase) y su Markov (no debe). Minutos.
   - (Ya anotadas: lenguas de Flandes; imágenes.)
+- **TAREAS DE IMAGEN (usuario 2026-12-25: "anota todas y vete procediendo conforme vaya habiendo huecos")**, sobre E99/E100, en este orden:
+  - I0 [aprobada]: validar el clasificador de glifos donde se sabe que hay duda (lecturas `[a:b]` de ZL, discrepancias ZL/IT2a): ¿la imagen apoya una más que el azar?
+  - I1: VARIANTES OCULTAS de glifo: agrupar por forma cada tipo (o, e, y, a, d…); ¿salen subtipos? ¿predicen el glifo siguiente/anterior (información que la
+    transcripción pierde)? Control: subtipos al azar / por posición en la línea.
+  - I2: RITMO DE PLUMA (mojadas): saltos de oscuridad de la tinta a lo largo de la línea = recargas. ¿Caen en fronteras concretas (qo|, |aiin, ch|e…)? Un
+    cifrador que consulta su tabla pararía en las fronteras de unidad del cifrado verboso. Control: manuscrito latino de la época (dominio público). Antes:
+    comprobar que el JPEG conserva los matices de tinta.
+  - I3: FINAL DE LÍNEA: ¿se aprietan o estiran glifos y huecos al acercarse al margen? (planificar = copiar; no planificar = componer/cifrar al vuelo).
+  - I4: COLOR: realce de canales para ver raspados, correcciones y repasos; tipo de errores corregidos (copista: glifos parecidos; cifrador: otros).
+  - I5: SESIONES DE TINTA por tono (párrafos, páginas; números de folio y estrellas): agrupar páginas escritas a la vez sin suponer el orden (decisión 14).
+  - I6: FOURIER de cada línea (periodicidades físicas de los trazos; se solapa con cuadrícula/lupa: la última).
 - **IDEA (usuario 2026-12-25): un PRISMA o una LENTE que convierta los glifos en letras latinas** ("algunas se parecen mucho y otras quizás con
   difracción o refracción de una lente podrían alterarse"). Física: un prisma, una lente o un espejo cambian la GEOMETRÍA (voltear, girar, estirar o
   comprimir en un eje, desplazar, bordes de color); la difracción no cambia la forma de una letra. Clave del análisis: si el aparato convierte cada glifo

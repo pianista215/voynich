@@ -605,3 +605,6 @@ manifiesto).
   (3.934 palabras, 98 %; control de alineación desplazada 0,62 frente a 0,09). Glifos dentro de la palabra: siguiente paso.
 - 2026-12-25: usuario: "Sigue" (glifos dentro de la palabra) → E100: 13.181 glifos colocados; clasificador por forma 53,5 % (cortes a partes iguales 39,6 %,
   azar 13,6 %). Aún no basta para medir errores de transcripción; propuesto validarlo con las lecturas dudosas de ZL y las discrepancias con IT2a.
+- 2026-12-25: usuario: "Qué cosas podríamos probar con la imagen…? frecuencias o colores" → propuestas: variantes ocultas de glifo, ritmo de pluma (mojadas
+  en fronteras de unidad del cifrado), final de línea, correcciones por color, sesiones de tinta, Fourier. Usuario: "Anota todas y vete procediendo conforme
+  vaya habiendo huecos" → tareas I0-I6 en BITACORA; orden: I0 (validación), I1, I2, I3, I4, I5, I6.

@@ -1275,6 +1275,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   con otra cosa (palabra, párrafo), ni anchos físicos de glifo (eso necesita las imágenes).
 
 ## Trampas conocidas (no volver a caer)
+- Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
   CoMMA tenía más firmas distintas y la reconstrucción de `la_abr` se quedó 4 h colgada sin error. Ahora guarda solo las más frecuentes (70 %).
@@ -1334,6 +1335,13 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   f111r); (3) segmentar líneas y glifos alineándolos con la transcripción ZL → posición x-y de cada palabra y glifo; (4) prisma: forma de cada glifo
   frente a la minúscula latina del s. XV bajo una transformación común; (5) plantilla: agujeros por posición física; (6) decisión 17: medir la forma de
   los glifos dudosos (a/o, e/c, r/s, número de `i`, espacios) para saber cuánto se equivoca la transcripción.
+  **[PASO 1-2 HECHO, 2026-12-25]** Usuario: "descarga… unas que tengan texto sobre todo más que dibujo". El robots.txt de Yale PROHÍBE `/manifests/` (y la
+  ficha del catálogo responde 202 vacío a clientes automáticos) → no usar Yale por programa (una petición al manifiesto se hizo antes de leer el robots.txt;
+  borrado sin usar). Fuente usada: **Wikimedia Commons**, «Voynich Manuscript (N).jpg» (escaneos Beinecke 2004, dominio público, 209 imágenes en orden,
+  ~1200×1536 px: x-altura de glifo ≈ 10-12 px, justo para segmentar). 7 páginas de casi solo texto en `data/raw/imagenes/commons/` (no versionado):
+  f58r, f58v, f104v, f105r, f106v, f111r, f112v; correspondencia N ↔ folio comprobada con la primera línea de ZL y el número escrito (N 115 = f58r,
+  186 = f104v, 187 = f105r, 195 = f111r, 198 = f112v). Procedencia y sha256: `results/imagenes/procedencia.md`. Para más resolución: el usuario puede bajar
+  a mano las de Yale desde su navegador (el robots.txt solo obliga a programas).
 - **TAREAS PARA LOS HUECOS (usuario 2026-12-25: "piensa más tareas y añádelas para hacerlas cuando tengamos hueco")**; cada una se prepara y revisa
   (decisión 15) antes de lanzarla, de la más corta a la más larga:
   - T1 · Concordancia A TRAVÉS del salto de línea (última palabra de una línea ↔ primera de la siguiente, y de párrafo a párrafo): en una lengua la frase

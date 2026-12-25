@@ -595,3 +595,7 @@ manifiesto).
 - 2026-12-25: usuario: "Sí por favor" (preparar T9, la lupa que se desplaza). → E98: `lupa.py`, controles positivos muy potentes (z 28-119, también con
   errores de transcripción y códigos con aspecto de Voynich); Voynich sin efecto de fase (z ≤ 3,5, como su Markov). Descartada una ventana fija de 2-4
   glifos que arranque en cada línea; no cubre unidades de largo variable ni ventana de corrido.
+
+- 2026-12-25: usuario: "Seguimos sin nada tangible no?" → sí, sin nada legible; E94 completo sin señal. Se le propone lo único con datos nuevos: las imágenes.
+- 2026-12-25: usuario: "Descarga me parece bien. Pero descarga unas que tengan texto sobre todo más que dibujo." → 7 páginas de casi solo texto de Wikimedia
+  Commons (dominio público; Yale prohíbe a programas el manifiesto IIIF): f58r, f58v, f104v, f105r, f106v, f111r, f112v. Resolución baja (~1536 px de alto).

@@ -599,3 +599,5 @@ manifiesto).
 - 2026-12-25: usuario: "Seguimos sin nada tangible no?" → sí, sin nada legible; E94 completo sin señal. Se le propone lo único con datos nuevos: las imágenes.
 - 2026-12-25: usuario: "Descarga me parece bien. Pero descarga unas que tengan texto sobre todo más que dibujo." → 7 páginas de casi solo texto de Wikimedia
   Commons (dominio público; Yale prohíbe a programas el manifiesto IIIF): f58r, f58v, f104v, f105r, f106v, f111r, f112v. Resolución baja (~1536 px de alto).
+- 2026-12-25: usuario: "Esa resolución no es bastante mala?" → sí para la forma de los trazos. Encontrada en archive.org una copia de las fotos Beinecke de
+  2014 a ~2650×3750 px (2,4×): 9 páginas de texto bajadas (f58r, f58v, f104v, f105r, f106r, f106v, f107r, f111r, f112v).

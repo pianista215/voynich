@@ -11,3 +11,19 @@ Resolución ~1150-1300 × 1536 px. Correspondencia comprobada a ojo con la prime
 | f106v | 190 | b41bd54c89803986eee6db885148bbc57c5cb4260bd04a7f31e96eaaca1c20e6 |
 | f111r | 195 | d7c9bb95fdab9e86e7eaeadd34f537005daef9ca3c1078711cc37bbbff10662f |
 | f112v | 198 | bf73784e126f7efc137b35fc8e5f855ce34d81d0d255b6971c84a23a3d7eda06 |
+
+## Alta resolución (archive.org, item «voynich-manuscript-fhd», «Voynich-New-NNN.jpg»)
+Copia de terceros (subida 2025-09-18) de las fotos de la Beinecke de 2014 (EXIF: Phase One IQ180, 2014-10-10). ~2650×3750 px (2,4× Commons; x-altura de glifo ≈ 25-30 px).
+Misma numeración NNN que Commons en estas páginas; folio comprobado por el número escrito y la primera línea de ZL. Dominio público (obra del s. XV; Commons las marca PD).
+
+| folio | NNN | px | sha256 |
+|---|---|---|---|
+| f58r | 115 | 2793x3749 | f576f65fe0933fe7dfb052650513b0e1ea52c458f7dbac5eeb87e1aba9c38b9e |
+| f58v | 116 | 2986x3769 | ea4e8b0f3f0f4623b53f6d80c16fa88485a1aa631679890afaa1cfbe170d56f7 |
+| f104v | 186 | 2744x3704 | 07e5828aee9f0db4b2793d28e2b015e89f973e8f02fd2b21554b76dec1237c3b |
+| f105r | 187 | 2662x3771 | 9844ce2f0a1150c8c41cd36b7aa6bb68eb4d46d397af50ca4ee60745a992d181 |
+| f106r | 189 | 2635x3787 | ffe6dcc100094e115e24aaba6b42e480437b7b8e031c3929cf901ab3e2f14a5c |
+| f106v | 190 | 2670x3697 | 84cec5d464bcd6bb39dfabe1f830c3dc8ada8a85c0dd8358d66f8c1b049eeb1d |
+| f107r | 191 | 2641x3787 | 3f51e3a50785d854b056d708b339e6371dedb663a16fdad8f17ce9bad5bf3ee0 |
+| f111r | 195 | 2622x3783 | 4a61a4dd3c6bed6cbe4308b6df184667d51bb34bba900316d87c5fe221d953be |
+| f112v | 198 | 2664x3697 | 5797afbb3835e904e51b2e9e072f2af88897c583ac8efd5fbc4bf01b0848b1ed |

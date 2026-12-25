@@ -1342,6 +1342,10 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   f58r, f58v, f104v, f105r, f106v, f111r, f112v; correspondencia N ↔ folio comprobada con la primera línea de ZL y el número escrito (N 115 = f58r,
   186 = f104v, 187 = f105r, 195 = f111r, 198 = f112v). Procedencia y sha256: `results/imagenes/procedencia.md`. Para más resolución: el usuario puede bajar
   a mano las de Yale desde su navegador (el robots.txt solo obliga a programas).
+  **Alta resolución (usuario: "Esa resolución no es bastante mala?")**: archive.org, item `voynich-manuscript-fhd` (213 «Voynich-New-NNN.jpg», copia de
+  terceros de las fotos Beinecke de 2014, EXIF Phase One IQ180 2014-10-10), ~2650×3750 px (2,4× Commons; x-altura ≈ 25-30 px, trazos nítidos). Misma
+  numeración NNN que Commons. 9 páginas de texto en `data/raw/imagenes/ia_fhd/`: f58r, f58v, f104v, f105r, f106r, f106v, f107r, f111r, f112v (folio
+  comprobado por el número escrito y la primera línea). USAR ESTAS; las de Commons quedan de respaldo.
 - **TAREAS PARA LOS HUECOS (usuario 2026-12-25: "piensa más tareas y añádelas para hacerlas cuando tengamos hueco")**; cada una se prepara y revisa
   (decisión 15) antes de lanzarla, de la más corta a la más larga:
   - T1 · Concordancia A TRAVÉS del salto de línea (última palabra de una línea ↔ primera de la siguiente, y de párrafo a párrafo): en una lengua la frase

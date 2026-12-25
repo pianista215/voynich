@@ -586,3 +586,8 @@ manifiesto).
   no haya correcciones. Igual desplazando la lupa varios glifos daban una letra o un espacio se movía de sitio." → respuesta: borrador + copia en limpio es la
   práctica normal; el aparato solo actúa al cifrar y su regla queda congelada; se traduce en cifrado verboso con espacios falsos y agrupación por posición
   (lo que más queda por probar). Anotada T9 (efecto de fase de una ventana fija).
+
+- 2026-12-25: usuario: "Prepáralo para que no se quede la gpu sin nada por favor" (lenguas de Flandes). → E97: corpus de neerlandés del s. XV, bajo alemán
+  medio (con recetarios médicos) y picardo desde archive.org (DBNL prohíbe bots: no usado), limpiados y revisados; controles positivos OK salvo `multi`
+  (que tampoco funciona en dum/fr/gmh: solo latín; anotado que ahí no descarta); el control destapó un corpus contaminado con alto alemán (corregido).
+  13 campañas `<c>_flandes` (17.436 trabajos, ~570 h) en el relevo: la GPU entra sola al acabar el KL2.

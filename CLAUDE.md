@@ -47,6 +47,9 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    **occitano** (`oc`: trovadores + Libre de Memorias 1389-1390, Wikisource multilingüe `lang: mul`; 198 k letras)
    y **neerlandés medio** (`dum`: Der Naturen Bloeme de Maerlant —historia natural—, Reynaerde, Elegast; 521 k
    letras) (E45).
+   Añadidas 2026-12-25 (E97, zona de Flandes): **neerlandés del s. XV** (`nl_xv`), **bajo alemán medio** de la Hansa (`gml`, con recetarios
+   médicos) y **picardo** (`pcd`). Corpus de OCR de archive.org limpiado por `scripts/corpus_flandes.py` (el bruto en `data/raw/ia/`). Campañas gemelas
+   `<c>_flandes`. OJO: el control positivo `multi` solo funciona en latín (96 %); en dum/fr/gmh/nl_xv/gml/pcd ~13-20 %: ahí `multi` sin señal NO descarta.
 7. **Venvs**: el `.venv` (2,9 GB) está en el repo porque el disco del home tiene espacio
    (64 GB libres). Si falta espacio, moverlo a `/media/pianista/Disco Viejo/ai`
    (NTFS + espacio en la ruta: usar symlink).
@@ -345,6 +348,9 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
   (E94, alfabeto ampliado con y sin letra alta, ~13 h). Variables: `VMS_SIN_MAYUS=1` (solo quita la letra alta; sufijo `_sm`, también en `numeros.py`),
   `VMS_FUSION_SUF` (sufijo propio para otra fusión: `_fusx`). Parar: matar su bash y su python por PID.
   También `scripts/cola_familias.sh` (E95, ~30 min, 4 procesos) y `scripts/cola_familias_neg.sh` (E95b, control negativo con texto sintético tipo B), antes que E84b.
+- **Lenguas de Flandes (E97, aprobado 2026-12-25)**: `flandes_gpu` y `flandes_cpu` en `config/relevo.txt` (cadenas `cola.sh` con las 13 gemelas
+  `<c>_flandes`, ~570 h), delante de `kl2_*`: arrancan solas cuando no queda ningún trabajo KL2 sin empezar (`scripts/sin_pendientes.py kl2 --solo-pending`).
+  Parada y reanudación como cualquier `cola.sh` (misma lista: ver la línea en `config/relevo.txt`).
 - **Todo script nuevo de CPU lleva `CpuGuard(cfg, aux=True)`** (aux: reanuda a 78 °C, no a 72; encima del KL2 la CPU no baja de ~77 y se quedaba pausado para siempre) (2026-12-24: `ruido_control.py` no lo tenía y con 8 hilos + GPU mantuvo la CPU a 84-86 °C).
 - **Repetición del fallo KL2 (2026-12-24, aprobada)**: `cola.sh` GPU y CPU (THREADS=22) con 6.598 trabajos reencolados en 19 campañas
   (posicional_fr … brutal, de la más corta a la más larga; ~140 h). Parada y reanudación como cualquier `cola.sh` (misma lista).

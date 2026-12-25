@@ -141,3 +141,49 @@ dum:
   words: [ende, die, dat, uan, in, het, hi, si, te, een, niet, so, wi, mi, dese, als, met, siin, was, hem, hare, god, ic, al, ghi, wel, dit, wat, men, cruut]   # v->u, j->i (normalizado)
   units: [ch, sch, ii, ae, oe, ue, ie, ee, oo, aa, ng, nd, gh, ck, en, de, er, an, et, te, uer, ge, die, dat]   # normalizado (ij->ii, v->u)
   conj: [ende, en]
+
+# ---- E97 · Lenguas de Flandes y alrededores (usuario 2026-12-25: "para que no se quede la GPU sin nada"). Corpus de OCR de
+# ediciones del s. XIX-XX en archive.org, limpiado línea a línea por scripts/corpus_flandes.py (quita introducción y notas
+# de los editores y la basura de OCR). Las ediciones en gótica quedan fuera (OCR ilegible); DBNL prohíbe la descarga automática.
+nl_xv:
+  name: Neerlandés del s. XV (Holanda, Flandes, Brabante)
+  # Der minnen loep (Dirc Potter, 1411-1412), Dat kaetspel ghemoralizeert (Brujas, 1431; prosa), Antidotarium Nicolai en
+  # neerlandés medio (recetas de farmacia), Elckerlijc (h. 1495). 452 k letras.
+  sources:
+    - {type: file, name: minnen_loep1_limpio, path: data/raw/corpus/nl_xv/minnen_loep1_limpio.txt}
+    - {type: file, name: minnen_loep2_limpio, path: data/raw/corpus/nl_xv/minnen_loep2_limpio.txt}
+    - {type: file, name: minnen_loep3_limpio, path: data/raw/corpus/nl_xv/minnen_loep3_limpio.txt}
+    - {type: file, name: kaetspel_limpio, path: data/raw/corpus/nl_xv/kaetspel_limpio.txt}
+    - {type: file, name: antidotarium_limpio, path: data/raw/corpus/nl_xv/antidotarium_limpio.txt}
+    - {type: file, name: elckerlijc_limpio, path: data/raw/corpus/nl_xv/elckerlijc_limpio.txt}
+  words: [ende, die, dat, uan, te, daer, niet, hi, den, hem, een, siin, als, want, mit, hadde, heeft, sal, alle, dit, wel, ghi, waer, dese, haer, doen, hebben, god, cruut, water]   # normalizado (v->u, ij->ii)
+  units: [ch, sch, ii, ae, oe, ue, ie, ee, oo, ng, nd, gh, ck, en, de, er, an, et, te, uer, ge, die, dat, ende]
+  conj: [ende, en]
+
+gml:
+  name: Bajo alemán medio (Hansa, s. XIV-XV)
+  # Reinke de Vos (Lübeck 1498, con su glosa en prosa), Redentiner Osterspiel (1464), Valentin und Namelos. 312 k letras.
+  sources:
+    - {type: file, name: reinke_limpio, path: data/raw/corpus/gml/reinke_limpio.txt}
+    - {type: file, name: redentin_limpio, path: data/raw/corpus/gml/redentin_limpio.txt}
+    - {type: file, name: valentin_limpio, path: data/raw/corpus/gml/valentin_limpio.txt}
+  words: [unde, dat, ik, he, dar, se, mit, uan, nicht, was, deme, sprak, gi, men, ein, wol, uor, sin, wil, alle, sik, wente, umme, wat, schal, here, uns, hadde, got, water]
+  units: [ch, sch, ck, ng, nd, gh, ie, ei, ou, oe, ee, en, de, er, an, et, te, uor, ge, ik, he, dat, unde, se]
+  conj: [unde, und]
+
+pcd:
+  name: Picardo y francés de Flandes (s. XIII-XV)
+  # Adam de la Halle (Jeu de la feuillée, Robin et Marion), Jean Bodel (Jeu de saint Nicolas), Aucassin et Nicolette, Roman
+  # de la Manekine, cartas del Ponthieu (prosa) e Istore et chroniques de Flandres (prosa s. XIV-XV, topada a 400 k letras
+  # para que no domine). 738 k letras.
+  sources:
+    - {type: file, name: feuillee_limpio, path: data/raw/corpus/pcd/feuillee_limpio.txt}
+    - {type: file, name: robin_limpio, path: data/raw/corpus/pcd/robin_limpio.txt}
+    - {type: file, name: saint_nicolas_limpio, path: data/raw/corpus/pcd/saint_nicolas_limpio.txt}
+    - {type: file, name: aucassin_limpio, path: data/raw/corpus/pcd/aucassin_limpio.txt}
+    - {type: file, name: chartes_ponthieu_limpio, path: data/raw/corpus/pcd/chartes_ponthieu_limpio.txt}
+    - {type: file, name: manekine_limpio, path: data/raw/corpus/pcd/manekine_limpio.txt}
+    - {type: file, name: istore_flandres2_limpio, path: data/raw/corpus/pcd/istore_flandres2_limpio.txt}
+  words: [et, le, li, que, il, qui, par, pour, si, est, uous, bien, mais, chou, grant, quant, fait, tous, tant, moult, estoit, car, tout, ele, che, dist, dieu, iou, cil, terre]
+  units: [qu, ch, ou, oi, ai, au, eu, an, en, "on", es, er, re, nt, ent, gn, ill, ss, ll, que, les, de, le, li, ie, iu]
+  conj: [et]

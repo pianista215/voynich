@@ -1222,6 +1222,36 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   mucho más fuerte que en cualquier lengua apunta a que los espacios del manuscrito NO son fronteras de palabra verdaderas, o a que el final de una
   «palabra» y el principio de la siguiente forman una unidad → refuerza la vía de espacios falsos (verboso con espacios que no separan; T9).
 
+### E97 · Lenguas de Flandes en todas las campañas: neerlandés del s. XV, bajo alemán medio, picardo (2026-12-25) · `scripts/corpus_flandes.py`
+- Petición del usuario (2026-12-24, "anota esos idiomas para cuando nos quedemos sin trabajos"; 2026-12-25: "prepáralo para que no se quede la GPU
+  sin nada"): la GPU se queda sin trabajo al acabar el KL2 y la lista aprobada solo tenía trabajo de CPU.
+- **Corpus** (OCR de ediciones del s. XIX-XX en archive.org, dominio público; limpiados línea a línea por `scripts/corpus_flandes.py`: ≥ 3 palabras,
+  ≥ 1 palabra-marca de la lengua antigua, NINGUNA del idioma moderno de los editores ni de latín, poca basura de OCR, sin siglas de aparato; abreviaturas
+  diplomáticas ꝛ → r, ẽ → en; el OCR en bruto queda en `data/raw/ia/`):
+  - `nl_xv` (452 k letras): Der minnen loep (Dirc Potter, 1411-12), Dat kaetspel ghemoralizeert (Brujas 1431, prosa), Antidotarium Nicolai en
+    neerlandés medio (recetas), Elckerlijc (h. 1495). Techo −3,96, suelo −6,18.
+  - `gml` (504 k): Reinke de Vos (Lübeck 1498, con su glosa en prosa), Redentiner Osterspiel (1464), Valentin und Namelos (solo el poema bajoalemán),
+    **Mittelniederdeutsche Arzneibücher** (recetas médicas, 183 k) y Des dodes dantz (Lübeck 1489). Techo −4,05, suelo −6,29.
+  - `pcd` (738 k): Adam de la Halle (Feuillée, Robin et Marion), Jean Bodel (Saint Nicolas), Aucassin et Nicolette, Manekine, cartas del Ponthieu (prosa)
+    e Istore et chroniques de Flandres (prosa s. XIV-XV, topada a 400 k letras para que no domine). Techo −4,13, suelo −6,00.
+  - Fuera: todo lo impreso en gótica (Narrenschyp de Brandes, Historie van Reynaert de 1485, crónicas de Lübeck, Fastnachtspiele, Gothaer Arzneibuch:
+    el OCR es basura) y DBNL (su robots.txt prohíbe la descarga automática; respetado).
+- **Trampa encontrada por el control positivo**: la primera versión de `gml` recuperaba solo el 76-78 % con homófonos y su texto real puntuaba 0,415: la
+  edición de Valentin und Namelos trae también la prosa en alemán CENTRAL, extractos en sueco y fragmentos en neerlandés, y el texto de prueba
+  ("dirsywasalleynebeyirdos…") era alto alemán. Recortado al poema (líneas 3779-9661) → 100 % / 98,9 % / 95,5 %.
+- **Controles positivos** (largo 2000; homo30 también con 3000): mono 100 % en las tres; homo30 nl_xv 98,6 %/98,6 %, gml 98,9 %/99,4 %, pcd 98,2 %;
+  homo40 98,4 / 95,5 / 97,8 %; anagrama 99,8 / 100 / 95,0 %. **`multi` beam+sa FALLA: nl_xv 20 %, gml 14 %, pcd 13 %** — y comparando, también
+  `dum` 20 %, `fr` 20 %, `gmh` 19 % (solo `la` 96 %): el óptimo con unidades multiletra (bucles "datendenghinenschen…") puntúa más que el texto real en
+  las lenguas no latinas. Ya se sabía para el francés (E79); ahora consta que es general. **Un "sin señal" en `multi` (y en el modo multi de `brutal`)
+  NO descarta estas lenguas.**
+- **Campañas gemelas `<c>_flandes`** (langs [nl_xv, gml, pcd]; copia exacta de las `_nuevas`) de las 13 bases NO aparcadas (decisión 13: sin alberti,
+  posicional_progresivo, anillos_brutal, comun): **17.436 trabajos**. `pum_flandes` reutiliza los MISMOS 160 candidatos de `pum_nuevas` (no se recalcula
+  la huella media, que cambia al añadir lenguas). Copia de la DB antes de encolar: `state/search_antes_flandes.db`.
+- **Orden y duración** (estimadas con las `_nuevas`, GPU + CPU): cribs_anagram ~2 h, aprendido 3, anillos_espacio 4 (CPU), explore 4, anagram 4,
+  cribs 5, multi 8, posicional 12, anillos 13 (CPU), slots 18, brutal 38, pum ~160, transp ~300 → ~570 h (~3,5 semanas).
+- **Lanzamiento**: `config/relevo.txt` (`flandes_gpu`, `flandes_cpu` como cadena larga), delante de `kl2_*`, con requisito "no queda ningún trabajo KL2
+  sin empezar" (`scripts/sin_pendientes.py kl2 --solo-pending`) y fin "no queda nada `_flandes` pendiente". Así la GPU entra sola en cuanto acaba el KL2.
+
 ## Trampas conocidas (no volver a caer)
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado
@@ -1243,6 +1273,10 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 | guardián CPU con la cadena KL2 encima (2026-12-24) | script auxiliar pausado a 82 °C que nunca reanuda (la CPU no baja de 77 con el KL2): E95 parado 1 h 20 | `CpuGuard(aux=True)` reanuda a `resume_temp_aux` 78 °C |
 | emparejar controles sin `pos`/`crib` | controles de otro esquema | `evaluate_findings` empareja todos los campos |
 | huella invariante como prueba "pum" en el Voynich | casi cualquier desorden "parece lengua" (exceso de orden de partida) | usarla solo para preseleccionar; decide la sustitución con controles |
+- **Corpus nuevo: `build-lang` lee TODOS los `.txt` de `data/raw/corpus/<lengua>/`** (no solo las fuentes de `languages.yaml`): el OCR en bruto va
+  fuera (`data/raw/ia/`), y una fuente `type: file` debe llamarse igual que su fichero (si no, `vms fetch` hace una copia y el corpus cuenta doble) (E97).
+- **Ediciones con varias lenguas**: un libro "de" un texto bajoalemán traía también prosa en alemán central, sueco y neerlandés; el control positivo lo
+  delató (texto real con legibilidad 0,4). Mirar SIEMPRE el texto de prueba del control y la legibilidad del texto real al añadir lengua (E97).
 
 ## Descartado (con motivo)
 
@@ -1266,7 +1300,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **DECISIÓN 17 (usuario 2026-12-23): la transcripción de glifos puede tener errores.** Revisar qué experimentos hechos exigían encaje
   EXACTO de glifos (p. ej. E88, E91 con K=0, búsquedas de palabras clave literales) y anotar que no descartan lecturas con un glifo mal
   transcrito. Medir la tasa de discrepancia ZL vs Takahashi (IT2a) por glifo para saber cuánto "baila" de verdad y qué parejas se confunden.
-- **LENGUAS PARA CUANDO SE VACÍE LA COLA (usuario 2026-12-24, "anota esos idiomas para cuando nos quedemos sin trabajos")**: zona de Flandes.
+- **[HECHO → E97, 2026-12-25]** **LENGUAS PARA CUANDO SE VACÍE LA COLA (usuario 2026-12-24, "anota esos idiomas para cuando nos quedemos sin trabajos")**: zona de Flandes.
   Ya están `dum` (neerlandés medio, casi todo s. XIII: Maerlant, Reynaerde, Elegast, abele spelen), `fr` (Froissart, de Valenciennes) y `la`. Faltan:
   (1) **neerlandés del s. XV**, (2) **bajo alemán medio** (lengua de la Hansa, muy usada en Brujas; `gmh` es alto alemán), (3) **picardo** (francés del
   norte). Cada lengua nueva = buscar corpus de dominio público, modelo, control positivo y replanificar TODAS las campañas (~10.000 trabajos por lengua).

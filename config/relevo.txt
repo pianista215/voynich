@@ -4,6 +4,11 @@
 # [| requisito]  (campo 6 opcional: shell, cierto = se puede lanzar)
 # gpu: si nada usa la GPU. cpu_larga: si la CPU está libre (carga < 12, < 72 °C). cpu: UNO A LA VEZ por encima de las cadenas largas
 # (< 80 °C), del más corto al más largo (usuario 2026-12-24: "prioriza siempre los algoritmos cortos sobre los largos").
+# E97 (aprobado 2026-12-25: "prepáralo para que no se quede la GPU sin nada"): lenguas de Flandes, gemelas <c>_flandes, de la más corta a la más larga.
+# Delante de kl2_* a propósito: arrancan cuando no queda NINGÚN trabajo KL2 sin empezar (si no, el relevo relanzaría en bucle la cadena KL2 vacía
+# mientras el otro trabajador acaba sus últimos lotes). en_marcha_cola.sh impide dos cadenas del mismo trabajador.
+gpu|flandes_gpu|scripts/en_marcha_cola.sh gpu|.venv/bin/python scripts/sin_pendientes.py flandes --solo-pending|scripts/cola.sh cribs_anagram_flandes aprendido_flandes anillos_espacio_flandes explore_flandes anagram_flandes cribs_flandes multi_flandes posicional_flandes anillos_flandes slots_flandes brutal_flandes pum_flandes transp_flandes|.venv/bin/python scripts/sin_pendientes.py kl2 --solo-pending
+cpu_larga|flandes_cpu|scripts/en_marcha_cola.sh cpu|.venv/bin/python scripts/sin_pendientes.py flandes --solo-pending|WORKER=cpu THREADS=22 scripts/cola.sh cribs_anagram_flandes aprendido_flandes anillos_espacio_flandes explore_flandes anagram_flandes cribs_flandes multi_flandes posicional_flandes anillos_flandes slots_flandes brutal_flandes pum_flandes transp_flandes|.venv/bin/python scripts/sin_pendientes.py kl2 --solo-pending
 gpu|kl2_gpu|scripts/en_marcha_cola.sh gpu|.venv/bin/python scripts/kl2_pendientes.py|scripts/cola.sh posicional_fr posicional_nuevas aprendido_nuevas posicional aprendido cribs_nuevas cribs multi_fr pum brutal_fr slots_nuevas multi_nuevas transp_nuevas pum_nuevas slots brutal_nuevas transp multi brutal
 cpu_larga|kl2_cpu|scripts/en_marcha_cola.sh cpu|.venv/bin/python scripts/kl2_pendientes.py|WORKER=cpu THREADS=22 scripts/cola.sh posicional_fr posicional_nuevas aprendido_nuevas posicional aprendido cribs_nuevas cribs multi_fr pum brutal_fr slots_nuevas multi_nuevas transp_nuevas pum_nuevas slots brutal_nuevas transp multi brutal
 cpu|fragmentos|pgrep -f "^bash scripts/cola_fragmentos.sh"|test $(grep -c . results/fragmentos.jsonl) -ge 24|scripts/cola_fragmentos.sh
@@ -15,4 +20,3 @@ cpu|familias_neg|pgrep -f "^bash scripts/cola_familias_neg.sh"|grep -q "fin cola
 cpu|morfologia|pgrep -f "^bash scripts/cola_morfologia.sh"|grep -q "fin cola_morfologia" state/relevo_morfologia.log|scripts/cola_morfologia.sh
 cpu|bisagra_sm|pgrep -f "^bash scripts/cola_bisagra_sm.sh"|grep -q "fin cola_bisagra_sm" state/relevo_bisagra_sm.log|scripts/cola_bisagra_sm.sh
 cpu|fusx|pgrep -f "^bash scripts/cola_fusx.sh"|grep -q "fin cola_fusx" state/relevo_fusx.log|scripts/cola_fusx.sh
-# CUANDO SE VACÍE (pendiente de preparar, NO aprobado para lanzar aún): lenguas de Flandes — neerlandés s. XV, bajo alemán medio (Hansa), picardo.

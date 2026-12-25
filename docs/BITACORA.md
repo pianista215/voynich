@@ -1207,6 +1207,21 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   Siguiente paso posible (E96b, sin aprobar): información mutua terminación-terminación CONDICIONADA a la raíz de la segunda palabra (la concordancia
   rosa alba la conserva; un efecto final→principio, no).
 
+### E96b · Concordancia de terminaciones CONDICIONADA a la raíz (aprobada 2026-12-25) · `morfologia.py --cond` → `results/morfologia_cond.md`, `.json`
+- cond2 = I(term₁; term₂ | raíz₂) frente a barajar term₂ entre parejas con la misma raíz₂, posición y bloque de 20 líneas (conserva el efecto final→principio);
+  cond1 igual con raíz₁. Sin parejas de copia. Control NEGATIVO nuevo **MX**: Markov de orden 3 que CRUZA las palabras (final→principio sin concordancia),
+  2 semillas. Revisión: I(X;X|Z) = 2,0 bits (exacto), independientes ≈ 0.
+- **Resultado**: (1) **MX reproduce el 55-75 % de la «concordancia» de E96 en B** (sin condicionar: MX +0,021…+0,034 frente a Voynich +0,040…+0,045); en las
+  lenguas MX da casi nada (+0,001…+0,008): el Voynich tiene una dependencia final→principio entre palabras vecinas MUCHO más fuerte que una lengua.
+  (2) Al condicionar, Voynich B sin glifos unidos cond2 +0,005 (z 2,1-2,6), A +0,001/+0,003; MX sin unir −0,002…+0,004, MX con glifos unidos hasta +0,010
+  (z 4,1) → el residuo del Voynich (con unidos +0,009…+0,013) no se distingue con claridad del control. cond1 B con glifos unidos +0,021 (z 6-9) frente a MX ≤ 0,007:
+  único valor que sobresale, sin explicación clara. (3) Lenguas cond2 +0,001…+0,019 (débil en it, gmh, enm, oc); **control positivo cifrado (homofónico 30/40,
+  verboso) ≈ 0 en todos**: la prueba es CIEGA justo en los cifrados que mejor encajan con el Voynich.
+- **Conclusión**: la «concordancia» de E96 es sobre todo el efecto final→principio entre palabras vecinas; no hay prueba de concordancia gramatical más allá
+  de él, pero tampoco se puede descartar (la prueba no ve nada a través de homófonos o cifrado verboso). Lo útil: una dependencia entre palabras vecinas
+  mucho más fuerte que en cualquier lengua apunta a que los espacios del manuscrito NO son fronteras de palabra verdaderas, o a que el final de una
+  «palabra» y el principio de la siguiente forman una unidad → refuerza la vía de espacios falsos (verboso con espacios que no separan; T9).
+
 ## Trampas conocidas (no volver a caer)
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado

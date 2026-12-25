@@ -10,25 +10,25 @@
    "tam_medio": 3.94,
    "desnuda": 0.382,
    "term": [
+    "y",
+    "m",
+    "n",
+    "s",
+    "r",
     "o",
     "l",
-    "s",
-    "m",
-    "y",
-    "n",
-    "r",
-    "dy",
-    "al",
-    "in",
-    "or",
-    "ey",
-    "ol",
-    "chy",
     "ar",
-    "iin",
+    "chy",
+    "ey",
+    "al",
+    "or",
+    "dy",
+    "ol",
+    "in",
     "eey",
-    "eol",
     "ody",
+    "iin",
+    "eol",
     "aiin"
    ]
   },
@@ -42,25 +42,25 @@
    "tam_medio": 4.05,
    "desnuda": 0.638,
    "term": [
-    "l",
     "d",
-    "s",
-    "a",
-    "m",
     "y",
+    "m",
     "n",
-    "dy",
+    "s",
+    "l",
+    "a",
+    "chy",
+    "ey",
     "al",
+    "dy",
+    "am",
     "in",
     "ly",
-    "am",
-    "ey",
-    "chy",
-    "dal",
-    "aly",
-    "iin",
     "ady",
     "ain",
+    "dal",
+    "iin",
+    "aly",
     "aiin"
    ]
   },
@@ -74,25 +74,25 @@
    "tam_medio": 3.97,
    "desnuda": 0.386,
    "term": [
+    "y",
+    "m",
+    "n",
+    "s",
+    "r",
     "o",
     "l",
-    "s",
-    "m",
-    "y",
-    "n",
-    "r",
-    "dy",
-    "al",
-    "in",
-    "or",
-    "ey",
-    "ol",
-    "chy",
     "ar",
-    "iin",
+    "chy",
+    "ey",
+    "al",
+    "or",
+    "dy",
+    "ol",
+    "in",
     "eey",
-    "eol",
     "ody",
+    "iin",
+    "eol",
     "aiin"
    ]
   },
@@ -106,25 +106,25 @@
    "tam_medio": 4.12,
    "desnuda": 0.643,
    "term": [
-    "l",
     "d",
-    "s",
-    "a",
-    "m",
     "y",
+    "m",
     "n",
-    "dy",
+    "s",
+    "l",
+    "a",
+    "chy",
+    "ey",
     "al",
+    "dy",
+    "am",
     "in",
     "ly",
-    "am",
-    "ey",
-    "chy",
-    "dal",
-    "aly",
-    "iin",
     "ady",
     "ain",
+    "dal",
+    "iin",
+    "aly",
     "aiin"
    ]
   },
@@ -138,25 +138,25 @@
    "tam_medio": 3.87,
    "desnuda": 0.322,
    "term": [
-    "o",
-    "l",
     "d",
-    "s",
     "y",
     "m",
     "n",
+    "s",
     "r",
-    "dy",
-    "al",
-    "in",
-    "or",
-    "ey",
-    "ol",
+    "o",
+    "l",
     "ar",
+    "ey",
+    "al",
+    "or",
+    "dy",
+    "ol",
+    "in",
     "edy",
     "eey",
-    "iin",
     "ain",
+    "iin",
     "aiin"
    ]
   },
@@ -170,25 +170,25 @@
    "tam_medio": 4.23,
    "desnuda": 0.435,
    "term": [
-    "l",
     "d",
-    "s",
-    "a",
-    "m",
     "y",
+    "m",
     "n",
-    "dy",
-    "al",
-    "in",
+    "s",
+    "l",
+    "a",
     "il",
-    "am",
     "ey",
-    "dal",
+    "al",
+    "dy",
+    "am",
+    "in",
+    "chey",
     "edy",
     "ady",
-    "chey",
-    "iin",
     "ain",
+    "dal",
+    "iin",
     "aiin"
    ]
   },
@@ -202,26 +202,26 @@
    "tam_medio": 3.89,
    "desnuda": 0.334,
    "term": [
-    "l",
     "d",
-    "s",
     "y",
     "m",
     "n",
+    "s",
     "r",
-    "dy",
-    "al",
-    "in",
-    "or",
-    "ey",
-    "ol",
+    "l",
     "ar",
+    "ey",
+    "al",
+    "or",
+    "dy",
+    "ol",
+    "in",
     "edy",
     "eey",
-    "iin",
     "ain",
-    "aiin",
-    "eedy"
+    "iin",
+    "eedy",
+    "aiin"
    ]
   },
   "V/B/sin/fus": {
@@ -234,25 +234,25 @@
    "tam_medio": 4.17,
    "desnuda": 0.437,
    "term": [
-    "l",
     "d",
-    "s",
-    "a",
-    "m",
     "y",
+    "m",
     "n",
-    "dy",
-    "al",
-    "in",
-    "am",
-    "ey",
+    "s",
+    "l",
+    "a",
     "chy",
-    "dal",
-    "edy",
-    "iin",
-    "ady",
+    "ey",
+    "al",
+    "dy",
+    "am",
+    "in",
     "chey",
+    "edy",
+    "ady",
     "ain",
+    "dal",
+    "iin",
     "aiin"
    ]
   },
@@ -266,26 +266,26 @@
    "tam_medio": 2.72,
    "desnuda": 0.248,
    "term": [
+    "m",
+    "s",
+    "t",
     "i",
     "o",
-    "s",
-    "a",
     "e",
-    "m",
-    "t",
-    "it",
-    "es",
-    "am",
-    "us",
-    "em",
-    "is",
-    "um",
-    "nt",
+    "a",
     "at",
-    "re",
+    "em",
+    "es",
+    "um",
     "et",
-    "tum",
-    "tis"
+    "re",
+    "us",
+    "is",
+    "nt",
+    "am",
+    "it",
+    "tis",
+    "tum"
    ]
   },
   "L/la_rit": {
@@ -298,25 +298,25 @@
    "tam_medio": 2.76,
    "desnuda": 0.248,
    "term": [
+    "m",
+    "s",
+    "t",
     "i",
     "o",
-    "s",
-    "a",
     "e",
-    "m",
-    "t",
-    "it",
-    "as",
-    "es",
-    "ae",
-    "am",
-    "us",
+    "a",
     "em",
-    "is",
+    "ae",
+    "es",
     "um",
     "re",
-    "rum",
+    "us",
+    "is",
+    "am",
+    "it",
+    "as",
     "tis",
+    "rum",
     "ibus"
    ]
   },
@@ -330,23 +330,23 @@
    "tam_medio": 2.66,
    "desnuda": 0.391,
    "term": [
+    "r",
     "i",
     "o",
-    "a",
     "e",
-    "r",
-    "ti",
-    "se",
-    "to",
-    "ro",
-    "ne",
-    "le",
-    "si",
-    "ta",
+    "a",
     "ua",
+    "le",
+    "re",
+    "si",
+    "ro",
+    "se",
+    "ti",
+    "to",
     "te",
     "no",
-    "re",
+    "ne",
+    "ta",
     "ndo",
     "sse",
     "ato"
@@ -362,24 +362,24 @@
    "tam_medio": 2.44,
    "desnuda": 0.255,
    "term": [
-    "s",
-    "a",
-    "e",
-    "y",
-    "t",
     "z",
+    "y",
     "n",
+    "s",
     "r",
-    "er",
-    "ns",
-    "it",
+    "t",
+    "e",
+    "a",
+    "rs",
     "es",
     "le",
     "st",
-    "rs",
-    "te",
-    "nt",
+    "er",
     "re",
+    "ns",
+    "nt",
+    "te",
+    "it",
     "ent",
     "oit"
    ]
@@ -394,26 +394,26 @@
    "tam_medio": 2.53,
    "desnuda": 0.306,
    "term": [
-    "o",
-    "s",
-    "a",
-    "e",
     "n",
+    "s",
     "r",
-    "se",
-    "on",
-    "as",
-    "es",
-    "do",
-    "ra",
-    "an",
-    "ia",
-    "en",
-    "os",
+    "o",
+    "e",
+    "a",
     "ar",
-    "des",
+    "on",
+    "os",
+    "ia",
+    "es",
+    "en",
+    "se",
+    "ra",
+    "do",
+    "an",
+    "as",
     "sse",
-    "ron"
+    "ron",
+    "des"
    ]
   },
   "L/osp_xv": {
@@ -426,25 +426,25 @@
    "tam_medio": 2.56,
    "desnuda": 0.288,
    "term": [
-    "o",
-    "s",
-    "a",
-    "e",
     "n",
+    "s",
     "r",
-    "er",
-    "da",
-    "to",
-    "as",
-    "es",
-    "do",
-    "ta",
-    "ra",
-    "te",
-    "an",
-    "ia",
-    "os",
+    "o",
+    "e",
+    "a",
     "ar",
+    "da",
+    "os",
+    "ia",
+    "es",
+    "as",
+    "er",
+    "to",
+    "te",
+    "ra",
+    "do",
+    "an",
+    "ta",
     "ado"
    ]
   },
@@ -458,25 +458,25 @@
    "tam_medio": 2.77,
    "desnuda": 0.548,
    "term": [
+    "n",
+    "s",
+    "r",
+    "u",
+    "t",
     "i",
     "o",
-    "l",
-    "u",
-    "s",
-    "a",
     "e",
-    "n",
-    "t",
-    "r",
-    "da",
+    "l",
+    "a",
     "ls",
-    "es",
-    "ts",
-    "ra",
-    "nt",
-    "ia",
-    "en",
     "ar",
+    "da",
+    "ia",
+    "es",
+    "en",
+    "ts",
+    "nt",
+    "ra",
     "ren"
    ]
   },
@@ -490,25 +490,25 @@
    "tam_medio": 2.62,
    "desnuda": 0.527,
    "term": [
+    "n",
+    "s",
+    "r",
+    "u",
     "i",
     "o",
-    "u",
-    "s",
-    "a",
     "e",
-    "n",
-    "r",
-    "er",
-    "on",
-    "as",
-    "es",
-    "do",
-    "ra",
-    "ou",
-    "an",
-    "ia",
-    "os",
+    "a",
     "ar",
+    "on",
+    "os",
+    "ia",
+    "es",
+    "ou",
+    "er",
+    "ra",
+    "do",
+    "an",
+    "as",
     "ron"
    ]
   },
@@ -522,26 +522,26 @@
    "tam_medio": 2.9,
    "desnuda": 0.765,
    "term": [
-    "i",
-    "o",
-    "l",
-    "u",
-    "s",
-    "a",
-    "e",
     "m",
     "n",
-    "t",
+    "s",
     "r",
+    "u",
+    "t",
+    "i",
+    "o",
+    "e",
+    "l",
+    "a",
+    "ar",
+    "em",
+    "os",
+    "es",
     "er",
     "to",
-    "as",
-    "es",
-    "do",
-    "em",
     "ra",
-    "os",
-    "ar"
+    "do",
+    "as"
    ]
   },
   "L/enm": {
@@ -554,25 +554,25 @@
    "tam_medio": 2.57,
    "desnuda": 0.391,
    "term": [
-    "l",
     "d",
-    "s",
-    "e",
     "y",
-    "t",
     "n",
+    "s",
     "r",
-    "de",
-    "ed",
+    "t",
+    "e",
+    "l",
     "we",
-    "ne",
     "es",
+    "en",
     "le",
     "st",
-    "te",
-    "th",
-    "en",
     "re",
+    "te",
+    "de",
+    "ne",
+    "ed",
+    "th",
     "eth"
    ]
   },
@@ -586,26 +586,26 @@
    "tam_medio": 2.63,
    "desnuda": 0.374,
    "term": [
-    "l",
-    "d",
-    "s",
-    "e",
     "g",
+    "d",
     "m",
     "n",
-    "t",
+    "s",
     "r",
-    "er",
-    "ss",
+    "t",
+    "e",
+    "l",
     "nd",
-    "in",
-    "st",
-    "nt",
+    "ss",
     "en",
+    "st",
+    "er",
     "ch",
-    "den",
+    "nt",
+    "in",
+    "gen",
     "ten",
-    "gen"
+    "den"
    ]
   },
   "L/oc": {
@@ -618,25 +618,25 @@
    "tam_medio": 2.66,
    "desnuda": 0.583,
    "term": [
-    "i",
-    "l",
-    "s",
-    "a",
-    "e",
-    "t",
     "z",
+    "a",
     "n",
+    "s",
     "r",
-    "er",
+    "t",
+    "i",
+    "e",
+    "l",
+    "ar",
     "da",
-    "ns",
-    "tz",
     "rs",
-    "an",
     "ia",
     "en",
+    "er",
     "re",
-    "ar",
+    "ns",
+    "an",
+    "tz",
     "atz"
    ]
   },
@@ -650,25 +650,25 @@
    "tam_medio": 2.85,
    "desnuda": 0.376,
    "term": [
-    "s",
-    "e",
-    "t",
     "n",
+    "s",
     "r",
-    "er",
-    "de",
-    "se",
-    "ne",
-    "te",
-    "nt",
+    "t",
+    "e",
     "en",
-    "re",
     "et",
-    "den",
-    "ten",
-    "ren",
+    "er",
+    "re",
+    "se",
+    "nt",
+    "te",
+    "de",
+    "ne",
     "men",
     "ene",
+    "ren",
+    "den",
+    "ten",
     "ghen"
    ]
   },
@@ -1450,25 +1450,25 @@
    "tam_medio": 3.71,
    "desnuda": 0.358,
    "term": [
-    "o",
-    "l",
-    "s",
     "y",
     "m",
     "n",
+    "s",
     "r",
-    "dy",
-    "al",
-    "in",
-    "or",
-    "ey",
-    "ol",
-    "chy",
+    "o",
+    "l",
     "ar",
-    "iin",
-    "eor",
+    "chy",
+    "ey",
+    "al",
+    "or",
+    "dy",
+    "ol",
+    "in",
     "eey",
     "ody",
+    "eor",
+    "iin",
     "aiin"
    ]
   },
@@ -1482,25 +1482,25 @@
    "tam_medio": 3.78,
    "desnuda": 0.37,
    "term": [
+    "y",
+    "m",
+    "n",
+    "s",
+    "r",
     "o",
     "l",
-    "s",
-    "m",
-    "y",
-    "n",
-    "r",
-    "dy",
-    "al",
-    "in",
-    "or",
-    "ey",
-    "ol",
-    "chy",
     "ar",
-    "iin",
+    "chy",
+    "ey",
+    "al",
+    "or",
+    "dy",
+    "ol",
+    "in",
     "eey",
-    "eol",
     "ody",
+    "iin",
+    "eol",
     "aiin"
    ]
   },
@@ -1514,24 +1514,24 @@
    "tam_medio": 3.92,
    "desnuda": 0.503,
    "term": [
-    "l",
     "d",
-    "s",
-    "n",
-    "a",
-    "m",
     "y",
-    "dy",
-    "al",
-    "in",
+    "m",
+    "n",
+    "s",
+    "l",
+    "a",
     "il",
-    "ly",
-    "am",
-    "ey",
     "chy",
-    "iin",
+    "ey",
+    "al",
+    "dy",
+    "am",
+    "in",
+    "ly",
     "ady",
     "chey",
+    "iin",
     "eal",
     "aiin"
    ]
@@ -1546,24 +1546,24 @@
    "tam_medio": 4.12,
    "desnuda": 0.593,
    "term": [
-    "l",
     "d",
-    "s",
-    "n",
-    "a",
-    "m",
     "y",
-    "dy",
+    "m",
+    "n",
+    "s",
+    "l",
+    "a",
+    "chy",
+    "ey",
     "al",
+    "dy",
+    "am",
     "in",
     "ly",
-    "am",
-    "ey",
-    "chy",
-    "dal",
-    "aly",
-    "iin",
     "ady",
+    "dal",
+    "iin",
+    "aly",
     "eal",
     "aiin"
    ]
@@ -1578,25 +1578,25 @@
    "tam_medio": 4.04,
    "desnuda": 0.389,
    "term": [
-    "o",
-    "l",
-    "s",
     "y",
     "m",
     "n",
+    "s",
     "r",
-    "dy",
-    "al",
-    "in",
-    "or",
-    "ey",
-    "ol",
-    "chy",
+    "o",
+    "l",
     "ar",
-    "iin",
+    "chy",
+    "ey",
+    "al",
+    "or",
+    "dy",
+    "ol",
+    "in",
     "eey",
-    "eol",
     "ody",
+    "iin",
+    "eol",
     "aiin"
    ]
   },
@@ -1610,25 +1610,25 @@
    "tam_medio": 3.8,
    "desnuda": 0.372,
    "term": [
+    "y",
+    "m",
+    "n",
+    "s",
+    "r",
     "o",
     "l",
-    "s",
-    "m",
-    "y",
-    "n",
-    "r",
-    "dy",
-    "al",
-    "in",
-    "or",
-    "ey",
-    "ol",
-    "chy",
     "ar",
-    "iin",
+    "chy",
+    "ey",
+    "al",
+    "or",
+    "dy",
+    "ol",
+    "in",
     "eey",
-    "eol",
     "ody",
+    "iin",
+    "eol",
     "aiin"
    ]
   },
@@ -1642,24 +1642,24 @@
    "tam_medio": 4.08,
    "desnuda": 0.531,
    "term": [
-    "l",
     "d",
-    "s",
-    "n",
-    "a",
-    "m",
     "y",
-    "dy",
-    "al",
-    "in",
-    "as",
-    "ly",
-    "am",
-    "ey",
+    "m",
+    "n",
+    "s",
+    "l",
+    "a",
     "chy",
-    "iin",
-    "ady",
+    "ey",
+    "al",
+    "dy",
+    "am",
+    "in",
+    "ly",
+    "as",
     "chey",
+    "ady",
+    "iin",
     "eal",
     "aiin"
    ]
@@ -1674,24 +1674,24 @@
    "tam_medio": 3.98,
    "desnuda": 0.568,
    "term": [
-    "l",
-    "d",
-    "s",
-    "n",
-    "a",
-    "m",
     "y",
-    "ky",
-    "dy",
-    "al",
-    "in",
-    "ly",
-    "am",
-    "ey",
+    "d",
+    "m",
+    "n",
+    "s",
+    "l",
+    "a",
     "chy",
+    "ey",
+    "al",
+    "dy",
+    "am",
+    "in",
+    "ky",
+    "ly",
     "chal",
-    "iin",
     "ady",
+    "iin",
     "eal",
     "aiin"
    ]
@@ -1706,26 +1706,26 @@
    "tam_medio": 3.88,
    "desnuda": 0.278,
    "term": [
-    "l",
-    "s",
     "y",
     "m",
     "n",
+    "s",
     "r",
-    "dy",
-    "al",
-    "in",
-    "or",
-    "ey",
-    "ol",
+    "l",
     "ar",
+    "ey",
+    "al",
+    "or",
+    "dy",
+    "ol",
+    "in",
     "edy",
     "eey",
     "ody",
-    "iin",
     "ain",
-    "aiin",
-    "eedy"
+    "iin",
+    "eedy",
+    "aiin"
    ]
   },
   "M3/V/B/con/s2": {
@@ -1738,25 +1738,25 @@
    "tam_medio": 3.79,
    "desnuda": 0.298,
    "term": [
-    "l",
     "d",
-    "s",
-    "m",
     "y",
+    "m",
     "n",
+    "s",
     "r",
-    "dy",
-    "al",
-    "in",
-    "or",
-    "ey",
-    "ol",
+    "l",
     "ar",
+    "ey",
+    "al",
+    "or",
+    "dy",
+    "ol",
+    "in",
     "edy",
     "eey",
     "ody",
-    "iin",
     "ain",
+    "iin",
     "aiin"
    ]
   },
@@ -1770,26 +1770,26 @@
    "tam_medio": 4.05,
    "desnuda": 0.424,
    "term": [
-    "l",
     "d",
-    "s",
-    "a",
-    "m",
     "y",
+    "m",
     "n",
-    "dy",
-    "al",
-    "in",
-    "am",
-    "ey",
+    "s",
+    "l",
+    "a",
     "chy",
-    "dal",
-    "edy",
-    "iin",
+    "ey",
+    "al",
+    "dy",
+    "am",
+    "in",
     "ady",
+    "edy",
     "ain",
-    "aiin",
-    "chedy"
+    "dal",
+    "iin",
+    "chedy",
+    "aiin"
    ]
   },
   "M3/V/B/con/fus/s2": {
@@ -1802,26 +1802,26 @@
    "tam_medio": 4.13,
    "desnuda": 0.441,
    "term": [
-    "l",
     "d",
-    "s",
-    "a",
-    "m",
     "y",
+    "m",
     "n",
-    "dy",
-    "al",
-    "in",
+    "s",
+    "l",
+    "a",
     "il",
-    "am",
-    "ey",
     "chy",
-    "dal",
+    "ey",
+    "al",
+    "dy",
+    "am",
+    "in",
     "edy",
-    "iin",
     "ain",
-    "aiin",
-    "chedy"
+    "dal",
+    "iin",
+    "chedy",
+    "aiin"
    ]
   },
   "M3/V/B/sin/s1": {
@@ -1834,26 +1834,26 @@
    "tam_medio": 3.79,
    "desnuda": 0.283,
    "term": [
-    "l",
     "d",
-    "s",
-    "m",
     "y",
+    "m",
     "n",
+    "s",
     "r",
-    "dy",
-    "al",
-    "in",
-    "or",
-    "ey",
-    "ol",
+    "l",
     "ar",
+    "ey",
+    "al",
+    "or",
+    "dy",
+    "ol",
+    "in",
     "edy",
     "eey",
-    "iin",
     "ain",
-    "aiin",
-    "eedy"
+    "iin",
+    "eedy",
+    "aiin"
    ]
   },
   "M3/V/B/sin/s2": {
@@ -1866,25 +1866,25 @@
    "tam_medio": 3.86,
    "desnuda": 0.308,
    "term": [
-    "l",
     "d",
-    "s",
     "y",
     "m",
     "n",
+    "s",
     "r",
-    "dy",
-    "al",
-    "in",
-    "or",
-    "ey",
-    "ol",
+    "l",
     "ar",
+    "ey",
+    "al",
+    "or",
+    "dy",
+    "ol",
+    "in",
     "edy",
     "eey",
     "ody",
-    "iin",
     "ain",
+    "iin",
     "aiin"
    ]
   },
@@ -1898,26 +1898,26 @@
    "tam_medio": 4.06,
    "desnuda": 0.443,
    "term": [
-    "l",
     "d",
-    "s",
-    "m",
     "y",
+    "m",
     "n",
-    "dy",
-    "al",
-    "in",
-    "am",
-    "ey",
+    "s",
+    "l",
     "chy",
-    "dal",
-    "edy",
-    "iin",
-    "chdy",
+    "ey",
+    "al",
+    "dy",
+    "am",
+    "in",
     "ady",
+    "edy",
     "ain",
-    "aiin",
-    "chedy"
+    "chdy",
+    "dal",
+    "iin",
+    "chedy",
+    "aiin"
    ]
   },
   "M3/V/B/sin/fus/s2": {
@@ -1930,26 +1930,26 @@
    "tam_medio": 4.03,
    "desnuda": 0.427,
    "term": [
-    "l",
     "d",
-    "s",
-    "a",
-    "m",
     "y",
+    "m",
     "n",
-    "dy",
-    "al",
-    "in",
-    "am",
-    "ey",
+    "s",
+    "l",
+    "a",
     "chy",
-    "dal",
-    "edy",
-    "iin",
+    "ey",
+    "al",
+    "dy",
+    "am",
+    "in",
     "ady",
+    "edy",
     "ain",
-    "aiin",
-    "chedy"
+    "dal",
+    "iin",
+    "chedy",
+    "aiin"
    ]
   },
   "M3/L/la/s1": {
@@ -1962,26 +1962,26 @@
    "tam_medio": 3.01,
    "desnuda": 0.396,
    "term": [
+    "m",
+    "s",
+    "r",
+    "t",
     "i",
     "o",
-    "s",
-    "a",
     "e",
-    "m",
-    "t",
-    "r",
-    "it",
-    "es",
-    "am",
-    "us",
-    "em",
-    "is",
-    "um",
-    "nt",
+    "a",
     "at",
+    "em",
+    "es",
+    "um",
     "re",
-    "tis",
-    "unt"
+    "us",
+    "is",
+    "nt",
+    "am",
+    "it",
+    "unt",
+    "tis"
    ]
   },
   "M3/L/la/s2": {
@@ -1994,26 +1994,26 @@
    "tam_medio": 2.95,
    "desnuda": 0.407,
    "term": [
+    "m",
+    "s",
+    "r",
+    "t",
     "i",
     "o",
-    "s",
-    "a",
     "e",
-    "m",
-    "t",
-    "r",
-    "it",
-    "am",
-    "us",
-    "em",
-    "te",
-    "is",
-    "um",
-    "nt",
+    "a",
     "at",
+    "em",
+    "um",
     "re",
-    "tis",
-    "unt"
+    "us",
+    "is",
+    "nt",
+    "am",
+    "te",
+    "it",
+    "unt",
+    "tis"
    ]
   },
   "M3/L/la_rit/s1": {
@@ -2026,25 +2026,25 @@
    "tam_medio": 2.87,
    "desnuda": 0.401,
    "term": [
+    "m",
+    "s",
+    "r",
+    "t",
     "i",
     "o",
-    "s",
-    "a",
     "e",
-    "m",
-    "t",
-    "r",
-    "it",
-    "es",
-    "ae",
-    "am",
-    "us",
+    "a",
     "em",
-    "te",
-    "is",
-    "um",
+    "ae",
     "ia",
+    "es",
+    "um",
     "re",
+    "us",
+    "is",
+    "am",
+    "te",
+    "it",
     "rum"
    ]
   },
@@ -2058,25 +2058,25 @@
    "tam_medio": 2.84,
    "desnuda": 0.423,
    "term": [
+    "m",
+    "s",
+    "r",
+    "t",
     "i",
     "o",
-    "s",
-    "a",
     "e",
-    "m",
-    "t",
-    "r",
-    "it",
-    "as",
-    "ne",
-    "es",
-    "am",
-    "us",
+    "a",
     "em",
-    "te",
-    "is",
+    "es",
     "um",
     "re",
+    "us",
+    "is",
+    "am",
+    "te",
+    "it",
+    "ne",
+    "as",
     "rum"
    ]
   },
@@ -2090,25 +2090,25 @@
    "tam_medio": 3.16,
    "desnuda": 0.523,
    "term": [
-    "i",
-    "o",
-    "l",
-    "a",
-    "e",
     "n",
     "r",
-    "ti",
-    "se",
-    "to",
-    "ro",
-    "ne",
+    "i",
+    "o",
+    "e",
+    "l",
+    "a",
     "le",
-    "do",
-    "ta",
-    "ra",
-    "te",
-    "no",
     "re",
+    "ro",
+    "se",
+    "ti",
+    "to",
+    "te",
+    "ra",
+    "do",
+    "no",
+    "ne",
+    "ta",
     "ndo"
    ]
   },
@@ -2122,26 +2122,26 @@
    "tam_medio": 2.96,
    "desnuda": 0.487,
    "term": [
+    "r",
     "i",
     "o",
-    "a",
     "e",
-    "r",
+    "a",
+    "le",
+    "re",
+    "si",
+    "ro",
     "se",
     "to",
-    "ro",
-    "ne",
-    "le",
-    "do",
-    "si",
-    "ta",
     "te",
     "ra",
+    "do",
     "no",
-    "re",
-    "nte",
+    "ne",
+    "ta",
     "ndo",
-    "sse"
+    "sse",
+    "nte"
    ]
   },
   "M3/L/fr/s1": {
@@ -2154,24 +2154,24 @@
    "tam_medio": 2.83,
    "desnuda": 0.363,
    "term": [
-    "s",
-    "a",
-    "e",
     "y",
-    "t",
     "n",
+    "s",
     "r",
-    "er",
-    "ur",
-    "ns",
-    "it",
+    "t",
+    "e",
+    "a",
+    "rs",
     "es",
     "le",
     "st",
-    "rs",
-    "te",
-    "nt",
+    "er",
     "re",
+    "ns",
+    "ur",
+    "nt",
+    "te",
+    "it",
     "ent",
     "oit"
    ]
@@ -2186,24 +2186,24 @@
    "tam_medio": 2.77,
    "desnuda": 0.396,
    "term": [
-    "s",
-    "a",
-    "e",
-    "y",
-    "t",
     "z",
+    "y",
     "n",
+    "s",
     "r",
-    "er",
-    "ur",
-    "it",
+    "t",
+    "e",
+    "a",
+    "rs",
     "es",
     "le",
     "st",
-    "rs",
-    "te",
-    "nt",
+    "er",
     "re",
+    "ur",
+    "nt",
+    "te",
+    "it",
     "ent",
     "oit"
    ]
@@ -2218,25 +2218,25 @@
    "tam_medio": 2.8,
    "desnuda": 0.409,
    "term": [
-    "o",
-    "s",
     "a",
-    "e",
     "n",
+    "s",
     "r",
-    "er",
-    "to",
-    "io",
-    "as",
-    "ro",
-    "es",
-    "do",
-    "ra",
-    "te",
-    "ia",
-    "en",
-    "os",
+    "o",
+    "e",
     "ar",
+    "os",
+    "ia",
+    "es",
+    "en",
+    "er",
+    "ro",
+    "to",
+    "te",
+    "ra",
+    "do",
+    "as",
+    "io",
     "ria"
    ]
   },
@@ -2250,25 +2250,25 @@
    "tam_medio": 2.84,
    "desnuda": 0.443,
    "term": [
-    "o",
-    "s",
-    "a",
-    "e",
     "n",
+    "s",
     "r",
+    "o",
+    "e",
+    "a",
+    "on",
+    "os",
+    "ia",
+    "es",
     "er",
+    "ro",
     "se",
     "to",
-    "on",
-    "as",
-    "ro",
-    "es",
-    "do",
-    "ra",
     "te",
-    "ia",
+    "ra",
+    "do",
     "no",
-    "os",
+    "as",
     "ria"
    ]
   },
@@ -2282,26 +2282,26 @@
    "tam_medio": 2.99,
    "desnuda": 0.449,
    "term": [
-    "o",
-    "l",
-    "s",
-    "a",
-    "e",
     "n",
+    "s",
     "r",
-    "er",
+    "o",
+    "e",
+    "l",
+    "a",
+    "ar",
     "da",
-    "to",
-    "as",
-    "ro",
-    "es",
-    "do",
-    "ta",
-    "ra",
-    "te",
-    "ia",
     "os",
-    "ar"
+    "ia",
+    "es",
+    "as",
+    "er",
+    "ro",
+    "to",
+    "te",
+    "ra",
+    "do",
+    "ta"
    ]
   },
   "M3/L/osp_xv/s2": {
@@ -2314,26 +2314,26 @@
    "tam_medio": 3.06,
    "desnuda": 0.45,
    "term": [
-    "o",
-    "s",
-    "a",
-    "e",
     "n",
+    "s",
     "r",
-    "er",
+    "o",
+    "e",
+    "a",
+    "ar",
     "da",
-    "to",
     "na",
-    "as",
-    "ro",
-    "es",
-    "do",
-    "ta",
-    "ra",
-    "te",
-    "ia",
     "os",
-    "ar"
+    "ia",
+    "es",
+    "as",
+    "er",
+    "ro",
+    "to",
+    "te",
+    "ra",
+    "do",
+    "ta"
    ]
   },
   "M3/L/ca/s1": {
@@ -2346,25 +2346,25 @@
    "tam_medio": 2.98,
    "desnuda": 0.648,
    "term": [
+    "n",
+    "s",
+    "r",
+    "u",
+    "t",
     "i",
     "o",
-    "l",
-    "u",
-    "s",
-    "a",
     "e",
-    "n",
-    "t",
-    "r",
-    "er",
-    "da",
-    "es",
-    "ra",
-    "nt",
-    "ia",
-    "en",
+    "l",
+    "a",
     "at",
     "ar",
+    "da",
+    "ia",
+    "es",
+    "en",
+    "er",
+    "nt",
+    "ra",
     "ren"
    ]
   },
@@ -2378,25 +2378,25 @@
    "tam_medio": 3.03,
    "desnuda": 0.658,
    "term": [
+    "n",
+    "s",
+    "r",
+    "u",
+    "t",
     "i",
     "o",
-    "l",
-    "u",
-    "s",
-    "a",
     "e",
-    "n",
-    "t",
-    "r",
-    "da",
-    "es",
-    "ts",
-    "ra",
-    "nt",
-    "ia",
-    "en",
+    "l",
+    "a",
     "at",
     "ar",
+    "da",
+    "ia",
+    "es",
+    "en",
+    "ts",
+    "nt",
+    "ra",
     "ren"
    ]
   },
@@ -2410,25 +2410,25 @@
    "tam_medio": 2.95,
    "desnuda": 0.608,
    "term": [
+    "n",
+    "s",
+    "r",
+    "u",
     "i",
     "o",
-    "u",
-    "s",
-    "a",
     "e",
-    "n",
-    "r",
+    "a",
+    "ar",
+    "on",
+    "os",
+    "ia",
+    "es",
+    "ou",
     "er",
     "to",
-    "on",
-    "as",
-    "es",
-    "do",
     "ra",
-    "ou",
-    "ia",
-    "os",
-    "ar",
+    "do",
+    "as",
     "ron"
    ]
   },
@@ -2442,26 +2442,26 @@
    "tam_medio": 2.93,
    "desnuda": 0.614,
    "term": [
+    "n",
+    "s",
+    "r",
+    "u",
     "i",
     "o",
-    "u",
-    "s",
-    "a",
     "e",
-    "n",
-    "r",
-    "er",
-    "de",
-    "to",
+    "a",
+    "ar",
     "on",
-    "as",
-    "es",
-    "do",
-    "ta",
-    "ra",
-    "ia",
     "os",
-    "ar"
+    "ia",
+    "es",
+    "as",
+    "er",
+    "to",
+    "ra",
+    "do",
+    "de",
+    "ta"
    ]
   },
   "M3/L/gl_pt_xv/s1": {
@@ -2474,26 +2474,26 @@
    "tam_medio": 3.09,
    "desnuda": 0.783,
    "term": [
-    "i",
-    "o",
-    "l",
-    "u",
-    "s",
-    "a",
-    "e",
     "m",
     "n",
-    "t",
+    "s",
     "r",
+    "u",
+    "t",
+    "i",
+    "o",
+    "e",
+    "l",
+    "a",
+    "ar",
+    "em",
+    "os",
+    "es",
     "er",
     "to",
-    "as",
-    "es",
-    "do",
-    "em",
     "ra",
-    "os",
-    "ar"
+    "do",
+    "as"
    ]
   },
   "M3/L/gl_pt_xv/s2": {
@@ -2506,26 +2506,26 @@
    "tam_medio": 3.16,
    "desnuda": 0.783,
    "term": [
-    "i",
-    "o",
-    "l",
-    "u",
-    "s",
-    "a",
-    "e",
     "m",
     "n",
-    "t",
+    "s",
     "r",
+    "u",
+    "t",
+    "i",
+    "o",
+    "e",
+    "l",
+    "a",
+    "ar",
+    "em",
+    "os",
+    "es",
     "er",
     "to",
-    "as",
-    "es",
-    "do",
-    "em",
     "ra",
-    "os",
-    "ar"
+    "do",
+    "as"
    ]
   },
   "M3/L/enm/s1": {
@@ -2538,26 +2538,26 @@
    "tam_medio": 2.82,
    "desnuda": 0.543,
    "term": [
-    "d",
-    "s",
-    "e",
     "h",
+    "d",
     "y",
-    "t",
     "n",
+    "s",
     "r",
-    "er",
-    "de",
-    "ed",
-    "ne",
+    "t",
+    "e",
     "es",
+    "en",
+    "ke",
     "le",
     "st",
-    "te",
-    "th",
-    "en",
+    "er",
     "re",
-    "ke"
+    "te",
+    "de",
+    "ne",
+    "ed",
+    "th"
    ]
   },
   "M3/L/enm/s2": {
@@ -2570,26 +2570,26 @@
    "tam_medio": 2.8,
    "desnuda": 0.527,
    "term": [
-    "l",
-    "d",
-    "s",
-    "e",
     "h",
+    "d",
     "y",
-    "t",
     "n",
+    "s",
     "r",
-    "er",
-    "de",
-    "ed",
-    "ne",
+    "t",
+    "e",
+    "l",
     "es",
-    "le",
-    "st",
-    "te",
-    "th",
     "en",
-    "re"
+    "le",
+    "er",
+    "st",
+    "re",
+    "te",
+    "de",
+    "ne",
+    "ed",
+    "th"
    ]
   },
   "M3/L/gmh/s1": {
@@ -2602,26 +2602,26 @@
    "tam_medio": 2.91,
    "desnuda": 0.437,
    "term": [
-    "l",
-    "d",
-    "s",
     "h",
-    "e",
     "g",
+    "d",
     "m",
     "n",
-    "t",
+    "s",
     "r",
-    "er",
-    "ss",
+    "t",
+    "e",
+    "l",
     "nd",
-    "st",
-    "ht",
+    "ss",
     "en",
+    "st",
+    "er",
     "ch",
-    "ten",
+    "ht",
+    "gen",
     "cht",
-    "gen"
+    "ten"
    ]
   },
   "M3/L/gmh/s2": {
@@ -2634,26 +2634,26 @@
    "tam_medio": 2.9,
    "desnuda": 0.467,
    "term": [
-    "l",
-    "d",
-    "s",
-    "e",
     "h",
     "g",
+    "d",
     "m",
     "n",
-    "t",
+    "s",
     "r",
-    "er",
-    "in",
+    "t",
+    "e",
+    "l",
+    "en",
     "st",
+    "er",
+    "ch",
     "ht",
     "nt",
-    "en",
-    "ch",
-    "ten",
+    "in",
+    "gen",
     "cht",
-    "gen"
+    "ten"
    ]
   },
   "M3/L/oc/s1": {
@@ -2666,25 +2666,25 @@
    "tam_medio": 2.91,
    "desnuda": 0.59,
    "term": [
-    "i",
-    "l",
-    "s",
-    "a",
-    "e",
-    "t",
     "z",
+    "a",
     "n",
+    "s",
     "r",
+    "t",
+    "i",
+    "e",
+    "l",
+    "ar",
+    "rs",
+    "ia",
+    "or",
+    "en",
     "er",
     "ns",
     "ir",
-    "or",
-    "rs",
     "an",
-    "ia",
-    "en",
     "tz",
-    "ar",
     "atz"
    ]
   },
@@ -2698,25 +2698,25 @@
    "tam_medio": 2.94,
    "desnuda": 0.655,
    "term": [
-    "i",
-    "l",
-    "c",
-    "s",
-    "a",
-    "e",
-    "t",
     "z",
+    "c",
+    "a",
     "n",
+    "s",
     "r",
-    "er",
-    "ns",
-    "tz",
+    "t",
+    "i",
+    "e",
+    "l",
+    "rs",
+    "ia",
     "es",
     "or",
-    "rs",
-    "an",
-    "ia",
+    "er",
     "re",
+    "ns",
+    "an",
+    "tz",
     "atz"
    ]
   },
@@ -2731,25 +2731,25 @@
    "desnuda": 0.47,
    "term": [
     "c",
-    "s",
-    "e",
-    "t",
     "n",
+    "s",
     "r",
-    "er",
-    "de",
-    "se",
-    "ne",
-    "te",
-    "nt",
+    "t",
+    "e",
     "en",
-    "re",
     "et",
-    "den",
+    "er",
+    "re",
+    "se",
+    "nt",
+    "te",
+    "de",
+    "ne",
     "nde",
-    "ten",
+    "men",
     "ren",
-    "men"
+    "den",
+    "ten"
    ]
   },
   "M3/L/dum/s2": {
@@ -2763,25 +2763,25 @@
    "desnuda": 0.447,
    "term": [
     "c",
-    "s",
-    "e",
-    "t",
     "n",
+    "s",
     "r",
+    "t",
+    "e",
+    "en",
+    "et",
     "er",
+    "re",
+    "ch",
+    "nt",
+    "te",
     "de",
     "ne",
-    "te",
-    "nt",
-    "en",
-    "re",
-    "et",
-    "ch",
-    "der",
+    "men",
+    "ren",
     "den",
     "ten",
-    "ren",
-    "men"
+    "der"
    ]
   },
   "M3/CP/la/mono/s1": {
@@ -4334,20 +4334,20 @@
     "z": 4.6
    },
    "d1/sinvar/global": {
-    "exceso": 0.0336,
-    "z": 8.9
+    "exceso": 0.0234,
+    "z": 5.7
    },
    "d1/sinvar/local": {
-    "exceso": 0.0178,
-    "z": 5.8
+    "exceso": 0.0117,
+    "z": 3.1
    },
    "d2/sinvar/global": {
-    "exceso": 0.0209,
-    "z": 3.9
+    "exceso": 0.011,
+    "z": 2.3
    },
    "d3/sinvar/global": {
-    "exceso": 0.0143,
-    "z": 2.2
+    "exceso": 0.0037,
+    "z": 0.5
    }
   },
   "V/A/con/fus": {
@@ -4362,20 +4362,20 @@
     "z": 5.9
    },
    "d1/sinvar/global": {
-    "exceso": 0.0495,
-    "z": 15.8
+    "exceso": 0.0185,
+    "z": 4.1
    },
    "d1/sinvar/local": {
-    "exceso": 0.0378,
-    "z": 8.2
+    "exceso": 0.0149,
+    "z": 2.9
    },
    "d2/sinvar/global": {
-    "exceso": 0.0327,
-    "z": 11.9
+    "exceso": 0.0044,
+    "z": 1.0
    },
    "d3/sinvar/global": {
-    "exceso": 0.0284,
-    "z": 6.5
+    "exceso": 0.0015,
+    "z": 0.3
    }
   },
   "V/A/sin": {
@@ -4390,20 +4390,20 @@
     "z": 6.0
    },
    "d1/sinvar/global": {
-    "exceso": 0.0349,
-    "z": 10.1
+    "exceso": 0.0229,
+    "z": 6.4
    },
    "d1/sinvar/local": {
-    "exceso": 0.0168,
-    "z": 6.1
+    "exceso": 0.0108,
+    "z": 2.7
    },
    "d2/sinvar/global": {
-    "exceso": 0.0211,
-    "z": 4.4
+    "exceso": 0.0103,
+    "z": 2.2
    },
    "d3/sinvar/global": {
-    "exceso": 0.0089,
-    "z": 1.2
+    "exceso": -0.0014,
+    "z": -0.2
    }
   },
   "V/A/sin/fus": {
@@ -4418,20 +4418,20 @@
     "z": 8.4
    },
    "d1/sinvar/global": {
-    "exceso": 0.0523,
-    "z": 16.0
+    "exceso": 0.0223,
+    "z": 5.9
    },
    "d1/sinvar/local": {
-    "exceso": 0.0386,
-    "z": 9.5
+    "exceso": 0.0165,
+    "z": 3.8
    },
    "d2/sinvar/global": {
-    "exceso": 0.0319,
-    "z": 8.2
+    "exceso": 0.0055,
+    "z": 1.4
    },
    "d3/sinvar/global": {
-    "exceso": 0.0261,
-    "z": 5.2
+    "exceso": -0.0028,
+    "z": -0.4
    }
   },
   "V/B/con": {
@@ -4446,20 +4446,20 @@
     "z": 18.2
    },
    "d1/sinvar/global": {
-    "exceso": 0.0653,
-    "z": 26.5
+    "exceso": 0.0598,
+    "z": 26.0
    },
    "d1/sinvar/local": {
     "exceso": 0.0401,
-    "z": 16.0
+    "z": 17.5
    },
    "d2/sinvar/global": {
-    "exceso": 0.0191,
-    "z": 13.2
+    "exceso": 0.0125,
+    "z": 5.9
    },
    "d3/sinvar/global": {
-    "exceso": 0.0086,
-    "z": 3.4
+    "exceso": 0.0031,
+    "z": 1.5
    }
   },
   "V/B/con/fus": {
@@ -4474,20 +4474,20 @@
     "z": 32.5
    },
    "d1/sinvar/global": {
-    "exceso": 0.078,
-    "z": 44.4
+    "exceso": 0.0568,
+    "z": 36.6
    },
    "d1/sinvar/local": {
-    "exceso": 0.0573,
-    "z": 31.5
+    "exceso": 0.0449,
+    "z": 18.0
    },
    "d2/sinvar/global": {
-    "exceso": 0.0266,
-    "z": 21.2
+    "exceso": 0.0057,
+    "z": 2.8
    },
    "d3/sinvar/global": {
-    "exceso": 0.0205,
-    "z": 10.8
+    "exceso": 0.0006,
+    "z": 0.3
    }
   },
   "V/B/sin": {
@@ -4502,20 +4502,20 @@
     "z": 23.9
    },
    "d1/sinvar/global": {
-    "exceso": 0.0632,
-    "z": 33.0
+    "exceso": 0.0567,
+    "z": 29.1
    },
    "d1/sinvar/local": {
-    "exceso": 0.0404,
-    "z": 21.6
+    "exceso": 0.0399,
+    "z": 24.2
    },
    "d2/sinvar/global": {
-    "exceso": 0.0162,
-    "z": 9.9
+    "exceso": 0.0095,
+    "z": 5.5
    },
    "d3/sinvar/global": {
-    "exceso": 0.0102,
-    "z": 5.2
+    "exceso": 0.0046,
+    "z": 2.0
    }
   },
   "V/B/sin/fus": {
@@ -4530,20 +4530,20 @@
     "z": 27.6
    },
    "d1/sinvar/global": {
-    "exceso": 0.0746,
-    "z": 35.0
+    "exceso": 0.056,
+    "z": 26.2
    },
    "d1/sinvar/local": {
-    "exceso": 0.0543,
-    "z": 19.2
+    "exceso": 0.0449,
+    "z": 16.6
    },
    "d2/sinvar/global": {
-    "exceso": 0.0236,
-    "z": 16.5
+    "exceso": 0.0045,
+    "z": 1.9
    },
    "d3/sinvar/global": {
-    "exceso": 0.0215,
-    "z": 13.7
+    "exceso": 0.0042,
+    "z": 1.9
    }
   },
   "L/la": {
@@ -4559,19 +4559,19 @@
    },
    "d1/sinvar/global": {
     "exceso": 0.1639,
-    "z": 33.4
+    "z": 33.5
    },
    "d1/sinvar/local": {
-    "exceso": 0.0826,
-    "z": 18.3
+    "exceso": 0.0833,
+    "z": 18.2
    },
    "d2/sinvar/global": {
-    "exceso": 0.0451,
-    "z": 9.1
+    "exceso": 0.0449,
+    "z": 8.6
    },
    "d3/sinvar/global": {
-    "exceso": 0.009,
-    "z": 2.8
+    "exceso": 0.0093,
+    "z": 3.0
    }
   },
   "L/la_rit": {
@@ -4586,20 +4586,20 @@
     "z": 18.9
    },
    "d1/sinvar/global": {
-    "exceso": 0.3046,
-    "z": 47.2
+    "exceso": 0.3035,
+    "z": 48.2
    },
    "d1/sinvar/local": {
-    "exceso": 0.137,
-    "z": 19.2
+    "exceso": 0.1386,
+    "z": 20.2
    },
    "d2/sinvar/global": {
-    "exceso": 0.1355,
-    "z": 13.7
+    "exceso": 0.1332,
+    "z": 13.6
    },
    "d3/sinvar/global": {
-    "exceso": 0.0903,
-    "z": 9.4
+    "exceso": 0.0916,
+    "z": 9.1
    }
   },
   "L/it": {
@@ -4614,20 +4614,20 @@
     "z": 14.5
    },
    "d1/sinvar/global": {
-    "exceso": 0.1275,
+    "exceso": 0.1251,
     "z": 34.0
    },
    "d1/sinvar/local": {
-    "exceso": 0.0631,
-    "z": 16.9
+    "exceso": 0.0621,
+    "z": 17.0
    },
    "d2/sinvar/global": {
-    "exceso": 0.0343,
-    "z": 8.8
+    "exceso": 0.0342,
+    "z": 8.1
    },
    "d3/sinvar/global": {
-    "exceso": -0.0006,
-    "z": -0.1
+    "exceso": -0.0012,
+    "z": -0.2
    }
   },
   "L/fr": {
@@ -4642,20 +4642,20 @@
     "z": 14.4
    },
    "d1/sinvar/global": {
-    "exceso": 0.1331,
-    "z": 39.3
+    "exceso": 0.1318,
+    "z": 38.9
    },
    "d1/sinvar/local": {
-    "exceso": 0.0713,
+    "exceso": 0.0707,
     "z": 17.5
    },
    "d2/sinvar/global": {
-    "exceso": 0.0434,
-    "z": 11.0
+    "exceso": 0.0424,
+    "z": 10.7
    },
    "d3/sinvar/global": {
-    "exceso": 0.0144,
-    "z": 3.9
+    "exceso": 0.0128,
+    "z": 3.4
    }
   },
   "L/osp_med": {
@@ -4670,20 +4670,20 @@
     "z": 35.0
    },
    "d1/sinvar/global": {
-    "exceso": 0.1734,
-    "z": 50.0
+    "exceso": 0.1713,
+    "z": 49.5
    },
    "d1/sinvar/local": {
-    "exceso": 0.1052,
-    "z": 29.3
+    "exceso": 0.1046,
+    "z": 28.5
    },
    "d2/sinvar/global": {
-    "exceso": 0.0404,
-    "z": 13.4
+    "exceso": 0.0387,
+    "z": 12.3
    },
    "d3/sinvar/global": {
-    "exceso": 0.025,
-    "z": 6.3
+    "exceso": 0.023,
+    "z": 5.3
    }
   },
   "L/osp_xv": {
@@ -4699,19 +4699,19 @@
    },
    "d1/sinvar/global": {
     "exceso": 0.1031,
-    "z": 22.5
+    "z": 24.5
    },
    "d1/sinvar/local": {
-    "exceso": 0.0532,
-    "z": 20.4
+    "exceso": 0.0578,
+    "z": 21.9
    },
    "d2/sinvar/global": {
-    "exceso": 0.0167,
-    "z": 4.7
+    "exceso": 0.0145,
+    "z": 3.8
    },
    "d3/sinvar/global": {
-    "exceso": 0.0017,
-    "z": 0.4
+    "exceso": 0.0012,
+    "z": 0.2
    }
   },
   "L/ca": {
@@ -4726,20 +4726,20 @@
     "z": 15.3
    },
    "d1/sinvar/global": {
-    "exceso": 0.0943,
-    "z": 39.4
+    "exceso": 0.0928,
+    "z": 39.2
    },
    "d1/sinvar/local": {
-    "exceso": 0.0487,
-    "z": 17.1
+    "exceso": 0.0481,
+    "z": 17.4
    },
    "d2/sinvar/global": {
-    "exceso": 0.0232,
-    "z": 6.8
+    "exceso": 0.0224,
+    "z": 6.7
    },
    "d3/sinvar/global": {
-    "exceso": 0.0154,
-    "z": 5.9
+    "exceso": 0.0138,
+    "z": 4.9
    }
   },
   "L/gp": {
@@ -4754,20 +4754,20 @@
     "z": 18.5
    },
    "d1/sinvar/global": {
-    "exceso": 0.1192,
-    "z": 30.3
+    "exceso": 0.1177,
+    "z": 28.2
    },
    "d1/sinvar/local": {
-    "exceso": 0.046,
-    "z": 16.5
+    "exceso": 0.0449,
+    "z": 16.1
    },
    "d2/sinvar/global": {
-    "exceso": 0.0471,
-    "z": 16.2
+    "exceso": 0.046,
+    "z": 15.3
    },
    "d3/sinvar/global": {
-    "exceso": 0.0392,
-    "z": 9.6
+    "exceso": 0.039,
+    "z": 9.4
    }
   },
   "L/gl_pt_xv": {
@@ -4782,20 +4782,20 @@
     "z": 7.6
    },
    "d1/sinvar/global": {
-    "exceso": 0.0494,
-    "z": 13.8
+    "exceso": 0.0459,
+    "z": 12.3
    },
    "d1/sinvar/local": {
-    "exceso": 0.0226,
-    "z": 7.2
+    "exceso": 0.0213,
+    "z": 6.3
    },
    "d2/sinvar/global": {
-    "exceso": 0.0064,
-    "z": 1.6
+    "exceso": 0.0053,
+    "z": 1.3
    },
    "d3/sinvar/global": {
-    "exceso": 0.0023,
-    "z": 0.7
+    "exceso": 0.0002,
+    "z": 0.1
    }
   },
   "L/enm": {
@@ -4810,20 +4810,20 @@
     "z": 5.1
    },
    "d1/sinvar/global": {
-    "exceso": 0.034,
-    "z": 12.0
+    "exceso": 0.0319,
+    "z": 11.7
    },
    "d1/sinvar/local": {
-    "exceso": 0.0151,
-    "z": 6.5
+    "exceso": 0.0141,
+    "z": 6.0
    },
    "d2/sinvar/global": {
-    "exceso": 0.0125,
-    "z": 2.8
+    "exceso": 0.0116,
+    "z": 2.4
    },
    "d3/sinvar/global": {
-    "exceso": 0.0019,
-    "z": 0.5
+    "exceso": 0.0013,
+    "z": 0.3
    }
   },
   "L/gmh": {
@@ -4838,20 +4838,20 @@
     "z": 11.9
    },
    "d1/sinvar/global": {
-    "exceso": 0.0564,
-    "z": 23.8
+    "exceso": 0.0554,
+    "z": 22.0
    },
    "d1/sinvar/local": {
-    "exceso": 0.0317,
-    "z": 16.2
+    "exceso": 0.0308,
+    "z": 16.9
    },
    "d2/sinvar/global": {
-    "exceso": 0.0194,
-    "z": 7.4
+    "exceso": 0.0172,
+    "z": 5.8
    },
    "d3/sinvar/global": {
-    "exceso": 0.0105,
-    "z": 3.2
+    "exceso": 0.0079,
+    "z": 2.3
    }
   },
   "L/oc": {
@@ -4866,20 +4866,20 @@
     "z": 5.6
    },
    "d1/sinvar/global": {
-    "exceso": 0.0303,
-    "z": 13.0
+    "exceso": 0.0287,
+    "z": 11.3
    },
    "d1/sinvar/local": {
-    "exceso": 0.0103,
-    "z": 3.6
+    "exceso": 0.0096,
+    "z": 3.5
    },
    "d2/sinvar/global": {
-    "exceso": 0.0054,
-    "z": 2.6
+    "exceso": 0.0037,
+    "z": 1.7
    },
    "d3/sinvar/global": {
-    "exceso": 0.0031,
-    "z": 0.7
+    "exceso": 0.001,
+    "z": 0.2
    }
   },
   "L/dum": {
@@ -4894,20 +4894,20 @@
     "z": 13.2
    },
    "d1/sinvar/global": {
-    "exceso": 0.0403,
-    "z": 14.2
+    "exceso": 0.0395,
+    "z": 14.0
    },
    "d1/sinvar/local": {
-    "exceso": 0.0228,
-    "z": 9.5
+    "exceso": 0.0229,
+    "z": 9.4
    },
    "d2/sinvar/global": {
-    "exceso": 0.0054,
-    "z": 2.2
+    "exceso": 0.0032,
+    "z": 1.3
    },
    "d3/sinvar/global": {
-    "exceso": 0.0002,
-    "z": 0.1
+    "exceso": -0.0016,
+    "z": -0.7
    }
   },
   "CP/la/mono": {
@@ -4923,19 +4923,19 @@
    },
    "d1/sinvar/global": {
     "exceso": 0.1639,
-    "z": 33.4
+    "z": 33.5
    },
    "d1/sinvar/local": {
-    "exceso": 0.0826,
-    "z": 18.3
+    "exceso": 0.0833,
+    "z": 18.2
    },
    "d2/sinvar/global": {
-    "exceso": 0.0451,
-    "z": 9.1
+    "exceso": 0.0449,
+    "z": 8.6
    },
    "d3/sinvar/global": {
-    "exceso": 0.009,
-    "z": 2.8
+    "exceso": 0.0093,
+    "z": 3.0
    }
   },
   "CP/la/homo30": {
@@ -4950,20 +4950,20 @@
     "z": 10.9
    },
    "d1/sinvar/global": {
-    "exceso": 0.0987,
-    "z": 14.8
+    "exceso": 0.0983,
+    "z": 14.4
    },
    "d1/sinvar/local": {
     "exceso": 0.0468,
-    "z": 10.9
+    "z": 11.0
    },
    "d2/sinvar/global": {
-    "exceso": 0.0176,
+    "exceso": 0.0173,
     "z": 3.0
    },
    "d3/sinvar/global": {
-    "exceso": 0.004,
-    "z": 0.6
+    "exceso": 0.0038,
+    "z": 0.5
    }
   },
   "CP/la/homo40": {
@@ -4978,19 +4978,19 @@
     "z": 7.8
    },
    "d1/sinvar/global": {
-    "exceso": 0.1224,
+    "exceso": 0.1229,
     "z": 17.3
    },
    "d1/sinvar/local": {
-    "exceso": 0.0469,
-    "z": 8.3
+    "exceso": 0.048,
+    "z": 8.2
    },
    "d2/sinvar/global": {
-    "exceso": 0.0384,
-    "z": 6.3
+    "exceso": 0.0383,
+    "z": 6.4
    },
    "d3/sinvar/global": {
-    "exceso": 0.0016,
+    "exceso": 0.002,
     "z": 0.2
    }
   },
@@ -5006,20 +5006,20 @@
     "z": 9.6
    },
    "d1/sinvar/global": {
-    "exceso": 0.1622,
-    "z": 17.5
+    "exceso": 0.162,
+    "z": 16.9
    },
    "d1/sinvar/local": {
-    "exceso": 0.0744,
+    "exceso": 0.0748,
     "z": 10.4
    },
    "d2/sinvar/global": {
-    "exceso": 0.0436,
-    "z": 5.2
+    "exceso": 0.0423,
+    "z": 5.0
    },
    "d3/sinvar/global": {
-    "exceso": 0.0078,
-    "z": 0.6
+    "exceso": 0.0071,
+    "z": 0.7
    }
   },
   "CP/la/verboso": {
@@ -5034,20 +5034,20 @@
     "z": 7.2
    },
    "d1/sinvar/global": {
-    "exceso": 0.0789,
-    "z": 9.5
+    "exceso": 0.0776,
+    "z": 9.4
    },
    "d1/sinvar/local": {
-    "exceso": 0.0449,
-    "z": 10.4
+    "exceso": 0.0434,
+    "z": 9.8
    },
    "d2/sinvar/global": {
-    "exceso": 0.0155,
-    "z": 2.8
+    "exceso": 0.0134,
+    "z": 2.4
    },
    "d3/sinvar/global": {
-    "exceso": -0.0005,
-    "z": -0.1
+    "exceso": -0.0013,
+    "z": -0.2
    }
   },
   "CP/la/verboso/s8": {
@@ -5062,20 +5062,20 @@
     "z": 11.3
    },
    "d1/sinvar/global": {
-    "exceso": 0.0527,
-    "z": 9.7
+    "exceso": 0.052,
+    "z": 9.6
    },
    "d1/sinvar/local": {
-    "exceso": 0.031,
-    "z": 6.9
+    "exceso": 0.0305,
+    "z": 7.1
    },
    "d2/sinvar/global": {
-    "exceso": 0.011,
-    "z": 1.7
+    "exceso": 0.007,
+    "z": 1.1
    },
    "d3/sinvar/global": {
-    "exceso": -0.0066,
-    "z": -1.1
+    "exceso": -0.0076,
+    "z": -1.3
    }
   },
   "CP/it/mono": {
@@ -5090,20 +5090,20 @@
     "z": 14.5
    },
    "d1/sinvar/global": {
-    "exceso": 0.1275,
+    "exceso": 0.1251,
     "z": 34.0
    },
    "d1/sinvar/local": {
-    "exceso": 0.0631,
-    "z": 16.9
+    "exceso": 0.0621,
+    "z": 17.0
    },
    "d2/sinvar/global": {
-    "exceso": 0.0343,
-    "z": 8.8
+    "exceso": 0.0342,
+    "z": 8.1
    },
    "d3/sinvar/global": {
-    "exceso": -0.0006,
-    "z": -0.1
+    "exceso": -0.0012,
+    "z": -0.2
    }
   },
   "CP/it/homo30": {
@@ -5118,20 +5118,20 @@
     "z": 19.2
    },
    "d1/sinvar/global": {
-    "exceso": 0.1351,
-    "z": 37.5
+    "exceso": 0.1313,
+    "z": 32.1
    },
    "d1/sinvar/local": {
-    "exceso": 0.0568,
-    "z": 15.2
+    "exceso": 0.0559,
+    "z": 14.8
    },
    "d2/sinvar/global": {
-    "exceso": 0.0208,
-    "z": 5.1
+    "exceso": 0.0195,
+    "z": 4.6
    },
    "d3/sinvar/global": {
-    "exceso": 0.0082,
-    "z": 1.8
+    "exceso": 0.0062,
+    "z": 1.5
    }
   },
   "CP/it/homo40": {
@@ -5146,20 +5146,20 @@
     "z": 12.6
    },
    "d1/sinvar/global": {
-    "exceso": 0.1326,
-    "z": 22.3
+    "exceso": 0.1296,
+    "z": 21.3
    },
    "d1/sinvar/local": {
-    "exceso": 0.0464,
-    "z": 10.7
+    "exceso": 0.0457,
+    "z": 10.2
    },
    "d2/sinvar/global": {
-    "exceso": 0.0153,
-    "z": 2.8
+    "exceso": 0.0136,
+    "z": 2.4
    },
    "d3/sinvar/global": {
-    "exceso": -0.0024,
-    "z": -0.3
+    "exceso": -0.0058,
+    "z": -0.7
    }
   },
   "CP/it/homo40/s8": {
@@ -5174,20 +5174,20 @@
     "z": 5.7
    },
    "d1/sinvar/global": {
-    "exceso": 0.0894,
-    "z": 11.5
+    "exceso": 0.0832,
+    "z": 10.6
    },
    "d1/sinvar/local": {
-    "exceso": 0.0319,
-    "z": 7.8
+    "exceso": 0.029,
+    "z": 7.3
    },
    "d2/sinvar/global": {
-    "exceso": 0.0203,
-    "z": 3.2
+    "exceso": 0.0172,
+    "z": 2.7
    },
    "d3/sinvar/global": {
-    "exceso": 0.0143,
-    "z": 2.1
+    "exceso": 0.0116,
+    "z": 1.7
    }
   },
   "CP/it/verboso": {
@@ -5202,20 +5202,20 @@
     "z": 4.9
    },
    "d1/sinvar/global": {
-    "exceso": 0.0816,
-    "z": 15.2
+    "exceso": 0.0814,
+    "z": 15.1
    },
    "d1/sinvar/local": {
-    "exceso": 0.0281,
-    "z": 9.5
+    "exceso": 0.028,
+    "z": 9.2
    },
    "d2/sinvar/global": {
-    "exceso": 0.0048,
+    "exceso": 0.0047,
     "z": 0.7
    },
    "d3/sinvar/global": {
-    "exceso": 0.0047,
-    "z": 0.8
+    "exceso": 0.0044,
+    "z": 0.7
    }
   },
   "CP/it/verboso/s8": {
@@ -5230,20 +5230,20 @@
     "z": 8.5
    },
    "d1/sinvar/global": {
-    "exceso": 0.1072,
-    "z": 19.1
+    "exceso": 0.1063,
+    "z": 18.8
    },
    "d1/sinvar/local": {
-    "exceso": 0.036,
-    "z": 9.8
+    "exceso": 0.035,
+    "z": 9.4
    },
    "d2/sinvar/global": {
-    "exceso": 0.0104,
-    "z": 2.4
+    "exceso": 0.0097,
+    "z": 2.3
    },
    "d3/sinvar/global": {
-    "exceso": 0.0021,
-    "z": 0.6
+    "exceso": 0.0017,
+    "z": 0.5
    }
   },
   "CP/gmh/mono": {
@@ -5258,20 +5258,20 @@
     "z": 11.9
    },
    "d1/sinvar/global": {
-    "exceso": 0.0564,
-    "z": 23.8
+    "exceso": 0.0554,
+    "z": 22.0
    },
    "d1/sinvar/local": {
-    "exceso": 0.0317,
-    "z": 16.2
+    "exceso": 0.0308,
+    "z": 16.9
    },
    "d2/sinvar/global": {
-    "exceso": 0.0194,
-    "z": 7.4
+    "exceso": 0.0172,
+    "z": 5.8
    },
    "d3/sinvar/global": {
-    "exceso": 0.0105,
-    "z": 3.2
+    "exceso": 0.0079,
+    "z": 2.3
    }
   },
   "CP/gmh/homo30": {
@@ -5286,20 +5286,20 @@
     "z": 7.8
    },
    "d1/sinvar/global": {
-    "exceso": 0.0481,
-    "z": 12.0
+    "exceso": 0.0472,
+    "z": 11.2
    },
    "d1/sinvar/local": {
-    "exceso": 0.0253,
-    "z": 8.5
+    "exceso": 0.0248,
+    "z": 8.1
    },
    "d2/sinvar/global": {
-    "exceso": 0.0152,
-    "z": 5.2
+    "exceso": 0.0121,
+    "z": 3.9
    },
    "d3/sinvar/global": {
-    "exceso": 0.0093,
-    "z": 2.2
+    "exceso": 0.006,
+    "z": 1.3
    }
   },
   "CP/gmh/homo40": {
@@ -5314,20 +5314,20 @@
     "z": 5.5
    },
    "d1/sinvar/global": {
-    "exceso": 0.0528,
-    "z": 10.8
+    "exceso": 0.0524,
+    "z": 9.9
    },
    "d1/sinvar/local": {
-    "exceso": 0.0257,
-    "z": 5.4
+    "exceso": 0.0256,
+    "z": 5.1
    },
    "d2/sinvar/global": {
-    "exceso": 0.0121,
-    "z": 4.0
+    "exceso": 0.011,
+    "z": 3.8
    },
    "d3/sinvar/global": {
-    "exceso": 0.0123,
-    "z": 2.2
+    "exceso": 0.0097,
+    "z": 1.7
    }
   },
   "CP/gmh/homo40/s8": {
@@ -5342,20 +5342,20 @@
     "z": 7.2
    },
    "d1/sinvar/global": {
-    "exceso": 0.0421,
-    "z": 9.2
+    "exceso": 0.0405,
+    "z": 8.6
    },
    "d1/sinvar/local": {
-    "exceso": 0.0263,
-    "z": 9.9
+    "exceso": 0.0253,
+    "z": 8.8
    },
    "d2/sinvar/global": {
-    "exceso": 0.0234,
-    "z": 6.0
+    "exceso": 0.0186,
+    "z": 4.7
    },
    "d3/sinvar/global": {
-    "exceso": 0.0109,
-    "z": 2.1
+    "exceso": 0.0055,
+    "z": 0.9
    }
   },
   "CP/gmh/verboso": {
@@ -5370,20 +5370,20 @@
     "z": 4.9
    },
    "d1/sinvar/global": {
-    "exceso": 0.0384,
-    "z": 9.3
+    "exceso": 0.0372,
+    "z": 8.6
    },
    "d1/sinvar/local": {
-    "exceso": 0.0204,
-    "z": 7.0
+    "exceso": 0.0197,
+    "z": 6.5
    },
    "d2/sinvar/global": {
-    "exceso": 0.0136,
+    "exceso": 0.0135,
     "z": 3.3
    },
    "d3/sinvar/global": {
-    "exceso": 0.0038,
-    "z": 0.9
+    "exceso": 0.0031,
+    "z": 0.7
    }
   },
   "CP/gmh/verboso/s8": {
@@ -5398,20 +5398,20 @@
     "z": 4.3
    },
    "d1/sinvar/global": {
-    "exceso": 0.0253,
+    "exceso": 0.025,
     "z": 5.7
    },
    "d1/sinvar/local": {
-    "exceso": 0.0098,
-    "z": 2.6
+    "exceso": 0.0094,
+    "z": 2.5
    },
    "d2/sinvar/global": {
-    "exceso": 0.0047,
+    "exceso": 0.0045,
     "z": 1.3
    },
    "d3/sinvar/global": {
-    "exceso": 0.0006,
-    "z": 0.2
+    "exceso": 0.0002,
+    "z": 0.1
    }
   },
   "CP/fr/mono": {
@@ -5426,20 +5426,20 @@
     "z": 14.4
    },
    "d1/sinvar/global": {
-    "exceso": 0.1331,
-    "z": 39.3
+    "exceso": 0.1318,
+    "z": 38.9
    },
    "d1/sinvar/local": {
-    "exceso": 0.0713,
+    "exceso": 0.0707,
     "z": 17.5
    },
    "d2/sinvar/global": {
-    "exceso": 0.0434,
-    "z": 11.0
+    "exceso": 0.0424,
+    "z": 10.7
    },
    "d3/sinvar/global": {
-    "exceso": 0.0144,
-    "z": 3.9
+    "exceso": 0.0128,
+    "z": 3.4
    }
   },
   "CP/fr/homo30": {
@@ -5454,20 +5454,20 @@
     "z": 13.9
    },
    "d1/sinvar/global": {
-    "exceso": 0.1091,
-    "z": 26.2
+    "exceso": 0.1082,
+    "z": 25.5
    },
    "d1/sinvar/local": {
-    "exceso": 0.0559,
-    "z": 12.2
+    "exceso": 0.0558,
+    "z": 12.3
    },
    "d2/sinvar/global": {
-    "exceso": 0.0324,
-    "z": 6.9
+    "exceso": 0.0312,
+    "z": 6.7
    },
    "d3/sinvar/global": {
-    "exceso": 0.0104,
-    "z": 2.3
+    "exceso": 0.0091,
+    "z": 2.0
    }
   },
   "CP/fr/homo40": {
@@ -5482,20 +5482,20 @@
     "z": 11.8
    },
    "d1/sinvar/global": {
-    "exceso": 0.0836,
-    "z": 16.1
+    "exceso": 0.0827,
+    "z": 16.0
    },
    "d1/sinvar/local": {
-    "exceso": 0.0458,
+    "exceso": 0.0459,
     "z": 9.8
    },
    "d2/sinvar/global": {
-    "exceso": 0.0333,
-    "z": 11.4
+    "exceso": 0.0329,
+    "z": 10.4
    },
    "d3/sinvar/global": {
-    "exceso": 0.0166,
-    "z": 3.1
+    "exceso": 0.0147,
+    "z": 2.6
    }
   },
   "CP/fr/homo40/s8": {
@@ -5510,20 +5510,20 @@
     "z": 11.5
    },
    "d1/sinvar/global": {
-    "exceso": 0.1266,
-    "z": 21.7
+    "exceso": 0.125,
+    "z": 21.8
    },
    "d1/sinvar/local": {
-    "exceso": 0.0561,
-    "z": 18.5
+    "exceso": 0.056,
+    "z": 18.8
    },
    "d2/sinvar/global": {
-    "exceso": 0.0375,
-    "z": 9.8
+    "exceso": 0.0364,
+    "z": 9.3
    },
    "d3/sinvar/global": {
-    "exceso": 0.0166,
-    "z": 3.5
+    "exceso": 0.0143,
+    "z": 2.9
    }
   },
   "CP/fr/verboso": {
@@ -5543,15 +5543,15 @@
    },
    "d1/sinvar/local": {
     "exceso": 0.0134,
-    "z": 5.3
+    "z": 5.4
    },
    "d2/sinvar/global": {
-    "exceso": 0.0176,
-    "z": 6.7
+    "exceso": 0.0172,
+    "z": 6.1
    },
    "d3/sinvar/global": {
-    "exceso": 0.0045,
-    "z": 0.9
+    "exceso": 0.0037,
+    "z": 0.7
    }
   },
   "CP/fr/verboso/s8": {
@@ -5566,20 +5566,20 @@
     "z": 4.5
    },
    "d1/sinvar/global": {
-    "exceso": 0.0423,
-    "z": 8.7
+    "exceso": 0.0419,
+    "z": 8.6
    },
    "d1/sinvar/local": {
-    "exceso": 0.015,
+    "exceso": 0.0148,
     "z": 4.3
    },
    "d2/sinvar/global": {
-    "exceso": 0.0116,
-    "z": 2.6
+    "exceso": 0.0106,
+    "z": 2.2
    },
    "d3/sinvar/global": {
-    "exceso": 0.003,
-    "z": 0.8
+    "exceso": 0.0018,
+    "z": 0.5
    }
   },
   "M3/V/A/con/s1": {
@@ -5594,20 +5594,20 @@
     "z": -0.7
    },
    "d1/sinvar/global": {
-    "exceso": 0.0019,
-    "z": 0.5
+    "exceso": -0.0081,
+    "z": -1.8
    },
    "d1/sinvar/local": {
-    "exceso": 0.0039,
-    "z": 1.4
+    "exceso": -0.004,
+    "z": -1.3
    },
    "d2/sinvar/global": {
-    "exceso": 0.0135,
-    "z": 2.8
+    "exceso": 0.0041,
+    "z": 0.7
    },
    "d3/sinvar/global": {
-    "exceso": 0.0147,
-    "z": 2.3
+    "exceso": 0.0044,
+    "z": 0.7
    }
   },
   "M3/V/A/con/s2": null,
@@ -5623,20 +5623,20 @@
     "z": 1.5
    },
    "d1/sinvar/global": {
-    "exceso": 0.0382,
-    "z": 9.3
+    "exceso": 0.0011,
+    "z": 0.2
    },
    "d1/sinvar/local": {
-    "exceso": 0.0363,
-    "z": 11.7
+    "exceso": 0.0043,
+    "z": 1.4
    },
    "d2/sinvar/global": {
-    "exceso": 0.0335,
-    "z": 9.2
+    "exceso": -0.0054,
+    "z": -1.6
    },
    "d3/sinvar/global": {
-    "exceso": 0.0391,
-    "z": 8.1
+    "exceso": 0.0017,
+    "z": 0.2
    }
   },
   "M3/V/A/con/fus/s2": null,
@@ -5652,20 +5652,20 @@
     "z": -0.7
    },
    "d1/sinvar/global": {
-    "exceso": 0.0079,
-    "z": 2.0
+    "exceso": -0.0023,
+    "z": -0.4
    },
    "d1/sinvar/local": {
-    "exceso": 0.0051,
-    "z": 1.5
+    "exceso": -0.0024,
+    "z": -0.7
    },
    "d2/sinvar/global": {
-    "exceso": 0.0065,
-    "z": 1.2
+    "exceso": -0.0046,
+    "z": -0.7
    },
    "d3/sinvar/global": {
-    "exceso": 0.0137,
-    "z": 2.5
+    "exceso": 0.0028,
+    "z": 0.4
    }
   },
   "M3/V/A/sin/s2": null,
@@ -5681,20 +5681,20 @@
     "z": 0.0
    },
    "d1/sinvar/global": {
-    "exceso": 0.0305,
-    "z": 9.4
+    "exceso": -0.0018,
+    "z": -0.4
    },
    "d1/sinvar/local": {
-    "exceso": 0.0292,
-    "z": 7.5
+    "exceso": -0.0011,
+    "z": -0.3
    },
    "d2/sinvar/global": {
-    "exceso": 0.0318,
-    "z": 9.6
+    "exceso": -0.0016,
+    "z": -0.4
    },
    "d3/sinvar/global": {
-    "exceso": 0.0253,
-    "z": 5.2
+    "exceso": -0.0067,
+    "z": -1.5
    }
   },
   "M3/V/A/sin/fus/s2": null,
@@ -5710,20 +5710,20 @@
     "z": -1.1
    },
    "d1/sinvar/global": {
-    "exceso": 0.0022,
-    "z": 1.4
+    "exceso": -0.0026,
+    "z": -1.4
    },
    "d1/sinvar/local": {
-    "exceso": 0.0018,
-    "z": 1.3
+    "exceso": -0.002,
+    "z": -1.2
    },
    "d2/sinvar/global": {
-    "exceso": 0.0062,
-    "z": 4.6
+    "exceso": 0.0002,
+    "z": 0.1
    },
    "d3/sinvar/global": {
-    "exceso": 0.0053,
-    "z": 2.2
+    "exceso": -0.0009,
+    "z": -0.4
    }
   },
   "M3/V/B/con/s2": null,
@@ -5739,20 +5739,20 @@
     "z": 1.3
    },
    "d1/sinvar/global": {
-    "exceso": 0.0202,
-    "z": 18.0
+    "exceso": 0.0041,
+    "z": 2.5
    },
    "d1/sinvar/local": {
-    "exceso": 0.0178,
-    "z": 13.2
+    "exceso": 0.0031,
+    "z": 1.9
    },
    "d2/sinvar/global": {
-    "exceso": 0.0181,
-    "z": 10.7
+    "exceso": 0.0019,
+    "z": 0.8
    },
    "d3/sinvar/global": {
-    "exceso": 0.0171,
-    "z": 6.8
+    "exceso": 0.0006,
+    "z": 0.2
    }
   },
   "M3/V/B/con/fus/s2": null,
@@ -5768,20 +5768,20 @@
     "z": -0.5
    },
    "d1/sinvar/global": {
-    "exceso": 0.0012,
-    "z": 0.9
+    "exceso": -0.0043,
+    "z": -2.1
    },
    "d1/sinvar/local": {
-    "exceso": 0.0019,
-    "z": 1.2
+    "exceso": -0.002,
+    "z": -1.3
    },
    "d2/sinvar/global": {
-    "exceso": 0.0061,
-    "z": 3.4
+    "exceso": 0.0009,
+    "z": 0.4
    },
    "d3/sinvar/global": {
-    "exceso": 0.0069,
-    "z": 4.3
+    "exceso": 0.0014,
+    "z": 0.8
    }
   },
   "M3/V/B/sin/s2": null,
@@ -5797,20 +5797,20 @@
     "z": 0.5
    },
    "d1/sinvar/global": {
-    "exceso": 0.0181,
-    "z": 15.6
+    "exceso": 0.0007,
+    "z": 0.6
    },
    "d1/sinvar/local": {
-    "exceso": 0.0167,
-    "z": 13.3
+    "exceso": 0.0009,
+    "z": 0.6
    },
    "d2/sinvar/global": {
-    "exceso": 0.015,
-    "z": 14.1
+    "exceso": -0.002,
+    "z": -1.0
    },
    "d3/sinvar/global": {
-    "exceso": 0.0157,
-    "z": 9.7
+    "exceso": -0.0019,
+    "z": -0.7
    }
   },
   "M3/V/B/sin/fus/s2": null,
@@ -5826,20 +5826,20 @@
     "z": 0.1
    },
    "d1/sinvar/global": {
-    "exceso": 0.0015,
-    "z": 0.7
+    "exceso": 0.0003,
+    "z": 0.1
    },
    "d1/sinvar/local": {
-    "exceso": 0.0011,
-    "z": 0.6
+    "exceso": 0.0003,
+    "z": 0.1
    },
    "d2/sinvar/global": {
-    "exceso": 0.0025,
-    "z": 1.0
+    "exceso": 0.0007,
+    "z": 0.3
    },
    "d3/sinvar/global": {
-    "exceso": 0.0014,
-    "z": 0.5
+    "exceso": 0.0001,
+    "z": 0.0
    }
   },
   "M3/L/la/s2": null,
@@ -5855,20 +5855,20 @@
     "z": -1.3
    },
    "d1/sinvar/global": {
-    "exceso": -0.0012,
-    "z": -0.2
+    "exceso": -0.0022,
+    "z": -0.4
    },
    "d1/sinvar/local": {
-    "exceso": -0.0041,
-    "z": -1.4
+    "exceso": -0.0047,
+    "z": -1.6
    },
    "d2/sinvar/global": {
-    "exceso": -0.0003,
-    "z": -0.1
+    "exceso": -0.0007,
+    "z": -0.2
    },
    "d3/sinvar/global": {
-    "exceso": -0.0002,
-    "z": -0.0
+    "exceso": -0.0008,
+    "z": -0.2
    }
   },
   "M3/L/la_rit/s2": null,
@@ -5884,20 +5884,20 @@
     "z": 1.7
    },
    "d1/sinvar/global": {
-    "exceso": 0.0052,
-    "z": 2.1
+    "exceso": 0.0033,
+    "z": 1.3
    },
    "d1/sinvar/local": {
-    "exceso": 0.0029,
-    "z": 1.9
+    "exceso": 0.0023,
+    "z": 1.5
    },
    "d2/sinvar/global": {
-    "exceso": 0.0015,
-    "z": 0.5
+    "exceso": 0.0001,
+    "z": 0.1
    },
    "d3/sinvar/global": {
-    "exceso": 0.0011,
-    "z": 0.3
+    "exceso": -0.0007,
+    "z": -0.2
    }
   },
   "M3/L/it/s2": null,
@@ -5913,20 +5913,20 @@
     "z": 1.2
    },
    "d1/sinvar/global": {
-    "exceso": 0.0011,
-    "z": 0.4
+    "exceso": -0.0012,
+    "z": -0.4
    },
    "d1/sinvar/local": {
-    "exceso": 0.003,
-    "z": 2.8
+    "exceso": 0.0016,
+    "z": 1.3
    },
    "d2/sinvar/global": {
-    "exceso": 0.007,
-    "z": 4.0
+    "exceso": 0.0053,
+    "z": 2.9
    },
    "d3/sinvar/global": {
-    "exceso": 0.0007,
-    "z": 0.3
+    "exceso": -0.0011,
+    "z": -0.4
    }
   },
   "M3/L/fr/s2": null,
@@ -5942,20 +5942,20 @@
     "z": -1.2
    },
    "d1/sinvar/global": {
-    "exceso": -0.0011,
-    "z": -0.6
+    "exceso": -0.0026,
+    "z": -1.3
    },
    "d1/sinvar/local": {
-    "exceso": 0.0003,
-    "z": 0.3
+    "exceso": -0.0008,
+    "z": -0.6
    },
    "d2/sinvar/global": {
-    "exceso": -0.0023,
-    "z": -0.8
+    "exceso": -0.0039,
+    "z": -1.3
    },
    "d3/sinvar/global": {
-    "exceso": 0.0042,
-    "z": 1.2
+    "exceso": 0.0022,
+    "z": 0.6
    }
   },
   "M3/L/osp_med/s2": null,
@@ -5971,20 +5971,20 @@
     "z": -0.5
    },
    "d1/sinvar/global": {
-    "exceso": 0.0007,
-    "z": 0.2
+    "exceso": -0.0015,
+    "z": -0.3
    },
    "d1/sinvar/local": {
-    "exceso": -0.0019,
-    "z": -1.2
+    "exceso": -0.0034,
+    "z": -2.2
    },
    "d2/sinvar/global": {
-    "exceso": 0.003,
-    "z": 0.5
+    "exceso": 0.0008,
+    "z": 0.1
    },
    "d3/sinvar/global": {
-    "exceso": -0.0022,
-    "z": -0.4
+    "exceso": -0.0039,
+    "z": -0.7
    }
   },
   "M3/L/osp_xv/s2": null,
@@ -6000,20 +6000,20 @@
     "z": 0.6
    },
    "d1/sinvar/global": {
-    "exceso": 0.0007,
-    "z": 0.4
+    "exceso": -0.0014,
+    "z": -0.8
    },
    "d1/sinvar/local": {
-    "exceso": 0.0022,
-    "z": 1.4
+    "exceso": 0.001,
+    "z": 0.7
    },
    "d2/sinvar/global": {
-    "exceso": 0.0045,
-    "z": 1.9
+    "exceso": 0.0024,
+    "z": 1.0
    },
    "d3/sinvar/global": {
-    "exceso": 0.0035,
-    "z": 1.4
+    "exceso": 0.0004,
+    "z": 0.1
    }
   },
   "M3/L/ca/s2": null,
@@ -6029,20 +6029,20 @@
     "z": 0.5
    },
    "d1/sinvar/global": {
-    "exceso": 0.002,
-    "z": 1.0
+    "exceso": 0.0012,
+    "z": 0.5
    },
    "d1/sinvar/local": {
-    "exceso": 0.0014,
-    "z": 0.8
+    "exceso": 0.001,
+    "z": 0.6
    },
    "d2/sinvar/global": {
-    "exceso": -0.002,
-    "z": -0.7
+    "exceso": -0.0027,
+    "z": -1.0
    },
    "d3/sinvar/global": {
-    "exceso": 0.005,
-    "z": 1.7
+    "exceso": 0.0043,
+    "z": 1.5
    }
   },
   "M3/L/gp/s2": null,
@@ -6058,20 +6058,20 @@
     "z": 0.3
    },
    "d1/sinvar/global": {
-    "exceso": 0.0046,
-    "z": 1.4
+    "exceso": 0.0022,
+    "z": 0.7
    },
    "d1/sinvar/local": {
-    "exceso": 0.0029,
-    "z": 1.0
+    "exceso": 0.0019,
+    "z": 0.7
    },
    "d2/sinvar/global": {
-    "exceso": -0.0014,
-    "z": -0.3
+    "exceso": -0.0038,
+    "z": -0.8
    },
    "d3/sinvar/global": {
-    "exceso": 0.0026,
-    "z": 0.5
+    "exceso": 0.0006,
+    "z": 0.1
    }
   },
   "M3/L/gl_pt_xv/s2": null,
@@ -6087,20 +6087,20 @@
     "z": -1.1
    },
    "d1/sinvar/global": {
-    "exceso": -0.0031,
-    "z": -1.3
+    "exceso": -0.0041,
+    "z": -1.7
    },
    "d1/sinvar/local": {
-    "exceso": -0.0019,
+    "exceso": -0.002,
     "z": -1.0
    },
    "d2/sinvar/global": {
-    "exceso": 0.0063,
-    "z": 2.2
+    "exceso": 0.0052,
+    "z": 1.9
    },
    "d3/sinvar/global": {
-    "exceso": -0.0003,
-    "z": -0.1
+    "exceso": -0.0013,
+    "z": -0.3
    }
   },
   "M3/L/enm/s2": null,
@@ -6116,20 +6116,20 @@
     "z": 0.2
    },
    "d1/sinvar/global": {
-    "exceso": 0.0018,
-    "z": 1.1
+    "exceso": -0.0016,
+    "z": -1.0
    },
    "d1/sinvar/local": {
-    "exceso": 0.0028,
-    "z": 1.5
+    "exceso": 0.0005,
+    "z": 0.3
    },
    "d2/sinvar/global": {
-    "exceso": 0.0075,
-    "z": 3.5
+    "exceso": 0.0039,
+    "z": 1.7
    },
    "d3/sinvar/global": {
-    "exceso": 0.0016,
-    "z": 0.6
+    "exceso": -0.0025,
+    "z": -0.8
    }
   },
   "M3/L/gmh/s2": null,
@@ -6145,20 +6145,20 @@
     "z": 0.9
    },
    "d1/sinvar/global": {
-    "exceso": 0.0026,
-    "z": 1.2
-   },
-   "d1/sinvar/local": {
-    "exceso": 0.001,
+    "exceso": 0.0014,
     "z": 0.7
    },
+   "d1/sinvar/local": {
+    "exceso": -0.0001,
+    "z": -0.1
+   },
    "d2/sinvar/global": {
-    "exceso": 0.0028,
-    "z": 1.4
+    "exceso": 0.0008,
+    "z": 0.4
    },
    "d3/sinvar/global": {
-    "exceso": 0.0047,
-    "z": 2.1
+    "exceso": 0.0037,
+    "z": 1.6
    }
   },
   "M3/L/oc/s2": null,
@@ -6174,20 +6174,20 @@
     "z": -1.2
    },
    "d1/sinvar/global": {
-    "exceso": -0.0002,
-    "z": -0.1
+    "exceso": -0.0022,
+    "z": -1.5
    },
    "d1/sinvar/local": {
-    "exceso": -0.0,
-    "z": -0.0
+    "exceso": -0.0015,
+    "z": -1.0
    },
    "d2/sinvar/global": {
-    "exceso": 0.0012,
-    "z": 0.6
+    "exceso": -0.0008,
+    "z": -0.4
    },
    "d3/sinvar/global": {
-    "exceso": 0.0032,
-    "z": 1.8
+    "exceso": 0.0011,
+    "z": 0.6
    }
   },
   "M3/L/dum/s2": null,
@@ -6203,20 +6203,20 @@
     "z": 0.1
    },
    "d1/sinvar/global": {
-    "exceso": 0.0015,
-    "z": 0.7
+    "exceso": 0.0003,
+    "z": 0.1
    },
    "d1/sinvar/local": {
-    "exceso": 0.0011,
-    "z": 0.6
+    "exceso": 0.0003,
+    "z": 0.1
    },
    "d2/sinvar/global": {
-    "exceso": 0.0025,
-    "z": 1.0
+    "exceso": 0.0007,
+    "z": 0.3
    },
    "d3/sinvar/global": {
-    "exceso": 0.0014,
-    "z": 0.5
+    "exceso": 0.0001,
+    "z": 0.0
    }
   },
   "M3/CP/la/mono/s2": null,
@@ -6232,20 +6232,20 @@
     "z": -1.4
    },
    "d1/sinvar/global": {
-    "exceso": -0.0,
-    "z": -0.0
+    "exceso": -0.0017,
+    "z": -0.6
    },
    "d1/sinvar/local": {
-    "exceso": -0.0019,
-    "z": -0.9
+    "exceso": -0.0029,
+    "z": -1.4
    },
    "d2/sinvar/global": {
-    "exceso": -0.0021,
-    "z": -0.5
+    "exceso": -0.003,
+    "z": -0.6
    },
    "d3/sinvar/global": {
-    "exceso": 0.01,
-    "z": 1.7
+    "exceso": 0.0082,
+    "z": 1.3
    }
   },
   "M3/CP/la/homo30/s2": null,
@@ -6261,20 +6261,20 @@
     "z": 0.9
    },
    "d1/sinvar/global": {
-    "exceso": 0.0044,
-    "z": 0.8
+    "exceso": 0.0019,
+    "z": 0.4
    },
    "d1/sinvar/local": {
-    "exceso": 0.0035,
-    "z": 1.3
+    "exceso": 0.0021,
+    "z": 0.8
    },
    "d2/sinvar/global": {
-    "exceso": -0.0053,
-    "z": -1.5
+    "exceso": -0.0074,
+    "z": -2.2
    },
    "d3/sinvar/global": {
-    "exceso": -0.0039,
-    "z": -0.7
+    "exceso": -0.0051,
+    "z": -0.9
    }
   },
   "M3/CP/la/homo40/s2": null,
@@ -6290,20 +6290,20 @@
     "z": -0.2
    },
    "d1/sinvar/global": {
-    "exceso": 0.0036,
-    "z": 0.6
+    "exceso": 0.0021,
+    "z": 0.4
    },
    "d1/sinvar/local": {
-    "exceso": -0.0017,
-    "z": -0.4
+    "exceso": -0.0021,
+    "z": -0.5
    },
    "d2/sinvar/global": {
-    "exceso": -0.0051,
-    "z": -0.8
+    "exceso": -0.006,
+    "z": -0.9
    },
    "d3/sinvar/global": {
-    "exceso": -0.0088,
-    "z": -0.9
+    "exceso": -0.0097,
+    "z": -1.0
    }
   },
   "M3/CP/la/homo40/s8/s2": null,
@@ -6319,20 +6319,20 @@
     "z": -1.7
    },
    "d1/sinvar/global": {
-    "exceso": -0.0078,
-    "z": -1.7
+    "exceso": -0.0087,
+    "z": -1.8
    },
    "d1/sinvar/local": {
-    "exceso": -0.007,
-    "z": -2.9
+    "exceso": -0.0074,
+    "z": -3.0
    },
    "d2/sinvar/global": {
-    "exceso": 0.0012,
-    "z": 0.2
+    "exceso": 0.0008,
+    "z": 0.1
    },
    "d3/sinvar/global": {
-    "exceso": -0.0049,
-    "z": -0.9
+    "exceso": -0.0054,
+    "z": -1.0
    }
   },
   "M3/CP/la/verboso/s2": null,
@@ -6348,19 +6348,19 @@
     "z": -1.4
    },
    "d1/sinvar/global": {
-    "exceso": -0.0047,
-    "z": -0.7
+    "exceso": -0.0059,
+    "z": -0.9
    },
    "d1/sinvar/local": {
-    "exceso": -0.0031,
-    "z": -1.1
+    "exceso": -0.0035,
+    "z": -1.2
    },
    "d2/sinvar/global": {
-    "exceso": 0.0051,
+    "exceso": 0.0049,
     "z": 0.5
    },
    "d3/sinvar/global": {
-    "exceso": -0.0123,
+    "exceso": -0.0129,
     "z": -1.6
    }
   },
@@ -6377,20 +6377,20 @@
     "z": 1.7
    },
    "d1/sinvar/global": {
-    "exceso": 0.0052,
-    "z": 2.1
+    "exceso": 0.0033,
+    "z": 1.3
    },
    "d1/sinvar/local": {
-    "exceso": 0.0029,
-    "z": 1.9
+    "exceso": 0.0023,
+    "z": 1.5
    },
    "d2/sinvar/global": {
-    "exceso": 0.0015,
-    "z": 0.5
+    "exceso": 0.0001,
+    "z": 0.1
    },
    "d3/sinvar/global": {
-    "exceso": 0.0011,
-    "z": 0.3
+    "exceso": -0.0007,
+    "z": -0.2
    }
   },
   "M3/CP/it/mono/s2": null,
@@ -6406,20 +6406,20 @@
     "z": -2.0
    },
    "d1/sinvar/global": {
-    "exceso": -0.0045,
-    "z": -1.5
+    "exceso": -0.0055,
+    "z": -1.8
    },
    "d1/sinvar/local": {
-    "exceso": -0.0023,
-    "z": -1.3
+    "exceso": -0.0026,
+    "z": -1.4
    },
    "d2/sinvar/global": {
-    "exceso": -0.0003,
-    "z": -0.1
+    "exceso": -0.0019,
+    "z": -0.4
    },
    "d3/sinvar/global": {
-    "exceso": -0.0048,
-    "z": -0.9
+    "exceso": -0.0067,
+    "z": -1.3
    }
   },
   "M3/CP/it/homo30/s2": null,
@@ -6435,20 +6435,20 @@
     "z": -1.3
    },
    "d1/sinvar/global": {
-    "exceso": 0.0027,
-    "z": 0.6
+    "exceso": -0.0005,
+    "z": -0.1
    },
    "d1/sinvar/local": {
-    "exceso": 0.0025,
-    "z": 1.3
+    "exceso": 0.0001,
+    "z": 0.1
    },
    "d2/sinvar/global": {
-    "exceso": 0.0027,
-    "z": 0.5
+    "exceso": 0.0008,
+    "z": 0.1
    },
    "d3/sinvar/global": {
-    "exceso": 0.002,
-    "z": 0.3
+    "exceso": 0.0005,
+    "z": 0.1
    }
   },
   "M3/CP/it/homo40/s2": null,
@@ -6464,20 +6464,20 @@
     "z": 0.5
    },
    "d1/sinvar/global": {
-    "exceso": -0.0009,
-    "z": -0.2
+    "exceso": -0.0034,
+    "z": -0.8
    },
    "d1/sinvar/local": {
-    "exceso": 0.0021,
-    "z": 0.9
+    "exceso": 0.0004,
+    "z": 0.2
    },
    "d2/sinvar/global": {
-    "exceso": -0.0052,
-    "z": -1.0
+    "exceso": -0.0073,
+    "z": -1.4
    },
    "d3/sinvar/global": {
-    "exceso": 0.0068,
-    "z": 1.5
+    "exceso": 0.0046,
+    "z": 1.1
    }
   },
   "M3/CP/it/homo40/s8/s2": null,
@@ -6493,20 +6493,20 @@
     "z": 0.2
    },
    "d1/sinvar/global": {
-    "exceso": 0.0017,
-    "z": 0.5
+    "exceso": 0.0009,
+    "z": 0.3
    },
    "d1/sinvar/local": {
-    "exceso": 0.0015,
-    "z": 0.6
+    "exceso": 0.0004,
+    "z": 0.2
    },
    "d2/sinvar/global": {
-    "exceso": -0.0014,
-    "z": -0.3
+    "exceso": -0.0025,
+    "z": -0.6
    },
    "d3/sinvar/global": {
-    "exceso": 0.008,
-    "z": 2.2
+    "exceso": 0.0079,
+    "z": 2.1
    }
   },
   "M3/CP/it/verboso/s2": null,
@@ -6522,20 +6522,20 @@
     "z": 0.2
    },
    "d1/sinvar/global": {
-    "exceso": 0.0031,
-    "z": 0.6
+    "exceso": 0.0017,
+    "z": 0.3
    },
    "d1/sinvar/local": {
-    "exceso": 0.0032,
-    "z": 0.9
+    "exceso": 0.0018,
+    "z": 0.5
    },
    "d2/sinvar/global": {
-    "exceso": 0.0001,
-    "z": 0.0
+    "exceso": -0.0021,
+    "z": -0.6
    },
    "d3/sinvar/global": {
-    "exceso": -0.0044,
-    "z": -0.7
+    "exceso": -0.0053,
+    "z": -0.8
    }
   },
   "M3/CP/it/verboso/s8/s2": null,
@@ -6551,20 +6551,20 @@
     "z": 0.2
    },
    "d1/sinvar/global": {
-    "exceso": 0.0018,
-    "z": 1.1
+    "exceso": -0.0016,
+    "z": -1.0
    },
    "d1/sinvar/local": {
-    "exceso": 0.0028,
-    "z": 1.5
+    "exceso": 0.0005,
+    "z": 0.3
    },
    "d2/sinvar/global": {
-    "exceso": 0.0075,
-    "z": 3.5
+    "exceso": 0.0039,
+    "z": 1.7
    },
    "d3/sinvar/global": {
-    "exceso": 0.0016,
-    "z": 0.6
+    "exceso": -0.0025,
+    "z": -0.8
    }
   },
   "M3/CP/gmh/mono/s2": null,
@@ -6580,20 +6580,20 @@
     "z": 1.1
    },
    "d1/sinvar/global": {
-    "exceso": 0.0044,
-    "z": 1.5
+    "exceso": 0.001,
+    "z": 0.3
    },
    "d1/sinvar/local": {
-    "exceso": 0.0045,
-    "z": 2.1
+    "exceso": 0.0024,
+    "z": 1.0
    },
    "d2/sinvar/global": {
-    "exceso": 0.0091,
-    "z": 2.5
+    "exceso": 0.0057,
+    "z": 1.5
    },
    "d3/sinvar/global": {
-    "exceso": 0.0068,
-    "z": 1.5
+    "exceso": 0.0039,
+    "z": 0.9
    }
   },
   "M3/CP/gmh/homo30/s2": null,
@@ -6609,20 +6609,20 @@
     "z": -0.3
    },
    "d1/sinvar/global": {
-    "exceso": 0.0012,
-    "z": 0.5
+    "exceso": -0.0003,
+    "z": -0.1
    },
    "d1/sinvar/local": {
-    "exceso": -0.0009,
-    "z": -0.4
+    "exceso": -0.0011,
+    "z": -0.5
    },
    "d2/sinvar/global": {
-    "exceso": 0.0043,
-    "z": 1.2
+    "exceso": 0.0019,
+    "z": 0.6
    },
    "d3/sinvar/global": {
-    "exceso": 0.0062,
-    "z": 1.5
+    "exceso": 0.0043,
+    "z": 1.0
    }
   },
   "M3/CP/gmh/homo40/s2": null,
@@ -6638,20 +6638,20 @@
     "z": -1.3
    },
    "d1/sinvar/global": {
-    "exceso": 0.0033,
-    "z": 1.2
-   },
-   "d1/sinvar/local": {
-    "exceso": 0.0001,
+    "exceso": 0.0002,
     "z": 0.1
    },
+   "d1/sinvar/local": {
+    "exceso": -0.0011,
+    "z": -0.8
+   },
    "d2/sinvar/global": {
-    "exceso": 0.0063,
-    "z": 1.6
+    "exceso": 0.0018,
+    "z": 0.5
    },
    "d3/sinvar/global": {
-    "exceso": 0.0038,
-    "z": 1.0
+    "exceso": -0.0012,
+    "z": -0.3
    }
   },
   "M3/CP/gmh/homo40/s8/s2": null,
@@ -6675,7 +6675,7 @@
     "z": -0.4
    },
    "d2/sinvar/global": {
-    "exceso": 0.0039,
+    "exceso": 0.0036,
     "z": 1.2
    },
    "d3/sinvar/global": {
@@ -6696,20 +6696,20 @@
     "z": 1.1
    },
    "d1/sinvar/global": {
-    "exceso": 0.0034,
-    "z": 0.9
+    "exceso": 0.0023,
+    "z": 0.7
    },
    "d1/sinvar/local": {
-    "exceso": 0.0019,
-    "z": 1.0
+    "exceso": 0.0017,
+    "z": 0.9
    },
    "d2/sinvar/global": {
-    "exceso": -0.0007,
-    "z": -0.2
+    "exceso": -0.0009,
+    "z": -0.3
    },
    "d3/sinvar/global": {
-    "exceso": -0.0052,
-    "z": -1.0
+    "exceso": -0.0056,
+    "z": -1.1
    }
   },
   "M3/CP/gmh/verboso/s8/s2": null,
@@ -6725,20 +6725,20 @@
     "z": 1.2
    },
    "d1/sinvar/global": {
-    "exceso": 0.0011,
-    "z": 0.4
+    "exceso": -0.0012,
+    "z": -0.4
    },
    "d1/sinvar/local": {
-    "exceso": 0.003,
-    "z": 2.8
+    "exceso": 0.0016,
+    "z": 1.3
    },
    "d2/sinvar/global": {
-    "exceso": 0.007,
-    "z": 4.0
+    "exceso": 0.0053,
+    "z": 2.9
    },
    "d3/sinvar/global": {
-    "exceso": 0.0007,
-    "z": 0.3
+    "exceso": -0.0011,
+    "z": -0.4
    }
   },
   "M3/CP/fr/mono/s2": null,
@@ -6754,20 +6754,20 @@
     "z": 0.2
    },
    "d1/sinvar/global": {
-    "exceso": 0.0011,
-    "z": 0.4
+    "exceso": -0.0004,
+    "z": -0.2
    },
    "d1/sinvar/local": {
-    "exceso": 0.0007,
-    "z": 0.5
+    "exceso": -0.0002,
+    "z": -0.1
    },
    "d2/sinvar/global": {
-    "exceso": 0.0077,
-    "z": 3.8
+    "exceso": 0.0061,
+    "z": 2.8
    },
    "d3/sinvar/global": {
-    "exceso": 0.0038,
-    "z": 1.4
+    "exceso": 0.0014,
+    "z": 0.4
    }
   },
   "M3/CP/fr/homo30/s2": null,
@@ -6783,20 +6783,20 @@
     "z": -0.2
    },
    "d1/sinvar/global": {
-    "exceso": 0.0029,
-    "z": 0.6
+    "exceso": 0.0003,
+    "z": 0.1
    },
    "d1/sinvar/local": {
-    "exceso": 0.0022,
-    "z": 1.2
+    "exceso": 0.0004,
+    "z": 0.2
    },
    "d2/sinvar/global": {
-    "exceso": -0.0011,
-    "z": -0.2
+    "exceso": -0.0046,
+    "z": -0.8
    },
    "d3/sinvar/global": {
-    "exceso": 0.0078,
-    "z": 1.4
+    "exceso": 0.0055,
+    "z": 0.9
    }
   },
   "M3/CP/fr/homo40/s2": null,
@@ -6812,20 +6812,20 @@
     "z": -1.0
    },
    "d1/sinvar/global": {
-    "exceso": -0.0038,
-    "z": -1.1
+    "exceso": -0.0052,
+    "z": -1.3
    },
    "d1/sinvar/local": {
-    "exceso": -0.0008,
-    "z": -0.4
+    "exceso": -0.002,
+    "z": -0.9
    },
    "d2/sinvar/global": {
-    "exceso": -0.006,
-    "z": -1.2
+    "exceso": -0.0076,
+    "z": -1.5
    },
    "d3/sinvar/global": {
-    "exceso": 0.0008,
-    "z": 0.2
+    "exceso": -0.0005,
+    "z": -0.1
    }
   },
   "M3/CP/fr/homo40/s8/s2": null,
@@ -6841,20 +6841,20 @@
     "z": 0.3
    },
    "d1/sinvar/global": {
-    "exceso": 0.0057,
-    "z": 1.7
+    "exceso": 0.0046,
+    "z": 1.3
    },
    "d1/sinvar/local": {
-    "exceso": 0.0014,
-    "z": 0.6
+    "exceso": 0.0002,
+    "z": 0.1
    },
    "d2/sinvar/global": {
-    "exceso": -0.0007,
-    "z": -0.3
+    "exceso": -0.0017,
+    "z": -0.6
    },
    "d3/sinvar/global": {
-    "exceso": 0.0053,
-    "z": 1.9
+    "exceso": 0.0043,
+    "z": 1.3
    }
   },
   "M3/CP/fr/verboso/s2": null,
@@ -6870,20 +6870,20 @@
     "z": 0.1
    },
    "d1/sinvar/global": {
-    "exceso": -0.0015,
-    "z": -0.6
+    "exceso": -0.0032,
+    "z": -1.1
    },
    "d1/sinvar/local": {
-    "exceso": 0.0005,
-    "z": 0.2
+    "exceso": 0.0,
+    "z": 0.0
    },
    "d2/sinvar/global": {
-    "exceso": 0.0062,
-    "z": 1.8
+    "exceso": 0.0033,
+    "z": 1.1
    },
    "d3/sinvar/global": {
-    "exceso": -0.0037,
-    "z": -0.9
+    "exceso": -0.0051,
+    "z": -1.1
    }
   },
   "M3/CP/fr/verboso/s8/s2": null
@@ -10636,5 +10636,5 @@
    }
   }
  },
- "seg": 1301
+ "seg": 2333
 }

@@ -1322,6 +1322,14 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Conclusión: con estas fotos y este corte NO se pueden buscar variantes ocultas; los "p < 0,05" del Voynich (a, d, r, t…) NO cuentan. NO descarta la idea.
   Haría falta: más páginas, cortes independientes de la transcripción y un clasificador mejor (p. ej. red pequeña).
 
+### E103 · I3: final de línea — preliminar, sin valor discriminante · `scripts/analisis/final_linea.py` → `results/imagenes/final_linea.json`
+- Con las cajas de E99, líneas con ≥ 4 palabras que llegan al margen (A 49, B 167). Hueco antes de la ÚLTIMA palabra menor: A 0,80 / B 0,78 glifos frente
+  a 0,9-1,2 en el resto de la línea (aprieta para que quepa). En B la última palabra sale MÁS ANCHA de lo previsto (1,22 frente a 0,93-0,99): probablemente
+  los rabos finales (y, m, n de final de línea) o tinta del margen.
+- INVÁLIDO: la pendiente largo real/natural (A 0,10, B 0,33): se eligieron solo líneas que llegan al margen, que por fuerza miden lo mismo (sesgo de selección).
+- Revisión de la idea: apretar al final NO distingue copiar de componer/cifrar (cualquiera ve llegar el margen palabra a palabra). Solo lo distinguiría
+  la ANTICIPACIÓN (ajustar huecos al principio de la línea según el largo de las palabras finales). Sin manuscrito de control no sabemos si 0,8 es lo normal.
+
 ## Trampas conocidas (no volver a caer)
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.
@@ -1421,7 +1429,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   - I2: RITMO DE PLUMA (mojadas): saltos de oscuridad de la tinta a lo largo de la línea = recargas. ¿Caen en fronteras concretas (qo|, |aiin, ch|e…)? Un
     cifrador que consulta su tabla pararía en las fronteras de unidad del cifrado verboso. Control: manuscrito latino de la época (dominio público). Antes:
     comprobar que el JPEG conserva los matices de tinta.
-  - I3: FINAL DE LÍNEA: ¿se aprietan o estiran glifos y huecos al acercarse al margen? (planificar = copiar; no planificar = componer/cifrar al vuelo).
+  - I3 [PRELIMINAR → E103: aprieta el último hueco; la idea no discrimina copia/cifrado salvo anticipación] FINAL DE LÍNEA: ¿se aprietan o estiran glifos y huecos al acercarse al margen? (planificar = copiar; no planificar = componer/cifrar al vuelo).
   - I4: COLOR: realce de canales para ver raspados, correcciones y repasos; tipo de errores corregidos (copista: glifos parecidos; cifrador: otros).
   - I5: SESIONES DE TINTA por tono (párrafos, páginas; números de folio y estrellas): agrupar páginas escritas a la vez sin suponer el orden (decisión 14).
   - I6: FOURIER de cada línea (periodicidades físicas de los trazos; se solapa con cuadrícula/lupa: la última).

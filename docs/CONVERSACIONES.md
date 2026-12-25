@@ -608,3 +608,5 @@ manifiesto).
 - 2026-12-25: usuario: "Qué cosas podríamos probar con la imagen…? frecuencias o colores" → propuestas: variantes ocultas de glifo, ritmo de pluma (mojadas
   en fronteras de unidad del cifrado), final de línea, correcciones por color, sesiones de tinta, Fourier. Usuario: "Anota todas y vete procediendo conforme
   vaya habiendo huecos" → tareas I0-I6 en BITACORA; orden: I0 (validación), I1, I2, I3, I4, I5, I6.
+- 2026-12-25 (tareas de imagen, sin pedir más): E101 (I0) el clasificador ve la duda ZL/IT2a (p = 0,04); E102 (I1) variantes ocultas no concluyente (el
+  control positivo falla: la herramienta no separa glifos conocidos); E103 (I3) final de línea preliminar, la idea no discrimina copia/cifrado.

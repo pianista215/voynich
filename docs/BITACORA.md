@@ -1141,6 +1141,10 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   y sin letra alta, sobre E61 (`numeros.py`) y E54 (`pareja.py`) → `*_fusx(_sm).jsonl` (`scripts/cola_fusx.sh`, ~13 h). Tipos de palabra: 7.248 → 4.470
   (fusión de E69) → 3.882. `ch`/`ee` NO se funde: choca con `e+` (que ya junta e/ee/eee). Revisión: `numeros.py` lee el texto por su cuenta; se le añadió
   `VMS_SIN_MAYUS` y se comprobó que da las mismas palabras que `pareja.voynich_lines` en A y B, con y sin letra alta.
+- **Resultado E94 (2026-12-25, completo con y sin letra alta; commits 63a4b55 y 4e58415)**: SIN SEÑAL. Controles positivos 90-99,8 %.
+  E61 (`numeros_fusx*`): en 0 de 312 configuraciones (cada mitad) el texto real supera a su mejor control (Markov o palabras barajadas); el mejor queda −0,005.
+  E54 (`pareja_fusx*`): con letra alta máximo delta +0,137 (`tri/B/fwd/fr`); sin letra alta UN caso pasa de 0,15 (`tri/B/rev/la_rit` +0,191), pero es un bucle de
+  sílabas ("seritteritosintite… titatedementum") y su acuerdo (0,152) queda por DEBAJO del Markov (0,201) y del barajado (0,156): descartado.
 - **Resultado E84b (2026-12-25 10:36, 146/146, commit a53a895)**: SIN SEÑAL, igual que E84. Sin letra alta `daiin` queda primera en 9 de 146 (azar ≈ 7;
   con letra alta 7), margen máximo 0,0036 (`A/gmh/und`; el criterio pedía ≥ 0,03 y texto legible), 102 de 146 del puesto 6 en adelante (con letra alta 103).
 

@@ -1392,6 +1392,17 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Conclusión: ni los huecos ni las uniones marcan fronteras de unidad tipo principio/rima; no da una segmentación nueva. (Sin control positivo de "escritura
   por unidades": la prueba solo dice que esa segmentación concreta no se ve en la pluma.)
 
+### E107 · I9: "claves" dibujadas — f57v y f49v · `scripts/analisis/margen_f49v.py` → `results/imagenes/margen_f49v.json`
+- Imágenes (alta resolución, misma copia de archive.org): f1r, f49v, f57v, f66r, f116v (`results/imagenes/procedencia.md`).
+- **Anillo de f57v** (ZL f57v.3): la misma serie de 17-18 signos ×4 (`o l d r v x k m f @169 v t r @170 @171 y I/c @172`, variantes f/p, I/c). Ocho de esos
+  signos (v, x, I, @169-@172) casi NO aparecen en el resto del manuscrito (0-34 veces en ~190.000 glifos): NO puede ser el alfabeto ni un disco para el texto
+  principal (que usa otros signos). Será otra cosa (numeración, calendario…). Descartado como clave del texto.
+- **Columna del margen de f49v** (un signo suelto antes de cada una de 26 líneas: f o r y e @140 k s p o @192 y e @140 @164 p o @192 y e @140 d y e k y; la
+  serie "p o @192 y e @140" se repite): ¿índice de clave por línea, como la letra índice del disco de Alberti? (1) Las líneas con el mismo signo NO se parecen
+  más (diferencia de JSD +0,034 bits, z = +1,4); (2) las líneas no son más heterogéneas que líneas al azar del mismo texto (χ² z = +1,5). **Controles
+  positivos**: clave distinta por signo z = +11,5 / +20,0; solo 6 glifos permutados por signo z = +6,3 / +10,7. **Descartado** un índice de clave por línea
+  (que cambie ≥ 6 glifos). f66r: su columna lleva también signos del anillo de f57v (@169, @172, x); la transcripción no dice a qué línea va cada uno.
+
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.
@@ -1500,7 +1511,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   - **Ideas de imagen para DESCIFRAR (usuario 2026-12-26: "anota todas y empieza con esas")**:
   - I8 [HECHO → E106: la pluma no marca principio|rima; qo unido 73 %] UNIDADES DEL ESCRIBA: huecos pequeños dentro de la palabra y uniones de tinta entre glifos vecinos (escritos de un tirón o no) →
     ¿fronteras fijas (tras `qo`, antes de `dy`…)? = segmentación del cifrado verboso para todos los ataques; pone a prueba la hipótesis de los espacios.
-  - I9 [EN CURSO]: "CLAVES" DIBUJADAS: anillos de f57v (serie de 17 glifos ×4, como un disco de Alberti), columnas de glifos sueltos de f49v y f66r, marcas
+  - I9 [EN PARTE → E107: f57v no es alfabeto del texto; f49v no es índice de clave por línea] "CLAVES" DIBUJADAS: anillos de f57v (serie de 17 glifos ×4, como un disco de Alberti), columnas de glifos sueltos de f49v y f66r, marcas
     rojas de f1r, notas en letra latina de f116v/f66r: leerlas bien con la imagen y probarlas como clave (p. ej. f57v como anillo exterior).
   - I10: TRANSCRIPCIÓN CON DUDAS (probabilidad por glifo desde la imagen) para ataques tolerantes (decisión 17); necesita mejor clasificador.
   - I11: CORRECCIONES Y RASPADOS (copista: glifos parecidos; cifrador homofónico: equivalentes); poco visible sin multiespectrales.

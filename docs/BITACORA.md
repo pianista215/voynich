@@ -1455,6 +1455,9 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - D. Imagen (9 fotos, cortes de E100, hueco de E106): el primer glifo de la línea NO está más separado del resto de su palabra que la misma
   pareja de glifos dentro de la línea (diferencia −0,006 glifos, z = −0,4; uniones −4,8 %, z = −0,9; solo 8 parejas con casos suficientes).
   En bruto sí parece más suelto (0,14 frente a 0,10; unido 26 % frente a 38 %), pero es por qué glifos empiezan las líneas.
+- E. ¿La `s` inicial sobresale en general? Inicio de tinta real (9 fotos, sin 1.ª línea de párrafo, quitada la inclinación del margen): las líneas
+  que empiezan por `s` arrancan de media 14 px más a la izquierda que las demás (p = 0,07, n = 30): tendencia débil, propia de la forma de la letra.
+  En f58r par 3 las tres `s` sobresalen (−19, −22, −26 px); en el par 1 de la misma página no (+3, +39, +44; solo la línea 7, −36).
 - Conclusión: la nota de ZL ("carácter inicial de más", "secuencia tipo clave") no se sostiene con estas medidas: ni columna fuera del margen
   (solo la `s` por su forma), ni iniciales raras, ni índice de clave, ni rima, ni glifo despegado. Cerrado salvo idea nueva.
 

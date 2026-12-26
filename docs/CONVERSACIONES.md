@@ -617,3 +617,4 @@ manifiesto).
   (6 resultados con NaN ya conocidos). Flandes: hechas cribs_anagram, aprendido, anillos_espacio, explore, anagram, cribs, multi; posicional 160/288.
   AL REANUDAR: vigía, autosave, las dos cadenas `cola.sh` de flandes (línea de config/relevo.txt; la GPU con `scripts/cola.sh …`, la CPU con
   `WORKER=cpu THREADS=22 scripts/cola.sh …`) y el relevo el ÚLTIMO.
+- 2026-12-26 13:26: usuario: "Seguimos!" → reanudado tras reinicio del equipo (GPU legible): vigía, autosave, cadenas flandes GPU (retoma su lote) y CPU, relevo el último. Sigo con I2 (control).

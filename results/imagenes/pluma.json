@@ -6,7 +6,10 @@
   "asim_nulo_sd": 0.13143816796938457,
   "primera": 129.41270734606078,
   "resto": 134.63047835749137,
-  "salto_linea": -5.590936362110469
+  "salto_linea": -5.590936362110469,
+  "asim_robusta": 0.2562385033223413,
+  "asim_robusta_nulo": 0.008648907760761984,
+  "asim_robusta_nulo_sd": 0.14439230439136747
  },
  "voynich/f58v": {
   "palabras": 287,
@@ -15,7 +18,10 @@
   "asim_nulo_sd": 0.13763631167689058,
   "primera": 124.19562298151202,
   "resto": 120.86227454795423,
-  "salto_linea": 3.7003691154413065
+  "salto_linea": 3.7003691154413065,
+  "asim_robusta": 0.7176111135807609,
+  "asim_robusta_nulo": 0.0020802261786584506,
+  "asim_robusta_nulo_sd": 0.15397535114343827
  },
  "voynich/f104v": {
   "palabras": 288,
@@ -24,7 +30,10 @@
   "asim_nulo_sd": 0.36330402865026273,
   "primera": 180.11562372736915,
   "resto": 183.56415158726332,
-  "salto_linea": 3.5771998573133117
+  "salto_linea": 3.5771998573133117,
+  "asim_robusta": 2.8752451911582644,
+  "asim_robusta_nulo": 0.02913860891035317,
+  "asim_robusta_nulo_sd": 0.4220179502616642
  },
  "voynich/f105r": {
   "palabras": 227,
@@ -33,7 +42,10 @@
   "asim_nulo_sd": 0.16947986628142483,
   "primera": 171.2491278608499,
   "resto": 174.96367674912617,
-  "salto_linea": -3.9767482363738416
+  "salto_linea": -3.9767482363738416,
+  "asim_robusta": 0.7647270640103087,
+  "asim_robusta_nulo": -0.0008586196364304639,
+  "asim_robusta_nulo_sd": 0.21726855559434158
  },
  "voynich/f106r": {
   "palabras": 288,
@@ -42,7 +54,10 @@
   "asim_nulo_sd": 0.1488485614818526,
   "primera": 158.5944327928892,
   "resto": 149.40877111223617,
-  "salto_linea": 12.611401381824054
+  "salto_linea": 12.611401381824054,
+  "asim_robusta": 0.11326289893456587,
+  "asim_robusta_nulo": 0.004612819023353465,
+  "asim_robusta_nulo_sd": 0.16555590468431394
  },
  "voynich/f106v": {
   "palabras": 293,
@@ -51,7 +66,10 @@
   "asim_nulo_sd": 0.11763816339809552,
   "primera": 149.59731099501883,
   "resto": 147.574744317611,
-  "salto_linea": 4.235796539156506
+  "salto_linea": 4.235796539156506,
+  "asim_robusta": 0.697792943381778,
+  "asim_robusta_nulo": -0.004034415025255519,
+  "asim_robusta_nulo_sd": 0.12740353545775157
  },
  "voynich/f107r": {
   "palabras": 329,
@@ -60,7 +78,10 @@
   "asim_nulo_sd": 0.13016586035401628,
   "primera": 152.40280852387792,
   "resto": 152.1195764316233,
-  "salto_linea": -2.040548676455021
+  "salto_linea": -2.040548676455021,
+  "asim_robusta": 0.8761474079081781,
+  "asim_robusta_nulo": -0.0005757912995304509,
+  "asim_robusta_nulo_sd": 0.14772621430389518
  },
  "voynich/f111r": {
   "palabras": 359,
@@ -69,7 +90,10 @@
   "asim_nulo_sd": 0.2106706917568406,
   "primera": 152.46290213507106,
   "resto": 150.16458659582756,
-  "salto_linea": 8.364071495502003
+  "salto_linea": 8.364071495502003,
+  "asim_robusta": 1.2794857207825445,
+  "asim_robusta_nulo": 0.0005418526592084678,
+  "asim_robusta_nulo_sd": 0.2666223822085116
  },
  "voynich/f112v": {
   "palabras": 283,
@@ -78,7 +102,10 @@
   "asim_nulo_sd": 0.14365452318922214,
   "primera": 142.47393324611383,
   "resto": 142.12109995720414,
-  "salto_linea": 2.734164823497337
+  "salto_linea": 2.734164823497337,
+  "asim_robusta": 0.49725473363733064,
+  "asim_robusta_nulo": 0.009902828773575628,
+  "asim_robusta_nulo_sd": 0.1557168415989904
  },
  "control/r0030": {
   "palabras": 307,
@@ -87,7 +114,10 @@
   "asim_nulo_sd": 0.34744615759077224,
   "primera": 168.85247494081912,
   "resto": 173.6583462286207,
-  "salto_linea": -0.9299987314004104
+  "salto_linea": -0.9299987314004104,
+  "asim_robusta": 0.03708303208307208,
+  "asim_robusta_nulo": -0.007120859941714751,
+  "asim_robusta_nulo_sd": 0.18683717242510423
  },
  "control/r0031": {
   "palabras": 258,
@@ -96,7 +126,10 @@
   "asim_nulo_sd": 0.1590733376038128,
   "primera": 161.20597807085778,
   "resto": 162.62353524832523,
-  "salto_linea": 0.7132311722597526
+  "salto_linea": 0.7132311722597526,
+  "asim_robusta": -0.547059455070138,
+  "asim_robusta_nulo": 0.00728507058805594,
+  "asim_robusta_nulo_sd": 0.20199398419011136
  },
  "control/r0060": {
   "palabras": 357,
@@ -105,7 +138,10 @@
   "asim_nulo_sd": 0.23778742662958935,
   "primera": 162.26866940193207,
   "resto": 170.14055656847881,
-  "salto_linea": -3.003558161616749
+  "salto_linea": -3.003558161616749,
+  "asim_robusta": 0.8719301282168364,
+  "asim_robusta_nulo": -0.01801751038704209,
+  "asim_robusta_nulo_sd": 0.3995619733220818
  },
  "control/r0061": {
   "palabras": 337,
@@ -114,6 +150,9 @@
   "asim_nulo_sd": 0.25127850317420336,
   "primera": 164.71652253164967,
   "resto": 161.56186885236232,
-  "salto_linea": 11.355983664857021
+  "salto_linea": 11.355983664857021,
+  "asim_robusta": 0.06600843534737116,
+  "asim_robusta_nulo": 0.011086315390862926,
+  "asim_robusta_nulo_sd": 0.19502182105754612
  }
 }

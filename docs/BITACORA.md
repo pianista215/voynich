@@ -1544,6 +1544,16 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Puntuación incremental para acelerar (E15).
 
 ## Pendiente / ideas
+- **PARA EL 2026-12-27 (usuario: "Anótalo para mañana")**: SÍLABA POR PARTES. Cada palabra del Voynich = una sílaba, traduciendo cada
+  parte por separado: principio (qo-, ch-, o-, d-…) → ataque consonántico (b, c, d, qu, pr, st… o nada); centro → vocal (a, e, i, o, u…);
+  final (-dy, -aiin, -ol…) → coda (s, m, n, r, t, nt… o nada), con homófonos y con las variantes unidas antes (k=t, ch=sh, l=r, a=o, E69).
+  ~40-60 incógnitas en vez de miles: identificable (la causa del fracaso de E44 eran los homófonos libres por palabra entera).
+  Motivo: lo que más apoyan los datos (E41 sin léxico, dependencia entre vecinas de tipo sílaba; E111 sin categorías gramaticales;
+  palabra rígida en tres partes ~ ataque-núcleo-coda) y lo único grande sin probar (E54 = 1 letra por parte, E56, E61, E66 sin señal).
+  Pasos: (1) control positivo: latín y otras lenguas silabeadas, cifradas con un alfabeto de partes inventado + homófonos + errores,
+  varias semillas, largo real; si no recupera, no se lanza; (2) Voynich A/B/todo × 16 lenguas × con/sin letra alta, controles wshuf y
+  markov; (3) CPU, al relevo detrás del nomenclátor. ESPERAR el OK del usuario tras el control positivo.
+
 
 - **REPETIR LOS TRABAJOS DEL FALLO KL2 (E79), medido 2026-12-24**: criterio EXACTO = trabajos `quad` con KL2 > 0 terminados antes del arreglo
   (2026-12-20 14:56) cuyo texto tiene alguna pareja de letras > 255 veces (solo ahí saturaba el contador): **6.595** (coincide con los ~6.500

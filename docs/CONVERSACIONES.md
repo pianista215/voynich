@@ -629,3 +629,9 @@ manifiesto).
   real el efecto se reduce a las 3 líneas que empiezan por `s` (2-3 mm, forma de la letra): E108 corregido. E109: iniciales no raras, no índice de clave, no rima, no glifo despegado.
 - 2026-12-26: usuario: "¿No hay nada más interesante en esas páginas? Trazos, borrados, formas de escribir, dibujos…" → E110: revisión visual completa de la hoja 58; sin borrados, una sola tinta (salvo el "58"), dos motitas rojas de pintura, motas de suciedad; estrellas = tipo recetas. Nada que ayude a descifrar.
 - 2026-12-26: usuario: "¿Y si sacamos una frase de las que empiezan por s… establecer si cada palabra es verbo, nombre u otra cosa?" → E111: clases inducidas por vecinos; hay orden pero de tipo "lo parecido va junto", no alternancia de categorías como en latín/italiano: no se pueden asignar papeles gramaticales.
+- 2026-12-26: usuario: "¿Qué unidades propones entonces para cada palabra?" → propuesta: SÍLABA POR PARTES (principio → ataque, centro → vocal, final → coda; variantes unidas). Usuario: "Anótalo para mañana y corta por hoy" → anotado en BITACORA (Pendiente, arriba del todo).
+- 2026-12-26 21:48: parada nocturna: relevo (5651) primero, cola_nomen (23336) y su python (32800; reanudable en results/nomen.jsonl, iba por verbose/T60/A),
+  cadenas flandes GPU/CPU (4099, 4170), SIGINT a las búsquedas (GPU `pum_flandes`, checkpoint batch.npz 21:48, 16 'running' se retoman; CPU `brutal_flandes`
+  sin lote a medias), autosave y vigía; refind (34 hallazgos recalculados) / export / auditoría.
+  AL REANUDAR: vigía, autosave, las dos cadenas `cola.sh` de flandes (línea de config/relevo.txt; GPU `scripts/cola.sh …`, CPU `WORKER=cpu THREADS=22 scripts/cola.sh …`)
+  y el relevo el ÚLTIMO (relanzará cola_nomen solo). Mañana: sílaba por partes (control positivo primero).

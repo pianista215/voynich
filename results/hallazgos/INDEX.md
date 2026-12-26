@@ -36,6 +36,7 @@ Ver también `results/verificaciones.md` (análisis manual de cada caso).
 | 131773 | activo | descartado | [131773_oc_f105r.md](131773_oc_f105r.md) | legibilidad +0.156 sobre control | 2026-12-11 17:07 |  |
 | 131777 | activo | descartado | [131777_oc_f105r.md](131777_oc_f105r.md) | legibilidad +0.165 sobre control | 2026-12-11 17:07 |  |
 | 136773 | activo |  | [136773_pcd_f58r.md](136773_pcd_f58r.md) | legibilidad +0.193 sobre control | 2026-12-26 14:13 |  |
+| 142994 | activo |  | [142994_pcd_f112r.md](142994_pcd_f112r.md) | palabras z=5.8 (+4.8 sobre control, 3 largas) | 2026-12-26 19:12 |  |
 | 1730 | retirado | descartado | [1730_la_f58r.md](1730_la_f58r.md) | legibilidad +0.159 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1814 | retirado | descartado | [1814_gl_pt_xv_f58r.md](1814_gl_pt_xv_f58r.md) | legibilidad +0.528 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1817 | retirado | descartado | [1817_gl_pt_xv_f58r.md](1817_gl_pt_xv_f58r.md) | legibilidad +0.514 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |

@@ -621,3 +621,7 @@ manifiesto).
 - 2026-12-26: usuario: "No. Mejor centremos el tiro en descifrarlo. Sigue dándole vueltas con ideas que puedan funcionar" → no se bajan las 213 fotos; I5 (tandas de tinta) e I7 (calcos/manchas, nueva) APARCADAS. Idea elegida: NOMENCLÁTOR (palabras-código + deletreo homofónico), nunca probado.
 - 2026-12-26: E105 nomenclátor: control positivo y realista OK (letras 100 %); campaña en el relevo (T60/glyph_i primero, ~11 h).
 - 2026-12-26: usuario pide ideas de imagen para descifrar (marcas, colores…) → I8-I12 anotadas; "Anota todas y empieza con esas sí": I8 (unidades del escriba) e I9 (claves dibujadas; descargar f57v, f49v, f66r, f1r, f116v).
+- 2026-12-26: usuario pregunta si los huecos de pluma (E106) significan que leemos mal los glifos → no: es mecánico (forma de la letra); solo apoya `qo` = un signo, ya probado (`verbose`).
+- 2026-12-26: usuario: "investigar absolutamente todo lo que puedas sobre una hoja para ver si a alguien se le ha escapado algo a simple vista" → hoja 58 (E108):
+  lo nuevo es que en el párrafo 3 de f58r el primer glifo de cada línea sobresale del margen (alineado por el 2.º; p = 0,001); estrellas en dos familias;
+  f58r es la página con más palabras exclusivas del manuscrito.

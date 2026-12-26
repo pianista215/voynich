@@ -1,0 +1,2948 @@
+{
+ "extra_inicial": {
+  "parrafos": 259,
+  "media": 0.038573679331812,
+  "hoja": [
+   {
+    "folio": "f58v",
+    "par": 226,
+    "lineas": 5,
+    "extra": 1,
+    "frac": 0.2,
+    "L": "A",
+    "ej": [
+     "o+shar"
+    ],
+    "rango": 3
+   },
+   {
+    "folio": "f58r",
+    "par": 221,
+    "lineas": 9,
+    "extra": 1,
+    "frac": 0.1111111111111111,
+    "L": "A",
+    "ej": [
+     "t+cheos"
+    ],
+    "rango": 46
+   },
+   {
+    "folio": "f58v",
+    "par": 223,
+    "lineas": 21,
+    "extra": 1,
+    "frac": 0.047619047619047616,
+    "L": "A",
+    "ej": [
+     "f+aiir"
+    ],
+    "rango": 69
+   },
+   {
+    "folio": "f58r",
+    "par": 220,
+    "lineas": 14,
+    "extra": 0,
+    "frac": 0.0,
+    "L": "A",
+    "ej": [],
+    "rango": 73
+   },
+   {
+    "folio": "f58r",
+    "par": 222,
+    "lineas": 15,
+    "extra": 0,
+    "frac": 0.0,
+    "L": "A",
+    "ej": [],
+    "rango": 73
+   },
+   {
+    "folio": "f58v",
+    "par": 224,
+    "lineas": 5,
+    "extra": 0,
+    "frac": 0.0,
+    "L": "A",
+    "ej": [],
+    "rango": 73
+   }
+  ],
+  "top10": [
+   {
+    "folio": "f85r1",
+    "par": 352,
+    "lineas": 5,
+    "extra": 2,
+    "frac": 0.4,
+    "L": "B",
+    "ej": [
+     "y+oiin",
+     "r+oraiin"
+    ]
+   },
+   {
+    "folio": "f10r",
+    "par": 41,
+    "lineas": 6,
+    "extra": 2,
+    "frac": 0.3333333333333333,
+    "L": "A",
+    "ej": [
+     "o+qotor",
+     "?+odaiin"
+    ]
+   },
+   {
+    "folio": "f13r",
+    "par": 48,
+    "lineas": 5,
+    "extra": 1,
+    "frac": 0.2,
+    "L": "A",
+    "ej": [
+     "s+otchy"
+    ]
+   },
+   {
+    "folio": "f33v",
+    "par": 124,
+    "lineas": 5,
+    "extra": 1,
+    "frac": 0.2,
+    "L": "B",
+    "ej": [
+     "t+okar"
+    ]
+   },
+   {
+    "folio": "f44v",
+    "par": 173,
+    "lineas": 5,
+    "extra": 1,
+    "frac": 0.2,
+    "L": "A",
+    "ej": [
+     "l+sho"
+    ]
+   },
+   {
+    "folio": "f52v",
+    "par": 203,
+    "lineas": 5,
+    "extra": 1,
+    "frac": 0.2,
+    "L": "A",
+    "ej": [
+     "o+or"
+    ]
+   },
+   {
+    "folio": "f56v",
+    "par": 216,
+    "lineas": 5,
+    "extra": 1,
+    "frac": 0.2,
+    "L": "A",
+    "ej": [
+     "s+chy"
+    ]
+   },
+   {
+    "folio": "f57r",
+    "par": 219,
+    "lineas": 5,
+    "extra": 1,
+    "frac": 0.2,
+    "L": "B",
+    "ej": [
+     "a+dair"
+    ]
+   },
+   {
+    "folio": "f58v",
+    "par": 226,
+    "lineas": 5,
+    "extra": 1,
+    "frac": 0.2,
+    "L": "A",
+    "ej": [
+     "o+shar"
+    ],
+    "rango": 3
+   },
+   {
+    "folio": "f82v",
+    "par": 331,
+    "lineas": 5,
+    "extra": 1,
+    "frac": 0.2,
+    "L": "B",
+    "ej": [
+     "y+ckhey"
+    ]
+   }
+  ]
+ },
+ "extra_glifos": {
+  "todo": [
+   [
+    "o",
+    19
+   ],
+   [
+    "y",
+    18
+   ],
+   [
+    "s",
+    18
+   ],
+   [
+    "t",
+    9
+   ],
+   [
+    "d",
+    5
+   ],
+   [
+    "?",
+    4
+   ],
+   [
+    "l",
+    4
+   ],
+   [
+    "r",
+    2
+   ]
+  ],
+  "hoja": [
+   [
+    "o",
+    1
+   ],
+   [
+    "t",
+    1
+   ],
+   [
+    "f",
+    1
+   ]
+  ]
+ },
+ "columnas": {
+  "f58r#220": {
+   "inicial": "kdydqtststqsysd",
+   "final": "mls?mmymmyrryly",
+   "primeras": [
+    "kor",
+    "dshodal",
+    "ykechod",
+    "dshor",
+    "qor",
+    "torchey",
+    "saiin",
+    "toleeshal",
+    "sholaiin",
+    "tal",
+    "qocphody",
+    "shoar",
+    "ytar",
+    "sharam",
+    "daiir"
+   ]
+  },
+  "f58r#221": {
+   "inicial": "tydtytdsto",
+   "final": "yylymygrsr",
+   "primeras": [
+    "typchey",
+    "ysholshy",
+    "darar",
+    "todal",
+    "ysheockhy",
+    "tcheos",
+    "dcholy",
+    "shol",
+    "tazain",
+    "oar"
+   ]
+  },
+  "f58r#222": {
+   "inicial": "kyyoyoosydsosdyd",
+   "final": "rmyyylyymmrmlmmy",
+   "primeras": [
+    "kshar",
+    "yteor",
+    "yshealkair",
+    "odalar",
+    "ytor",
+    "odshchol",
+    "oqotaly",
+    "schocthhy",
+    "yssheol",
+    "dtos",
+    "skaiin",
+    "opolkeor",
+    "s",
+    "dtshol",
+    "yroleeey",
+    "dchol"
+   ]
+  },
+  "f58v#223": {
+   "inicial": "tdtofqytsytoqsqydtotoo",
+   "final": "nymlyyymyysyrmmlmlylmy",
+   "primeras": [
+    "tol",
+    "dair",
+    "todal",
+    "or",
+    "faiir",
+    "qokair",
+    "y",
+    "taiin",
+    "salal",
+    "ykair",
+    "tchol",
+    "oreeey",
+    "qoeear",
+    "shar",
+    "qot",
+    "ykam",
+    "daiin",
+    "taiin",
+    "okain",
+    "tolain",
+    "olain",
+    "okar"
+   ]
+  },
+  "f58v#224": {
+   "inicial": "pqqyqy",
+   "final": "lylmmy",
+   "primeras": [
+    "pchshy",
+    "qokal",
+    "qotain",
+    "ykaly",
+    "qokar",
+    "ycheockhy"
+   ]
+  },
+  "f58v#225": {
+   "inicial": "pdtpq",
+   "final": "mmgyy",
+   "primeras": [
+    "polal",
+    "daiin",
+    "tcheor",
+    "psheey",
+    "qoair"
+   ]
+  },
+  "f58v#226": {
+   "inicial": "tdtoyo",
+   "final": "ysrrys",
+   "primeras": [
+    "tol",
+    "daiin",
+    "tcheody",
+    "olkeey",
+    "ykeeody",
+    "oshar"
+   ]
+  }
+ },
+ "inicial_A": [
+  {
+   "o": 0.202,
+   "d": 0.177,
+   "y": 0.171,
+   "q": 0.155,
+   "s": 0.149,
+   "c": 0.062,
+   "t": 0.053,
+   "k": 0.015
+  },
+  1250
+ ],
+ "inicial_hoja": [
+  {
+   "y": 0.205,
+   "t": 0.178,
+   "d": 0.164,
+   "o": 0.164,
+   "s": 0.137,
+   "q": 0.123,
+   "f": 0.014,
+   "p": 0.014
+  },
+  73
+ ],
+ "exclusivas": {
+  "total": 158,
+  "tokens": 158,
+  "sin_vecina": [
+   "otoralchy",
+   "olchokal",
+   "dalaldam",
+   "shalom",
+   "sholala?",
+   "toleeshal",
+   "yteochy",
+   "chairal",
+   "otalchal",
+   "airaldy",
+   "ysholshy",
+   "olseeg",
+   "qokalchar",
+   "tazain",
+   "oteeoaly",
+   "ofadain",
+   "opsheolaiin",
+   "yshealkair",
+   "odalaly",
+   "odshchol",
+   "otarchol",
+   "shokalol",
+   "ytaipom",
+   "sheoctham",
+   "opolkeor",
+   "olchocfhy",
+   "ytolkal",
+   "yroleeey",
+   "sho?k??hy",
+   "qokalchal",
+   "qokaiinos",
+   "chkalarol",
+   "sheoltey",
+   "shopalchedy",
+   "sheolkeal",
+   "qokalcheal",
+   "alaiinom",
+   "leeckhey",
+   "oetalchg",
+   "dalychs"
+  ],
+  "repetidas": [],
+  "todas": [
+   {
+    "w": "cholfy",
+    "n": 1,
+    "vecinas": [
+     [
+      "choly",
+      12
+     ],
+     [
+      "choldy",
+      9
+     ],
+     [
+      "cholky",
+      4
+     ]
+    ]
+   },
+   {
+    "w": "shofchy",
+    "n": 1,
+    "vecinas": [
+     [
+      "shokchy",
+      7
+     ],
+     [
+      "shotchy",
+      2
+     ],
+     [
+      "shochy",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "otoralchy",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "chofchol",
+    "n": 1,
+    "vecinas": [
+     [
+      "chokchol",
+      4
+     ],
+     [
+      "chfchol",
+      1
+     ],
+     [
+      "chopchol",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "dshodal",
+    "n": 1,
+    "vecinas": [
+     [
+      "shodal",
+      3
+     ],
+     [
+      "dshedal",
+      1
+     ],
+     [
+      "dshodar",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "olchear",
+    "n": 1,
+    "vecinas": [
+     [
+      "olchar",
+      2
+     ],
+     [
+      "opchear",
+      2
+     ],
+     [
+      "olcheor",
+      2
+     ]
+    ]
+   },
+   {
+    "w": "olchokal",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "ykechod",
+    "n": 1,
+    "vecinas": [
+     [
+      "okechod",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "dalaldam",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "sholar",
+    "n": 1,
+    "vecinas": [
+     [
+      "shoar",
+      2
+     ],
+     [
+      "sholor",
+      2
+     ],
+     [
+      "shokar",
+      2
+     ]
+    ]
+   },
+   {
+    "w": "shalom",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "shaly",
+    "n": 1,
+    "vecinas": [
+     [
+      "shal",
+      14
+     ],
+     [
+      "saly",
+      2
+     ],
+     [
+      "chaly",
+      2
+     ]
+    ]
+   },
+   {
+    "w": "oteom",
+    "n": 1,
+    "vecinas": [
+     [
+      "oteol",
+      30
+     ],
+     [
+      "oteor",
+      8
+     ],
+     [
+      "oteos",
+      7
+     ]
+    ]
+   },
+   {
+    "w": "sholala?",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "dchair",
+    "n": 1,
+    "vecinas": [
+     [
+      "dchar",
+      3
+     ],
+     [
+      "chair",
+      1
+     ],
+     [
+      "dchain",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "ytalar",
+    "n": 1,
+    "vecinas": [
+     [
+      "ytarar",
+      1
+     ],
+     [
+      "otalar",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "torchey",
+    "n": 1,
+    "vecinas": [
+     [
+      "orchey",
+      3
+     ],
+     [
+      "torchy",
+      2
+     ],
+     [
+      "tochey",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "dalchor",
+    "n": 1,
+    "vecinas": [
+     [
+      "alchor",
+      1
+     ],
+     [
+      "dalchom",
+      1
+     ],
+     [
+      "darchor",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "choltam",
+    "n": 1,
+    "vecinas": [
+     [
+      "chotam",
+      2
+     ],
+     [
+      "choltar",
+      1
+     ],
+     [
+      "choldam",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "cholkeey",
+    "n": 1,
+    "vecinas": [
+     [
+      "chokeey",
+      11
+     ],
+     [
+      "cholkeedy",
+      4
+     ],
+     [
+      "cholkeeey",
+      2
+     ]
+    ]
+   },
+   {
+    "w": "sholteol",
+    "n": 1,
+    "vecinas": [
+     [
+      "shoteol",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "ytalody",
+    "n": 1,
+    "vecinas": [
+     [
+      "talody",
+      1
+     ],
+     [
+      "ytarody",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "toleeshal",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "oleeam",
+    "n": 1,
+    "vecinas": [
+     [
+      "oteeam",
+      2
+     ],
+     [
+      "okeeam",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "oteodchy",
+    "n": 1,
+    "vecinas": [
+     [
+      "otodchy",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "yteochy",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "sholaiin",
+    "n": 1,
+    "vecinas": [
+     [
+      "shodaiin",
+      24
+     ],
+     [
+      "shoaiin",
+      4
+     ],
+     [
+      "shosaiin",
+      4
+     ]
+    ]
+   },
+   {
+    "w": "arary",
+    "n": 1,
+    "vecinas": [
+     [
+      "arar",
+      4
+     ],
+     [
+      "rary",
+      2
+     ],
+     [
+      "araroy",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "ote",
+    "n": 1,
+    "vecinas": [
+     [
+      "oty",
+      101
+     ],
+     [
+      "otey",
+      40
+     ],
+     [
+      "ot",
+      12
+     ]
+    ]
+   },
+   {
+    "w": "qocphody",
+    "n": 1,
+    "vecinas": [
+     [
+      "qocphdy",
+      2
+     ],
+     [
+      "qockhody",
+      1
+     ],
+     [
+      "qocthody",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "qokalam",
+    "n": 1,
+    "vecinas": [
+     [
+      "qokaram",
+      2
+     ],
+     [
+      "okalam",
+      1
+     ],
+     [
+      "qokalom",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "chairal",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "qoctaiin",
+    "n": 1,
+    "vecinas": [
+     [
+      "qotaiin",
+      77
+     ],
+     [
+      "qochaiin",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "choldal",
+    "n": 1,
+    "vecinas": [
+     [
+      "chodal",
+      5
+     ],
+     [
+      "cholal",
+      3
+     ],
+     [
+      "cholkal",
+      2
+     ]
+    ]
+   },
+   {
+    "w": "otalchal",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "okalys",
+    "n": 1,
+    "vecinas": [
+     [
+      "okaly",
+      11
+     ],
+     [
+      "otalys",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "airaldy",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "ytchaly",
+    "n": 1,
+    "vecinas": [
+     [
+      "tchaly",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "dalchal",
+    "n": 1,
+    "vecinas": [
+     [
+      "dalshal",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "qopaim",
+    "n": 1,
+    "vecinas": [
+     [
+      "opaim",
+      1
+     ],
+     [
+      "qopam",
+      1
+     ],
+     [
+      "qokaim",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "cholaly",
+    "n": 1,
+    "vecinas": [
+     [
+      "cholal",
+      3
+     ],
+     [
+      "chodaly",
+      3
+     ],
+     [
+      "choraly",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "typchey",
+    "n": 1,
+    "vecinas": [
+     [
+      "ypchey",
+      5
+     ]
+    ]
+   },
+   {
+    "w": "ytashy",
+    "n": 1,
+    "vecinas": [
+     [
+      "ytshy",
+      3
+     ]
+    ]
+   },
+   {
+    "w": "dshaly",
+    "n": 1,
+    "vecinas": [
+     [
+      "dshal",
+      1
+     ],
+     [
+      "dsholy",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "pydaly",
+    "n": 1,
+    "vecinas": [
+     [
+      "pyoaly",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "ysholshy",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "qotoly",
+    "n": 1,
+    "vecinas": [
+     [
+      "qotol",
+      44
+     ],
+     [
+      "qotody",
+      10
+     ],
+     [
+      "qotaly",
+      5
+     ]
+    ]
+   },
+   {
+    "w": "darar",
+    "n": 1,
+    "vecinas": [
+     [
+      "daram",
+      7
+     ],
+     [
+      "arar",
+      4
+     ],
+     [
+      "daror",
+      3
+     ]
+    ]
+   },
+   {
+    "w": "cholraly",
+    "n": 1,
+    "vecinas": [
+     [
+      "choraly",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "ochaly",
+    "n": 1,
+    "vecinas": [
+     [
+      "chaly",
+      2
+     ],
+     [
+      "tchaly",
+      1
+     ],
+     [
+      "ocholy",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "ysheockhy",
+    "n": 1,
+    "vecinas": [
+     [
+      "sheockhy",
+      2
+     ]
+    ]
+   },
+   {
+    "w": "oleesey",
+    "n": 1,
+    "vecinas": [
+     [
+      "oleeey",
+      2
+     ]
+    ]
+   },
+   {
+    "w": "olkeal",
+    "n": 1,
+    "vecinas": [
+     [
+      "olkal",
+      12
+     ],
+     [
+      "okeal",
+      10
+     ],
+     [
+      "olkeol",
+      6
+     ]
+    ]
+   },
+   {
+    "w": "arodaim",
+    "n": 1,
+    "vecinas": [
+     [
+      "arodam",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "qotaily",
+    "n": 1,
+    "vecinas": [
+     [
+      "qotaly",
+      5
+     ],
+     [
+      "qotail",
+      1
+     ],
+     [
+      "otaily",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "cholkor",
+    "n": 1,
+    "vecinas": [
+     [
+      "cholor",
+      5
+     ],
+     [
+      "chokor",
+      5
+     ],
+     [
+      "cholkar",
+      3
+     ]
+    ]
+   },
+   {
+    "w": "dcholy",
+    "n": 1,
+    "vecinas": [
+     [
+      "dchol",
+      20
+     ],
+     [
+      "choly",
+      12
+     ],
+     [
+      "pcholy",
+      2
+     ]
+    ]
+   },
+   {
+    "w": "qoaiir",
+    "n": 1,
+    "vecinas": [
+     [
+      "qoaiin",
+      21
+     ],
+     [
+      "oaiir",
+      4
+     ],
+     [
+      "qokaiir",
+      3
+     ]
+    ]
+   },
+   {
+    "w": "chalolky",
+    "n": 1,
+    "vecinas": [
+     [
+      "chaloly",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "olseeg",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "aleedy",
+    "n": 1,
+    "vecinas": [
+     [
+      "oleedy",
+      2
+     ],
+     [
+      "alkeedy",
+      2
+     ],
+     [
+      "alkedy",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "qokalchar",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "tazain",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "cheoekar",
+    "n": 1,
+    "vecinas": [
+     [
+      "cheekar",
+      1
+     ],
+     [
+      "cheokar",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "otakas",
+    "n": 1,
+    "vecinas": [
+     [
+      "otaras",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "oteeoaly",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "opcheear",
+    "n": 1,
+    "vecinas": [
+     [
+      "opchear",
+      2
+     ],
+     [
+      "olcheear",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "ofadain",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "opsheolaiin",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "chaltar",
+    "n": 1,
+    "vecinas": [
+     [
+      "chalkar",
+      2
+     ],
+     [
+      "choltar",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "sheeetchy",
+    "n": 1,
+    "vecinas": [
+     [
+      "sheetchy",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "yshealkair",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "odalaly",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "odalar",
+    "n": 1,
+    "vecinas": [
+     [
+      "dalar",
+      1
+     ],
+     [
+      "oralar",
+      1
+     ],
+     [
+      "otalar",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "omy",
+    "n": 1,
+    "vecinas": [
+     [
+      "oty",
+      101
+     ],
+     [
+      "oky",
+      90
+     ],
+     [
+      "oly",
+      54
+     ]
+    ]
+   },
+   {
+    "w": "odshchol",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "ekar",
+    "n": 1,
+    "vecinas": [
+     [
+      "okar",
+      118
+     ],
+     [
+      "kar",
+      54
+     ],
+     [
+      "lkar",
+      31
+     ]
+    ]
+   },
+   {
+    "w": "otarchol",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "oqotaly",
+    "n": 1,
+    "vecinas": [
+     [
+      "qotaly",
+      5
+     ]
+    ]
+   },
+   {
+    "w": "chtaldy",
+    "n": 1,
+    "vecinas": [
+     [
+      "chaldy",
+      1
+     ],
+     [
+      "chdaldy",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "schocthhy",
+    "n": 1,
+    "vecinas": [
+     [
+      "chocthhy",
+      2
+     ],
+     [
+      "shocthhy",
+      2
+     ]
+    ]
+   },
+   {
+    "w": "dalols",
+    "n": 1,
+    "vecinas": [
+     [
+      "dalol",
+      5
+     ]
+    ]
+   },
+   {
+    "w": "qokalos",
+    "n": 1,
+    "vecinas": [
+     [
+      "qokalor",
+      1
+     ],
+     [
+      "qokalom",
+      1
+     ],
+     [
+      "qokalol",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "yssheol",
+    "n": 1,
+    "vecinas": [
+     [
+      "yksheol",
+      2
+     ],
+     [
+      "ssheol",
+      1
+     ],
+     [
+      "ysheol",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "shokalol",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "ytaipom",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "dtos",
+    "n": 1,
+    "vecinas": [
+     [
+      "tos",
+      3
+     ],
+     [
+      "otos",
+      2
+     ],
+     [
+      "ctos",
+      2
+     ]
+    ]
+   },
+   {
+    "w": "sharal",
+    "n": 1,
+    "vecinas": [
+     [
+      "saral",
+      3
+     ],
+     [
+      "shoral",
+      1
+     ],
+     [
+      "sharam",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "sheoctham",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "shoekar",
+    "n": 1,
+    "vecinas": [
+     [
+      "shokar",
+      2
+     ],
+     [
+      "sheekar",
+      2
+     ],
+     [
+      "sholkar",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "opolkeor",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "olchocfhy",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "chykaldy",
+    "n": 1,
+    "vecinas": [
+     [
+      "chykald",
+      1
+     ],
+     [
+      "chykaidy",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "olfcham",
+    "n": 1,
+    "vecinas": [
+     [
+      "olcham",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "ytolkal",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "dtshol",
+    "n": 1,
+    "vecinas": [
+     [
+      "tshol",
+      6
+     ],
+     [
+      "dshol",
+      3
+     ],
+     [
+      "otshol",
+      2
+     ]
+    ]
+   },
+   {
+    "w": "dytal",
+    "n": 1,
+    "vecinas": [
+     [
+      "ytal",
+      10
+     ],
+     [
+      "dtal",
+      1
+     ],
+     [
+      "dytar",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "salol",
+    "n": 1,
+    "vecinas": [
+     [
+      "alol",
+      7
+     ],
+     [
+      "dalol",
+      5
+     ],
+     [
+      "sarol",
+      3
+     ]
+    ]
+   },
+   {
+    "w": "yroleeey",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "airaly",
+    "n": 1,
+    "vecinas": [
+     [
+      "airal",
+      2
+     ],
+     [
+      "aiiraly",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "tshaly",
+    "n": 1,
+    "vecinas": [
+     [
+      "tchaly",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "alols",
+    "n": 1,
+    "vecinas": [
+     [
+      "alol",
+      7
+     ],
+     [
+      "olols",
+      2
+     ],
+     [
+      "lols",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "chofaly",
+    "n": 1,
+    "vecinas": [
+     [
+      "chodaly",
+      3
+     ],
+     [
+      "choraly",
+      1
+     ],
+     [
+      "chokaly",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "ypal",
+    "n": 1,
+    "vecinas": [
+     [
+      "ytal",
+      10
+     ],
+     [
+      "ykal",
+      7
+     ],
+     [
+      "opal",
+      6
+     ]
+    ]
+   },
+   {
+    "w": "opaldaiin",
+    "n": 1,
+    "vecinas": [
+     [
+      "opalkaiin",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "chhaiin",
+    "n": 1,
+    "vecinas": [
+     [
+      "chaiin",
+      47
+     ],
+     [
+      "chdaiin",
+      17
+     ],
+     [
+      "chkaiin",
+      17
+     ]
+    ]
+   },
+   {
+    "w": "qotalody",
+    "n": 1,
+    "vecinas": [
+     [
+      "qotaldy",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "orky",
+    "n": 1,
+    "vecinas": [
+     [
+      "oky",
+      90
+     ],
+     [
+      "olky",
+      20
+     ],
+     [
+      "ory",
+      13
+     ]
+    ]
+   },
+   {
+    "w": "sho?k??hy",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "qokalchal",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "olkaly",
+    "n": 1,
+    "vecinas": [
+     [
+      "olkal",
+      12
+     ],
+     [
+      "okaly",
+      11
+     ],
+     [
+      "olaly",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "faiir",
+    "n": 1,
+    "vecinas": [
+     [
+      "aiir",
+      22
+     ],
+     [
+      "daiir",
+      16
+     ],
+     [
+      "oaiir",
+      4
+     ]
+    ]
+   },
+   {
+    "w": "ofas",
+    "n": 1,
+    "vecinas": [
+     [
+      "ofar",
+      6
+     ],
+     [
+      "ofal",
+      3
+     ],
+     [
+      "okas",
+      3
+     ]
+    ]
+   },
+   {
+    "w": "yqokaly",
+    "n": 1,
+    "vecinas": [
+     [
+      "qokaly",
+      11
+     ]
+    ]
+   },
+   {
+    "w": "org",
+    "n": 1,
+    "vecinas": [
+     [
+      "or",
+      359
+     ],
+     [
+      "ory",
+      13
+     ],
+     [
+      "oro",
+      6
+     ]
+    ]
+   },
+   {
+    "w": "tcholy",
+    "n": 1,
+    "vecinas": [
+     [
+      "tchol",
+      15
+     ],
+     [
+      "choly",
+      12
+     ],
+     [
+      "tchody",
+      9
+     ]
+    ]
+   },
+   {
+    "w": "qokaiinos",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "orcheey",
+    "n": 1,
+    "vecinas": [
+     [
+      "olcheey",
+      11
+     ],
+     [
+      "okcheey",
+      6
+     ],
+     [
+      "rcheey",
+      5
+     ]
+    ]
+   },
+   {
+    "w": "qotalom",
+    "n": 1,
+    "vecinas": [
+     [
+      "otalom",
+      1
+     ],
+     [
+      "qokalom",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "qokals",
+    "n": 1,
+    "vecinas": [
+     [
+      "qokal",
+      181
+     ],
+     [
+      "qokaly",
+      11
+     ],
+     [
+      "qokas",
+      3
+     ]
+    ]
+   },
+   {
+    "w": "otals",
+    "n": 1,
+    "vecinas": [
+     [
+      "otal",
+      117
+     ],
+     [
+      "otaly",
+      6
+     ],
+     [
+      "otas",
+      2
+     ]
+    ]
+   },
+   {
+    "w": "tolair",
+    "n": 1,
+    "vecinas": [
+     [
+      "olair",
+      1
+     ],
+     [
+      "qolair",
+      1
+     ],
+     [
+      "solair",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "poaly",
+    "n": 1,
+    "vecinas": [
+     [
+      "poly",
+      2
+     ],
+     [
+      "pyoaly",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "alkeain",
+    "n": 1,
+    "vecinas": [
+     [
+      "alkain",
+      6
+     ],
+     [
+      "lkeain",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "aropam",
+    "n": 1,
+    "vecinas": [
+     [
+      "arodam",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "talchos",
+    "n": 1,
+    "vecinas": [
+     [
+      "talchor",
+      1
+     ],
+     [
+      "ytalchos",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "cheockhey",
+    "n": 1,
+    "vecinas": [
+     [
+      "checkhey",
+      11
+     ],
+     [
+      "cheockhy",
+      9
+     ],
+     [
+      "chockhey",
+      3
+     ]
+    ]
+   },
+   {
+    "w": "taldar",
+    "n": 1,
+    "vecinas": [
+     [
+      "aldar",
+      1
+     ],
+     [
+      "oaldar",
+      1
+     ],
+     [
+      "daldar",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "tolain",
+    "n": 1,
+    "vecinas": [
+     [
+      "olain",
+      11
+     ],
+     [
+      "qolain",
+      3
+     ],
+     [
+      "tokain",
+      2
+     ]
+    ]
+   },
+   {
+    "w": "ykeain",
+    "n": 1,
+    "vecinas": [
+     [
+      "ykain",
+      12
+     ],
+     [
+      "lkeain",
+      1
+     ],
+     [
+      "yteain",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "chhty",
+    "n": 1,
+    "vecinas": [
+     [
+      "choty",
+      35
+     ],
+     [
+      "chety",
+      20
+     ],
+     [
+      "chty",
+      12
+     ]
+    ]
+   },
+   {
+    "w": "chkalarol",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "olalor",
+    "n": 1,
+    "vecinas": [
+     [
+      "otalor",
+      3
+     ],
+     [
+      "okalor",
+      2
+     ],
+     [
+      "opalor",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "qetair",
+    "n": 1,
+    "vecinas": [
+     [
+      "qotair",
+      3
+     ],
+     [
+      "qetain",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "oi?y",
+    "n": 1,
+    "vecinas": [
+     [
+      "o?y",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "shekealy",
+    "n": 1,
+    "vecinas": [
+     [
+      "shekaly",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "pchshy",
+    "n": 1,
+    "vecinas": [
+     [
+      "chshy",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "sheoltey",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "shopalchedy",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "sheolkeal",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "qokalar",
+    "n": 1,
+    "vecinas": [
+     [
+      "qokalor",
+      1
+     ],
+     [
+      "qokaldar",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "qokalcheal",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "tas",
+    "n": 1,
+    "vecinas": [
+     [
+      "tar",
+      40
+     ],
+     [
+      "tal",
+      19
+     ],
+     [
+      "as",
+      11
+     ]
+    ]
+   },
+   {
+    "w": "shekar",
+    "n": 1,
+    "vecinas": [
+     [
+      "shear",
+      22
+     ],
+     [
+      "chekar",
+      8
+     ],
+     [
+      "shedar",
+      8
+     ]
+    ]
+   },
+   {
+    "w": "qoekaly",
+    "n": 1,
+    "vecinas": [
+     [
+      "qokaly",
+      11
+     ]
+    ]
+   },
+   {
+    "w": "alaiinom",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "ycheockhy",
+    "n": 1,
+    "vecinas": [
+     [
+      "cheockhy",
+      9
+     ],
+     [
+      "ycheochy",
+      1
+     ],
+     [
+      "ychockhy",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "leeckhey",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "yfair",
+    "n": 1,
+    "vecinas": [
+     [
+      "ykair",
+      6
+     ],
+     [
+      "ytair",
+      4
+     ],
+     [
+      "ypair",
+      3
+     ]
+    ]
+   },
+   {
+    "w": "sheoikhy",
+    "n": 1,
+    "vecinas": [
+     [
+      "shoikhy",
+      4
+     ],
+     [
+      "sheockhy",
+      2
+     ],
+     [
+      "cheoikhy",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "oetalchg",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "psheey",
+    "n": 1,
+    "vecinas": [
+     [
+      "sheey",
+      140
+     ],
+     [
+      "ysheey",
+      8
+     ],
+     [
+      "dsheey",
+      8
+     ]
+    ]
+   },
+   {
+    "w": "qofcheal",
+    "n": 1,
+    "vecinas": [
+     [
+      "qofcheol",
+      2
+     ],
+     [
+      "qofchal",
+      1
+     ],
+     [
+      "qofchdal",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "aiphey",
+    "n": 1,
+    "vecinas": [
+     [
+      "aiphy",
+      1
+     ],
+     [
+      "aiphhey",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "dalychs",
+    "n": 1,
+    "vecinas": []
+   },
+   {
+    "w": "sydy",
+    "n": 1,
+    "vecinas": [
+     [
+      "shdy",
+      43
+     ],
+     [
+      "ydy",
+      6
+     ],
+     [
+      "sody",
+      4
+     ]
+    ]
+   },
+   {
+    "w": "oshar",
+    "n": 1,
+    "vecinas": [
+     [
+      "shar",
+      27
+     ],
+     [
+      "oshor",
+      1
+     ],
+     [
+      "lshar",
+      1
+     ]
+    ]
+   },
+   {
+    "w": "sarols",
+    "n": 1,
+    "vecinas": [
+     [
+      "sarol",
+      3
+     ],
+     [
+      "sorols",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "tasa_exclusivas": {
+  "f58r": {
+   "tasa": 0.27,
+   "rango": 1,
+   "de": 63,
+   "mediana_A": 0.16363636363636364
+  },
+  "f58v": {
+   "tasa": 0.149,
+   "rango": 23,
+   "de": 63,
+   "mediana_A": 0.16363636363636364
+  }
+ },
+ "parecido": {
+  "f58r": [
+   [
+    "f58v",
+    0.326,
+    "H",
+    "A",
+    "S"
+   ],
+   [
+    "f70r2",
+    0.318,
+    "J",
+    "?",
+    "C"
+   ],
+   [
+    "f86v6",
+    0.305,
+    "N",
+    "B",
+    "T"
+   ],
+   [
+    "f89r1",
+    0.296,
+    "O",
+    "A",
+    "P"
+   ],
+   [
+    "f66v",
+    0.287,
+    "H",
+    "B",
+    "H"
+   ],
+   [
+    "f24r",
+    0.284,
+    "C",
+    "A",
+    "H"
+   ],
+   [
+    "f107r",
+    0.265,
+    "T",
+    "B",
+    "S"
+   ],
+   [
+    "f107v",
+    0.258,
+    "T",
+    "B",
+    "S"
+   ],
+   [
+    "f75r",
+    0.253,
+    "M",
+    "B",
+    "B"
+   ],
+   [
+    "f66r",
+    0.251,
+    "H",
+    "B",
+    "T"
+   ],
+   [
+    "f86v5",
+    0.246,
+    "N",
+    "B",
+    "T"
+   ],
+   [
+    "f106v",
+    0.242,
+    "T",
+    "B",
+    "S"
+   ]
+  ],
+  "f58r_compañeras": {
+   "f58v": 0.326,
+   "f57r": 0.112,
+   "f65v": 0.083,
+   "f66r": 0.251,
+   "f66v": 0.287
+  },
+  "f58v": [
+   [
+    "f82v",
+    0.381,
+    "M",
+    "B",
+    "B"
+   ],
+   [
+    "f80r",
+    0.349,
+    "M",
+    "B",
+    "B"
+   ],
+   [
+    "f86v6",
+    0.346,
+    "N",
+    "B",
+    "T"
+   ],
+   [
+    "f107v",
+    0.341,
+    "T",
+    "B",
+    "S"
+   ],
+   [
+    "f55r",
+    0.335,
+    "G",
+    "B",
+    "H"
+   ],
+   [
+    "f70r2",
+    0.33,
+    "J",
+    "?",
+    "C"
+   ],
+   [
+    "f58r",
+    0.326,
+    "H",
+    "A",
+    "S"
+   ],
+   [
+    "f104r",
+    0.325,
+    "T",
+    "B",
+    "S"
+   ],
+   [
+    "f107r",
+    0.323,
+    "T",
+    "B",
+    "S"
+   ],
+   [
+    "f77v",
+    0.322,
+    "M",
+    "B",
+    "B"
+   ],
+   [
+    "f80v",
+    0.317,
+    "M",
+    "B",
+    "B"
+   ],
+   [
+    "f83v",
+    0.313,
+    "M",
+    "B",
+    "B"
+   ]
+  ],
+  "f58v_compañeras": {
+   "f58r": 0.326,
+   "f57r": 0.063,
+   "f65v": 0.053,
+   "f66r": 0.212,
+   "f66v": 0.133
+  }
+ },
+ "zl_vs_it": {
+  "lineas_distintas": 39,
+  "solo_espacios": 13,
+  "detalle": [
+   {
+    "linea": "f58r.1",
+    "zl": "kor.cholfy.shofchy.otoralchy.chofchol.sholy.otaly.dal.m",
+    "it": "kor.cholfy.shopchy.otoralchy.chofchol.sholy.otaly.dal.m"
+   },
+   {
+    "linea": "f58r.4",
+    "zl": "dshor.sholar.aiin.shalom.shaly.dalchy.oteom.dal.sholala?",
+    "it": "dshor.cholar.aiin.shalom.shaly.dalchy.oteom.dal.sholalam"
+   },
+   {
+    "linea": "f58r.5",
+    "espacios": true,
+    "zl": "qor.dchair.am.otar.otar.char.ar.al.char.ar.ary.ytalar.cham",
+    "it": "qor.dchairam.otar.otar.char.ar.al.char.arary.ytalar.cham"
+   },
+   {
+    "linea": "f58r.6",
+    "espacios": true,
+    "zl": "torchey.otaiin.chary.oteor.y.otal.dalchor.ykeey.choltam",
+    "it": "torchey.otaiin.chary.oteory.otal.dalchor.ykeey.choltam"
+   },
+   {
+    "linea": "f58r.9",
+    "zl": "sholaiin.cheey.yteodaiin.qoar.aiin.arary.sheey.daiin.e.alam",
+    "it": "sholaiin.chey.yteodaiin.qoar.aiin.arary.sheey.daiin.ealam"
+   },
+   {
+    "linea": "f58r.10",
+    "zl": "tal.ar.am.shar.chepchey.otar.aldy.otal.cheam.qokaiin.ote.sy",
+    "it": "tal.ar.am.shar.chepchey.otar.aldy.otal.cheam.qokaiin.ote.ry"
+   },
+   {
+    "linea": "f58r.14",
+    "zl": "sharam.okair.chekaiin.ytchaly.dalchal.ykal.okalal.oly.chal",
+    "it": "sharam.okair.chckaiin.ytchaly.dal.chal.ykal.okalal.oly.chal"
+   },
+   {
+    "linea": "f58r.15",
+    "zl": "daiir.shal.qopaim.cholaly.dy.shedy",
+    "it": "dy.r.chal.qopaiim.cholaly.dy.shedy"
+   },
+   {
+    "linea": "f58r.17",
+    "espacios": true,
+    "zl": "ysholshy.qotoly.daiin.ykal.dalchdy.qoky.dal.ytchody.s.olar.aly",
+    "it": "ysholshy.qotoly.daiin.ykal.dalchdy.qoky.dal.ytchody.s.olaraly"
+   },
+   {
+    "linea": "f58r.19",
+    "zl": "todal.qotey.chaly.dal.qokaldy.otary.okalal.chees.chal.ochaly",
+    "it": "todal.qotey.chaly.dal.qokaldy.otary.okalal.csees.chal.ochaly"
+   },
+   {
+    "linea": "f58r.20",
+    "zl": "ysheockhy.olchey.oleesey.alaiin.olkeal.daldy.otalar.ar.arodaim",
+    "it": "ysheockhy.oleeey.oleesey.olaiin.olkeal.daldy.otalar.ar.arodaim"
+   },
+   {
+    "linea": "f58r.21",
+    "zl": "tcheos.ycheor.sheain.okey.qotaily.daiin.chy.cholkor.olkeol.oty",
+    "it": "tcheos.ycheor.sheain.okey.qotaily.daiin.chy.cholkar.olkeol.oty"
+   },
+   {
+    "linea": "f58r.24",
+    "zl": "tazain.oteeos.okeal.ar.otalor.cheoekar.cheky.otakas",
+    "it": "tazain.oteeor.okeal.ar.otalor.cheoekar.cheky.otakar"
+   },
+   {
+    "linea": "f58r.27",
+    "zl": "yteor.oty.chaltar.ar.sheeetchy.tal.al.chear.chear.chor.ar.am",
+    "it": "yteor.oty.chaltar.ar.sheeetchy.tal.al.chear.chear.char.ar.am"
+   },
+   {
+    "linea": "f58r.29",
+    "zl": "odalar.cheor.sar.alol.daly.cheom.chor.ar.aldam.chal.cheal.r.omy",
+    "it": "odalar.cheor.sar.alol.daly.cheom.chor.ar.aldam.chal.cheal.somy"
+   },
+   {
+    "linea": "f58r.31",
+    "espacios": true,
+    "zl": "odshchol.taiin.okal.or.chol.ol.ekar.otarchol.chol.kam.qokal",
+    "it": "odshchol.taiin.okalor.chol.olekar.otarchol.chol.kam.qokal"
+   },
+   {
+    "linea": "f58r.32",
+    "espacios": true,
+    "zl": "oqotaly.qokaiin.chtaldy.qoky.dar.al.chol.taly.qokaldy",
+    "it": "oqotaly.qokaiin.chtaldy.qoky.dar.al.choltaly.qokaldy"
+   },
+   {
+    "linea": "f58r.34",
+    "espacios": true,
+    "zl": "yssheol.chokey.dalol.shokalol.qokaly.kaldy.ytaipom",
+    "it": "ys.sheol.chokey.dalol.shokalol.qokaly.kaldy.ytaipom"
+   },
+   {
+    "linea": "f58r.35",
+    "zl": "dtos.sheol.qokor.sharal.ckhol.shol.ar.aiin.sheoctham",
+    "it": "dtor.sheol.qokor.sharal.ckhol.sholar.aiin.sheoctham"
+   },
+   {
+    "linea": "f58r.37",
+    "zl": "opolkeor.olchocfhy.cphol.chykaldy.cholols.chkaiin.olfcham",
+    "it": "opolkeor.olchocfhy.cphol.chypaldy.cholols.chkaiin.olfcham"
+   },
+   {
+    "linea": "f58r.38",
+    "espacios": true,
+    "zl": "s.ysheos.okaly.cheos.otey.ykar.ls.aiin.okaiin.ytolkal",
+    "it": "sysheos.okaly.cheos.otey.ykar.ls.aiin.okaiin.ytolkal"
+   },
+   {
+    "linea": "f58r.40",
+    "espacios": true,
+    "zl": "yroleeey.ar.airaly.pchody.tshaly.alols.ykaly.kar.aram",
+    "it": "yroleeey.arairaly.pchody.tshaly.alols.ykaly.kar.aram"
+   },
+   {
+    "linea": "f58r.41",
+    "espacios": true,
+    "zl": "dchol.chokal.saiin.dal.okal.s.alchey",
+    "it": "dchol.chokal.saiin.dal.okalsalchey"
+   },
+   {
+    "linea": "f58v.2",
+    "zl": "dair.or.chhaiin.tair.y.qotalody.s.aiin.okeody.qotair.ar.alor.orky",
+    "it": "dair.or.sheaiin.tair.y.qotalody.saiin.okeody.qotair.ar.alor.orky"
+   },
+   {
+    "linea": "f58v.3",
+    "zl": "todal.qotain.sho?k??hy.qokeol.okey.qokalchal.daly.ar.aim",
+    "it": "todal.qotain.sho.ckheey.qokeol.okey.qokalchal.daly.ar.aim"
+   },
+   {
+    "linea": "f58v.4",
+    "espacios": true,
+    "zl": "or.aiin.okair.y.dair.al.qokal.qokaiin.qokaly.okar.olkaly.okal",
+    "it": "or.aiin.okair.y.dairal.qokal.qokaiin.qokaly.okar.olkaly.okal"
+   },
+   {
+    "linea": "f58v.5",
+    "zl": "faiir.ofas.ar.qotaiin.sholy.qotaiin.yqokaly.okal.qokaly.okaly",
+    "it": "faiir.ofaror.qotaiin.sholy.qotaiin.yqokaly.okal.qokaly.okaly"
+   },
+   {
+    "linea": "f58v.6",
+    "zl": "qokair.ar.aly.shor.daiin.choly.dal.ykaiin.org.fchey.okaly.oky",
+    "it": "qokair.or.aly.shor.daiin.choly.dal.ykaiin.org.fchey.okaly.oky"
+   },
+   {
+    "linea": "f58v.10",
+    "zl": "ykair.shey.key.ctholy.qotalom.qokals.qokaiin.okal.okaldy.ory",
+    "it": "ykair.shey.key.ctholy.qotalom.qokal.qokaiin.okal.okaldy.ory"
+   },
+   {
+    "linea": "f58v.11",
+    "espacios": true,
+    "zl": "tchol.shol.tor.qokair.or.y.ykaiin.dory.okaiir.chodaiin.otals",
+    "it": "tcholshol.tor.qokairor.y.ykaiin.dory.okaiir.chodaiin.otals"
+   },
+   {
+    "linea": "f58v.13",
+    "zl": "qoeear.alkeain.ytal.chos.alor.okal.chcthy.tal.ckhhy.kar",
+    "it": "qoeear.alkeain.ytal.chor.alor.okal.chcthy.tal.ckshy.kar"
+   },
+   {
+    "linea": "f58v.14",
+    "zl": "shar.air.alor.chol.oeear.sho.qotal.chol.tal.ar.tar.aropam",
+    "it": "shar.air.alos.chol.oeear.sho.qotal.chol.talar.tar.ar.opam"
+   },
+   {
+    "linea": "f58v.15",
+    "zl": "qot.oiin.okal.aral.s.air.qoal.talchos.okal.cho.ytam.dam",
+    "it": "qotoiin.otal.aral.s.air.qoal.talchos.okal.cho.ytam.dam"
+   },
+   {
+    "linea": "f58v.16",
+    "zl": "ykam.qokair.okaly.qokal.chaly.cheockhey.olaly.taldar.al",
+    "it": "ykaiin.qokair.okaly.qokal.chaly.cheockhey.olaly.taldar.al"
+   },
+   {
+    "linea": "f58v.17",
+    "zl": "daiin.alal.dal.qokar.otal.chodol.qokeal.cheol.chos.okeeam",
+    "it": "daiin.alal.dal.qokiir.otal.chodol.qokeal.cheol.chos.okeeam"
+   },
+   {
+    "linea": "f58v.19",
+    "zl": "okain.chokal.sheoldy.qokor.olkam.cheol.dar.chokeey.okalchy",
+    "it": "okair.chokal.cheoldy.qokor.olkam.cheol.dar.chokeey.okalchy"
+   },
+   {
+    "linea": "f58v.20",
+    "zl": "tolain.ar.ykeain.qokeey.otal.chol.okal.ar.chhty.chkalarol",
+    "it": "tolain.ar.ykeain.qokeey.otal.chol.okal.ar.chety.chkalar.ol"
+   },
+   {
+    "linea": "f58v.21",
+    "zl": "olain.olalor.odaiin.qetair.otal.qokal.dair.oi?y.otam",
+    "it": "olain.olalor.odaiin.qotais.otal.qokal.dair.oishy.otam"
+   },
+   {
+    "linea": "f58v.23",
+    "zl": "pchshy.sheoltey.shopalchedy.sheolkeal.qokar.aldaiin.qokalar.dal",
+    "it": "pchshy.sheoltey.shopolchedy.sheolkeal.qokar.aldaiin.qokalar.dal"
+   },
+   {
+    "linea": "f58v.24",
+    "zl": "qokal.daiin.qokal.cham.qokalcheal.okor.air.ain.ar.als.okam.daly",
+    "it": "qokal.daiin.qokal.cham.qokalcheol.okorair.ainarals.okom.daly"
+   },
+   {
+    "linea": "f58v.25",
+    "espacios": true,
+    "zl": "qotain.okeor.sheey.qokeol.okeoly.qokaly.qokair.or.tas.ykal",
+    "it": "qotain.okeor.sheey.qokeol.okeoly.qokaly.qokairor.tas.ykal"
+   },
+   {
+    "linea": "f58v.26",
+    "zl": "ykaly.qokal.ol.al.qokeos.okal.ar.okos.al.shekar.qokair.alam",
+    "it": "ykaly.qokal.ol.ar.qokeos.okalar.okos.al.shekar.qokair.alam"
+   },
+   {
+    "linea": "f58v.27",
+    "zl": "qokar.s.aiin.al.y.qokchedy.qoekaly.odaiin.qokar.char.alaiinom",
+    "it": "qokar.s.aiin.al.y.qokchedy.qoekaly.odaiin.qokar.chos.alaiin.om"
+   },
+   {
+    "linea": "f58v.28",
+    "espacios": true,
+    "zl": "ycheockhy.okey.okal.otaly.okaldy.okeor.sheey",
+    "it": "ycheo.ckhy.okey.okal.otaly.okaldy.okeor.sheey"
+   },
+   {
+    "linea": "f58v.29",
+    "zl": "polal.keeo.o.leeckhey.dalar.ykeeody.choar.ckhar.yfair.alam",
+    "it": "polal.keeo.oleeckhey.dalar.ykeeody.choar.ckhar.yfair.ylam"
+   },
+   {
+    "linea": "f58v.31",
+    "zl": "tcheor.chor.kar.okal.qokeey.qokal.shol.qokain.ar.oetalchg",
+    "it": "tcheor.chor.kar.okal.qokeey.qotal.shol.qokain.ar.oetalchg"
+   },
+   {
+    "linea": "f58v.33",
+    "zl": "qoair.chol.ar.chey",
+    "it": "qoais.chol.ar.chey"
+   },
+   {
+    "linea": "f58v.34",
+    "zl": "tol.sheo.keo.ar.qofcheal.dar.aiphey.opchal.shockhy.okaly",
+    "it": "tolsheo.keoar.qofcheol.dar.aiphey.opchal.shockhy.okaly"
+   },
+   {
+    "linea": "f58v.35",
+    "zl": "daiin.otain.okain.chey.okeey.qokeeos.olar.sheo.daly.dalychs",
+    "it": "daiin.otain.okain.chhy.okeey.qokeeos.olar.sheo.daly.dalychs"
+   },
+   {
+    "linea": "f58v.36",
+    "zl": "tcheody.okeor.ockhy.qokal.okal.shokey.qokeey.dalar",
+    "it": "tcheody.okeor.ockhy.qokal.okal.shokey.qokeey.dalas"
+   },
+   {
+    "linea": "f58v.38",
+    "zl": "ykeeody.qokar.qoky.keey.qokol.okal.okor.cheky.sydy",
+    "it": "ykeeody.qokar.qoky.keey.qokol.okol.okor.cheky.sydy"
+   },
+   {
+    "linea": "f58v.39",
+    "zl": "oshar.qokain.okam.shear.cher.sarols",
+    "it": "oshor.qokain.okam.shear.sher.sarols"
+   }
+  ]
+ },
+ "repetidas_seguidas": [
+  "f58r.5: otar otar",
+  "f58r.27: chear chear",
+  "f58v.1: opaiin opaiin"
+ ]
+}

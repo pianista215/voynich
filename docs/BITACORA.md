@@ -1403,6 +1403,38 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   positivos**: clave distinta por signo z = +11,5 / +20,0; solo 6 glifos permutados por signo z = +6,3 / +10,7. **Descartado** un índice de clave por línea
   (que cambie ≥ 6 glifos). f66r: su columna lleva también signos del anillo de f57v (@169, @172, x); la transcripción no dice a qué línea va cada uno.
 
+### E108 · La hoja 58 a fondo (f58r + f58v): ¿algo a simple vista? · `scripts/analisis/hoja58.py`, `scripts/analisis/margen_izq.py` → `results/imagenes/hoja58.json`, `margen_izq.json`
+- Pregunta (usuario 2026-12-26): "investigar absolutamente todo lo que puedas sobre una hoja para ver si a alguien se le ha escapado algo a simple vista".
+  Elegida la hoja 58 (sosa, solo texto, alta resolución, poco estudiada).
+- Literatura: voynich.nu (cuaderno 8: quedan 57, 58, 65, 66; bifolios 58/65 y 57/66; faltan 59-64 —f58v era la última página antes del hueco—;
+  estrellas de 6, 7 y 8 puntas; "recuerdan a las recetas del cuaderno 20"; párrafo 1 con 3 líneas sangradas "sin razón obvia"); foro voynich.ninja
+  (MarcoP 2018: la sangría sería un hueco para una inicial que no se pintó); notas de ZL: "sospecho una secuencia tipo clave en el último párrafo" y
+  "la mayoría de líneas del párrafo parecen tener un carácter inicial de más" (sin desarrollo publicado que hayamos encontrado). Stolfi: 403.
+- **Margen izquierdo (lo nuevo)**: en el párrafo 3 de f58r el primer glifo de cada línea SOBRESALE del margen; el bloque está alineado por el
+  SEGUNDO glifo. Medido con las cajas de E99: x0 de la 1.ª palabra (sin la 1.ª línea del párrafo, así la letra alta no interviene; decisión 16),
+  quitada la inclinación del margen, contra la anchura prevista del primer glifo: pendiente −1,45 (p = 0,001, permutando dentro del párrafo;
+  dispersión x0 21 px → 17 px alineando el 2.º glifo). Los otros párrafos de la hoja +1,25 y +2,52 (alineación normal); f58v y las páginas
+  de recetas con cajas: nada significativo (f111r par 3 −4,8, p = 0,04, con pocas líneas). Columna de glifos sobresalientes (líneas 27-41):
+  y y o y o o s y d s o s d y d — solo y/o/s/d, ninguna q (en A, 30 % de las líneas empiezan por otra cosa: p ≈ 0,005 de que pase en 15 líneas).
+  Pero quitando ese glifo NO salen palabras más frecuentes (rango 48-60 de 104 párrafos): no es un prefijo separable evidente.
+  Lectura posible (hipótesis, no comprobada): en los manuscritos de VERSO la inicial de cada verso se separa en columna a la izquierda;
+  el párrafo 3 podría ser texto por versos, o la columna una marca añadida después (índice, numeración).
+- Estrellas: dos familias. Las de 6 puntas (f58r par 1 y f58v par 1) tienen centro pintado de ocre/amarillo ((R+G)/2−B 59 y 52 frente a 36 y 34
+  del pergamino) y un rabo que baja hasta la primera letra del párrafo; las de 7 y 8 puntas (f58r par 2 y 3) tienen un círculo de tinta y
+  ningún pigmento (23-29 ≈ pergamino). f58v tiene 4 párrafos y una sola estrella; los párrafos 2 y 3 empiezan con una `p` enorme en el margen.
+- Vocabulario: f58r tiene la MAYOR proporción de palabras que no aparecen en ninguna otra página (27 % de sus palabras; puesto 1 de 63 páginas
+  con ≥ 150 palabras; mediana de A 16 %); f58v 15 % (puesto 23). 158 palabras exclusivas en la hoja, ninguna repetida; 40 sin vecina a un
+  glifo (decisión 17). Parecido (coseno sin las 20 más comunes): f58r ↔ f58v 0,33; después f70r2, f86v6, f89r1 y f66v (0,29, mismo cuaderno);
+  f66r 0,25; su compañera de bifolio f65v solo 0,08 (pocas palabras) y f57r 0,11. f58v se parece más a páginas B (f82v, f80r, f107v).
+- Añadidos y correcciones: la línea f58v.33 ("garabateada después" según ZL) está escrita más pequeña entre dos líneas pero con la MISMA tinta
+  (RGB 151/126/100 frente a 152/126/100 de la línea de encima): añadida en la misma sesión, no después por otra mano. Las tres últimas palabras
+  de f58v.11 tampoco difieren en tinta. f58v.3 tiene una `k` repasada (corrección visible). f58r.4 termina en un glifo raro (@210) que IT2a lee `m`.
+- Otras: repeticiones seguidas otar otar, chear chear, opaiin opaiin; primeras líneas de párrafo cargadas de `op-`/`yp-` (ypar ypal opal
+  opaldaiin; opcheear ofadain opsheolaiin opydaiin), el efecto conocido de las horcas en primera línea. ZL/IT2a difieren en 39 de 80 líneas
+  (más 13 solo en espacios), lo habitual. Las manchas rojas de abajo en f58v son del canto de las hojas de debajo.
+- Conclusión: lo único medible que no hemos visto publicado es la columna de glifos fuera del margen en el párrafo 3 de f58r (confirma
+  objetivamente la nota de ZL). Por sí sola no descifra nada; abre la prueba "¿líneas = versos?" y "¿columna = índice por línea?".
+
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.

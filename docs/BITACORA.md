@@ -1380,6 +1380,18 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Voynich: T palabras más frecuentes de la sección = códigos; el resto se deletrea por grupos de glifos (glyph_i, verbose, glyph). T ∈ {60, 30, 120} ×
   B/A × 16 lenguas (288 configuraciones, ~70 h). Primero T60/glyph_i (32, ~11 h). En el relevo (`cpu|nomen`). Pendiente: versión sin letra alta (decisión 16).
 
+### E106 · I8: ¿escribía por unidades? Huecos y uniones entre glifos dentro de la palabra · `scripts/analisis/unidades.py` → `results/imagenes/unidades.json`
+- Medida: en cada frontera interna de palabra (cortes de E100, 10.529 fronteras), racha más larga de columnas sin tinta en el cuerpo a ±0,3 glifos del corte;
+  "unida" = hueco 0. **Validación**: hueco entre palabras con espacio claro (`.`) 0,92 glifos, con espacio DUDOSO de ZL (`,`) 0,40, dentro de palabra 0,06
+  (mediana): los dudosos quedan en medio, como debe ser.
+- Pregunta: misma pareja de glifos, ¿más hueco cuando la frontera separa TROZOS (principio | rima de E51/E54; con cabeza, split_tri) que dentro de un trozo?
+  Permutación del rótulo dentro de cada pareja; control: mismas fronteras por palabra puestas al azar.
+- Resultado: AL REVÉS: en la frontera de trozo hay algo MENOS hueco (−0,013/−0,017 glifos, z −2,1/−3,2) y la tinta UNE más (+7,0 %/+6,8 %, z +3,0/+3,5);
+  control al azar ≈ 0 (z ≤ 1,7). El escriba no escribía principio y rima por separado (más bien los enlazaba). El resto lo explica la forma de las letras:
+  tras `o` casi siempre hueco (o|k 85 %, o|d, o|r 84 %, o|l 77 %); `q|o` unido el 73 % (apoya `qo` = un signo); d|y, e|e, e|d, a|l unidos ~45-57 %.
+- Conclusión: ni los huecos ni las uniones marcan fronteras de unidad tipo principio/rima; no da una segmentación nueva. (Sin control positivo de "escritura
+  por unidades": la prueba solo dice que esa segmentación concreta no se ve en la pluma.)
+
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.
@@ -1486,7 +1498,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   - I6: FOURIER de cada línea (periodicidades físicas de los trazos; se solapa con cuadrícula/lupa: la última).
   - (2026-12-26: I5 tandas de tinta e I7 calcos/manchas APARCADAS: el usuario prefiere centrarse en descifrar.)
   - **Ideas de imagen para DESCIFRAR (usuario 2026-12-26: "anota todas y empieza con esas")**:
-  - I8 [EN CURSO]: UNIDADES DEL ESCRIBA: huecos pequeños dentro de la palabra y uniones de tinta entre glifos vecinos (escritos de un tirón o no) →
+  - I8 [HECHO → E106: la pluma no marca principio|rima; qo unido 73 %] UNIDADES DEL ESCRIBA: huecos pequeños dentro de la palabra y uniones de tinta entre glifos vecinos (escritos de un tirón o no) →
     ¿fronteras fijas (tras `qo`, antes de `dy`…)? = segmentación del cifrado verboso para todos los ataques; pone a prueba la hipótesis de los espacios.
   - I9 [EN CURSO]: "CLAVES" DIBUJADAS: anillos de f57v (serie de 17 glifos ×4, como un disco de Alberti), columnas de glifos sueltos de f49v y f66r, marcas
     rojas de f1r, notas en letra latina de f116v/f66r: leerlas bien con la imagen y probarlas como clave (p. ej. f57v como anillo exterior).

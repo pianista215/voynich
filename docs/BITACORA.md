@@ -1483,6 +1483,29 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Conclusión: nada que dé una pista para descifrar; lo único "nuevo" son las motitas rojas (salpicadura del iluminador) y la confirmación de
   que las estrellas de f58 son las de las recetas.
 
+### E111 · Categorías gramaticales inducidas (¿verbo, nombre…?) y orden entre ellas · `scripts/analisis/categorias.py`, `categorias_juntura.py` → `results/categorias.json`, `categorias_sm.json`, `categorias_juntura.json`
+- Pregunta (usuario 2026-12-26): "sacar una frase de las que empiezan por s e ir hacia arriba; ¿establecer el uso sintáctico o morfológico de cada
+  palabra (verbo, nombre u otra cosa)?". Nunca probado en el proyecto.
+- Método: clases de palabra por sus vecinos dentro de la línea (palabras con ≥ 8 apariciones; contexto = palabra anterior y siguiente entre
+  las 300 más frecuentes + inicio/fin de línea; PPMI → SVD 40 → k-medias, k = 8). Orden: IM clase→clase siguiente con validación cruzada
+  (clases aprendidas en líneas pares, medida en impares) frente a las palabras interiores barajadas. Controles: latín e italiano reales en
+  "líneas" de 9 palabras, Voynich barajado antes de aprender. Con y sin letra alta inicial (decisión 16).
+- Controles: latín exceso +0,226 bits (z = +96; las clases recuperan categorías: medida V 0,34 frente a 0,16 al azar —una clase de
+  et/in/ad/de/non/ut, otra de est/sunt/dixit/fecit, otra de eum/eos/te/me, otra de eius/eorum/suis…—); italiano +0,130 (z = +55);
+  Voynich barajado +0,000 (z = +0,1). La herramienta funciona.
+- Voynich: SÍ hay orden entre clases: +0,064 bits (z = +18; B +0,042 z = +18, A +0,011 z = +1,7); sin letra alta +0,047 (z = +13), B +0,093.
+  Clases estables (acuerdo 0,84 entre semillas) y marcadas por el principio/final de la palabra (clase `-y`: chedy shedy…; `qo-`: qokeedy
+  qokain…; `-r/-s`: or dar okar sar; `-aiin/-ar/-al`; una clase que prefiere el principio de línea: saiin shor tol…).
+- PERO el tipo de orden NO es el de una lengua: en el Voynich casi toda la información está en la DIAGONAL (una palabra de una clase va
+  seguida de otra de la MISMA clase: obs/esp 1,64-2,42 en la diagonal; la diagonal ≈ 100-119 % de la IM), mientras en latín/italiano está
+  FUERA de la diagonal (clase X → clase Y, p. ej. preposición → nombre; máximo fuera 5,5 y 9,9; diagonal −14 % / 16 %). Es "lo parecido va
+  junto" (autocopia, vocabulario local: fase 12), no "categoría A seguida de categoría B".
+  Juntura (último glifo ↔ primer glifo de la siguiente, nulo que la conserva): explica ~54 % del orden en B (15-16 % en latín/italiano).
+- Etiquetado de f58r par 3: la mitad de sus palabras son demasiado raras para clasificar (es la página con más palabras únicas, E108).
+  Ej. f58r.38: s[-r/-s] ysheos[?] okaly[qo-/-y] cheos[o-/-l] otey[qo-] ykar[-r/-s] ls[-r/-s] aiin[-aiin/-ar] okaiin[o-] ytolkal[?].
+- Conclusión: no se pueden asignar papeles de verbo/nombre: no aparecen categorías que se alternen como en una lengua. Compatible con que la
+  palabra del Voynich NO sea la palabra del texto llano (cifrado verboso/silábico, E-fases anteriores), no con su ausencia de contenido (decisión 11).
+
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.

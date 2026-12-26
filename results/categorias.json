@@ -1,0 +1,1857 @@
+{
+ "k": 8,
+ "sin_mayus": false,
+ "orden": {
+  "voynich": {
+   "im": 0.1167939566238333,
+   "im_barajado": 0.05300765671034955,
+   "exceso": 0.06378629991348375,
+   "z": 18.083380091245612,
+   "parejas": 6646,
+   "rel": 1.2033412505297505
+  },
+  "voynich_A": {
+   "im": 0.04328747878721774,
+   "im_barajado": 0.03185970173309492,
+   "exceso": 0.011427777054122817,
+   "z": 1.7371031434219173,
+   "parejas": 1251,
+   "rel": 0.35869064782398696
+  },
+  "voynich_B": {
+   "im": 0.055476391727736905,
+   "im_barajado": 0.013090626573285177,
+   "exceso": 0.04238576515445173,
+   "z": 18.062534776593974,
+   "parejas": 4376,
+   "rel": 3.2378713820277243
+  },
+  "latin": {
+   "im": 0.24236552674950274,
+   "im_barajado": 0.016465087480466843,
+   "exceso": 0.22590043926903589,
+   "z": 95.90843411663656,
+   "parejas": 4482,
+   "rel": 13.719965930155556
+  },
+  "italiano": {
+   "im": 0.14710714293068305,
+   "im_barajado": 0.017112273401129082,
+   "exceso": 0.12999486952955397,
+   "z": 55.20700094544988,
+   "parejas": 6636,
+   "rel": 7.596586758658075
+  },
+  "voynich_barajado": {
+   "im": 0.022710031567342887,
+   "im_barajado": 0.022536261967732445,
+   "exceso": 0.00017376959961044186,
+   "z": 0.0694437400487578,
+   "parejas": 6218,
+   "rel": 0.007710666474291354
+  }
+ },
+ "latin_V": {
+  "real": 0.3368223217759515,
+  "azar": 0.15547979839080417
+ },
+ "latin_clases": {
+  "0": {
+   "n_tipos": 75,
+   "n_tokens": 2126,
+   "ejemplos": [
+    "est",
+    "sunt",
+    "dixit",
+    "quam",
+    "erit",
+    "erat",
+    "fecit",
+    "dixitque",
+    "genuit",
+    "omnis",
+    "sum",
+    "sit",
+    "atque",
+    "erant"
+   ],
+   "pos": {
+    "medio": 0.77,
+    "ini": 0.12,
+    "fin": 0.11
+   },
+   "final": [
+    [
+     "t",
+     0.72
+    ],
+    [
+     "m",
+     0.08
+    ],
+    [
+     "e",
+     0.07
+    ]
+   ],
+   "inicial": [
+    [
+     "e",
+     0.34
+    ],
+    [
+     "s",
+     0.15
+    ],
+    [
+     "d",
+     0.12
+    ]
+   ]
+  },
+  "1": {
+   "n_tipos": 112,
+   "n_tokens": 10372,
+   "ejemplos": [
+    "et",
+    "in",
+    "ad",
+    "de",
+    "autem",
+    "non",
+    "ut",
+    "qui",
+    "dominus",
+    "cum",
+    "quod",
+    "super",
+    "per",
+    "si"
+   ],
+   "pos": {
+    "medio": 0.78,
+    "ini": 0.11,
+    "fin": 0.11
+   },
+   "final": [
+    [
+     "t",
+     0.31
+    ],
+    [
+     "n",
+     0.14
+    ],
+    [
+     "d",
+     0.09
+    ]
+   ],
+   "inicial": [
+    [
+     "e",
+     0.3
+    ],
+    [
+     "i",
+     0.14
+    ],
+    [
+     "a",
+     0.13
+    ]
+   ]
+  },
+  "2": {
+   "n_tipos": 87,
+   "n_tokens": 1809,
+   "ejemplos": [
+    "moyses",
+    "aaron",
+    "quoque",
+    "omnia",
+    "facies",
+    "usque",
+    "filiorum",
+    "filiis",
+    "tabernaculi",
+    "fratres",
+    "manum",
+    "nomen",
+    "manus",
+    "quasi"
+   ],
+   "pos": {
+    "medio": 0.77,
+    "fin": 0.12,
+    "ini": 0.11
+   },
+   "final": [
+    [
+     "s",
+     0.31
+    ],
+    [
+     "m",
+     0.17
+    ],
+    [
+     "a",
+     0.15
+    ]
+   ],
+   "inicial": [
+    [
+     "f",
+     0.15
+    ],
+    [
+     "m",
+     0.13
+    ],
+    [
+     "u",
+     0.12
+    ]
+   ]
+  },
+  "3": {
+   "n_tipos": 57,
+   "n_tokens": 1378,
+   "ejemplos": [
+    "quae",
+    "iacob",
+    "domini",
+    "dei",
+    "hoc",
+    "tuo",
+    "suo",
+    "patris",
+    "mea",
+    "tuus",
+    "locutus",
+    "nobis",
+    "terrae",
+    "ibi"
+   ],
+   "pos": {
+    "medio": 0.78,
+    "ini": 0.11,
+    "fin": 0.12
+   },
+   "final": [
+    [
+     "s",
+     0.25
+    ],
+    [
+     "e",
+     0.23
+    ],
+    [
+     "i",
+     0.12
+    ]
+   ],
+   "inicial": [
+    [
+     "q",
+     0.15
+    ],
+    [
+     "i",
+     0.14
+    ],
+    [
+     "m",
+     0.11
+    ]
+   ]
+  },
+  "4": {
+   "n_tipos": 77,
+   "n_tokens": 1607,
+   "ejemplos": [
+    "terra",
+    "eo",
+    "eis",
+    "domino",
+    "die",
+    "quo",
+    "manu",
+    "aegypto",
+    "auro",
+    "populo",
+    "omni",
+    "conspectu",
+    "opere",
+    "qua"
+   ],
+   "pos": {
+    "medio": 0.78,
+    "fin": 0.11,
+    "ini": 0.11
+   },
+   "final": [
+    [
+     "o",
+     0.34
+    ],
+    [
+     "s",
+     0.2
+    ],
+    [
+     "e",
+     0.18
+    ]
+   ],
+   "inicial": [
+    [
+     "e",
+     0.13
+    ],
+    [
+     "d",
+     0.11
+    ],
+    [
+     "t",
+     0.11
+    ]
+   ]
+  },
+  "5": {
+   "n_tipos": 62,
+   "n_tokens": 1112,
+   "ejemplos": [
+    "filii",
+    "septem",
+    "moysi",
+    "ipse",
+    "duos",
+    "diebus",
+    "unum",
+    "quatuor",
+    "hi",
+    "bases",
+    "quinque",
+    "uiginti",
+    "filium",
+    "uectes"
+   ],
+   "pos": {
+    "fin": 0.1,
+    "medio": 0.8,
+    "ini": 0.1
+   },
+   "final": [
+    [
+     "i",
+     0.32
+    ],
+    [
+     "s",
+     0.27
+    ],
+    [
+     "m",
+     0.15
+    ]
+   ],
+   "inicial": [
+    [
+     "f",
+     0.17
+    ],
+    [
+     "u",
+     0.12
+    ],
+    [
+     "a",
+     0.1
+    ]
+   ]
+  },
+  "6": {
+   "n_tipos": 54,
+   "n_tokens": 1719,
+   "ejemplos": [
+    "eum",
+    "eos",
+    "te",
+    "me",
+    "terram",
+    "moysen",
+    "uos",
+    "populum",
+    "eam",
+    "nos",
+    "filios",
+    "dominum",
+    "altare",
+    "se"
+   ],
+   "pos": {
+    "medio": 0.78,
+    "ini": 0.1,
+    "fin": 0.11
+   },
+   "final": [
+    [
+     "m",
+     0.46
+    ],
+    [
+     "s",
+     0.24
+    ],
+    [
+     "e",
+     0.19
+    ]
+   ],
+   "inicial": [
+    [
+     "e",
+     0.22
+    ],
+    [
+     "m",
+     0.15
+    ],
+    [
+     "t",
+     0.15
+    ]
+   ]
+  },
+  "7": {
+   "n_tipos": 108,
+   "n_tokens": 2684,
+   "ejemplos": [
+    "eius",
+    "israel",
+    "aegypti",
+    "mihi",
+    "eorum",
+    "suis",
+    "tui",
+    "tuum",
+    "suum",
+    "meum",
+    "illius",
+    "pharaonis",
+    "tua",
+    "sua"
+   ],
+   "pos": {
+    "medio": 0.78,
+    "fin": 0.11,
+    "ini": 0.11
+   },
+   "final": [
+    [
+     "s",
+     0.29
+    ],
+    [
+     "m",
+     0.27
+    ],
+    [
+     "i",
+     0.15
+    ]
+   ],
+   "inicial": [
+    [
+     "t",
+     0.15
+    ],
+    [
+     "e",
+     0.15
+    ],
+    [
+     "s",
+     0.14
+    ]
+   ]
+  }
+ },
+ "voynich_clases": {
+  "0": {
+   "n_tipos": 76,
+   "n_tokens": 4979,
+   "ejemplos": [
+    "daiin",
+    "chol",
+    "chey",
+    "y",
+    "dy",
+    "dain",
+    "chor",
+    "shol",
+    "l",
+    "chy",
+    "o",
+    "sho",
+    "cthy",
+    "shy"
+   ],
+   "pos": {
+    "medio": 0.78,
+    "fin": 0.11,
+    "ini": 0.11
+   },
+   "final": [
+    [
+     "y",
+     0.42
+    ],
+    [
+     "n",
+     0.23
+    ],
+    [
+     "l",
+     0.15
+    ]
+   ],
+   "inicial": [
+    [
+     "c",
+     0.36
+    ],
+    [
+     "d",
+     0.28
+    ],
+    [
+     "s",
+     0.11
+    ]
+   ]
+  },
+  "1": {
+   "n_tipos": 68,
+   "n_tokens": 2654,
+   "ejemplos": [
+    "or",
+    "s",
+    "dar",
+    "r",
+    "okar",
+    "dair",
+    "cheor",
+    "sar",
+    "dor",
+    "sol",
+    "sain",
+    "sor",
+    "sheor",
+    "tar"
+   ],
+   "pos": {
+    "medio": 0.76,
+    "ini": 0.16,
+    "fin": 0.08
+   },
+   "final": [
+    [
+     "r",
+     0.7
+    ],
+    [
+     "s",
+     0.21
+    ],
+    [
+     "n",
+     0.04
+    ]
+   ],
+   "inicial": [
+    [
+     "s",
+     0.26
+    ],
+    [
+     "o",
+     0.25
+    ],
+    [
+     "d",
+     0.18
+    ]
+   ]
+  },
+  "2": {
+   "n_tipos": 68,
+   "n_tokens": 2409,
+   "ejemplos": [
+    "aiin",
+    "ar",
+    "al",
+    "otar",
+    "ain",
+    "char",
+    "am",
+    "air",
+    "oly",
+    "chear",
+    "aiiin",
+    "ody",
+    "olchedy",
+    "olkain"
+   ],
+   "pos": {
+    "medio": 0.81,
+    "ini": 0.01,
+    "fin": 0.18
+   },
+   "final": [
+    [
+     "r",
+     0.32
+    ],
+    [
+     "n",
+     0.28
+    ],
+    [
+     "y",
+     0.18
+    ]
+   ],
+   "inicial": [
+    [
+     "a",
+     0.59
+    ],
+    [
+     "o",
+     0.19
+    ],
+    [
+     "c",
+     0.14
+    ]
+   ]
+  },
+  "3": {
+   "n_tipos": 70,
+   "n_tokens": 1349,
+   "ejemplos": [
+    "saiin",
+    "shor",
+    "okol",
+    "cthol",
+    "qokeol",
+    "tol",
+    "sal",
+    "okchey",
+    "otchol",
+    "qotor",
+    "okeody",
+    "kchol",
+    "oaiin",
+    "qoaiin"
+   ],
+   "pos": {
+    "ini": 0.33,
+    "medio": 0.63,
+    "fin": 0.04
+   },
+   "final": [
+    [
+     "l",
+     0.38
+    ],
+    [
+     "r",
+     0.21
+    ],
+    [
+     "y",
+     0.19
+    ]
+   ],
+   "inicial": [
+    [
+     "s",
+     0.24
+    ],
+    [
+     "q",
+     0.18
+    ],
+    [
+     "o",
+     0.16
+    ]
+   ]
+  },
+  "4": {
+   "n_tipos": 70,
+   "n_tokens": 3549,
+   "ejemplos": [
+    "chedy",
+    "shedy",
+    "shey",
+    "cheey",
+    "sheey",
+    "otedy",
+    "chdy",
+    "chckhy",
+    "sheol",
+    "oteedy",
+    "cheody",
+    "sheedy",
+    "shckhy",
+    "cheedy"
+   ],
+   "pos": {
+    "fin": 0.06,
+    "medio": 0.87,
+    "ini": 0.07
+   },
+   "final": [
+    [
+     "y",
+     0.92
+    ],
+    [
+     "l",
+     0.06
+    ],
+    [
+     "n",
+     0.01
+    ]
+   ],
+   "inicial": [
+    [
+     "s",
+     0.38
+    ],
+    [
+     "c",
+     0.33
+    ],
+    [
+     "o",
+     0.17
+    ]
+   ]
+  },
+  "5": {
+   "n_tipos": 78,
+   "n_tokens": 3067,
+   "ejemplos": [
+    "ol",
+    "okaiin",
+    "otaiin",
+    "okain",
+    "okal",
+    "otal",
+    "oty",
+    "otain",
+    "oky",
+    "chcthy",
+    "otol",
+    "cheky",
+    "odaiin",
+    "lkaiin"
+   ],
+   "pos": {
+    "medio": 0.84,
+    "fin": 0.12,
+    "ini": 0.04
+   },
+   "final": [
+    [
+     "l",
+     0.32
+    ],
+    [
+     "n",
+     0.31
+    ],
+    [
+     "y",
+     0.25
+    ]
+   ],
+   "inicial": [
+    [
+     "o",
+     0.7
+    ],
+    [
+     "c",
+     0.19
+    ],
+    [
+     "y",
+     0.03
+    ]
+   ]
+  },
+  "6": {
+   "n_tipos": 100,
+   "n_tokens": 5336,
+   "ejemplos": [
+    "qokeedy",
+    "qokeey",
+    "qokain",
+    "qokedy",
+    "qokaiin",
+    "dal",
+    "qokal",
+    "okeey",
+    "qokar",
+    "qoky",
+    "qol",
+    "lchedy",
+    "okedy",
+    "oteey"
+   ],
+   "pos": {
+    "medio": 0.84,
+    "fin": 0.09,
+    "ini": 0.07
+   },
+   "final": [
+    [
+     "y",
+     0.58
+    ],
+    [
+     "l",
+     0.19
+    ],
+    [
+     "n",
+     0.16
+    ]
+   ],
+   "inicial": [
+    [
+     "q",
+     0.63
+    ],
+    [
+     "o",
+     0.14
+    ],
+    [
+     "l",
+     0.09
+    ]
+   ]
+  },
+  "7": {
+   "n_tipos": 66,
+   "n_tokens": 1554,
+   "ejemplos": [
+    "cheol",
+    "dam",
+    "kaiin",
+    "keedy",
+    "kar",
+    "keey",
+    "kedy",
+    "ykaiin",
+    "chodaiin",
+    "taiin",
+    "sheo",
+    "kain",
+    "kol",
+    "oiin"
+   ],
+   "pos": {
+    "medio": 0.81,
+    "fin": 0.11,
+    "ini": 0.08
+   },
+   "final": [
+    [
+     "n",
+     0.31
+    ],
+    [
+     "y",
+     0.26
+    ],
+    [
+     "l",
+     0.22
+    ]
+   ],
+   "inicial": [
+    [
+     "k",
+     0.36
+    ],
+    [
+     "c",
+     0.25
+    ],
+    [
+     "d",
+     0.09
+    ]
+   ]
+  }
+ },
+ "estabilidad_voynich": 0.8400100150225338,
+ "f58r_par3": [
+  {
+   "linea": 26,
+   "palabras": [
+    {
+     "w": "kshar",
+     "clase": null,
+     "morf": "ksh|ar",
+     "frec": 2
+    },
+    {
+     "w": "shoky",
+     "clase": null,
+     "morf": "s|hok|y",
+     "frec": 6
+    },
+    {
+     "w": "opcheear",
+     "clase": null,
+     "morf": "o|pch|eear",
+     "frec": 1
+    },
+    {
+     "w": "ofadain",
+     "clase": null,
+     "morf": "o|fad|ain",
+     "frec": 1
+    },
+    {
+     "w": "opsheolaiin",
+     "clase": null,
+     "morf": "o|psheol|aiin",
+     "frec": 1
+    },
+    {
+     "w": "opydaiin",
+     "clase": null,
+     "morf": "o|pyd|aiin",
+     "frec": 3
+    },
+    {
+     "w": "podaiir",
+     "clase": null,
+     "morf": "pod|aiir",
+     "frec": 2
+    }
+   ]
+  },
+  {
+   "linea": 27,
+   "palabras": [
+    {
+     "w": "yteor",
+     "clase": null,
+     "morf": "y|t|eor",
+     "frec": 3
+    },
+    {
+     "w": "oty",
+     "clase": 5,
+     "morf": "o|t|y",
+     "frec": 103
+    },
+    {
+     "w": "chaltar",
+     "clase": null,
+     "morf": "chalt|ar",
+     "frec": 1
+    },
+    {
+     "w": "ar",
+     "clase": 2,
+     "morf": "ar",
+     "frec": 331
+    },
+    {
+     "w": "sheeetchy",
+     "clase": null,
+     "morf": "s|heeetch|y",
+     "frec": 1
+    },
+    {
+     "w": "tal",
+     "clase": 7,
+     "morf": "t|al",
+     "frec": 24
+    },
+    {
+     "w": "al",
+     "clase": 2,
+     "morf": "al",
+     "frec": 216
+    },
+    {
+     "w": "chear",
+     "clase": 2,
+     "morf": "ch|ear",
+     "frec": 47
+    },
+    {
+     "w": "chear",
+     "clase": 2,
+     "morf": "ch|ear",
+     "frec": 47
+    },
+    {
+     "w": "chor",
+     "clase": 0,
+     "morf": "ch|or",
+     "frec": 208
+    },
+    {
+     "w": "ar",
+     "clase": 2,
+     "morf": "ar",
+     "frec": 331
+    },
+    {
+     "w": "am",
+     "clase": 2,
+     "morf": "am",
+     "frec": 73
+    }
+   ]
+  },
+  {
+   "linea": 28,
+   "palabras": [
+    {
+     "w": "yshealkair",
+     "clase": null,
+     "morf": "y|shealk|air",
+     "frec": 1
+    },
+    {
+     "w": "odalaly",
+     "clase": null,
+     "morf": "o|dalal|y",
+     "frec": 1
+    },
+    {
+     "w": "dalal",
+     "clase": null,
+     "morf": "d|al|al",
+     "frec": 4
+    },
+    {
+     "w": "chy",
+     "clase": 0,
+     "morf": "ch|y",
+     "frec": 147
+    },
+    {
+     "w": "s",
+     "clase": 1,
+     "morf": "s",
+     "frec": 310
+    },
+    {
+     "w": "air",
+     "clase": 2,
+     "morf": "air",
+     "frec": 64
+    },
+    {
+     "w": "shokar",
+     "clase": null,
+     "morf": "s|hok|ar",
+     "frec": 3
+    },
+    {
+     "w": "olaldy",
+     "clase": null,
+     "morf": "ol|al|dy",
+     "frec": 2
+    },
+    {
+     "w": "okalody",
+     "clase": null,
+     "morf": "o|kal|ody",
+     "frec": 2
+    }
+   ]
+  },
+  {
+   "linea": 29,
+   "palabras": [
+    {
+     "w": "odalar",
+     "clase": null,
+     "morf": "o|dal|ar",
+     "frec": 1
+    },
+    {
+     "w": "cheor",
+     "clase": 1,
+     "morf": "ch|eor",
+     "frec": 83
+    },
+    {
+     "w": "sar",
+     "clase": 1,
+     "morf": "s|ar",
+     "frec": 69
+    },
+    {
+     "w": "alol",
+     "clase": 2,
+     "morf": "al|ol",
+     "frec": 8
+    },
+    {
+     "w": "daly",
+     "clase": 6,
+     "morf": "d|al|y",
+     "frec": 26
+    },
+    {
+     "w": "cheom",
+     "clase": 2,
+     "morf": "ch|eom",
+     "frec": 9
+    },
+    {
+     "w": "chor",
+     "clase": 0,
+     "morf": "ch|or",
+     "frec": 208
+    },
+    {
+     "w": "ar",
+     "clase": 2,
+     "morf": "ar",
+     "frec": 331
+    },
+    {
+     "w": "aldam",
+     "clase": null,
+     "morf": "al|d|am",
+     "frec": 2
+    },
+    {
+     "w": "chal",
+     "clase": 5,
+     "morf": "ch|al",
+     "frec": 47
+    },
+    {
+     "w": "cheal",
+     "clase": 5,
+     "morf": "ch|eal",
+     "frec": 28
+    },
+    {
+     "w": "r",
+     "clase": 1,
+     "morf": "r",
+     "frec": 139
+    },
+    {
+     "w": "omy",
+     "clase": null,
+     "morf": "o|m|y",
+     "frec": 1
+    }
+   ]
+  },
+  {
+   "linea": 30,
+   "palabras": [
+    {
+     "w": "ytor",
+     "clase": 3,
+     "morf": "y|t|or",
+     "frec": 14
+    },
+    {
+     "w": "ar",
+     "clase": 2,
+     "morf": "ar",
+     "frec": 331
+    },
+    {
+     "w": "alom",
+     "clase": null,
+     "morf": "al|om",
+     "frec": 4
+    },
+    {
+     "w": "qokalor",
+     "clase": null,
+     "morf": "qo|kal|or",
+     "frec": 3
+    },
+    {
+     "w": "chdy",
+     "clase": 4,
+     "morf": "ch|dy",
+     "frec": 139
+    },
+    {
+     "w": "dair",
+     "clase": 1,
+     "morf": "d|air",
+     "frec": 93
+    },
+    {
+     "w": "chody",
+     "clase": 0,
+     "morf": "ch|ody",
+     "frec": 87
+    },
+    {
+     "w": "cheol",
+     "clase": 7,
+     "morf": "ch|eol",
+     "frec": 164
+    },
+    {
+     "w": "okolchy",
+     "clase": null,
+     "morf": "o|kolch|y",
+     "frec": 2
+    },
+    {
+     "w": "otaldy",
+     "clase": null,
+     "morf": "o|tal|dy",
+     "frec": 4
+    }
+   ]
+  },
+  {
+   "linea": 31,
+   "palabras": [
+    {
+     "w": "odshchol",
+     "clase": null,
+     "morf": "o|dshch|ol",
+     "frec": 1
+    },
+    {
+     "w": "taiin",
+     "clase": 7,
+     "morf": "t|aiin",
+     "frec": 45
+    },
+    {
+     "w": "okal",
+     "clase": 5,
+     "morf": "o|k|al",
+     "frec": 134
+    },
+    {
+     "w": "or",
+     "clase": 1,
+     "morf": "or",
+     "frec": 366
+    },
+    {
+     "w": "chol",
+     "clase": 0,
+     "morf": "ch|ol",
+     "frec": 378
+    },
+    {
+     "w": "ol",
+     "clase": 5,
+     "morf": "ol",
+     "frec": 531
+    },
+    {
+     "w": "ekar",
+     "clase": null,
+     "morf": "ek|ar",
+     "frec": 1
+    },
+    {
+     "w": "otarchol",
+     "clase": null,
+     "morf": "o|tarch|ol",
+     "frec": 1
+    },
+    {
+     "w": "chol",
+     "clase": 0,
+     "morf": "ch|ol",
+     "frec": 378
+    },
+    {
+     "w": "kam",
+     "clase": null,
+     "morf": "k|am",
+     "frec": 7
+    },
+    {
+     "w": "qokal",
+     "clase": 6,
+     "morf": "qo|k|al",
+     "frec": 191
+    }
+   ]
+  },
+  {
+   "linea": 32,
+   "palabras": [
+    {
+     "w": "oqotaly",
+     "clase": null,
+     "morf": "o|qotal|y",
+     "frec": 1
+    },
+    {
+     "w": "qokaiin",
+     "clase": 6,
+     "morf": "qo|k|aiin",
+     "frec": 265
+    },
+    {
+     "w": "chtaldy",
+     "clase": null,
+     "morf": "chtal|dy",
+     "frec": 1
+    },
+    {
+     "w": "qoky",
+     "clase": 6,
+     "morf": "qo|k|y",
+     "frec": 146
+    },
+    {
+     "w": "dar",
+     "clase": 1,
+     "morf": "d|ar",
+     "frec": 286
+    },
+    {
+     "w": "al",
+     "clase": 2,
+     "morf": "al",
+     "frec": 216
+    },
+    {
+     "w": "chol",
+     "clase": 0,
+     "morf": "ch|ol",
+     "frec": 378
+    },
+    {
+     "w": "taly",
+     "clase": null,
+     "morf": "tal|y",
+     "frec": 2
+    },
+    {
+     "w": "qokaldy",
+     "clase": 2,
+     "morf": "qo|kal|dy",
+     "frec": 10
+    }
+   ]
+  },
+  {
+   "linea": 33,
+   "palabras": [
+    {
+     "w": "schocthhy",
+     "clase": null,
+     "morf": "s|chocthh|y",
+     "frec": 1
+    },
+    {
+     "w": "dalols",
+     "clase": null,
+     "morf": "d|alol|s",
+     "frec": 1
+    },
+    {
+     "w": "qokalos",
+     "clase": null,
+     "morf": "qo|kal|os",
+     "frec": 1
+    },
+    {
+     "w": "cheor",
+     "clase": 1,
+     "morf": "ch|eor",
+     "frec": 83
+    },
+    {
+     "w": "oekeody",
+     "clase": null,
+     "morf": "o|ek|eody",
+     "frec": 2
+    },
+    {
+     "w": "qokaly",
+     "clase": 6,
+     "morf": "qo|kal|y",
+     "frec": 17
+    },
+    {
+     "w": "qokar",
+     "clase": 6,
+     "morf": "qo|k|ar",
+     "frec": 157
+    },
+    {
+     "w": "dy",
+     "clase": 0,
+     "morf": "dy",
+     "frec": 245
+    }
+   ]
+  },
+  {
+   "linea": 34,
+   "palabras": [
+    {
+     "w": "yssheol",
+     "clase": null,
+     "morf": "y|ssh|eol",
+     "frec": 1
+    },
+    {
+     "w": "chokey",
+     "clase": null,
+     "morf": "chok|ey",
+     "frec": 6
+    },
+    {
+     "w": "dalol",
+     "clase": null,
+     "morf": "d|al|ol",
+     "frec": 6
+    },
+    {
+     "w": "shokalol",
+     "clase": null,
+     "morf": "s|hokal|ol",
+     "frec": 1
+    },
+    {
+     "w": "qokaly",
+     "clase": 6,
+     "morf": "qo|kal|y",
+     "frec": 17
+    },
+    {
+     "w": "kaldy",
+     "clase": null,
+     "morf": "kal|dy",
+     "frec": 3
+    },
+    {
+     "w": "ytaipom",
+     "clase": null,
+     "morf": "y|taip|om",
+     "frec": 1
+    }
+   ]
+  },
+  {
+   "linea": 35,
+   "palabras": [
+    {
+     "w": "dtos",
+     "clase": null,
+     "morf": "d|t|os",
+     "frec": 1
+    },
+    {
+     "w": "sheol",
+     "clase": 4,
+     "morf": "s|h|eol",
+     "frec": 104
+    },
+    {
+     "w": "qokor",
+     "clase": 5,
+     "morf": "qo|k|or",
+     "frec": 32
+    },
+    {
+     "w": "sharal",
+     "clase": null,
+     "morf": "s|har|al",
+     "frec": 1
+    },
+    {
+     "w": "ckhol",
+     "clase": 3,
+     "morf": "ckh|ol",
+     "frec": 20
+    },
+    {
+     "w": "shol",
+     "clase": 0,
+     "morf": "s|h|ol",
+     "frec": 179
+    },
+    {
+     "w": "ar",
+     "clase": 2,
+     "morf": "ar",
+     "frec": 331
+    },
+    {
+     "w": "aiin",
+     "clase": 2,
+     "morf": "aiin",
+     "frec": 459
+    },
+    {
+     "w": "sheoctham",
+     "clase": null,
+     "morf": "s|heocth|am",
+     "frec": 1
+    }
+   ]
+  },
+  {
+   "linea": 36,
+   "palabras": [
+    {
+     "w": "skaiin",
+     "clase": null,
+     "morf": "s|k|aiin",
+     "frec": 3
+    },
+    {
+     "w": "shokal",
+     "clase": null,
+     "morf": "s|hok|al",
+     "frec": 4
+    },
+    {
+     "w": "chockhy",
+     "clase": 5,
+     "morf": "chockh|y",
+     "frec": 19
+    },
+    {
+     "w": "qoky",
+     "clase": 6,
+     "morf": "qo|k|y",
+     "frec": 146
+    },
+    {
+     "w": "chcthy",
+     "clase": 5,
+     "morf": "chcth|y",
+     "frec": 79
+    },
+    {
+     "w": "ykeeshy",
+     "clase": null,
+     "morf": "y|keesh|y",
+     "frec": 2
+    },
+    {
+     "w": "shoekar",
+     "clase": null,
+     "morf": "s|hoek|ar",
+     "frec": 1
+    }
+   ]
+  },
+  {
+   "linea": 37,
+   "palabras": [
+    {
+     "w": "opolkeor",
+     "clase": null,
+     "morf": "o|polk|eor",
+     "frec": 1
+    },
+    {
+     "w": "olchocfhy",
+     "clase": null,
+     "morf": "ol|chocfh|y",
+     "frec": 1
+    },
+    {
+     "w": "cphol",
+     "clase": 7,
+     "morf": "cph|ol",
+     "frec": 13
+    },
+    {
+     "w": "chykaldy",
+     "clase": null,
+     "morf": "chykal|dy",
+     "frec": 1
+    },
+    {
+     "w": "cholols",
+     "clase": null,
+     "morf": "cholol|s",
+     "frec": 2
+    },
+    {
+     "w": "chkaiin",
+     "clase": 0,
+     "morf": "chk|aiin",
+     "frec": 18
+    },
+    {
+     "w": "olfcham",
+     "clase": null,
+     "morf": "ol|fch|am",
+     "frec": 1
+    }
+   ]
+  },
+  {
+   "linea": 38,
+   "palabras": [
+    {
+     "w": "s",
+     "clase": 1,
+     "morf": "s",
+     "frec": 310
+    },
+    {
+     "w": "ysheos",
+     "clase": null,
+     "morf": "y|sh|eos",
+     "frec": 2
+    },
+    {
+     "w": "okaly",
+     "clase": 6,
+     "morf": "o|kal|y",
+     "frec": 16
+    },
+    {
+     "w": "cheos",
+     "clase": 5,
+     "morf": "ch|eos",
+     "frec": 36
+    },
+    {
+     "w": "otey",
+     "clase": 6,
+     "morf": "o|t|ey",
+     "frec": 43
+    },
+    {
+     "w": "ykar",
+     "clase": 1,
+     "morf": "y|k|ar",
+     "frec": 33
+    },
+    {
+     "w": "ls",
+     "clase": 1,
+     "morf": "l|s",
+     "frec": 12
+    },
+    {
+     "w": "aiin",
+     "clase": 2,
+     "morf": "aiin",
+     "frec": 459
+    },
+    {
+     "w": "okaiin",
+     "clase": 5,
+     "morf": "o|k|aiin",
+     "frec": 204
+    },
+    {
+     "w": "ytolkal",
+     "clase": null,
+     "morf": "y|tolk|al",
+     "frec": 1
+    }
+   ]
+  },
+  {
+   "linea": 39,
+   "palabras": [
+    {
+     "w": "dtshol",
+     "clase": null,
+     "morf": "d|tsh|ol",
+     "frec": 1
+    },
+    {
+     "w": "dytal",
+     "clase": null,
+     "morf": "d|yt|al",
+     "frec": 1
+    },
+    {
+     "w": "okar",
+     "clase": 1,
+     "morf": "o|k|ar",
+     "frec": 122
+    },
+    {
+     "w": "olol",
+     "clase": 5,
+     "morf": "o|l|ol",
+     "frec": 16
+    },
+    {
+     "w": "sheol",
+     "clase": 4,
+     "morf": "s|h|eol",
+     "frec": 104
+    },
+    {
+     "w": "qockhy",
+     "clase": 3,
+     "morf": "qo|ckh|y",
+     "frec": 18
+    },
+    {
+     "w": "qokaly",
+     "clase": 6,
+     "morf": "qo|kal|y",
+     "frec": 17
+    },
+    {
+     "w": "salol",
+     "clase": null,
+     "morf": "s|al|ol",
+     "frec": 1
+    },
+    {
+     "w": "dalam",
+     "clase": null,
+     "morf": "d|al|am",
+     "frec": 5
+    }
+   ]
+  },
+  {
+   "linea": 40,
+   "palabras": [
+    {
+     "w": "yroleeey",
+     "clase": null,
+     "morf": "y|rol|eeey",
+     "frec": 1
+    },
+    {
+     "w": "ar",
+     "clase": 2,
+     "morf": "ar",
+     "frec": 331
+    },
+    {
+     "w": "airaly",
+     "clase": null,
+     "morf": "airal|y",
+     "frec": 1
+    },
+    {
+     "w": "pchody",
+     "clase": null,
+     "morf": "pch|ody",
+     "frec": 5
+    },
+    {
+     "w": "tshaly",
+     "clase": null,
+     "morf": "tshal|y",
+     "frec": 1
+    },
+    {
+     "w": "alols",
+     "clase": null,
+     "morf": "al|ol|s",
+     "frec": 1
+    },
+    {
+     "w": "ykaly",
+     "clase": null,
+     "morf": "y|kal|y",
+     "frec": 4
+    },
+    {
+     "w": "kar",
+     "clase": 7,
+     "morf": "k|ar",
+     "frec": 57
+    },
+    {
+     "w": "aram",
+     "clase": 5,
+     "morf": "ar|am",
+     "frec": 8
+    }
+   ]
+  },
+  {
+   "linea": 41,
+   "palabras": [
+    {
+     "w": "dchol",
+     "clase": 3,
+     "morf": "d|ch|ol",
+     "frec": 21
+    },
+    {
+     "w": "chokal",
+     "clase": null,
+     "morf": "chok|al",
+     "frec": 5
+    },
+    {
+     "w": "saiin",
+     "clase": 3,
+     "morf": "s|aiin",
+     "frec": 122
+    },
+    {
+     "w": "dal",
+     "clase": 6,
+     "morf": "d|al",
+     "frec": 214
+    },
+    {
+     "w": "okal",
+     "clase": 5,
+     "morf": "o|k|al",
+     "frec": 134
+    },
+    {
+     "w": "s",
+     "clase": 1,
+     "morf": "s",
+     "frec": 310
+    },
+    {
+     "w": "alchey",
+     "clase": null,
+     "morf": "al|ch|ey",
+     "frec": 6
+    }
+   ]
+  }
+ ]
+}

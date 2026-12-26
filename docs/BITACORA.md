@@ -1365,6 +1365,21 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   PENDIENTE antes de interpretar: revisar a ojo los saltos grandes (¿parecen recargas?), normalizar por tipo de glifo y bajar al nivel de glifo para ver
   en qué fronteras caen (hipótesis del cifrado verboso).
 
+### E105 · NOMENCLÁTOR: palabras-código + deletreo homofónico, clave única (usuario 2026-12-26: "centremos el tiro en descifrarlo") · `voynich/nomen.py`, `voynich/cpu/nomen.cpp`, `scripts/nomen.py`, `scripts/cola_nomen.sh` → `results/nomen.jsonl`
+- Hueco: el cifrado diplomático italiano de 1400-1450 (Milán, Venecia, Florencia, Papado) combinaba PALABRAS-CÓDIGO para las palabras frecuentes con una
+  sustitución homofónica para el resto; NUNCA probado aquí (0 menciones en 104 experimentos): todos los ataques tratan cada palabra o como letras o como un
+  código entero. Encaja con las pocas palabras enteras muy repetidas del Voynich (daiin, ol, chedy, aiin, ar…).
+- Solver nuevo (C++): cada símbolo es una LETRA (deletreo con homófonos) o una PALABRA de un diccionario (300 más frecuentes de la lengua); salida de
+  longitud variable con delta EXACTA por segmentos (margen ≥ 3 letras de tokens que no cambian); cuadrigramas condicionales + entropía por clase (como E54).
+- **Control positivo** (texto no visto, ~8.000 palabras ≈ sección A): latín 60 códigos + 45 símbolos de letra: letras **100 %**, legibilidad 0,98, acuerdo 0,97;
+  italiano 100 %, 0,95, 0,97. Palabras-código solo 33-40 % (se juzgan por 3 letras a cada lado: [se] por [deus]): se detecta el nomenclátor y se lee el
+  deletreo, pero no se identifica cada código. **Control REALISTA** (el atacante no sabe qué palabras son códigos: toma las T más frecuentes): latín 30
+  códigos atacados con T=60 y 60 con T=30, italiano 30/60: letras **100 %** y legibilidad 0,96-0,98 en los tres. El acuerdo entre arranques NO sirve de
+  criterio (con 4 arranques a veces solo uno la encuentra: 0,02-0,67) → se mide solo en letras y el máximo entre arranques; decide la legibilidad frente a
+  los controles (palabras barajadas, Markov).
+- Voynich: T palabras más frecuentes de la sección = códigos; el resto se deletrea por grupos de glifos (glyph_i, verbose, glyph). T ∈ {60, 30, 120} ×
+  B/A × 16 lenguas (288 configuraciones, ~70 h). Primero T60/glyph_i (32, ~11 h). En el relevo (`cpu|nomen`). Pendiente: versión sin letra alta (decisión 16).
+
 ## Trampas conocidas (no volver a caer)
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.

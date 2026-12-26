@@ -20,3 +20,6 @@ cpu|familias_neg|pgrep -f "^bash scripts/cola_familias_neg.sh"|grep -q "fin cola
 cpu|morfologia|pgrep -f "^bash scripts/cola_morfologia.sh"|grep -q "fin cola_morfologia" state/relevo_morfologia.log|scripts/cola_morfologia.sh
 cpu|bisagra_sm|pgrep -f "^bash scripts/cola_bisagra_sm.sh"|grep -q "fin cola_bisagra_sm" state/relevo_bisagra_sm.log|scripts/cola_bisagra_sm.sh
 cpu|fusx|pgrep -f "^bash scripts/cola_fusx.sh"|grep -q "fin cola_fusx" state/relevo_fusx.log|scripts/cola_fusx.sh
+# E105 (2026-12-26, usuario: "centremos el tiro en descifrarlo… ideas que puedan funcionar"): NOMENCLÁTOR (palabras-código + deletreo homofónico),
+# control positivo: letras 100 %, legibilidad 0,95-0,98 (también sin saber cuántas palabras son códigos). Primero T60/glyph_i (~11 h), luego el resto.
+cpu|nomen|pgrep -f "^bash scripts/cola_nomen.sh"|test -e state/nomen.ok|scripts/cola_nomen.sh

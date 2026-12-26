@@ -619,3 +619,4 @@ manifiesto).
   `WORKER=cpu THREADS=22 scripts/cola.sh …`) y el relevo el ÚLTIMO.
 - 2026-12-26 13:26: usuario: "Seguimos!" → reanudado tras reinicio del equipo (GPU legible): vigía, autosave, cadenas flandes GPU (retoma su lote) y CPU, relevo el último. Sigo con I2 (control).
 - 2026-12-26: usuario: "No. Mejor centremos el tiro en descifrarlo. Sigue dándole vueltas con ideas que puedan funcionar" → no se bajan las 213 fotos; I5 (tandas de tinta) e I7 (calcos/manchas, nueva) APARCADAS. Idea elegida: NOMENCLÁTOR (palabras-código + deletreo homofónico), nunca probado.
+- 2026-12-26: E105 nomenclátor: control positivo y realista OK (letras 100 %); campaña en el relevo (T60/glyph_i primero, ~11 h).

@@ -351,6 +351,8 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 - **Lenguas de Flandes (E97, aprobado 2026-12-25)**: `flandes_gpu` y `flandes_cpu` en `config/relevo.txt` (cadenas `cola.sh` con las 13 gemelas
   `<c>_flandes`, ~570 h), delante de `kl2_*`: arrancan solas cuando no queda ningún trabajo KL2 sin empezar (`scripts/sin_pendientes.py kl2 --solo-pending`).
   Parada y reanudación como cualquier `cola.sh` (misma lista: ver la línea en `config/relevo.txt`).
+- **Nomenclátor (E105, 2026-12-26)**: `scripts/cola_nomen.sh` (CPU 6 hilos, nice; reanudable en `results/nomen.jsonl`), en el relevo como `cpu|nomen`.
+  Parar: matar su bash y su python por PID. Al terminar deja `state/nomen.ok`.
 - **Todo script nuevo de CPU lleva `CpuGuard(cfg, aux=True)`** (aux: reanuda a 78 °C, no a 72; encima del KL2 la CPU no baja de ~77 y se quedaba pausado para siempre) (2026-12-24: `ruido_control.py` no lo tenía y con 8 hilos + GPU mantuvo la CPU a 84-86 °C).
 - **Repetición del fallo KL2 (2026-12-24, aprobada)**: `cola.sh` GPU y CPU (THREADS=22) con 6.598 trabajos reencolados en 19 campañas
   (posicional_fr … brutal, de la más corta a la más larga; ~140 h). Parada y reanudación como cualquier `cola.sh` (misma lista).

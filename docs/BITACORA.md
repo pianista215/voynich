@@ -1345,6 +1345,23 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   (R−G > p95 de la página + 12; también rúbricas del control) y, en el Voynich, solo las palabras ZL de E99 (ancho 0,75-1,33×). **Resultado corregido**:
   Voynich +0,29…+0,64 en las mismas 6 páginas (nulo ±0,12-0,17; z ≈ 2-5), ≈ 0 en f104v, f106r, f111r (los negativos eran artefactos); control
   −1,18 / −0,36 / −0,23 / +0,06. La primera palabra de línea ya no sale más clara (era la estrella). Sigue: ¿por qué el control no da positivo?
+  **2026-12-26 — por qué el control salía negativo y medidas robustas** (`pluma_robusta.py`, `pluma_sierra.py`, `pluma_recargas.py` → `results/imagenes/pluma_*.json`):
+  - Revisión a ojo del control: sus mayores BAJADAS son los adornos finos de final de línea (colas en diagonal) y signos pequeños (`z` = et), más las líneas
+    de pautado: un adorno claro al final de línea es una bajada sin subida detrás (la línea se acaba) → asimetría negativa. Corrección para los dos
+    manuscritos: sin el último salto de cada línea y sin "palabras" < 1,5 cuerpos.
+  - La asimetría de momentos depende de unos pocos saltos enormes (f104v +0,04 → +2,88 solo por quitar el último salto): se usa la ASIMETRÍA POR
+    CUANTILES ((q90+q10−2·q50)/(q90−q10)). La fracción de bajadas NO sirve (sigue la tendencia de cada página a lo largo de la línea).
+  - Iluminación desigual de la foto: la oscuridad se mide ahora como FONDO LOCAL (mediana del pergamino sin tinta, ventana ~150 px) − núcleo del trazo.
+  - Resultado: asimetría por cuantiles **Voynich +0,13…+0,17 en 6 páginas** (f58v, f104v, f105r, f106v, f107r, f112v; nulo ±0,06-0,07), ≈ 0 en f58r, f106r,
+    f111r; **control −0,08 / −0,03 / −0,18 / +0,02**.
+  - **Control positivo SINTÉTICO** (diente de sierra conocido añadido a las secuencias reales del control): la medida lo detecta con recargas de ≥ 6-10
+    unidades (la diferencia mediana entre palabras es 3,4): A=10 da +0,08…+0,12, A=15 +0,11…+0,26, según recargue cada 3-12 palabras. Lo del Voynich equivale
+    a recargas de ~10-12 unidades (aclarado visible); el control latino (tinta casi negra) no tiene diente de sierra medible: NO sirve de control positivo.
+  - Subidas bruscas (> 2,5× la mediana de |dif|), contando palabras seguidas de la página: una cada **7-14 palabras** (mediana ≈ 9: más o menos una recarga
+    por línea). En f106r y f111r el 67-73 % caen en la PRIMERA palabra de línea (recarga al empezar y se aclara a lo largo de la línea; base 15 %); en las
+    demás, en mitad de línea (12-38 %).
+  - Conclusión: el Voynich muestra un ritmo de tinta compatible con recargas de pluma (sube de golpe, se aclara durante ~9 palabras). Siguiente: bajar al
+    nivel de glifo (¿hay recargas DENTRO de palabra y en qué fronteras caen?).
   PENDIENTE antes de interpretar: revisar a ojo los saltos grandes (¿parecen recargas?), normalizar por tipo de glifo y bajar al nivel de glifo para ver
   en qué fronteras caen (hipótesis del cifrado verboso).
 
@@ -1444,7 +1461,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   - I0 [HECHO → E101: sí, débil, p = 0,04 con IT2a]: validar el clasificador de glifos donde se sabe que hay duda (lecturas `[a:b]` de ZL, discrepancias ZL/IT2a): ¿la imagen apoya una más que el azar?
   - I1 [INTENTADO → E102: no concluyente, control falla] VARIANTES OCULTAS de glifo: agrupar por forma cada tipo (o, e, y, a, d…); ¿salen subtipos? ¿predicen el glifo siguiente/anterior (información que la
     transcripción pierde)? Control: subtipos al azar / por posición en la línea.
-  - I2 [EN CURSO → E104 paso 1: orden en la oscuridad, signo opuesto al control] RITMO DE PLUMA (mojadas): saltos de oscuridad de la tinta a lo largo de la línea = recargas. ¿Caen en fronteras concretas (qo|, |aiin, ch|e…)? Un
+  - I2 [EN CURSO → E104: ritmo compatible con recargas cada ~9 palabras; falta nivel de glifo] RITMO DE PLUMA (mojadas): saltos de oscuridad de la tinta a lo largo de la línea = recargas. ¿Caen en fronteras concretas (qo|, |aiin, ch|e…)? Un
     cifrador que consulta su tabla pararía en las fronteras de unidad del cifrado verboso. Control: manuscrito latino de la época (dominio público). Antes:
     comprobar que el JPEG conserva los matices de tinta.
   - I3 [PRELIMINAR → E103: aprieta el último hueco; la idea no discrimina copia/cifrado salvo anticipación] FINAL DE LÍNEA: ¿se aprietan o estiran glifos y huecos al acercarse al margen? (planificar = copiar; no planificar = componer/cifrar al vuelo).

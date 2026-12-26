@@ -17,6 +17,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "scripts/analisis"))
 import imagen as I  # noqa: E402
 
+CORRIGE_FONDO = True   # oscuridad = fondo local − núcleo del trazo (quita gradientes de iluminación)
 SCR = Path("/tmp/claude-1000/s/881351691983/scratchpad")
 VMS = [RAIZ / f"data/raw/imagenes/ia_fhd/{f}.jpg" for f in I.FOLIOS]
 CTL = sorted((RAIZ / "data/raw/imagenes/control_lewis_e_246").glob("r*.jpg"))
@@ -62,6 +63,12 @@ def perfiles(ruta, recta=False):
     lab, comps = I.componentes(ink)
     caja = I.bloque(ink, comps)
     # tinta ROJA fuera (centros de las estrellas del Voynich, rúbricas y calderones del control): R-G por encima del p95 de la página + 12
+    # fondo local (pergamino): mediana de los píxeles SIN tinta en ventanas de ~150 px, para quitar la iluminación desigual de la foto
+    from scipy import ndimage as ndi
+    gb = np.where(ink, np.nan, g)[::8, ::8]
+    fondo_peq = ndi.generic_filter(gb, np.nanmedian, size=19, mode="nearest")
+    fondo = np.kron(np.nan_to_num(fondo_peq, nan=float(np.nanmedian(gb))), np.ones((8, 8)))[: g.shape[0], : g.shape[1]]
+    fondo = np.pad(fondo, ((0, g.shape[0] - fondo.shape[0]), (0, g.shape[1] - fondo.shape[1])), mode="edge")
     rg = im[..., 0] - im[..., 1]
     rojo = rg > (np.percentile(rg[ink], 95) + 12)
     ink_osc = ink & ~ndi_dilata(rojo)
@@ -79,7 +86,7 @@ def perfiles(ruta, recta=False):
             col = g[t:b, x][ink_osc[t:b, x]]
             if len(col) >= 2:
                 q = np.sort(col)[: max(1, int(0.3 * len(col)))]
-                v[k] = 255 - q.mean(); n[k] = len(col)
+                v[k] = (fondo[int(yc[k]), x] if CORRIGE_FONDO else 255) - q.mean(); n[k] = len(col)
         out.append(dict(xs=xs, osc=v, n=n, hcu=hcu, yc=yc))
     return out, hcu
 
@@ -107,7 +114,7 @@ def dibuja(perf, hcu, ruta, nlin=8, desde=5):
     img.save(ruta)
 
 
-def palabras_osc(perf, hcu, hueco=0.5):
+def palabras_osc(perf, hcu, hueco=0.5, min_px=None):
     """Palabras por huecos de tinta a lo largo de la línea; oscuridad media del núcleo de cada palabra."""
     lineas = []
     for p in perf:
@@ -127,18 +134,18 @@ def palabras_osc(perf, hcu, hueco=0.5):
                 pal[-1][1] = b
             else:
                 pal.append([a, b])
-        vals = [float(np.nanmean(p["osc"][a:b])) for a, b in pal if b - a >= 0.8 * hcu]
+        vals = [float(np.nanmean(p["osc"][a:b])) for a, b in pal if b - a >= (min_px or 0.8 * hcu)]
         if len(vals) >= 3:
             lineas.append(vals)
     return lineas
 
 
-def palabras_e99(perf, folio):
+def palabras_e99(perf, folio, min_px=0):
     """Voynich: oscuridad de las palabras de ZL colocadas en E99 (sin estrellas ni restos del margen)."""
     d = json.load(open(RAIZ / "results/imagenes/palabras.json"))["paginas"][folio]["palabras"]
     por = {}
     for w in d:
-        if not (0.75 <= w["ancho_rel"] <= 1.33):
+        if not (0.75 <= w["ancho_rel"] <= 1.33) or w["x1"] - w["x0"] < min_px:
             continue
         por.setdefault(w["linea_img"], []).append(w)
     lineas = []
@@ -152,8 +159,10 @@ def palabras_e99(perf, folio):
     return lineas
 
 
-def asimetria(lineas):
-    d = np.concatenate([np.diff(l) for l in lineas])
+def asimetria(lineas, sin_final=False):
+    """Asimetría de las diferencias entre palabras seguidas. sin_final: sin el último salto de cada línea (adornos finos de final de línea: una
+    bajada brusca sin subida detrás, porque la línea se acaba; hundía el control)."""
+    d = np.concatenate([np.diff(l[:-1] if sin_final else l) for l in lineas if len(l) >= (4 if sin_final else 3)])
     d = d[np.isfinite(d)]
     m = d.mean(); sd = d.std()
     return float(((d - m) ** 3).mean() / sd ** 3), d
@@ -179,13 +188,22 @@ def main():
                 nul.append(asimetria([list(rng.permutation(l)) for l in L])[0])
             nul = np.array(nul)
             # primera palabra de línea frente al resto; salto última->primera de la línea siguiente
+            # variante robusta: sin el último salto de cada línea y sin "palabras" muy cortas (signos, adornos)
+            if nombre == "voynich":
+                L2 = palabras_e99(perf, r.stem, min_px=1.5 * hcu)
+            else:
+                L2 = palabras_osc(perf, hcu, hueco=0.12, min_px=1.5 * hcu)
+            sk2, _ = asimetria(L2, sin_final=True)
+            nul2 = np.array([asimetria([list(rng.permutation(l)) for l in L2], sin_final=True)[0] for _ in range(500)])
+            print(f"   ROBUSTA (sin último salto, palabras ≥ 1,5 cuerpos; {sum(len(l) for l in L2)}): asimetría {sk2:+.2f} (barajado {nul2.mean():+.2f} ± {nul2.std():.2f})")
             prim = np.nanmean([l[0] for l in L]); resto = np.nanmean([v for l in L for v in l[1:]])
             salto = np.nanmean([L[i + 1][0] - L[i][-1] for i in range(len(L) - 1)])
             dentro_m = np.nanmean(np.abs(d))
             print(f"   {sum(len(l) for l in L)} palabras: asimetría de diferencias {sk:+.2f} (barajado {nul.mean():+.2f} ± {nul.std():.2f}); "
                   f"1.ª palabra {prim:.1f} vs resto {resto:.1f}; salto fin→inicio de línea {salto:+.1f} (|dif| media dentro {dentro_m:.1f})")
             res[f"{nombre}/{r.stem}"] = dict(palabras=sum(len(l) for l in L), asim=sk, asim_nulo=float(nul.mean()), asim_nulo_sd=float(nul.std()),
-                                            primera=float(prim), resto=float(resto), salto_linea=float(salto))
+                                            primera=float(prim), resto=float(resto), salto_linea=float(salto),
+                                            asim_robusta=sk2, asim_robusta_nulo=float(nul2.mean()), asim_robusta_nulo_sd=float(nul2.std()))
     (RAIZ / "results/imagenes/pluma.json").write_text(json.dumps(res, indent=1))
 
 

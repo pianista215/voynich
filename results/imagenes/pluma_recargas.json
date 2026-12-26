@@ -1,0 +1,65 @@
+{
+ "f58r": {
+  "palabras": 305,
+  "recargas": 14,
+  "cada_mediana": 14.0,
+  "en_inicio_linea": 0.0,
+  "inicio_linea_base": 0.12786885245901639
+ },
+ "f58v": {
+  "palabras": 288,
+  "recargas": 25,
+  "cada_mediana": 8.5,
+  "en_inicio_linea": 0.2,
+  "inicio_linea_base": 0.12152777777777778
+ },
+ "f104v": {
+  "palabras": 294,
+  "recargas": 26,
+  "cada_mediana": 10.0,
+  "en_inicio_linea": 0.38461538461538464,
+  "inicio_linea_base": 0.14625850340136054
+ },
+ "f105r": {
+  "palabras": 230,
+  "recargas": 16,
+  "cada_mediana": 9.0,
+  "en_inicio_linea": 0.125,
+  "inicio_linea_base": 0.13043478260869565
+ },
+ "f106r": {
+  "palabras": 293,
+  "recargas": 26,
+  "cada_mediana": 9.0,
+  "en_inicio_linea": 0.7307692307692307,
+  "inicio_linea_base": 0.14675767918088736
+ },
+ "f106v": {
+  "palabras": 297,
+  "recargas": 20,
+  "cada_mediana": 11.0,
+  "en_inicio_linea": 0.2,
+  "inicio_linea_base": 0.13131313131313133
+ },
+ "f107r": {
+  "palabras": 329,
+  "recargas": 24,
+  "cada_mediana": 12.0,
+  "en_inicio_linea": 0.125,
+  "inicio_linea_base": 0.13069908814589665
+ },
+ "f111r": {
+  "palabras": 351,
+  "recargas": 30,
+  "cada_mediana": 9.0,
+  "en_inicio_linea": 0.6666666666666666,
+  "inicio_linea_base": 0.14814814814814814
+ },
+ "f112v": {
+  "palabras": 285,
+  "recargas": 25,
+  "cada_mediana": 7.0,
+  "en_inicio_linea": 0.16,
+  "inicio_linea_base": 0.16140350877192983
+ }
+}

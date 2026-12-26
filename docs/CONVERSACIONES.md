@@ -627,3 +627,4 @@ manifiesto).
   f58r es la página con más palabras exclusivas del manuscrito.
 - 2026-12-26: usuario: "Sí. Y por favor señálame lo de que está fuera de la columna porque soy incapaz de verlo… Profundiza" → imagen señalada; al medir sobre la tinta
   real el efecto se reduce a las 3 líneas que empiezan por `s` (2-3 mm, forma de la letra): E108 corregido. E109: iniciales no raras, no índice de clave, no rima, no glifo despegado.
+- 2026-12-26: usuario: "¿No hay nada más interesante en esas páginas? Trazos, borrados, formas de escribir, dibujos…" → E110: revisión visual completa de la hoja 58; sin borrados, una sola tinta (salvo el "58"), dos motitas rojas de pintura, motas de suciedad; estrellas = tipo recetas. Nada que ayude a descifrar.

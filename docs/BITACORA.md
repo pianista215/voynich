@@ -1462,6 +1462,27 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   (solo la `s` por su forma), ni iniciales raras, ni índice de clave, ni rima, ni glifo despegado. Cerrado salvo idea nueva.
 
 
+### E110 · Hoja 58: revisión visual completa (borrados, correcciones, tintas, colores, marcas) · a ojo + realces en scratchpad (sin script versionado)
+- Pregunta (usuario 2026-12-26): "¿nada más interesante en esas páginas? Trazos, cosas que se intentaran borrar, formas de escribir, dibujos, rasgos".
+- Método: las dos caras a resolución completa en 16 trozos revisados a ojo; mapas de realce (tinta débil fuera de la tinta normal, canal
+  amarillo (R+G)/2−B menos fondo, contraste local); búsqueda automática de motas rojas/verdes; color y oscuridad de cada palabra (cajas E99).
+- Resultado:
+  - Borrados: ninguno visible (márgenes, mitad inferior vacía de f58r y huecos entre párrafos limpios en los tres realces).
+  - Tinta: todo el texto es de la MISMA tinta; las palabras más oscuras/menos saturadas son recargas de pluma (oscuridad y croma van
+    juntas). Solo el número "58" es de otra tinta (no aparece en el canal amarillo): foliación posterior. Corrección: solo la `k` repasada de
+    f58v.3. La línea apretada f58v.33, misma tinta (E108).
+  - Color: dos motitas ROJAS diminutas en el texto de f58v (línea 26, entre `ol` y `al` —donde ZL pone una coma— y línea 35): salpicaduras
+    de pintura roja como la de los centros de estrella de las recetas. Nada verde sobre la hoja (lo verde es el canto de otras hojas y f65r).
+  - Motas negras: una nube de ~40 puntitos sobre "cholty" de f58r línea 16-17 y puntos sueltos más negros que la tinta (suciedad o
+    excrementos de mosca, típicos); algunos puntitos de pluma en la línea base entre palabras (f58r.4, f58v.24).
+  - Estrellas: las de 6 puntas con rabo y centro amarillo de f58 son del MISMO tipo que las de las recetas (cuaderno 20), que alternan centro
+    rojo y centro amarillo, todas con rabo hacia el párrafo; las de 7 y 8 puntas con círculo de tinta de f58r son de otro tipo. A ojo, en
+    f105r el número de puntas varía (6-8) sin orden visible: el 6-7-8 de f58r parece casual.
+  - Escritura: primeras líneas con horcas altas y `p` de penacho largo (efecto conocido); la última palabra de muchas líneas separada para
+    llegar al margen derecho (el escriba ajustaba el final de línea); mancha redonda de líquido que atraviesa la hoja; cinta de reparación en el lomo.
+- Conclusión: nada que dé una pista para descifrar; lo único "nuevo" son las motitas rojas (salpicadura del iluminador) y la confirmación de
+  que las estrellas de f58 son las de las recetas.
+
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.

@@ -1434,6 +1434,30 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   (más 13 solo en espacios), lo habitual. Las manchas rojas de abajo en f58v son del canto de las hojas de debajo.
 - Conclusión: lo único medible que no hemos visto publicado es la columna de glifos fuera del margen en el párrafo 3 de f58r (confirma
   objetivamente la nota de ZL). Por sí sola no descifra nada; abre la prueba "¿líneas = versos?" y "¿columna = índice por línea?".
+- **CORRECCIÓN (E109, mismo día)**: medido sobre la TINTA real (no con las cajas de E99 y anchos previstos) la dispersión del inicio de línea
+  y la del 2.º glifo son iguales (14,1 frente a 14,3 px). Lo que hay es pequeño: las 3 líneas que empiezan por `s` (33, 36, 38) cruzan el
+  margen ~25-40 px (2-3 mm); y/o/d no. Se explica por la forma de la `s` (trazo hacia la izquierda). El "p = 0,001" de arriba lo producían
+  esas tres líneas a través de la anchura prevista de la `s`. Y la composición de las iniciales (solo y/o/s/d) NO es rara (p = 0,90 con la
+  distribución de A: son las cuatro iniciales más comunes; el "p ≈ 0,005" era una cuenta elegida a posteriori). Imagen señalada para el
+  usuario: scratchpad `f58r_par3_senalado.jpg`.
+
+### E109 · El glifo inicial de línea en todo el manuscrito: ¿índice de clave, versos con rima, glifo separado? · `scripts/analisis/columna.py`, `hueco_inicial.py` → `results/imagenes/columna.json`, `hueco_inicial.json`
+- Pregunta (usuario 2026-12-26: "profundiza en estas características todo lo que puedas"), a raíz de E108.
+- A. Párrafos con iniciales de línea raras (≥ 10 líneas sin la 1.ª, verosimilitud frente a la distribución de su lengua, 4000 simulaciones):
+  0 de 63 con p < 0,01 (esperados 0,6). f58r par 3 p = 0,90; f58v par 1 p = 0,12. No hay párrafos con "columna" especial.
+- B. ¿Glifo inicial = índice de clave por línea (Alberti)? Parecido (JSD de glifos del resto de la línea) entre líneas del mismo párrafo con el
+  mismo glifo inicial frente a distinto; nulo permutando iniciales dentro del párrafo. Real z = +0,39 (todo, 168 párrafos), −0,58 (A), +0,96 (B).
+  Control positivo (cada inicial cambia 6 de los 8 glifos más comunes): z = +18,8 / +10,3 / +14,3. → DESCARTADO para claves de ese tamaño;
+  una clave que tocase solo 1-2 glifos no se vería.
+- C. ¿Líneas = versos con rima? Coincidencia del último glifo (k=1) o los dos últimos (k=2) de líneas consecutivas y a distancia 2 frente a
+  distancia ≥ 3 en el mismo párrafo: z entre −1,2 y +0,7 (con y sin la 1.ª línea de párrafo). Control positivo (30 % de pareados): z +22 a +45.
+  → No hay rima de final de línea (ni pareada ni alterna).
+- D. Imagen (9 fotos, cortes de E100, hueco de E106): el primer glifo de la línea NO está más separado del resto de su palabra que la misma
+  pareja de glifos dentro de la línea (diferencia −0,006 glifos, z = −0,4; uniones −4,8 %, z = −0,9; solo 8 parejas con casos suficientes).
+  En bruto sí parece más suelto (0,14 frente a 0,10; unido 26 % frente a 38 %), pero es por qué glifos empiezan las líneas.
+- Conclusión: la nota de ZL ("carácter inicial de más", "secuencia tipo clave") no se sostiene con estas medidas: ni columna fuera del margen
+  (solo la `s` por su forma), ni iniciales raras, ni índice de clave, ni rima, ni glifo despegado. Cerrado salvo idea nueva.
+
 
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).

@@ -625,3 +625,5 @@ manifiesto).
 - 2026-12-26: usuario: "investigar absolutamente todo lo que puedas sobre una hoja para ver si a alguien se le ha escapado algo a simple vista" → hoja 58 (E108):
   lo nuevo es que en el párrafo 3 de f58r el primer glifo de cada línea sobresale del margen (alineado por el 2.º; p = 0,001); estrellas en dos familias;
   f58r es la página con más palabras exclusivas del manuscrito.
+- 2026-12-26: usuario: "Sí. Y por favor señálame lo de que está fuera de la columna porque soy incapaz de verlo… Profundiza" → imagen señalada; al medir sobre la tinta
+  real el efecto se reduce a las 3 líneas que empiezan por `s` (2-3 mm, forma de la letra): E108 corregido. E109: iniciales no raras, no índice de clave, no rima, no glifo despegado.

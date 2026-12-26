@@ -1484,6 +1484,15 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   - I4: COLOR: realce de canales para ver raspados, correcciones y repasos; tipo de errores corregidos (copista: glifos parecidos; cifrador: otros).
   - I5: SESIONES DE TINTA por tono (párrafos, páginas; números de folio y estrellas): agrupar páginas escritas a la vez sin suponer el orden (decisión 14).
   - I6: FOURIER de cada línea (periodicidades físicas de los trazos; se solapa con cuadrícula/lupa: la última).
+  - (2026-12-26: I5 tandas de tinta e I7 calcos/manchas APARCADAS: el usuario prefiere centrarse en descifrar.)
+  - **Ideas de imagen para DESCIFRAR (usuario 2026-12-26: "anota todas y empieza con esas")**:
+  - I8 [EN CURSO]: UNIDADES DEL ESCRIBA: huecos pequeños dentro de la palabra y uniones de tinta entre glifos vecinos (escritos de un tirón o no) →
+    ¿fronteras fijas (tras `qo`, antes de `dy`…)? = segmentación del cifrado verboso para todos los ataques; pone a prueba la hipótesis de los espacios.
+  - I9 [EN CURSO]: "CLAVES" DIBUJADAS: anillos de f57v (serie de 17 glifos ×4, como un disco de Alberti), columnas de glifos sueltos de f49v y f66r, marcas
+    rojas de f1r, notas en letra latina de f116v/f66r: leerlas bien con la imagen y probarlas como clave (p. ej. f57v como anillo exterior).
+  - I10: TRANSCRIPCIÓN CON DUDAS (probabilidad por glifo desde la imagen) para ataques tolerantes (decisión 17); necesita mejor clasificador.
+  - I11: CORRECCIONES Y RASPADOS (copista: glifos parecidos; cifrador homofónico: equivalentes); poco visible sin multiespectrales.
+  - I12: GLIFOS COMO SIGNOS DE ABREVIATURA latinos (y ≈ «9» -us, q ≈ «4» con-…): comparar formas; especulativa.
 - **IDEA (usuario 2026-12-25): un PRISMA o una LENTE que convierta los glifos en letras latinas** ("algunas se parecen mucho y otras quizás con
   difracción o refracción de una lente podrían alterarse"). Física: un prisma, una lente o un espejo cambian la GEOMETRÍA (voltear, girar, estirar o
   comprimir en un eje, desplazar, bordes de color); la difracción no cambia la forma de una letra. Clave del análisis: si el aparato convierte cada glifo

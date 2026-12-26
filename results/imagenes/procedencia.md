@@ -37,3 +37,12 @@ Nicolás de Lira, De differentia translationis…; Alemania, s. XIV-XV; latín, 
 | r0031.jpg | 3565x4500 | 48cb0e417143f5592a33709d0bd9cec32cf69603eb200c8d247c49de2bfc1d05 |
 | r0060.jpg | 3565x4500 | 8c9f6c170c9581f5c94d828e4f77a648ccf12bee845babb68e820caac197ea3a |
 | r0061.jpg | 3565x4500 | 70f3f82f6050ea80279297f28686963c8bb35c2613b8d7f3548751498e43ad04 |
+
+## Páginas con posibles claves (I9), misma copia de archive.org (voynich-manuscript-fhd)
+| folio | NNN | px | sha256 |
+|---|---|---|---|
+| f1r | 003 | 2972x3766 | 05ca05f4dbe706f676da4cb2f8b8c5046550cbf924a0d47ed422643357f2c755 |
+| f49v | 098 | 2935x3769 | 8ae06a19b7e12b923a0705cd75e8d8c38c84293fa96e3a4e895ef0f66ac6b039 |
+| f57v | 114 | 3028x3769 | 6e7475b6bbd4af6f66fe106e45dc811e488e5b81d77c9f3ca35548d3c254d91f |
+| f66r | 119 | 2793x3707 | 7ee54cd440ec1e501a5594a61158b64897b9e088812b82aea749e7118b1f7174 |
+| f116v | 206 | 2686x3697 | 4a76f5391a2e69b7fcb95fb9cdf5e628cc55d73def537e772e294c773876a489 |

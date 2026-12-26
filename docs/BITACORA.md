@@ -1381,6 +1381,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   B/A × 16 lenguas (288 configuraciones, ~70 h). Primero T60/glyph_i (32, ~11 h). En el relevo (`cpu|nomen`). Pendiente: versión sin letra alta (decisión 16).
 
 ## Trampas conocidas (no volver a caer)
+- Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.
 - **Piezas con palabra repetida** (E91): encajan con el Voynich por sus propias repeticiones de palabra; el azar debe tener las mismas repeticiones.
 - **Tabla hash de anagramas llena = bucle infinito** (2026-12-11): `build_anagram` usa sondeo lineal en 131.072 huecos; el corpus abreviado

@@ -22,4 +22,4 @@ cpu|bisagra_sm|pgrep -f "^bash scripts/cola_bisagra_sm.sh"|grep -q "fin cola_bis
 cpu|fusx|pgrep -f "^bash scripts/cola_fusx.sh"|grep -q "fin cola_fusx" state/relevo_fusx.log|scripts/cola_fusx.sh
 # E105 (2026-12-26, usuario: "centremos el tiro en descifrarlo… ideas que puedan funcionar"): NOMENCLÁTOR (palabras-código + deletreo homofónico),
 # control positivo: letras 100 %, legibilidad 0,95-0,98 (también sin saber cuántas palabras son códigos). Primero T60/glyph_i (~11 h), luego el resto.
-cpu|nomen|pgrep -f "^bash scripts/cola_nomen.sh"|test -e state/nomen.ok|scripts/cola_nomen.sh
+cpu|nomen|pgrep -f "bash scripts/[c]ola_nomen.sh"|test -e state/nomen.ok|scripts/cola_nomen.sh

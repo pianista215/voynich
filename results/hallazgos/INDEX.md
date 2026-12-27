@@ -40,6 +40,7 @@ Ver también `results/verificaciones.md` (análisis manual de cada caso).
 | 146409 | activo |  | [146409_nl_xv_f105r.md](146409_nl_xv_f105r.md) | legibilidad +0.179 sobre control; palabras z=3.1 (+4.6 sobre control, 3 largas) | 2026-12-26 21:23 |  |
 | 146422 | activo |  | [146422_gml_f105r.md](146422_gml_f105r.md) | legibilidad +0.164 sobre control | 2026-12-26 21:23 |  |
 | 147023 | activo |  | [147023_gml_f105r.md](147023_gml_f105r.md) | palabras z=3.4 (+4.1 sobre control, 5 largas) | 2026-12-27 11:28 |  |
+| 147270 | activo |  | [147270_pcd_f111r.md](147270_pcd_f111r.md) | palabras z=4.0 (+4.4 sobre control, 5 largas) | 2026-12-27 12:17 |  |
 | 1730 | retirado | descartado | [1730_la_f58r.md](1730_la_f58r.md) | legibilidad +0.159 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1814 | retirado | descartado | [1814_gl_pt_xv_f58r.md](1814_gl_pt_xv_f58r.md) | legibilidad +0.528 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1817 | retirado | descartado | [1817_gl_pt_xv_f58r.md](1817_gl_pt_xv_f58r.md) | legibilidad +0.514 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |

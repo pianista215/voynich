@@ -1190,3 +1190,39 @@ campaigns:
     - nl_xv
     - gml
     - pcd
+  # Desaparcadas 2026-12-27 (usuario: "Recupera todas las campañas que se puedan ejecutar y no hayamos lanzado sobre la gpu"):
+  # alberti, comun, posicional_progresivo(_nuevas) vuelven a 'pending' y se crean sus gemelas de Flandes (anillos_brutal: solo CPU, sigue aparcada).
+  alberti_flandes:
+    pages: explore
+    schemes: [eva, glyph]
+    directions: [fwd, rev]
+    modes: [mono]
+    periods: [2, 3, 4, 5, 6, 7]
+    iters: 40000
+    controls: true
+    control_kind: markov1
+    langs: [nl_xv, gml, pcd]
+  posicional_progresivo_flandes:
+    pages: explore
+    schemes: [eva, glyph, glyph_i]
+    directions: [fwd, rev]
+    modes: [mono]
+    pos: ["text:1", "text:2", "text:3", "text:23", "text:22", "text:21",
+          "wordidx:1", "wordidx:2", "wordidx:3", "wordidx:23", "wordidx:22", "wordidx:21"]
+    iters: 30000
+    controls: true
+    control_kind: markov1
+    extra_controls: [wshuf]
+    controls_all_dirs: true
+    langs: [nl_xv, gml, pcd]
+  comun_flandes:
+    pages: comun
+    schemes: [verbose, apr_todo, glyph_i, glyph]
+    directions: [fwd, rev, wordrev]
+    modes: [homo, homonull, mono]
+    iters: 40000
+    strategy: beam+sa
+    controls: true
+    control_kind: markov1
+    controls_n: 2
+    langs: [nl_xv, gml, pcd]

@@ -1522,6 +1522,16 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   Recuento independiente (Python) de la puntuación del C++: 769,649 frente a 769,637 (redondeo).
 - Pendiente: OK del usuario para lanzar sobre el Voynich (A → B → todo × 16 lenguas, controles wshuf y markov; después sin letra alta y sin cabeza).
 
+### E113 · Campañas aparcadas recuperadas para la GPU (usuario 2026-12-27) · `config/search.yaml`, `config/relevo.txt`, `scripts/sin_pendientes.py`
+- Usuario: "Recupera todas las campañas que se puedan ejecutar y no hayamos lanzado sobre la gpu". Desaparcadas (decisión 13 revocada para ellas):
+  `alberti` (1.584), `comun` (1.980), `posicional_progresivo` (9.504), `posicional_progresivo_nuevas` (656 restantes). Gemelas nuevas con las lenguas
+  de Flandes (no existían porque estaban aparcadas al crear E97): `alberti_flandes` (432), `comun_flandes` (540), `posicional_progresivo_flandes` (2.592).
+  `anillos_brutal` (8.624) sigue aparcada: es solo de CPU.
+- Orden (cortas primero, ritmos de GPU medidos: alberti ~55/h, comun ~93/h, posicional progresivo ~190/h): posicional_progresivo_nuevas (~3,5 h) →
+  comun_flandes (~6 h) → alberti_flandes (~8 h) → posicional_progresivo_flandes (~14 h) → comun (~21 h) → alberti (~29 h) → posicional_progresivo (~50 h).
+- Trampa evitada: `sin_pendientes.py flandes` contaba TODAS las campañas `%_flandes`; con las gemelas nuevas el relevo habría relanzado en bucle la cadena
+  vieja. Ahora usa la lista fija de las 13 de E97, y `desaparcadas` es grupo aparte. Copia de la DB antes: `state/backups/search_antes_desaparcar_20261227.db`.
+
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.

@@ -25,3 +25,6 @@ cpu|fusx|pgrep -f "^bash scripts/cola_fusx.sh"|grep -q "fin cola_fusx" state/rel
 cpu|nomen|pgrep -f "bash scripts/[c]ola_nomen.sh"|test -e state/nomen.ok|scripts/cola_nomen.sh
 # E112 (aprobado 2026-12-27: "Espera que pase nomenclator y lanzamos luego esto"): SÍLABA POR PARTES. Controles positivos 97-99,7 %. Requisito: nomenclátor terminado.
 cpu|silaba|pgrep -f "bash scripts/[c]ola_silaba.sh"|test -e state/silaba.ok|scripts/cola_silaba.sh|test -e state/nomen.ok
+# Desaparcadas para la GPU (usuario 2026-12-27: "Recupera todas las campañas que se puedan ejecutar y no hayamos lanzado sobre la gpu"), detrás de Flandes,
+# de la más corta a la más larga (~130 h solo con la GPU). anillos_brutal es solo de CPU: sigue aparcada.
+gpu|desaparcadas_gpu|scripts/en_marcha_cola.sh gpu|.venv/bin/python scripts/sin_pendientes.py desaparcadas --solo-pending|scripts/cola.sh posicional_progresivo_nuevas comun_flandes alberti_flandes posicional_progresivo_flandes comun alberti posicional_progresivo

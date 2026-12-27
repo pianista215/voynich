@@ -71,6 +71,9 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    DESECHADA; no proponerla ni gastar cálculo en ella.
 13. **Campañas aparcadas** (aprobado 2026-12-10): `alberti`, `posicional_progresivo(_nuevas)`, `anillos_brutal` (Kasiski, E63) y `comun`
    (cubierta por E56/E60): `jobs.status='aparcado'`. No replanificar ni relanzar sin preguntar; se recuperan con `UPDATE ... 'pending'`.
+   **2026-12-27 (usuario: "Recupera todas las campañas que se puedan ejecutar y no hayamos lanzado sobre la gpu")**: desaparcadas `alberti`, `comun`,
+   `posicional_progresivo(_nuevas)` (13.724 trabajos) + gemelas nuevas `alberti_flandes`, `comun_flandes`, `posicional_progresivo_flandes` (3.564), en el relevo
+   como `gpu|desaparcadas_gpu` detrás de Flandes (~130 h de GPU). `anillos_brutal` (solo CPU) SIGUE aparcada. Copia previa: `state/backups/search_antes_desaparcar_20261227.db`.
 15. **Revisar SIEMPRE antes de lanzar** (usuario 2026-12-20, E79): recuento independiente de la puntuación, control positivo con varias semillas
    y el largo real, y mirar los primeros resultados. Lo que su control no recupera NO se cuenta como descartado.
 14. **NUNCA asumir que el manuscrito está bien ordenado** (usuario 2026-12-12): hay bifolios cambiados. Las pruebas de

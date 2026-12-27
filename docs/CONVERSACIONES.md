@@ -637,3 +637,4 @@ manifiesto).
   y el relevo el ÚLTIMO (relanzará cola_nomen solo). Mañana: sílaba por partes (control positivo primero).
 - 2026-12-27 10:41: usuario: "Continuamos" → reanudado (vigía, autosave, cadenas flandes, relevo el último; el relevo relanzó el nomenclátor). E112 sílaba por partes: encaje, solver y controles positivos (97-99,7 %; gmh 86 %).
 - 2026-12-27: usuario: "No. Espera que pase nomenclator y lanzamos luego esto. ¿Qué queda por lanzar y estado?" → E112 al relevo con requisito state/nomen.ok (scripts/cola_silaba.sh: con letra alta, sin letra alta, sin cabeza).
+- 2026-12-27: usuario: "Recupera todas las campañas que se puedan ejecutar y no hayamos lanzado sobre la gpu sí" → E113: desaparcadas alberti, comun, posicional_progresivo(_nuevas) + gemelas de Flandes; al relevo detrás de Flandes (~130 h GPU). anillos_brutal (solo CPU) sigue aparcada.

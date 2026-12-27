@@ -1506,6 +1506,22 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Conclusión: no se pueden asignar papeles de verbo/nombre: no aparecen categorías que se alternen como en una lengua. Compatible con que la
   palabra del Voynich NO sea la palabra del texto llano (cifrado verboso/silábico, E-fases anteriores), no con su ausencia de contenido (decisión 11).
 
+### E112 · SÍLABA POR PARTES: cada palabra del Voynich = una sílaba; principio → ataque, final → rima (usuario 2026-12-27: "Continuamos", anotada la víspera) · `voynich/silaba.py`, `voynich/cpu/silaba.cpp`, `scripts/silaba.py`, `scripts/analisis/silaba_encaje.py` → `results/silaba_encaje.json`, `results/silaba_control.jsonl`
+- Paso 0, encaje (`silaba_encaje.py`; mismas 34.863 unidades): la RIMA del Voynich (e*[oa]?i*d?[ylrnmsog]?) tiene 4,76 bits, como la rima de sílaba
+  de las lenguas (núcleo+coda: 4,16-5,82); el PRINCIPIO (cabeza|cuerpo) 6,68 bits frente a 3,7-4,1 del ataque → haría falta ~6 grafías por ataque
+  (o que el cuerpo lleve algo más). Unidades distintas: Voynich 7.022 (TTR 0,20) frente a 764-2.512 sílabas (0,02-0,07). IM dentro de la unidad
+  1,23 (lenguas 0,54-1,22); entre unidades seguidas (rima → principio siguiente) 0,87 (lenguas 0,36-0,66).
+- Solver: generalización de nomen.cpp: cada símbolo tiene CLASE (0 principio → ataque; 1 rima → núcleo+coda) y solo puede ir a unidades
+  de su clase (inventario de la lengua que cubre el 99,5 %, cadena vacía incluida); salida de longitud variable, delta exacta por segmentos,
+  cuadrigramas condicionales + entropía por clase (como pareja/nomen). Silabeo: ataque máximo legal (grupos iniciales de palabra del corpus).
+- **Controles positivos (decisión 15)** — texto NO visto (10 % final), homófonos ∝ frec^0,6 con reparto de Dirichlet, solo símbolos con ≥ 5
+  apariciones (como en el Voynich), 3 M iteraciones × 4 arranques, 6 hilos:
+  la 34.000 sílabas, 1.459 símbolos, semillas 1 y 2: **99,7 % / 99,7 %** (acuerdo 1,00); con 5 % de símbolos mal leídos 98,6 %; largo de A
+  (11.000, 720 símbolos) 99,5 %; cifrado con OTRO silabeo (coda máxima) 98,4 % (letras 97,7 %); it 99,5 %; osp_xv 98,3 %; fr 96,9 %;
+  gmh 86,3 % (acuerdo 0,57; su texto de prueba es más corto). ~2,5-6 min por resolución.
+  Recuento independiente (Python) de la puntuación del C++: 769,649 frente a 769,637 (redondeo).
+- Pendiente: OK del usuario para lanzar sobre el Voynich (A → B → todo × 16 lenguas, controles wshuf y markov; después sin letra alta y sin cabeza).
+
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.

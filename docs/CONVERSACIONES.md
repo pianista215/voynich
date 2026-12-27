@@ -645,3 +645,5 @@ manifiesto).
   justo antes de suspender) está intacto y coincide con los 16 'running' de la DB → se pierde como mucho ~1 min. Copias en state/backups/suspension_20261227/ (checkpoints + DB; integrity_check ok).
   Autosave y vigía parados; refind (38) / export / auditoría (sin cambios: los 6 NaN son antiguos). LECCIÓN: tras una suspensión, CUDA no sobrevive: parar y relanzar la búsqueda GPU.
   AL REANUDAR: igual que el 26 (vigía, autosave, las dos cadenas flandes, relevo el último).
+  Tras la suspensión CUDA queda ROTO (cupy: `cudaErrorUnknown` en getDeviceCount; nvidia-smi sí funciona): hay que recargar `nvidia_uvm`
+  (`sudo rmmod nvidia_uvm && sudo modprobe nvidia_uvm`) o reiniciar antes de relanzar la GPU.

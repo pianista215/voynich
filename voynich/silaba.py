@@ -345,3 +345,20 @@ def construye(lines, cabeza=True, min_count=5):
     seq = np.concatenate(ws).astype(np.int32)
     cls = np.array([t[0] for t in vocab], np.int32)
     return seq, cls, vocab, ws
+
+
+# ---------------------------------------------------------------- criterio independiente (E114): palabras largas reales
+_LEX = {}
+
+
+def largas_por_1000(t: str, lang: str, Lmin: int = 6) -> float:
+    """Palabras DISTINTAS del vocabulario de la lengua (≥ 2 apariciones en el 90 % de entrenamiento) de ≥ Lmin letras que aparecen
+    como subcadena del texto llano, por 1000 letras. Referencias E114: lengua real 35-70, galimatías de 4-gramas 13-25, descifrados
+    del Voynich hasta hoy ≈ 1 (igual que sus controles)."""
+    if lang not in _LEX:
+        w = (ROOT / "data" / "lang" / lang / "corpus.txt").read_text().split()
+        c = Counter(w[: int(len(w) * 0.9)])
+        _LEX[lang] = {L: {x for x, k in c.items() if k >= 2 and len(x) == L} for L in range(Lmin, 13)}
+    t = "".join(ch for ch in t if ch.isalpha())
+    n = sum(len({t[i:i + L] for i in range(len(t) - L + 1)} & s) for L, s in _LEX[lang].items())
+    return 1000 * n / max(len(t), 1)

@@ -79,7 +79,8 @@ if a.voynich:
                     res = S.solve(sq, cls, inv, lm, iters=a.iters, restarts=a.restarts, threads=a.threads)
                     k = res[0][1]
                     rec[kind] = {"leg": round(S.legibilidad(sq, k, inv, lm), 4), "acuerdo": round(S.acuerdo(sq, res, inv), 3),
-                                 "sc": round(res[0][0] / int((sq >= 0).sum()), 5)}
+                                 "sc": round(res[0][0] / int((sq >= 0).sum()), 5),
+                                 "largas": round(S.largas_por_1000(S.texto(sq[:20000], k, inv), lang), 2)}   # E114
                     if kind == "real":
                         rec["texto"] = S.texto(sq[:400], k, inv, sep="")[:400]
                         rec["clave"] = {f"{c}:{x}": inv["units"][kk] for (c, x), kk in zip(vocab, k)}
@@ -90,5 +91,6 @@ if a.voynich:
                     fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
                 print(f"{cid:22s} n={rec['n']} sym={rec['nsym']} leg {rec['real']['leg']:.3f} (w {rec['wshuf']['leg']:.3f} "
                       f"m {rec['markov']['leg']:.3f}) acuerdo {rec['real']['acuerdo']:.2f}/{rec['wshuf']['acuerdo']:.2f}/"
-                      f"{rec['markov']['acuerdo']:.2f} {rec['segundos']}s {rec['texto'][:70]}", flush=True)
+                      f"{rec['markov']['acuerdo']:.2f} largas {rec['real']['largas']:.1f}/{rec['wshuf']['largas']:.1f}/{rec['markov']['largas']:.1f} "
+                      f"{rec['segundos']}s {rec['texto'][:70]}", flush=True)
                 guard.after_launch(time.time() - t, lambda: False)

@@ -1532,6 +1532,19 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Trampa evitada: `sin_pendientes.py flandes` contaba TODAS las campañas `%_flandes`; con las gemelas nuevas el relevo habría relanzado en bucle la cadena
   vieja. Ahora usa la lista fija de las 13 de E97, y `desaparcadas` es grupo aparte. Copia de la DB antes: `state/backups/search_antes_desaparcar_20261227.db`.
 
+### E114 · ¿Por qué no salen palabras LARGAS en los descifrados? (usuario 2026-12-27: "¿no es raro que no hayamos encontrado una sola palabra más allá de 2-3 letras, aunque no significaran nada?") · `scripts/analisis/palabras_largas.py` → `results/palabras_largas.json`
+- Método: en los textos descifrados guardados en la DB (≤ 3000 por grupo y lengua: pruebas reales y sus controles markov1/wshuf), palabras DISTINTAS del
+  vocabulario completo de la lengua (≥ 2 apariciones) de 6, 7… letras como subcadena, por 1000 letras. Referencias de la misma longitud: texto real no visto
+  (sin espacios) y galimatías de 4-gramas de la lengua (cadena de Markov de letras: lo mejor que fabrica un optimizador que solo mira cuadrigramas).
+- Resultado (6 letras / 7+ por 1000 letras): lengua real 14-28 / 18-42; **galimatías de 4-gramas 8-15 / 3-10**; descifrados del Voynich **0,2-1,9 / 0,03-0,6**,
+  IGUAL que sus controles (la: real 0,68/0,18, markov 0,69/0,21; it 0,68/0,10 frente a 0,65/0,11; fr 1,88/0,59 frente a 1,99/0,78…).
+- Lectura: no es raro, es la firma de no tener la clave. Ni siquiera galimatías con buenas estadísticas de letras: con los modelos probados, el Voynich
+  descifrado se queda MUY por debajo (legibilidad 0,5-0,85; el galimatías de 4-gramas da ~1). La estructura propia del Voynich (repetición, baja entropía,
+  palabras rígidas) obliga a la salida a repetirse ("orahoratpratianet…") y las palabras largas no caben. Cuando el modelo es el correcto (controles positivos)
+  aparecen solas: el latín recuperado por E112 da 30 por 1000.
+- Consecuencia práctica: criterio INDEPENDIENTE de la puntuación (el optimizador no lo mira): `silaba.largas_por_1000` (≥ 6 letras). Añadido a E112
+  (`rec[kind]["largas"]` en real, wshuf y markov). Un acierto verdadero daría decenas por 1000 frente a ~1 de los controles.
+
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.

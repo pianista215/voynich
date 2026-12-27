@@ -639,3 +639,9 @@ manifiesto).
 - 2026-12-27: usuario: "No. Espera que pase nomenclator y lanzamos luego esto. ¿Qué queda por lanzar y estado?" → E112 al relevo con requisito state/nomen.ok (scripts/cola_silaba.sh: con letra alta, sin letra alta, sin cabeza).
 - 2026-12-27: usuario: "Recupera todas las campañas que se puedan ejecutar y no hayamos lanzado sobre la gpu sí" → E113: desaparcadas alberti, comun, posicional_progresivo(_nuevas) + gemelas de Flandes; al relevo detrás de Flandes (~130 h GPU). anillos_brutal (solo CPU) sigue aparcada.
 - 2026-12-27: usuario: "¿No es raro que no hayamos encontrado una sola palabra más allá de 2-3 letras, aunque no significaran nada?" → E114: los descifrados tienen ~1 palabra de 6+ letras por 1000 (igual que sus controles) frente a 8-15 de un galimatías de 4-gramas y 14-28 del texto real; criterio "palabras largas" añadido a E112.
+- 2026-12-27 21:36: el equipo se SUSPENDIÓ sin querer (21:33-21:35). Usuario: "Para todo ordenadamente y mira que nada se haya perdido" → parada: relevo (4553), cola_nomen (8087) y su python
+  (8118; results/nomen.jsonl íntegro, 138 líneas válidas), cadenas flandes (4098, 4218), SIGINT a las búsquedas. La CPU (`pum_flandes`) guardó checkpoint (batch_cpu.npz 21:36, lote 148361-148376).
+  La GPU (`transp_flandes`) quedó COLGADA en CUDA tras reanudar (0 % de GPU, 100 % de un hilo, no atendía SIGINT): SIGKILL; su checkpoint batch.npz de 21:33:58 (lote 144345-144360,
+  justo antes de suspender) está intacto y coincide con los 16 'running' de la DB → se pierde como mucho ~1 min. Copias en state/backups/suspension_20261227/ (checkpoints + DB; integrity_check ok).
+  Autosave y vigía parados; refind (38) / export / auditoría (sin cambios: los 6 NaN son antiguos). LECCIÓN: tras una suspensión, CUDA no sobrevive: parar y relanzar la búsqueda GPU.
+  AL REANUDAR: igual que el 26 (vigía, autosave, las dos cadenas flandes, relevo el último).

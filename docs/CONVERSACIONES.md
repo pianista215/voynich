@@ -657,3 +657,7 @@ manifiesto).
 - 2026-12-28: usuario: "¿Euskera encajaría mal verdad? ¿Las nórdicas usaban el latín? ¿Suecia o Noruega?" → euskera: casi nada escrito antes de 1545, baja prioridad;
   sueco antiguo (Vadstena, libros médicos) y danés antiguo (herbario de Harpestræng) plausibles pero más débiles que checo/alemán del sur. Usuario: "De momento apúntalo
   junto con el euskera a cosas pendientes" → BITACORA, Pendiente (arriba).
+- 2026-12-28: usuario: "¿Crees que el cifrado se hacía para ir leyendo sobre la marcha o para que alguien descifrara con cuidado?" → de corrido: sin tachones, ~5 manos
+  (Davis 2020), 240 páginas; encaja con un sistema local y aprendible (verboso, sílabas, abreviaturas). Usuario: "Pero si está preparado para leerse fácil, ¿no es
+  contraproducente que no hayamos encontrado nada?" → no: lo que se rompe con estadística es la correspondencia exacta; un sistema CON PÉRDIDA (varias letras por
+  glifo, T9) se lee fácil y no se rompe así. Usuario: "Prepáralo y mételo consecuentemente a la cola" → E117 (cifra agrupada; control latín 100 % de grupos, 80-96 % de letras leídas).

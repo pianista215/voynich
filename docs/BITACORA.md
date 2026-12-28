@@ -1589,6 +1589,31 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Lanzamiento**: misma cadena que el checo (`checo_gpu` / `checo_cpu` en `config/relevo.txt`), las 32 campañas `_checo` y `_sur` INTERCALADAS de la más corta a la
   más larga (grupo `checo` de `scripts/sin_pendientes.py`), ~80-90 h, delante de las desaparcadas. Primeros resultados: revisar al arrancar (decisión 15).
 
+### E117 · CIFRA AGRUPADA (con pérdida): varias letras comparten un glifo y el lector las distingue por el contexto (usuario 2026-12-28: "Prepáralo y mételo consecuentemente a la cola") · `voynich/agrupada.py`, `scripts/agrupada.py`, `scripts/agrupada_pasan.py`, `scripts/cola_agrupada.sh`
+- Por qué (conversación del 2026-12-28): el manuscrito parece escrito y leído DE CORRIDO (sin tachones, ~5 manos, 240 páginas) y aun así nada lo rompe.
+  Un sistema fácil de leer que la estadística no rompe es uno CON PÉRDIDA (como el T9): la correspondencia no es exacta y nuestro optimizador busca una
+  exacta. Solo se había probado un caso particular, "sin vocales" (E64, y allí el control fallaba).
+- **Modelo**: letra → grupo (partición de las 24 letras en K grupos) → glifo(s) homófonos o nulo. Lengua DERIVADA `<lengua>_g{f|d}{K}` (corpus con cada letra
+  sustituida por su grupo) y el motor de clave única de E60 (`nulos.solve`) SIN CAMBIOS: glifo → grupo. **Lectura**: Viterbi de 2º orden con los trigramas
+  de la lengua original dentro de cada grupo → texto en letras. Criterio decisivo: palabras largas por 1000 letras de la lectura (E114).
+- **Particiones**: `f` FONÉTICA (fusiones acumuladas: i/y, c/k/q, s/z, u/w, x, b/p, d/t, g, f, m/n, l/r, e/i, o/u, a/o, h; p.ej. K=12: a·bfp·cgkqx·dt·e·h·iy·lr·mn·o·sz·uw)
+  y `d` DATOS (agrupamiento de Brown de las letras por bigramas; en latín junta muchas consonantes). K = 14, 12, 10.
+- Recuento independiente del techo de las derivadas: la_gf14 −3,767 (= −3,7670), la_gf12 −3,621 (= −3,6217).
+- **Control positivo (latín, 60.000 glifos, 34 homófonos + 6 nulos al 20 %, 2 % de ruido, 200.000 iteraciones)**:
+  | | grupos | letras leídas (techo) | palabras largas/1000 (texto original 29,8) |
+  |---|---|---|---|
+  | f14 | 100 % | 96,2 % (96,4) | 21,3 |
+  | f12 | 100 % | 92,4 % (92,8) | 17,1 |
+  | f10 | 100 % | 80,3 % (81,2) | 11,9 |
+  | d14 | 100 % | 96,5 % (96,7) | 21,7 |
+  | d12 | 100 % | 91,2 % (91,5) | 17,0 |
+  Lectura f14: "ezdeusquifacismirabilianotamfecistiinpopuli…" (original "esdeusquifacismirabilia…"). **Funciona y se LEE**: un acierto real daría
+  12-22 palabras largas frente a ~1 de los descifrados del Voynich hasta hoy.
+- **Cola** (`scripts/cola_agrupada.sh`, relevo `cpu|agrupada`, detrás del nomenclátor y de la sílaba por partes): 1) controles con los MISMOS 50.000 iters del
+  Voynich (la, it, gmh, cs_old × f/d × 14/12/10 × 2 semillas); 2) solo las (familia, K) que pasan (`agrupada_pasan.py`: grupos ≥ 90 % y ≥ 8 largas/1000 en la
+  mayoría) → Voynich: 19 lenguas × glyph^/verbose × B/A, real + wshuf + markov, fwd → rev → wordrev (~20 h cada una) y sin letra alta (decisión 16).
+  Resultados en `results/agrupada.jsonl` (`_sm`).
+
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.

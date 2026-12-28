@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-28T11:47:18+01:00",
- "commit": "df514330cc0d9c4baecde6010e3154b196771d0c",
+ "generado": "2026-12-28T12:47:27+01:00",
+ "commit": "d6b6eacc5a5b8ee096b1c1db6f74572e62352664",
  "python": "3.10.12",
  "numpy": "2.2.6",
  "cupy": "14.2.0",
@@ -29,6 +29,36 @@
    "tirant_p.txt": {
     "sha256": "8c43af8d110af7f606d63ad4ef8242a186b9d181cbb027cd830ae095f80455eb",
     "bytes": 536387
+   }
+  },
+  "cs_old": {
+   "alexandreis_limpio.txt": {
+    "sha256": "22e7d4b46cfca9ec57b2e02315363d42c5daa5e9172366ab9396e266376cdfcc",
+    "bytes": 114103
+   },
+   "chelcicky_limpio.txt": {
+    "sha256": "1f7e5b9b0ed84efe7e561a154ef3b858dc925df837eaf57d310ea277aa4c82e1",
+    "bytes": 81389
+   },
+   "dalimil_limpio.txt": {
+    "sha256": "6715569982d3285c28d065c49578a9c68bbba0bbeda0050101eb124b6c047ad5",
+    "bytes": 163450
+   },
+   "hradecky_limpio.txt": {
+    "sha256": "1defc848ede56948ef4a89dea9b64846eb3e6e4d03b9662366024878ce85edff",
+    "bytes": 11616
+   },
+   "hus_dcerka_limpio.txt": {
+    "sha256": "9fcc29996a0fea375c1c02447773f53dff29f1d64842c01e0494f87000a0f41e",
+    "bytes": 55128
+   },
+   "podkoni_limpio.txt": {
+    "sha256": "98afe2f2945bbede90b0450bbe5aa3b52bddca29dc7d3a158ac41fb3fe46d710",
+    "bytes": 14527
+   },
+   "stitny_sachy_limpio.txt": {
+    "sha256": "67380a093bbbe9a6554dcd4126dee99182a50d7c53cf58d097a9016ad6f13540",
+    "bytes": 94725
    }
   },
   "dum": {
@@ -358,6 +388,54 @@
     "dr"
    ],
    "model_sha256": "13931358059a6e258463301ae670d58c59269c00983500da9369c7f690d9aa84"
+  },
+  "cs_old": {
+   "n_words": 87270,
+   "n_letters": 402272,
+   "ceiling": -4.297897316160656,
+   "floor": -6.5389335950215655,
+   "units": [
+    "cz",
+    "rz",
+    "ss",
+    "ch",
+    "ie",
+    "st",
+    "pr",
+    "sw",
+    "kr",
+    "tr",
+    "zi",
+    "ne",
+    "ze",
+    "se",
+    "ti",
+    "ni",
+    "we",
+    "na",
+    "po",
+    "to",
+    "ho",
+    "sie",
+    "es",
+    "em",
+    "ec",
+    "en",
+    "ra",
+    "te",
+    "ii",
+    "ak",
+    "ez",
+    "at",
+    "ta",
+    "is",
+    "et",
+    "ow",
+    "ed",
+    "le",
+    "li"
+   ],
+   "model_sha256": "e224687ad71a4421d9030fd01c3813c6ca30e6a9641acd334eb57fbfe610c421"
   },
   "dum": {
    "n_words": 116724,

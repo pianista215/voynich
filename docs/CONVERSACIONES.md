@@ -647,3 +647,7 @@ manifiesto).
   AL REANUDAR: igual que el 26 (vigía, autosave, las dos cadenas flandes, relevo el último).
   Tras la suspensión CUDA queda ROTO (cupy: `cudaErrorUnknown` en getDeviceCount; nvidia-smi sí funciona): hay que recargar `nvidia_uvm`
   (`sudo rmmod nvidia_uvm && sudo modprobe nvidia_uvm`) o reiniciar antes de relanzar la GPU.
+- 2026-12-28 10:47: usuario: "Continuamos" (tras reiniciar el equipo por la suspensión) → CUDA de nuevo OK; reanudado (vigía, autosave, cadenas flandes, relevo el último). Los dos lotes a medias se retomaron de su checkpoint.
+- 2026-12-28: usuario: "¿Qué idioma hablaban los judíos de la época? ¿Había transcripción a alfabeto latino? ¿Quién tenía dibujos de desnudos?" → respuesta: hebreo (escrito) + lengua local
+  (castellano, yidis, judeoitaliano…), que escribían EN LETRAS HEBREAS (no al revés); desnudos: De balneis Puteolanis, Biblia de Wenceslao (Praga), Bellifortis, Tacuinum… Propuesta: checo antiguo y hebreo.
+  Usuario: "Judíos con desnudos me pega poco la verdad, ¿a ti?" → de acuerdo; checo primero, hebreo después como prueba barata. Usuario: "Mira el checo antiguo" → E115.

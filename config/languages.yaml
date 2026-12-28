@@ -187,3 +187,20 @@ pcd:
   words: [et, le, li, que, il, qui, par, pour, si, est, uous, bien, mais, chou, grant, quant, fait, tous, tant, moult, estoit, car, tout, ele, che, dist, dieu, iou, cil, terre]
   units: [qu, ch, ou, oi, ai, au, eu, an, en, "on", es, er, re, nt, ent, gn, ill, ss, ll, que, les, de, le, li, ie, iu]
   conj: [et]
+
+cs_old:
+  name: Checo antiguo (s. XIV-XV)
+  # E115 (usuario 2026-12-28): Dalimil (h. 1314), Alexandreida (h. 1300), Manuscrito de Hradec (h. 1360), Štítný (Kniežky o
+  # šašiech), Podkoní a žák (h. 1400), Hus (Dcerka, h. 1412), Chelčický (h. 1420-1440). cs.wikisource, ediciones del s. XIX.
+  # Grafía de DÍGRAFOS de h. 1400 (č→cz, ř→rz, š→ss, ž→z, v→w; sin diacríticos): scripts/corpus_checo.py. 402 k letras.
+  sources:
+    - {type: file, name: dalimil_limpio, path: data/raw/corpus/cs_old/dalimil_limpio.txt}
+    - {type: file, name: alexandreis_limpio, path: data/raw/corpus/cs_old/alexandreis_limpio.txt}
+    - {type: file, name: hradecky_limpio, path: data/raw/corpus/cs_old/hradecky_limpio.txt}
+    - {type: file, name: podkoni_limpio, path: data/raw/corpus/cs_old/podkoni_limpio.txt}
+    - {type: file, name: stitny_sachy_limpio, path: data/raw/corpus/cs_old/stitny_sachy_limpio.txt}
+    - {type: file, name: hus_dcerka_limpio, path: data/raw/corpus/cs_old/hus_dcerka_limpio.txt}
+    - {type: file, name: chelcicky_limpio, path: data/raw/corpus/cs_old/chelcicky_limpio.txt}
+  words: [se, na, ze, to, iest, by, kdyz, tak, neb, ale, ieho, tu, aby, ten, po, toho, za, pro, kral, byti, swe, byl, iako, bude, iich, sobe, do, knez, tehdy, mnoho]
+  units: [cz, rz, ss, ch, ie, st, pr, sw, kr, tr, zi, ne, ze, se, ti, ni, we, na, po, to, ho, iest, przi, sie]
+  conj: [a, i]

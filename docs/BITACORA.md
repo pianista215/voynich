@@ -1545,6 +1545,26 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Consecuencia práctica: criterio INDEPENDIENTE de la puntuación (el optimizador no lo mira): `silaba.largas_por_1000` (≥ 6 letras). Añadido a E112
   (`rec[kind]["largas"]` en real, wshuf y markov). Un acierto verdadero daría decenas por 1000 frente a ~1 de los controles.
 
+### E115 · CHECO ANTIGUO (`cs_old`) en todas las campañas (usuario 2026-12-28: "Mira el checo antiguo") · `scripts/corpus_checo.py`, `config/languages.yaml`, `config/search.yaml` (`<c>_checo`)
+- Por qué (conversación del 2026-12-28): las bañistas desnudas del Voynich se parecen a las "doncellas de baño" de la Biblia de Wenceslao (Praga, 1390s) y a
+  los baños del Bellifortis de Kyeser (1405); el manuscrito aparece en Praga y el C14 da 1404-1438. Nunca se había probado el checo. (El hebreo se dejó para
+  después como prueba barata: el usuario y yo coincidimos en que "judíos con desnudos" pega poco.)
+- **Corpus** (cs.wikisource, ediciones del s. XIX en dominio público; sin las páginas de introducción/notas de los editores): Dalimil (h. 1314, ed. Jireček
+  1877; 124 k letras), Alexandreida (h. 1300; 85 k), Manuscrito de Hradec (h. 1360, sátiras de oficios incl. los bañeros; 9 k), Podkoní a žák (h. 1400; 11 k),
+  Štítný, Kniežky o šašiech (h. 1376; 71 k), Hus, Dcerka (h. 1412; 41 k), Chelčický, O cierkvi svaté y O trojiem lidu (h. 1420-1440; 61 k) → **402 k letras**.
+  Las Knihy naučení de Štítný no están en Wikisource. No hay recetarios ni herbarios checos antiguos accesibles (Křišťan z Prachatic quedaría bien: pendiente).
+- **Grafía**: hacia 1400 se escribía con DÍGRAFOS (la de diacríticos de Hus, 1406, se generaliza más tarde): č→cz, ř→rz, š→ss, ž→z, ł→l, v→w; ě, ň, ť, ď y
+  vocales largas sin diacrítico (j→i lo hace la normalización común). OJO: sin esta conversión la `ł` de la edición de Jireček no se descompone con NFKD y la
+  normalización común TIRABA la palabra entera. Techo −4,298 (recuento independiente −4,296), suelo −6,539.
+- **Controles positivos** (largo 2000, semillas 1/2/3): mono 100/100/100 %; homo30 99,9/100/99,9 %; homo30 largo 3000 99,9/99,9/100 %; homo40 99,9/100/99,9 %;
+  anagrama 100/100/100 %. **`multi` beam+sa 7,8/25,9/14,1 %: falla como en todas las lenguas no latinas (E97)** → un "sin señal" en `multi` no descarta el checo.
+- **Campañas gemelas `<c>_checo`** (langs [cs_old]; copia exacta de las `_flandes`, comprobado por código salvo `langs`), 16 en total: las 13 de E97 + las
+  desaparcadas de E113 (alberti, comun, posicional_progresivo). `pum_checo` = los mismos 1280 candidatos de `pum_flandes`. **7036 trabajos**. Copia de la DB
+  antes: `state/backups/search_antes_checo_20261228.db`. `anillos_brutal` (aparcada) es la única base sin gemela: si se replanificara metería cs_old.
+- **Lanzamiento**: `config/relevo.txt` `checo_gpu` y `checo_cpu` (cadena larga), con requisito "no queda Flandes pendiente", DELANTE de `desaparcadas_gpu`
+  (regla "cortos antes que largos": el checo son ~25-30 h, medidas con las `_flandes`, que tardaron ~52 h para tres lenguas; las desaparcadas ~130 h).
+  Orden: `scripts/sin_pendientes.py` CHECO. Primeros resultados: revisar al arrancar (decisión 15).
+
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.

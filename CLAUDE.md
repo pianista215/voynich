@@ -50,6 +50,8 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    Añadidas 2026-12-25 (E97, zona de Flandes): **neerlandés del s. XV** (`nl_xv`), **bajo alemán medio** de la Hansa (`gml`, con recetarios
    médicos) y **picardo** (`pcd`). Corpus de OCR de archive.org limpiado por `scripts/corpus_flandes.py` (el bruto en `data/raw/ia/`). Campañas gemelas
    `<c>_flandes`. OJO: el control positivo `multi` solo funciona en latín (96 %); en dum/fr/gmh/nl_xv/gml/pcd ~13-20 %: ahí `multi` sin señal NO descarta.
+   Añadido 2026-12-28 (E115): **checo antiguo** (`cs_old`: Dalimil, Alexandreida, Hradec, Štítný, Hus, Chelčický; 402 k letras; grafía de DÍGRAFOS de h. 1400,
+   č→cz ř→rz š→ss ž→z v→w, `scripts/corpus_checo.py`). Campañas gemelas `<c>_checo` (16, incluidas las desaparcadas). `multi` también falla (8-26 %).
 7. **Venvs**: el `.venv` (2,9 GB) está en el repo porque el disco del home tiene espacio
    (64 GB libres). Si falta espacio, moverlo a `/media/pianista/Disco Viejo/ai`
    (NTFS + espacio en la ruta: usar symlink).
@@ -354,6 +356,8 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 - **Lenguas de Flandes (E97, aprobado 2026-12-25)**: `flandes_gpu` y `flandes_cpu` en `config/relevo.txt` (cadenas `cola.sh` con las 13 gemelas
   `<c>_flandes`, ~570 h), delante de `kl2_*`: arrancan solas cuando no queda ningún trabajo KL2 sin empezar (`scripts/sin_pendientes.py kl2 --solo-pending`).
   Parada y reanudación como cualquier `cola.sh` (misma lista: ver la línea en `config/relevo.txt`).
+- **Checo antiguo (E115, 2026-12-28)**: `checo_gpu` y `checo_cpu` en `config/relevo.txt` (cadenas `cola.sh` con las 16 `<c>_checo`, ~25-30 h), detrás de Flandes y
+  DELANTE de `desaparcadas_gpu`. Parada y reanudación como cualquier `cola.sh` (misma lista: ver la línea en `config/relevo.txt`).
 - **Nomenclátor (E105, 2026-12-26)**: `scripts/cola_nomen.sh` (CPU 6 hilos, nice; reanudable en `results/nomen.jsonl`), en el relevo como `cpu|nomen`.
   Parar: matar su bash y su python por PID. Al terminar deja `state/nomen.ok`.
 - **Sílaba por partes (E112, 2026-12-27)**: `scripts/cola_silaba.sh` (CPU 6 hilos, nice; reanudable en `results/silaba*.jsonl`), en el relevo como `cpu|silaba`

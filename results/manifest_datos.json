@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-28T13:47:36+01:00",
- "commit": "76939f5ce2ab112797f3a6fc02a43b120d2a9539",
+ "generado": "2026-12-28T14:47:45+01:00",
+ "commit": "f1b6178313d500ba67be6ce7e0980d917345f5cc",
  "python": "3.10.12",
  "numpy": "2.2.6",
  "cupy": "14.2.0",
@@ -90,29 +90,25 @@
    }
   },
   "fnhd": {
-   "ackermann_limpio.txt": {
-    "sha256": "88e6932b556c95696da6c0841add21cc063255e986b512433874bce2392d3019",
-    "bytes": 172313
-   },
    "buch_natur_limpio.txt": {
-    "sha256": "99a325e674556cfaf3b2c7dc894f6d088c50c06ef6cca8e82cd9ce0133c475a2",
-    "bytes": 375541
+    "sha256": "8243203784532af85696d8af4f985dcb67156b56e759736dbf1bcc05f6407731",
+    "bytes": 377618
    },
    "narrenschiff_limpio.txt": {
     "sha256": "da73a222f55c922f2e25e6c37c46b2e2ac769be6aba67d457903b60c5d6b5cf2",
     "bytes": 253749
    },
    "ring_limpio.txt": {
-    "sha256": "a47f4236198fea25965cb5e9b3311a35c85bdfc9580c36a9be678372292fe326",
-    "bytes": 362232
+    "sha256": "e9382552cf64a21dc752f5dc4eeb21fe91c76925ca47f5cd62d841bf540167e4",
+    "bytes": 301006
    },
    "teufels_netz_limpio.txt": {
-    "sha256": "a86aba7439d357e228181754f64645610f1cfef335f2f02449fc6f3e8a85f976",
-    "bytes": 374615
+    "sha256": "b5eb91b38832664de5d25b46b6c55801d3d1eef3692f58b4aabe0d9f18ccec8a",
+    "bytes": 375510
    },
    "wolkenstein_limpio.txt": {
-    "sha256": "dba5a8618ec3693c8a398adcb5bce8c185741b4b154c40a9b638e85a5929e655",
-    "bytes": 248178
+    "sha256": "b061a335bd4a9b72a7f430d04e0fa324a7d3830edab5c418743d8f168a8291d1",
+    "bytes": 137183
    }
   },
   "fr": {
@@ -318,25 +314,21 @@
    }
   },
   "vec": {
-   "brendani_limpio.txt": {
-    "sha256": "61301632c8d683ea653b25fb4d09ad7683f85adbedfd9e0bf7417494c0dc36f4",
-    "bytes": 173259
-   },
    "cucina_limpio.txt": {
-    "sha256": "81f72949a1390d7e57a541ff2e50b9d64443bdd2b4569051cf1978fb7c5ef573",
-    "bytes": 64645
+    "sha256": "ee03826e961e90821759a17f485504bbacf9e0eca6d0a6ddf5d1d565207a93a3",
+    "bytes": 60388
    },
    "giustinian_limpio.txt": {
-    "sha256": "6c80eac788f8785197510124bbe69e56120ca3884acf70d033667459909506e3",
-    "bytes": 159322
+    "sha256": "4513866f1b0f37286f6ebf57b8dfebc88cc1c8fcaa0f3d79fbdec42cf3cfa253",
+    "bytes": 155782
    },
    "lio_mazor_limpio.txt": {
-    "sha256": "92a76cf8efaa3690d1f0b357c3246de0ad1ad1aa3680685ff6185378773d775e",
-    "bytes": 41578
+    "sha256": "d5c6a03d55b34e1dd62826041f4a8750669df7bcf1cdccc94b1bec240f35936d",
+    "bytes": 36023
    },
    "trattati_limpio.txt": {
-    "sha256": "e973e492927523b8c407b929e9189a9c3670d60af2f20b61de51a31145d40cde",
-    "bytes": 143000
+    "sha256": "52e57bffe4432a2179a294d35b5a72d8e71c91ad659801a6724b65dc1636b49f",
+    "bytes": 141075
    }
   }
  },
@@ -676,6 +668,54 @@
     "pr"
    ],
    "model_sha256": "f4e336ef2d98a612517c68ca1d1c967cb34c89ff021b050bc8211ab3f0a17a11"
+  },
+  "fnhd": {
+   "n_words": 253051,
+   "n_letters": 1033893,
+   "ceiling": -4.259284927731469,
+   "floor": -6.5841389156523205,
+   "units": [
+    "ch",
+    "sch",
+    "ck",
+    "tz",
+    "uo",
+    "ie",
+    "ei",
+    "ai",
+    "au",
+    "ou",
+    "ue",
+    "en",
+    "er",
+    "de",
+    "nd",
+    "un",
+    "an",
+    "ge",
+    "st",
+    "in",
+    "ic",
+    "und",
+    "der",
+    "die",
+    "daz",
+    "da",
+    "te",
+    "di",
+    "se",
+    "ns",
+    "si",
+    "td",
+    "he",
+    "es",
+    "ha",
+    "is",
+    "tu",
+    "it",
+    "ne"
+   ],
+   "model_sha256": "fe44203e865037370fc83e1e3ea577422de939c12384aa5707931b6d80f7b1ec"
   },
   "fr": {
    "n_words": 477090,
@@ -1348,6 +1388,150 @@
     "as"
    ],
    "model_sha256": "c6e0f60cfe1d3528cc54676329bfd1366e97350c0a3774928e859c2ec373c7a8"
+  },
+  "la_gf10": {
+   "n_words": 148285,
+   "n_letters": 793486,
+   "ceiling": -3.270210175287156,
+   "floor": -4.532119387672061,
+   "units": [
+    "de",
+    "ed",
+    "eh",
+    "ih",
+    "he",
+    "ge",
+    "eg",
+    "ek",
+    "ci",
+    "ie",
+    "di",
+    "ec",
+    "ke",
+    "hd",
+    "ei",
+    "ik",
+    "ig",
+    "hi",
+    "be",
+    "ah",
+    "ce",
+    "ee",
+    "gi",
+    "ad",
+    "eb",
+    "ga",
+    "da",
+    "ea",
+    "id",
+    "kd",
+    "bi",
+    "ki",
+    "ha",
+    "ae",
+    "ag",
+    "hc",
+    "ii",
+    "ia",
+    "ac"
+   ],
+   "model_sha256": "5b2c3128e6825a461a9c431edc2f3561ec74e3bc04c8cbcfbec0679de994f32d"
+  },
+  "la_gf12": {
+   "n_words": 148285,
+   "n_letters": 793486,
+   "ceiling": -3.6217810880570185,
+   "floor": -5.311827477954683,
+   "units": [
+    "de",
+    "dg",
+    "eh",
+    "ed",
+    "mi",
+    "gi",
+    "id",
+    "ei",
+    "cm",
+    "gd",
+    "ie",
+    "hg",
+    "ig",
+    "ai",
+    "ki",
+    "gl",
+    "dm",
+    "ad",
+    "he",
+    "ha",
+    "el",
+    "ml",
+    "da",
+    "ec",
+    "le",
+    "mg",
+    "ld",
+    "gc",
+    "ia",
+    "kh",
+    "me",
+    "be",
+    "im",
+    "ik",
+    "bg",
+    "cg",
+    "hm",
+    "lg",
+    "mh"
+   ],
+   "model_sha256": "3b3505d1ef3312564561aa0157a9375d5bd21b832a3463acd3388a7903bf89ad"
+  },
+  "la_gf14": {
+   "n_words": 148285,
+   "n_letters": 793486,
+   "ceiling": -3.767060881569272,
+   "floor": -5.680581546965099,
+   "units": [
+    "de",
+    "dg",
+    "ed",
+    "co",
+    "em",
+    "gd",
+    "kd",
+    "gk",
+    "gn",
+    "do",
+    "oi",
+    "ad",
+    "en",
+    "on",
+    "da",
+    "ec",
+    "ne",
+    "og",
+    "ek",
+    "me",
+    "nd",
+    "ie",
+    "ma",
+    "gc",
+    "lk",
+    "ai",
+    "oe",
+    "mg",
+    "be",
+    "ei",
+    "bg",
+    "cg",
+    "ig",
+    "ng",
+    "ae",
+    "no",
+    "kg",
+    "ke",
+    "gb"
+   ],
+   "model_sha256": "553700086c4a0bd6f2d811352d8f987e719c4858766b897a86dfd5bb1b13d2b8"
   },
   "la_rit": {
    "n_words": 20453,
@@ -2404,6 +2588,54 @@
     "il"
    ],
    "model_sha256": "008789564108a590898256b1dfeda44ed70b2c8db04c8ea64282aa2027d64b88"
+  },
+  "vec": {
+   "n_words": 72778,
+   "n_letters": 277320,
+   "ceiling": -4.13975004922776,
+   "floor": -5.98379727772304,
+   "units": [
+    "ch",
+    "gh",
+    "qu",
+    "gu",
+    "zz",
+    "ss",
+    "ll",
+    "ie",
+    "uo",
+    "au",
+    "de",
+    "re",
+    "er",
+    "to",
+    "en",
+    "on",
+    "an",
+    "la",
+    "el",
+    "ra",
+    "se",
+    "co",
+    "che",
+    "del",
+    "per",
+    "es",
+    "al",
+    "or",
+    "ar",
+    "no",
+    "te",
+    "et",
+    "he",
+    "ia",
+    "ta",
+    "ol",
+    "li",
+    "ed",
+    "ue"
+   ],
+   "model_sha256": "74d504475b53f5a866b97735b644cec8a3ff057e320b8300889e411ad7d02664"
   }
  }
 }

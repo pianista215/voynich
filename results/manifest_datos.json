@@ -1,10 +1,11 @@
 {
- "generado": "2026-12-27T21:39:22+01:00",
- "commit": "27d192f6e4ce9265cf703385a573b4a02e73362e",
+ "generado": "2026-12-28T10:49:03+01:00",
+ "commit": "0a2a65cc92307f6c16a7631851b49559101f12e7",
  "python": "3.10.12",
  "numpy": "2.2.6",
  "cupy": "14.2.0",
- "gpu": "no disponible (cudaErrorUnknown: unknown error)",
+ "gpu": "NVIDIA GeForce RTX 3080 Ti",
+ "cuda_driver": 13020,
  "transcripcion": {
   "000_README.txt": {
    "sha256": "cd1e418804ec55607450da78f3d52d8d76d2cff5acb10ea3af5e1f7253a07a4a",

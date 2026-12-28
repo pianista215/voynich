@@ -204,3 +204,33 @@ cs_old:
   words: [se, na, ze, to, iest, by, kdyz, tak, neb, ale, ieho, tu, aby, ten, po, toho, za, pro, kral, byti, swe, byl, iako, bude, iich, sobe, do, knez, tehdy, mnoho]
   units: [cz, rz, ss, ch, ie, st, pr, sw, kr, tr, zi, ne, ze, se, ti, ni, we, na, po, to, ho, iest, przi, sie]
   conj: [a, i]
+
+fnhd:
+  name: Alemán del sur del s. XV (alto alemán temprano moderno)
+  # E116 (usuario 2026-12-28): Narrenschiff (Brant, Basilea 1494; impresión de 1499 en de.wikisource), Der Ring (Wittenwiler,
+  # Constanza h. 1408-10), Des Teufels Netz (lago de Constanza h. 1420), Buch der Natur (Megenberg, Baviera h. 1350; hierbas,
+  # piedras, animales), Oswald von Wolkenstein (Tirol h. 1400-1445). OCR de archive.org + 2º filtro antiguo/moderno
+  # (scripts/corpus_sur.py). 1,03 M letras.
+  sources:
+    - {type: file, name: narrenschiff_limpio, path: data/raw/corpus/fnhd/narrenschiff_limpio.txt}
+    - {type: file, name: ring_limpio, path: data/raw/corpus/fnhd/ring_limpio.txt}
+    - {type: file, name: teufels_netz_limpio, path: data/raw/corpus/fnhd/teufels_netz_limpio.txt}
+    - {type: file, name: buch_natur_limpio, path: data/raw/corpus/fnhd/buch_natur_limpio.txt}
+    - {type: file, name: wolkenstein_limpio, path: data/raw/corpus/fnhd/wolkenstein_limpio.txt}
+  words: [und, der, die, daz, er, in, das, ist, so, mit, ich, den, si, dem, man, ain, uon, an, nit, ir, sich, dar, im, umb, uil, ze, wol, zuo, got, wazzer]
+  units: [ch, sch, ck, tz, uo, ie, ei, ai, au, ou, ue, en, er, de, nd, un, an, ge, st, in, ic, und, der, die, daz]
+  conj: [und, unde]
+
+vec:
+  name: Véneto antiguo (s. XIV-XV)
+  # E116 (usuario 2026-12-28): Libro di cucina del secolo XIV (recetario veneciano), Trattati religiosi e Libro de li exempli,
+  # autos judiciales de Lio Mazor (1312-1314), poesías de Leonardo Giustinian (Venecia, s. XV). OCR de archive.org + 2º filtro
+  # (scripts/corpus_sur.py). 277 k letras. (Fuera la Navigatio Brendani: el OCR lee la s larga como f.)
+  sources:
+    - {type: file, name: cucina_limpio, path: data/raw/corpus/vec/cucina_limpio.txt}
+    - {type: file, name: trattati_limpio, path: data/raw/corpus/vec/trattati_limpio.txt}
+    - {type: file, name: lio_mazor_limpio, path: data/raw/corpus/vec/lio_mazor_limpio.txt}
+    - {type: file, name: giustinian_limpio, path: data/raw/corpus/vec/giustinian_limpio.txt}
+  words: [che, de, lo, la, li, non, el, per, in, si, me, tu, se, le, "no", et, da, con, ben, io, mio, toy, del, questo, poy, dis, elo, una, dio, aqua]
+  units: [ch, gh, qu, gu, zz, ss, ll, ie, uo, au, de, re, er, to, en, "on", an, la, el, ra, se, co, che, del, per]
+  conj: [et, e]

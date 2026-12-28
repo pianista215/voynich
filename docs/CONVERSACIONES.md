@@ -651,3 +651,6 @@ manifiesto).
 - 2026-12-28: usuario: "¿Qué idioma hablaban los judíos de la época? ¿Había transcripción a alfabeto latino? ¿Quién tenía dibujos de desnudos?" → respuesta: hebreo (escrito) + lengua local
   (castellano, yidis, judeoitaliano…), que escribían EN LETRAS HEBREAS (no al revés); desnudos: De balneis Puteolanis, Biblia de Wenceslao (Praga), Bellifortis, Tacuinum… Propuesta: checo antiguo y hebreo.
   Usuario: "Judíos con desnudos me pega poco la verdad, ¿a ti?" → de acuerdo; checo primero, hebreo después como prueba barata. Usuario: "Mira el checo antiguo" → E115.
+- 2026-12-28: usuario: "¿Más ideas de a quién le pega dibujar desnudos en manuscritos entre 1450-1550?" → hijos de los planetas (Venus: baños) en los libros domésticos del sur
+  de Alemania y el De Sphaera de Módena; alquimia (Aurora consurgens, Constanza, Splendor solis); librillos de baños; obstetricia; anatomistas. Ojo: el C14 da 1404-1438.
+  Propuesta: alemán del sur del s. XV y véneto/lombardo. Usuario: "Adelante añade esos también a la búsqueda con el checo" → E116 (`fnhd`, `vec`, gemelas `<c>_sur`, misma cadena que el checo).

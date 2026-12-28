@@ -8,9 +8,8 @@ FLANDES = ("cribs_anagram_flandes aprendido_flandes anillos_espacio_flandes expl
 # Desaparcadas 2026-12-27 (usuario: "Recupera todas las campañas que se puedan ejecutar y no hayamos lanzado sobre la gpu"), de la más corta a la más larga
 DESAPARCADAS = ("posicional_progresivo_nuevas comun_flandes alberti_flandes posicional_progresivo_flandes comun alberti "
                 "posicional_progresivo").split()
-# E115 (2026-12-28): checo antiguo, las 16 gemelas <c>_checo, de la más corta a la más larga (duraciones medidas con las _flandes)
-CHECO = ("cribs_anagram_checo aprendido_checo anillos_espacio_checo explore_checo anagram_checo cribs_checo multi_checo anillos_checo "
-         "slots_checo posicional_checo alberti_checo comun_checo brutal_checo transp_checo posicional_progresivo_checo pum_checo").split()
+# E115/E116 (2026-12-28): checo antiguo (<c>_checo) + alemán del sur y véneto (<c>_sur), 32 campañas intercaladas, de la más corta a la más larga
+CHECO = ("cribs_anagram_checo cribs_anagram_sur aprendido_checo aprendido_sur anillos_espacio_checo anillos_espacio_sur explore_checo explore_sur anagram_checo anagram_sur cribs_checo cribs_sur multi_checo multi_sur anillos_checo anillos_sur slots_checo slots_sur posicional_checo posicional_sur alberti_checo alberti_sur comun_checo comun_sur brutal_checo brutal_sur transp_checo transp_sur posicional_progresivo_checo posicional_progresivo_sur pum_checo pum_sur").split()
 estados = ("pending",) if "--solo-pending" in sys.argv else ("pending", "running")
 c = sqlite3.connect("file:state/search.db?mode=ro", uri=True, timeout=60)
 q = f"select count(*) from jobs where status in ({','.join('?' * len(estados))})"

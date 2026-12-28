@@ -1565,6 +1565,30 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   (regla "cortos antes que largos": el checo son ~25-30 h, medidas con las `_flandes`, que tardaron ~52 h para tres lenguas; las desaparcadas ~130 h).
   Orden: `scripts/sin_pendientes.py` CHECO. Primeros resultados: revisar al arrancar (decisión 15).
 
+### E116 · ALEMÁN DEL SUR DEL S. XV (`fnhd`) y VÉNETO ANTIGUO (`vec`) en todas las campañas (usuario 2026-12-28: "Adelante añade esos también a la búsqueda con el checo") · `scripts/corpus_sur.py`, `config/languages.yaml`, `config/search.yaml` (`<c>_sur`)
+- Por qué (conversación del 2026-12-28, "¿a quién le pega dibujar desnudos en manuscritos entre 1450 y 1550?"): los baños con desnudos salen en los "hijos
+  de los planetas" (Venus) de los libros domésticos del sur de Alemania (Hausbuch de Wolfegg h. 1480, Tubinga h. 1475) y en el De Sphaera de Módena (h. 1470);
+  en la alquimia (Aurora consurgens, Buch der heiligen Dreifaltigkeit de Constanza, Splendor solis de Augsburgo); en los librillos de baños (Folz, Núremberg
+  1480; Baden según Poggio, 1416). Nuestro `gmh` es alemán medio de los s. XII-XIV y nuestro `it`, toscano.
+- **`fnhd`** (1,03 M letras): Narrenschiff (Brant, Basilea; impresión de 1499 transcrita en de.wikisource, espacio Seite: limpia, sin OCR; 193 k), Der Ring
+  (Wittenwiler, Constanza h. 1408-10; ed. 1851; 233 k), Des Teufels Netz (lago de Constanza h. 1420; ed. Barack 1863; topado a 250 k), Buch der Natur (Megenberg,
+  Baviera h. 1350, historia natural con hierbas; ed. Pfeiffer 1861; topado a 250 k), Oswald von Wolkenstein (Tirol h. 1400-1445; ed. Weber 1847; 105 k).
+  Fuera: Ackermann aus Böhmen (OCR de Knieschek 1877 malo; la ed. de 1917 es casi toda aparato). Techo −4,259 (recuento independiente −4,261), suelo −6,584.
+- **`vec`** (277 k letras): Libro di cucina del secolo XIV (recetario veneciano; ed. Frati 1899; 46 k), Trattati religiosi e Libro de li exempli (ed. Ulrich 1891;
+  89 k), autos judiciales de Lio Mazor 1312-14 (ed. Levi 1904; 26 k), Poesie de Leonardo Giustinian (Venecia s. XV; ed. Wiese 1883; 116 k). Fuera: la Navigatio
+  sancti Brendani en véneto (ed. Novati 1892): el OCR lee la s larga como f ("mefe", "cofa"). Techo −4,140 (recuento −4,141), suelo −5,984.
+- **Limpieza**: el filtro por palabras-marca de Flandes (`corpus_flandes.py`, reutilizado) + avisos de Google Books + siglas de aparato, y un **2º filtro nuevo
+  tipo EM**: trigramas de caracteres "antiguo" (líneas aceptadas) frente a "moderno" (líneas rechazadas por palabras del idioma de los editores), 3 vueltas
+  reentrenando; se queda la línea si se parece más a lo antiguo. Quitó la prosa de los editores que se colaba (~20 % en el Buch der Natur, la introducción de
+  Wolkenstein). Quedan erratas de OCR sueltas (como en `gl_pt_xv`). TRAMPA: en `languages.yaml` `no` y `on` sin comillas son booleanos (rompió build-lang).
+- **Controles positivos** (largo 2000, semillas 1/2/3): fnhd mono 100/100/100 %, homo30 97,5/97,0/98,2 %, homo30 largo 3000 98,6/96,1/99,2 %, homo40 95,8/96,5/96,5 %,
+  anagrama 94,5/90,0/100 %, `multi` 17,4/16,5/8,6 % (falla, como todas las no latinas). vec mono 99,9/100/100 %, homo30 98,5/100/99,6 %, largo 3000 99,6/100/100 %,
+  homo40 98,2/100/99,8 %, anagrama 99,0/99,8/100 %, `multi` **86,5/80,4/80,9 %** (¡funciona bastante, a diferencia de las demás no latinas!).
+- **Campañas gemelas `<c>_sur`** (langs [fnhd, vec]; copia exacta de las `_checo` salvo `langs`, comprobado por código), 16; `pum_sur` = los 1280 candidatos de
+  `pum_flandes` × 2 lenguas. **14.072 trabajos**. Copia de la DB: `state/backups/search_antes_sur_20261228.db`.
+- **Lanzamiento**: misma cadena que el checo (`checo_gpu` / `checo_cpu` en `config/relevo.txt`), las 32 campañas `_checo` y `_sur` INTERCALADAS de la más corta a la
+  más larga (grupo `checo` de `scripts/sin_pendientes.py`), ~80-90 h, delante de las desaparcadas. Primeros resultados: revisar al arrancar (decisión 15).
+
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.

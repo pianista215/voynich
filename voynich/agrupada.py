@@ -189,7 +189,41 @@ if __name__ == "__main__":
 
 
 # ---------------------------------------------------------------- control positivo
-def control(lang="la", fam="f", K=12, n=60000, nhom=34, nnul=6, frac=0.2, noise=0.02, seed=1, **kw) -> dict:
+MAL = 254          # verdad indefinida (símbolo fusionado por un troceo equivocado): no cuenta en el acierto
+
+
+def mal_trocea(seq, pos, truth, tokerr, rng):
+    """E119: TOKENIZACIÓN IMPERFECTA sistemática (nuestra agrupación de glifos no coincide con las unidades del escriba). La mitad de
+    `tokerr` (fracción de símbolos afectados): las parejas de símbolos seguidos más frecuentes se leen SIEMPRE como un solo símbolo nuevo
+    (verdad indefinida, su letra se pierde); la otra mitad: símbolos al azar se leen SIEMPRE como dos (el trozo de más vale nulo)."""
+    from collections import Counter
+    from . import nulos
+    n, nsym = len(seq), len(truth)
+    merges, cub = {}, 0
+    for (a, b), c in Counter(zip(seq[:-1].tolist(), seq[1:].tolist())).most_common():
+        if cub >= tokerr / 2 * n:
+            break
+        if a != b:
+            merges[(a, b)] = nsym + len(merges); cub += c
+    f = np.bincount(seq, minlength=nsym); splits, cub = {}, 0
+    for s in rng.permutation(nsym):
+        if cub >= tokerr / 2 * n:
+            break
+        if f[s]:
+            splits[int(s)] = nsym + len(merges) + len(splits); cub += f[s]
+    out, op, i = [], [], 0
+    while i < n:
+        if i + 1 < n and (int(seq[i]), int(seq[i + 1])) in merges:
+            out.append(merges[(int(seq[i]), int(seq[i + 1]))]); op.append(-1); i += 2; continue
+        out.append(int(seq[i])); op.append(int(pos[i]))
+        if int(seq[i]) in splits:
+            out.append(splits[int(seq[i])]); op.append(-1)
+        i += 1
+    truth = np.r_[truth, [MAL] * len(merges), [nulos.NUL] * len(splits)].astype(np.uint8)
+    return np.array(out, np.int32), np.array(op), truth
+
+
+def control(lang="la", fam="f", K=12, n=60000, nhom=34, nnul=6, frac=0.2, noise=0.02, seed=1, tokerr=0.0, **kw) -> dict:
     """Texto no visto de `lang` -> grupos -> homofónico de `nhom` glifos + `nnul` nulos (como nulos.control). Se resuelve con la
     lengua derivada y se LEE con Viterbi en la lengua original. acierto_grupo: glifo -> grupo; acierto_letra: lectura frente al
     texto original; largas: palabras reales de >= 6 letras por 1000 letras (E114) en la lectura."""
@@ -211,11 +245,13 @@ def control(lang="la", fam="f", K=12, n=60000, nhom=34, nnul=6, frac=0.2, noise=
         out.append(off[a] + rng.integers(h[a])); pos.append(i)
     seq = np.array(out, np.int32); pos = np.array(pos)
     truth = np.r_[truth, [nulos.NUL] * nnul].astype(np.uint8)
+    if tokerr > 0:
+        seq, pos, truth = mal_trocea(seq, pos, truth, tokerr, rng)
     seq[rng.random(len(seq)) < noise] = -1
     res = nulos.solve(seq, len(truth), lm, seed=seed, **kw)
     s = seq[seq >= 0]
     sc, key = res[0]
-    acc_g = float((key[s] == truth[s]).mean())
+    acc_g = float((key[s] == truth[s])[truth[s] != MAL].mean())
     # lectura: grupos del texto descifrado (sin nulos; los cortes -1 se quitan, como en un texto continuo)
     keep = (seq >= 0)
     g = key[seq[keep]]
@@ -229,7 +265,7 @@ def control(lang="la", fam="f", K=12, n=60000, nhom=34, nnul=6, frac=0.2, noise=
     acc_l = float(np.mean(np.array(list(leido))[sel] == np.array([A[x] for x in letras[pk[sel]]]))) if sel.any() else 0.0
     verdad = lee(m[letras], lang, grs)          # techo de la lectura: Viterbi sobre los grupos verdaderos
     acc_techo = float(np.mean([a == b for a, b in zip(verdad, "".join(A[x] for x in letras))]))
-    return {"lengua": lang, "fam": fam, "K": K, "grupos": grs, "sc": [round(a, 4) for a, _ in res],
+    return {"lengua": lang, "fam": fam, "K": K, "tokerr": tokerr, "grupos": grs, "sc": [round(a, 4) for a, _ in res],
             "acierto_grupo": round(acc_g, 3), "acierto_letra": round(acc_l, 3), "techo_lectura": round(acc_techo, 3),
             "largas": round(silaba.largas_por_1000(leido, lang), 1), "largas_techo": round(silaba.largas_por_1000(verdad, lang), 1),
             "largas_original": round(silaba.largas_por_1000("".join(A[x] for x in letras), lang), 1),

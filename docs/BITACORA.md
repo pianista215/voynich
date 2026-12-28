@@ -1614,6 +1614,34 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   mayoría) → Voynich: 19 lenguas × glyph^/verbose × B/A, real + wshuf + markov, fwd → rev → wordrev (~20 h cada una) y sin letra alta (decisión 16).
   Resultados en `results/agrupada.jsonl` (`_sm`).
 
+### E118 · ¿DÓNDE se para el escriba? Recargas de pluma frente a las palabras (usuario 2026-12-28: "¿Podrían las marcas de arranque de tinta ayudarnos?" → "Prepáralo todo y ponlo a la cola") · `scripts/analisis/recargas.py`, `scripts/cola_recargas.sh` → `results/imagenes/recargas.{json,md}`, `recargas_datos.json`
+- Idea: si el escriba CIFRABA sobre la marcha desde un texto claro, pararía (y mojaría) al acabar palabras del texto claro → las recargas se acumularían tras
+  ciertas palabras Voynich (las que cierran palabra latina). Si COPIABA un texto cifrado, no. Y si para él la palabra Voynich no era una unidad, habría recargas dentro.
+- Datos: las 9 páginas de alta resolución (E99/E100; sin descargas nuevas): 3.934 palabras, 13.181 glifos. Oscuridad del núcleo (E104) por palabra y glifo, MENOS la
+  esperada por la forma de sus glifos (media de cada tipo en la página). Recarga = subida entre palabras seguidas > 2,5 × mediana |dif|. 1.894 pares, 137 recargas.
+- T1: ¿recarga × clase de la palabra anterior (final), siguiente (principio), largo? χ², nulo = permutar dentro de página × posición × tercil de tinta gastada.
+  T2: asimetría (subidas − bajadas grandes) entre glifos seguidos, ENTRE palabras y DENTRO (por frontera interna: tras qo, tras ch/sh, antes de -dy…).
+- Controles (revisión previa, decisión 15): positivos SINTÉTICOS sobre las secuencias reales (el manuscrito latino de control no tiene diente de sierra medible):
+  recargas solo tras -y/-dy con amplitud 1,5× la mediana → detectado (p < 0,01) en 5-6 de 6; tras -n: 1,5× no (p 0,03-0,07), 3× sí 6/6 (E104: las recargas reales ≈ 3×).
+  Negativo: oscuridades barajadas en la línea, con y sin diente de sierra al azar → 5 % de p < 0,05 (calibrado). T2: recargas concentradas tras `qo` → asimetría
+  +0,58/+0,82 (detectado); recargas DIFUSAS dentro de las palabras → NO detectables (se diluyen en 9.500 fronteras).
+- Primer resultado (500 permutaciones): final de la anterior p 0,026-0,032 con letra alta, 0,12 sin ella: tras palabras en `-y` (no `-dy`: -ey, -ky, -chy…) recarga
+  el 12 % frente al 5-8 % del resto. Principio de la siguiente p 0,78; largo p 0,75. Glifos: ENTRE palabras asimetría +0,15 (IC 0,05-0,25), DENTRO −0,01 (IC ±0,06):
+  las recargas caen entre palabras; ninguna frontera interna destaca. Lectura: indicio DÉBIL (no sobrevive a 3 pruebas × 2 versiones); con 9 páginas solo se ve
+  un efecto fuerte. Para confirmarlo harían falta ~40-60 páginas de texto (descarga: pedir permiso). La versión final (2000 permutaciones) la lanza el relevo tras el nomenclátor.
+
+### E119 · CIFRA APILADA: agrupada (E117) + otra capa a la vez (usuario 2026-12-28: "Prepáralo todo y ponlo a la cola para cuando acabe lo actual") · `voynich/agrupada.py` (`mal_trocea`), `scripts/agrupada.py --tag _apilada`, `scripts/cola_apilada.sh` → `results/agrupada_apilada*.jsonl`
+- Motivo: cada truco "legible de corrido" se probó SOLO (verboso, nulos, abreviaturas, agrupada…); un lector entrenado aplica dos o tres a la vez. E117 ya junta
+  agrupada + homófonos + nulos + nuestra tokenización verbosa; falta: (a) que NUESTRA agrupación de glifos esté MAL (el escriba usa otras unidades), (b) agrupada
+  sobre lenguas ABREVIADAS de verdad (la_abr, fr_abr de CoMMA, E64), (c) agrupada con la agrupación verbosa APRENDIDA (`apr_todo`).
+- Control (a), `mal_trocea`: una fracción `tokerr` de los símbolos mal troceada SIEMPRE igual: la mitad, las parejas más frecuentes leídas como un solo símbolo (su
+  letra se pierde); la otra mitad, símbolos leídos como dos (el trozo de más es un nulo). 10 % y 20 %, en la e it.
+- Cola (detrás de E117, requisito state/agrupada.ok, solo las familia/K que pasaron E117): controles → abreviadas que pasan × glyph^/verbose/apr_todo × fwd/rev/wordrev
+  + sin letra alta → si el troceo del 10 % pasa: apr_todo × 19 lenguas × fwd/rev/wordrev + sin letra alta. Criterio decisivo: palabras largas frente a sus controles.
+- Control (revisión previa, 1 semilla, 50.000 iteraciones como en la cola; f12): **la con 10 % mal troceado: letras 91,6 % (techo 92,8 %), largas 15,4 (techo 18,3)**;
+  con 20 %: 90,6 %, 15,3 → la agrupada AGUANTA una tokenización equivocada. **la_abr f12: grupos 100 %, letras 86,3 % (techo 86,6 %), largas 36,3**; d12: 100 %,
+  78,9 %, 28,1. Con troceo equivocado el acierto por glifo baja (86,8 %) solo por los trozos de más: el paso se juzga por la lectura (≥ 90 % de su techo y largas ≥ 8).
+
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.

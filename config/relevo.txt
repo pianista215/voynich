@@ -23,11 +23,16 @@ cpu|fusx|pgrep -f "^bash scripts/cola_fusx.sh"|grep -q "fin cola_fusx" state/rel
 # E105 (2026-12-26, usuario: "centremos el tiro en descifrarlo… ideas que puedan funcionar"): NOMENCLÁTOR (palabras-código + deletreo homofónico),
 # control positivo: letras 100 %, legibilidad 0,95-0,98 (también sin saber cuántas palabras son códigos). Primero T60/glyph_i (~11 h), luego el resto.
 cpu|nomen|pgrep -f "bash scripts/[c]ola_nomen.sh"|test -e state/nomen.ok|scripts/cola_nomen.sh
+# E118 (usuario 2026-12-28: "Prepáralo todo y ponlo a la cola para cuando acabe lo actual"): recargas de pluma frente a las palabras, ~5 min,
+# en cuanto acabe el nomenclátor (el más corto primero). Controles positivos sintéticos y negativo calibrado (5 % de falsos positivos).
+cpu|recargas|pgrep -f "bash scripts/[c]ola_recargas.sh"|test -e state/recargas.ok|scripts/cola_recargas.sh|test -e state/nomen.ok
 # E112 (aprobado 2026-12-27: "Espera que pase nomenclator y lanzamos luego esto"): SÍLABA POR PARTES. Controles positivos 97-99,7 %. Requisito: nomenclátor terminado.
 cpu|silaba|pgrep -f "bash scripts/[c]ola_silaba.sh"|test -e state/silaba.ok|scripts/cola_silaba.sh|test -e state/nomen.ok
 # E117 (usuario 2026-12-28: "Prepáralo y mételo consecuentemente a la cola"): cifra agrupada. Trabajo cpu (uno a la vez): detrás del nomenclátor y de la
 # sílaba por partes (más corta). Controles (~45 min) → solo lo que pasa → Voynich fwd/rev/wordrev + sin letra alta (~20 h por dirección).
 cpu|agrupada|pgrep -f "bash scripts/[c]ola_agrupada.sh"|test -e state/agrupada.ok|scripts/cola_agrupada.sh|test -e state/nomen.ok
+# E119 (mismo OK): cifra APILADA = agrupada + troceo imperfecto / lenguas abreviadas / agrupación aprendida. Detrás de E117 y solo con lo que pasó su control.
+cpu|apilada|pgrep -f "bash scripts/[c]ola_apilada.sh"|test -e state/apilada.ok|scripts/cola_apilada.sh|test -e state/agrupada.ok
 # Desaparcadas para la GPU (usuario 2026-12-27: "Recupera todas las campañas que se puedan ejecutar y no hayamos lanzado sobre la gpu"), detrás de Flandes,
 # de la más corta a la más larga (~130 h solo con la GPU). anillos_brutal es solo de CPU: sigue aparcada.
 # E115+E116 (usuario 2026-12-28: "Mira el checo antiguo", "añade esos también a la búsqueda con el checo"): 16 <c>_checo + 16 <c>_sur (fnhd, vec) intercaladas,

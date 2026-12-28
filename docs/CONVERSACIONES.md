@@ -661,3 +661,9 @@ manifiesto).
   (Davis 2020), 240 páginas; encaja con un sistema local y aprendible (verboso, sílabas, abreviaturas). Usuario: "Pero si está preparado para leerse fácil, ¿no es
   contraproducente que no hayamos encontrado nada?" → no: lo que se rompe con estadística es la correspondencia exacta; un sistema CON PÉRDIDA (varias letras por
   glifo, T9) se lee fácil y no se rompe así. Usuario: "Prepáralo y mételo consecuentemente a la cola" → E117 (cifra agrupada; control latín 100 % de grupos, 80-96 % de letras leídas).
+- 2026-12-28: usuario: "¿Qué tipos de cifrado que no hayamos explotado encajarían en que se pudiera leer a simple vista? ¿Podrían las marcas de arranque de tinta
+  ayudarnos?" → casi todo lo legible de corrido está probado POR SEPARADO; lo que falta es APILAR capas (agrupada + verbosa/abreviada, con nuestra tokenización
+  equivocada). Tinta: las recargas (E104) pueden decir DÓNDE se paraba el escriba (fin de palabra del texto claro si cifraba sobre la marcha). Usuario: "Prepáralo
+  todo y ponlo a la cola para cuando acabe lo actual" → E118 (recargas × palabras; relevo `cpu|recargas` tras el nomenclátor; primer resultado: indicio débil tras
+  palabras en -y, p 0,03 con letra alta / 0,12 sin ella; las recargas caen entre palabras, no dentro) y E119 (cifra apilada; relevo `cpu|apilada` tras E117;
+  control: agrupada aguanta 10-20 % de troceo equivocado, 91 % de letras; la_abr 86 %). Para confirmar E118 harían falta ~40-60 páginas más (pedir permiso).

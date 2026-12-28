@@ -32,6 +32,9 @@ ap.add_argument("--directions", default="fwd,rev,wordrev")
 ap.add_argument("--threads", type=int, default=6)
 ap.add_argument("--iters", type=int, default=50_000)
 ap.add_argument("--max-n", type=int, default=60_000)
+ap.add_argument("--control-langs", default="la,it,gmh,cs_old")
+ap.add_argument("--tokerr", default="0", help="E119: fracciones de troceo equivocado en el control, p.ej. 0.1,0.2")
+ap.add_argument("--tag", default="", help="E119: '_apilada' -> results/agrupada_apilada_control.jsonl y agrupada_apilada*.jsonl")
 a = ap.parse_args()
 cfg = yaml.safe_load((ROOT / "config/search.yaml").read_text())
 guard = CpuGuard(cfg.get("cpu_safety"), aux=True)
@@ -44,15 +47,16 @@ def para():
 
 
 if a.controles:
-    OUT = ROOT / "results" / "agrupada_control.jsonl"
+    OUT = ROOT / "results" / f"agrupada{a.tag}_control.jsonl"
     done = {json.loads(x)["id"] for x in OUT.read_text().splitlines()} if OUT.exists() else set()
-    CASOS = [(lang, fam, K, seed) for lang in ("la", "it", "gmh", "cs_old") for fam in FAMS for K in KS for seed in (1, 2)]
-    for lang, fam, K, seed in CASOS:
-        cid = f"{lang}/{fam}{K}/s{seed}"
+    CASOS = [(lang, fam, K, seed, te) for lang in a.control_langs.split(",") for te in map(float, a.tokerr.split(","))
+             for fam in FAMS for K in KS for seed in (1, 2)]
+    for lang, fam, K, seed, te in CASOS:
+        cid = f"{lang}/{fam}{K}/s{seed}" + (f"/te{te}" if te else "")
         if cid in done:
             continue
         para(); t = time.time()
-        r = g.control(lang, fam, K, seed=seed, threads=a.threads, iters=a.iters)
+        r = g.control(lang, fam, K, seed=seed, threads=a.threads, iters=a.iters, tokerr=te)
         r["id"], r["s"] = cid, round(time.time() - t)
         with OUT.open("a") as fh:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -61,7 +65,7 @@ if a.controles:
         guard.after_launch(time.time() - t, lambda: False)
 
 if a.voynich:
-    OUT = ROOT / "results" / f"agrupada{p.sufijo_fusion()}.jsonl"
+    OUT = ROOT / "results" / f"agrupada{a.tag}{p.sufijo_fusion()}.jsonl"
     done = {json.loads(x)["id"] for x in OUT.read_text().splitlines()} if OUT.exists() else set()
     g.construye(LANGS, ks=KS, familias=FAMS)
     for d in a.directions.split(","):

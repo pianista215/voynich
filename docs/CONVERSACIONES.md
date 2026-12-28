@@ -654,3 +654,6 @@ manifiesto).
 - 2026-12-28: usuario: "¿Más ideas de a quién le pega dibujar desnudos en manuscritos entre 1450-1550?" → hijos de los planetas (Venus: baños) en los libros domésticos del sur
   de Alemania y el De Sphaera de Módena; alquimia (Aurora consurgens, Constanza, Splendor solis); librillos de baños; obstetricia; anatomistas. Ojo: el C14 da 1404-1438.
   Propuesta: alemán del sur del s. XV y véneto/lombardo. Usuario: "Adelante añade esos también a la búsqueda con el checo" → E116 (`fnhd`, `vec`, gemelas `<c>_sur`, misma cadena que el checo).
+- 2026-12-28: usuario: "¿Euskera encajaría mal verdad? ¿Las nórdicas usaban el latín? ¿Suecia o Noruega?" → euskera: casi nada escrito antes de 1545, baja prioridad;
+  sueco antiguo (Vadstena, libros médicos) y danés antiguo (herbario de Harpestræng) plausibles pero más débiles que checo/alemán del sur. Usuario: "De momento apúntalo
+  junto con el euskera a cosas pendientes" → BITACORA, Pendiente (arriba).

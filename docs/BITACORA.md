@@ -1627,6 +1627,14 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Puntuación incremental para acelerar (E15).
 
 ## Pendiente / ideas
+- **LENGUAS APUNTADAS (usuario 2026-12-28: "De momento apúntalo junto con el euskera a cosas pendientes")**, sin lanzar:
+  - **Sueco antiguo** (prioridad media): mucho texto de 1350-1450 (Vadstena: Revelaciones de santa Brígida en sueco; leyes, crónicas, libros de medicina
+    del s. XV). Fuente probable: Fornsvenska textbanken (Lund) — comprobar condiciones de uso antes de descargar.
+  - **Danés antiguo** (prioridad media): herbario y libro de medicina de Henrik Harpestræng (s. XIII, copias s. XIV-XV): paralelo con el herbario del Voynich.
+  - **Euskera** (prioridad baja, prueba barata al final): casi nada escrito antes de 1545; habría que usar Etxepare (1545) y Leizarraga (1571), un siglo
+    tarde y con otra grafía. A favor solo su morfología aglutinante muy regular; la iconografía no apunta allí.
+  - Noruego / islandés: no (la escritura noruega decae tras 1349; Islandia, sagas sin relación temática).
+  - Añadir `cs_old`, `fnhd`, `vec` a la sílaba por partes (E112) con su control positivo (sílabas sin vocal del checo: "prwy", "wlk").
 - **PARA EL 2026-12-27 (usuario: "Anótalo para mañana")**: SÍLABA POR PARTES. Cada palabra del Voynich = una sílaba, traduciendo cada
   parte por separado: principio (qo-, ch-, o-, d-…) → ataque consonántico (b, c, d, qu, pr, st… o nada); centro → vocal (a, e, i, o, u…);
   final (-dy, -aiin, -ol…) → coda (s, m, n, r, t, nt… o nada), con homófonos y con las variantes unidas antes (k=t, ch=sh, l=r, a=o, E69).

@@ -669,3 +669,7 @@ manifiesto).
   control: agrupada aguanta 10-20 % de troceo equivocado, 91 % de letras; la_abr 86 %). Para confirmar E118 harían falta ~40-60 páginas más (pedir permiso).
 - 2026-12-28: usuario: "Sí adelante dale caña a todo" → 45 páginas más (archive.org, 249 MB) y E118b con 56 páginas: el efecto tras -y y el de las palabras cortas eran
   ruido de medida; con la prueba sin contaminación (con potencia comprobada) no queda nada. El escriba moja ENTRE palabras pero no elige detrás de cuál. E118/E119 siguen en el relevo.
+- 2026-12-28 21:20: usuario: "Para y dime resultados de hoy" → parada: relevo (4523), cola_nomen (7324) y su python (7370; results/nomen.jsonl íntegro, 198 líneas válidas),
+  cadena checo GPU (29491) y SIGINT a su búsqueda (`slots_sur`, checkpoint batch.npz 21:20:43, 16 'running' se retoman), autosave (4245) y vigía (4244); refind (38) / export /
+  auditoría (sin problemas nuevos). La cadena CPU del checo no estaba en marcha (la CPU la ocupaban el nomenclátor y los análisis). AL REANUDAR: vigía, autosave, cadena
+  `checo_gpu` (línea de config/relevo.txt: `scripts/cola.sh …`) y el relevo el ÚLTIMO (relanzará el nomenclátor y, si la CPU está libre, `checo_cpu`).

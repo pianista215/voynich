@@ -1,4 +1,4 @@
-# Auditoría de cobertura (2026-12-27 21:39)
+# Auditoría de cobertura (2026-12-28 21:21)
 
 ## 1. Pendientes sin modelo de lengua
 - ninguno ✅
@@ -6,69 +6,101 @@
 ## 2. Estados incoherentes
 - 'done' sin resultado: 0 ✅
 - resultados con NaN: 6 ❌ [66804, 66984, 75099, 82991, 83031, 129686]
-- 'running' ahora: {'cpu': 16, 'gpu': 16} (≤ 16 por trabajador = 1 lote)
+- 'running' ahora: {'gpu': 16} (≤ 16 por trabajador = 1 lote)
 
 ## 3. Reales sin control encolado (nunca podrían ser hallazgo)
 - ninguno ✅
 
 ## 4. Cobertura de lenguas por campaña
-- alberti: faltan oc, dum, nl_xv, gml, pcd
-- alberti_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- alberti_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- anagram: faltan fr, oc, dum, nl_xv, gml, pcd
-- anagram_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- anagram_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum, nl_xv, gml, pcd
-- anagram_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- anillos: faltan fr, oc, dum, nl_xv, gml, pcd
-- anillos_brutal: faltan oc, dum, nl_xv, gml, pcd
-- anillos_brutal_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- anillos_espacio: faltan oc, dum, nl_xv, gml, pcd
-- anillos_espacio_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- anillos_espacio_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- anillos_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- anillos_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum, nl_xv, gml, pcd
-- anillos_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- aprendido: faltan oc, dum, nl_xv, gml, pcd
-- aprendido_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- aprendido_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- brutal: faltan fr, oc, dum, nl_xv, gml, pcd
-- brutal_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- brutal_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum, nl_xv, gml, pcd
-- brutal_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- comun: faltan oc, dum, nl_xv, gml, pcd
-- comun_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- comun_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- cribs: faltan oc, dum, nl_xv, gml, pcd
-- cribs_anagram: faltan oc, dum, nl_xv, gml, pcd
-- cribs_anagram_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- cribs_anagram_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- cribs_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- cribs_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- explore: faltan oc, dum, nl_xv, gml, pcd
-- explore_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- explore_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- multi: faltan fr, oc, dum, nl_xv, gml, pcd
-- multi_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- multi_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum, nl_xv, gml, pcd
-- multi_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- posicional: faltan fr, oc, dum, nl_xv, gml, pcd
-- posicional_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- posicional_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum, nl_xv, gml, pcd
-- posicional_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- posicional_progresivo: faltan oc, dum, nl_xv, gml, pcd
-- posicional_progresivo_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- posicional_progresivo_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- pum: faltan oc, dum, nl_xv, gml, pcd
-- pum_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- pum_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- slots: faltan oc, dum, nl_xv, gml, pcd
-- slots_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- slots_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
-- transp: faltan oc, dum, nl_xv, gml, pcd
-- transp_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum
-- transp_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd
+- alberti: faltan oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- alberti_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- alberti_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- alberti_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- alberti_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
+- anagram: faltan fr, oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- anagram_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- anagram_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- anagram_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- anagram_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- anagram_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
+- anillos: faltan fr, oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- anillos_brutal: faltan oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- anillos_brutal_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- anillos_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- anillos_espacio: faltan oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- anillos_espacio_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- anillos_espacio_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- anillos_espacio_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- anillos_espacio_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
+- anillos_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- anillos_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- anillos_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- anillos_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
+- aprendido: faltan oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- aprendido_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- aprendido_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- aprendido_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- aprendido_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
+- brutal: faltan fr, oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- brutal_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- brutal_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- brutal_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- brutal_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- brutal_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
+- comun: faltan oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- comun_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- comun_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- comun_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- comun_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
+- cribs: faltan oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- cribs_anagram: faltan oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- cribs_anagram_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- cribs_anagram_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- cribs_anagram_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- cribs_anagram_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
+- cribs_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- cribs_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- cribs_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- cribs_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
+- explore: faltan oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- explore_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- explore_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- explore_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- explore_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
+- multi: faltan fr, oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- multi_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- multi_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- multi_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- multi_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- multi_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
+- posicional: faltan fr, oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- posicional_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- posicional_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- posicional_fr: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- posicional_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- posicional_progresivo: faltan oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- posicional_progresivo_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- posicional_progresivo_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- posicional_progresivo_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- posicional_progresivo_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
+- posicional_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
+- pum: faltan oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- pum_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- pum_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- pum_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- pum_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
+- slots: faltan oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- slots_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- slots_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- slots_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- slots_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
+- transp: faltan oc, dum, nl_xv, gml, pcd, cs_old, fnhd, vec
+- transp_checo: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, fnhd, vec
+- transp_flandes: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, cs_old, fnhd, vec
+- transp_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
+- transp_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
 
-## 5. Casi hallazgos (≥ mitad de un umbral, word_z ≥ 1): 1150
+## 5. Casi hallazgos (≥ mitad de un umbral, word_z ≥ 1): 1210
 Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbral.
 
 | job | campaña | página | esquema | dir | lengua | modo | pos/crib | ΔL | Δwz | wz | largas | inicio |
@@ -96,6 +128,7 @@ Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbr
 | #98469 | transp | f58v | glyph | rev | it | mono p1 | none/none | +0.143 | +4.0 | 2.0 | 2 | `arenbrdirbaqpiaatuelarselocoepdilobnelerenelaioselelolielarsiecosaroli` |
 | #106848 | pum | f105r | glyph | wordrev | gp | homo p1 | none/none | +0.052 | +4.9 | 3.7 | 5 | `eraauaessenrrmeosseodraaarrouserrouiassuoooserrioetieenseeosesseiueuee` |
 | #146422 | pum_flandes | f105r | eva | rev | gml | homo p1 | none/none | +0.164 | +3.7 | 2.1 | 3 | `tunesdedaeesdestetununseseeteinuneuenesdertalnnnnrenunuederedeineundal` |
+| #145123 | transp_flandes | f105r | glyph | rev | pcd | homo p1 | none/none | +0.072 | +4.6 | 2.5 | 2 | `euenaintietantseartteiaittenuiseuendienaieesaienoiseueseeraienaittenes` |
 | #67398 | anillos_espacio | f111r | eva | rev | gl_pt_xv | mono p2 | esp:alt:e3/none | +0.439 | +0.9 | 1.3 | 0 | `xhwnahoxhwzmscessandadmsbaowzyxbxaoowinuyxpknkwaoowxsfnapaogpqogaesffn` |
 | #134377 | explore_flandes | f58r | eva | fwd | pcd | homo p1 | none/none | +0.023 | +5.1 | 1.5 | 2 | `lesuienaesieauieetesenuieuieauiensieneetenetenstsietenesulieenuilesuie` |
 | #61249 | anillos | f105r | glyph | fwd | gp | mono p3 | alt:e2/none | +0.388 | +1.4 | 1.1 | 5 | `assitanoyreduurepassirpouuurxanasxlassiouutrassianetrtquuxrurouurnassi` |
@@ -111,7 +144,6 @@ Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbr
 | #22619 | pum | f111r | glyph | fwd | osp_xv | homo p1 | none/none | +0.058 | +4.5 | 2.7 | 3 | `ralniuiiamomonseuluueruicesacousnaauersresaeetilunsresaeeuesosleaauein` |
 | #99642 | transp | f105r | glyph_i | rev | la_rit | homo p1 | none/none | +0.014 | +4.9 | 4.3 | 2 | `misumisetineelsainemtuemcumanemiaetiinemtremtumaessaeminatiniuemutumeb` |
 | #17947 | pum | f58r | eva | fwd | gp | homo p1 | none/none | +0.018 | +4.9 | 4.6 | 4 | `auranporaparosauenaroraparanranosenoeneratenudronaraeureuensenseunarad` |
-| #101806 | pum | f58v | eva | rev | osp_xv | homo p1 | none/none | +0.059 | +4.4 | 4.2 | 4 | `raadteseedoerdansddiadcaasellaecermaereoieuttaerarealeiaualadireemeuel` |
-| #146895 | pum_flandes | f105r | glyph | wordrev | nl_xv | homo p1 | none/none | +0.144 | +3.5 | 2.8 | 8 | `stterndasteenreettesenrsteeeneneneseedeeaneeneneteeneeeueneeneendnrtnd` |
+| #145840 | transp_flandes | f111r | glyph | rev | pcd | mono p1 | none/none | +0.144 | +3.6 | 1.2 | 3 | `ncurairaiumasanpoulhanncncmanpclgtsaouranniuidetlanncaetrancdstdreannc` |
 
 **Problemas de cobertura: 6**

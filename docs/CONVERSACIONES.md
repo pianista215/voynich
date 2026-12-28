@@ -667,3 +667,5 @@ manifiesto).
   todo y ponlo a la cola para cuando acabe lo actual" → E118 (recargas × palabras; relevo `cpu|recargas` tras el nomenclátor; primer resultado: indicio débil tras
   palabras en -y, p 0,03 con letra alta / 0,12 sin ella; las recargas caen entre palabras, no dentro) y E119 (cifra apilada; relevo `cpu|apilada` tras E117;
   control: agrupada aguanta 10-20 % de troceo equivocado, 91 % de letras; la_abr 86 %). Para confirmar E118 harían falta ~40-60 páginas más (pedir permiso).
+- 2026-12-28: usuario: "Sí adelante dale caña a todo" → 45 páginas más (archive.org, 249 MB) y E118b con 56 páginas: el efecto tras -y y el de las palabras cortas eran
+  ruido de medida; con la prueba sin contaminación (con potencia comprobada) no queda nada. El escriba moja ENTRE palabras pero no elige detrás de cuál. E118/E119 siguen en el relevo.

@@ -40,7 +40,8 @@ sys.path.insert(0, str(RAIZ)); sys.path.insert(0, str(RAIZ / "scripts/analisis")
 from voynich.gpu.safety import CpuGuard  # noqa: E402
 
 OUT = RAIZ / "results/imagenes"
-DATOS = OUT / "recargas_datos.json"
+SUF = "_ampliado" if "--ampliado" in sys.argv else ""      # E118b: 56 páginas (scripts/analisis/ampliado.py)
+DATOS = OUT / f"recargas{SUF}_datos.json"
 
 FINALES = [("dy", r"dy$"), ("y", r"y$"), ("n", r"(i+n|n)$"), ("l", r"l$"), ("r", r"r$"), ("m", r"m$"), ("s", r"s$")]
 PRINCIPIOS = [("qo", r"^qo"), ("ch", r"^c[th]?h"), ("sh", r"^sh"), ("o", r"^o"), ("d", r"^d"), ("kt", r"^[kt]"), ("pf", r"^[pf]"),
@@ -58,13 +59,18 @@ def clase(w: str, tabla) -> str:
 def extrae(guard) -> dict:
     import pluma as P
     from voynich.limpia import primeras
-    pal = json.load(open(OUT / "palabras.json"))["paginas"]
+    pal = json.load(open(OUT / f"palabras{SUF}.json"))["paginas"]
     gl = defaultdict(list)
-    for g in json.load(open(OUT / "glifos.json"))["glifos"]:
+    for g in json.load(open(OUT / f"glifos{SUF}.json"))["glifos"]:
         gl[(g["folio"], g["linea"])].append(g)
     prim = primeras()
     datos = {}
-    for ruta in P.VMS:
+    if SUF:
+        import ampliado
+        rutas = [RAIZ / f"data/raw/imagenes/ia_fhd/{f}.jpg" for f in ampliado.FOLIOS if f in pal]
+    else:
+        rutas = P.VMS
+    for ruta in rutas:
         f = ruta.stem; t = time.time()
         perf, hcu = P.perfiles(ruta)
 
@@ -114,11 +120,29 @@ def residuos(datos: dict) -> dict:
             else:
                 esp = glob
             w["r"] = w["v"] - esp
+    # ruido de medida según el ANCHO de la palabra (una palabra corta se mide con menos píxeles y salta más: sin esto las palabras cortas
+    # o raras "recargaban" más por puro ruido, visto con 56 páginas): sd robusta del residuo (frente a la mediana de su línea) por decil de ancho
+    todas = [w for D in datos.values() for w in D["palabras"] if w.get("r") is not None]
+    for D in datos.values():
+        lin = defaultdict(list)
+        for w in D["palabras"]:
+            if w.get("r") is not None:
+                lin[w["img"]].append(w["r"])
+        med = {k: float(np.median(v)) for k, v in lin.items()}
+        for w in D["palabras"]:
+            if w.get("r") is not None:
+                w["dev"] = w["r"] - med[w["img"]]
+    an = np.array([w["x1"] - w["x0"] for w in todas], float)
+    cortes = np.quantile(an, np.linspace(0, 1, 11)[1:-1])
+    b = np.searchsorted(cortes, an)
+    sd = {k: 1.4826 * float(np.median(np.abs([todas[i]["dev"] for i in np.where(b == k)[0]]))) for k in range(10)}
+    for w, k in zip(todas, b):
+        w["s"] = sd[int(k)]
     return datos
 
 
 # ------------------------------------------------------------------ pares de palabras seguidas y recargas
-def pares(datos: dict, sin_parr=False, campo="r") -> list[dict]:
+def pares(datos: dict, sin_parr=False, campo="r", estandar=True) -> list[dict]:
     """Pares (palabra i, palabra i+1) SEGUIDAS en la misma línea de la imagen, las dos bien colocadas (ok). Con la tinta gastada desde
     la última recarga detectada (glifos) para estratificar."""
     out = []
@@ -135,7 +159,7 @@ def pares(datos: dict, sin_parr=False, campo="r") -> list[dict]:
                     continue
                 if sin_parr and (a["parr"] or b["parr"]):
                     continue
-                d = b[campo] - a[campo]
+                d = (b[campo] - a[campo]) / (np.hypot(a["s"], b["s"]) if estandar else 1.0)
                 dif_pag.append(d)
                 pos = "2a" if a["n"] == 1 else ("ult" if b["n"] == len(ws) else "medio")
                 cand.append(dict(f=f, li=li, d=d, pos=pos, fin=clase(a["w"], FINALES), ini=clase(b["w"], PRINCIPIOS),
@@ -158,6 +182,45 @@ def pares(datos: dict, sin_parr=False, campo="r") -> list[dict]:
         for c in xs:
             c["g3"] = int(np.searchsorted(q, c["gasto"], side="right"))
     return out
+
+
+def pares_salto(datos: dict, sin_parr=False) -> tuple[list[dict], list[dict]]:
+    """Prueba SIN contaminación por la palabra clasificada: para el FINAL de a se mide la subida de a-1 a b (a no entra en la resta); para el
+    PRINCIPIO de b, de a a b+1 (b no entra). Una recarga justo tras a cae dentro de las dos ventanas; la forma de la palabra clasificada no
+    puede crear saltos falsos."""
+    fin, ini = [], []
+    for f, D in datos.items():
+        lin = defaultdict(list)
+        for w in D["palabras"]:
+            lin[w["img"]].append(w)
+        cf, ci = [], []
+        for li in sorted(lin):
+            ws = sorted(lin[li], key=lambda w: w["n"])
+            ok = lambda w: w["ok"] and w.get("r") is not None and not (sin_parr and w["parr"])  # noqa: E731
+            for k in range(len(ws) - 1):
+                a, b = ws[k], ws[k + 1]
+                if b["n"] != a["n"] + 1 or not (ok(a) and ok(b)):
+                    continue
+                pos = "2a" if a["n"] == 1 else ("ult" if b["n"] == len(ws) else "medio")
+                if k >= 1 and ws[k - 1]["n"] == a["n"] - 1 and ok(ws[k - 1]):
+                    z = ws[k - 1]
+                    cf.append(dict(f=f, pos=pos, d=(b["r"] - z["r"]) / np.hypot(b["s"], z["s"]), fin=clase(a["w"], FINALES), largo=len(a["glifos"]) or len(a["w"])))
+                if k + 2 < len(ws) and ws[k + 2]["n"] == b["n"] + 1 and ok(ws[k + 2]):
+                    c = ws[k + 2]
+                    ci.append(dict(f=f, pos=pos, d=(c["r"] - a["r"]) / np.hypot(c["s"], a["s"]), ini=clase(b["w"], PRINCIPIOS), largo=len(a["glifos"]) or len(a["w"])))
+        for cand, out in ((cf, fin), (ci, ini)):
+            if not cand:
+                continue
+            thr = 2.5 * float(np.median(np.abs([c["d"] for c in cand])))
+            gasto = 0
+            for c in cand:
+                c["J"] = c["d"] > thr; c["gasto"] = gasto
+                gasto = 0 if c["J"] else gasto + c["largo"]
+            q = np.quantile([c["gasto"] for c in cand], [1 / 3, 2 / 3])
+            for c in cand:
+                c["g3"] = int(np.searchsorted(q, c["gasto"], side="right"))
+            out += cand
+    return fin, ini
 
 
 def chi2(J, lab):
@@ -278,8 +341,28 @@ def inyecta(datos: dict, rng, A: float, cada: float, criterio) -> dict:
     return D2
 
 
+def residuos_s(D2: dict) -> dict:
+    """Tras inyectar: recalcula la sd de ruido por ancho (igual que residuos, sin tocar r)."""
+    todas = [w for D in D2.values() for w in D["palabras"] if w.get("r") is not None]
+    for D in D2.values():
+        lin = defaultdict(list)
+        for w in D["palabras"]:
+            if w.get("r") is not None:
+                lin[w["img"]].append(w["r"])
+        med = {k: float(np.median(v)) for k, v in lin.items()}
+        for w in D["palabras"]:
+            if w.get("r") is not None:
+                w["dev"] = w["r"] - med[w["img"]]
+    an = np.array([w["x1"] - w["x0"] for w in todas], float)
+    b = np.searchsorted(np.quantile(an, np.linspace(0, 1, 11)[1:-1]), an)
+    sd = {k: 1.4826 * float(np.median(np.abs([todas[i]["dev"] for i in np.where(b == k)[0]]))) for k in range(10)}
+    for w, k in zip(todas, b):
+        w["s"] = sd[int(k)]
+    return D2
+
+
 def controles(datos: dict, nperm: int, reps=6) -> dict:
-    base = pares(datos)
+    base = pares(datos, estandar=False)              # amplitud en unidades de oscuridad (la inyección se suma a r)
     med = float(np.median([abs(c["d"]) for c in base]))
     out = {"mediana_dif": round(med, 2)}
     fin = lambda j, ng: j == ng - 1  # noqa: E731
@@ -287,13 +370,15 @@ def controles(datos: dict, nperm: int, reps=6) -> dict:
                       ("tras_n", lambda w, j, ng, r: fin(j, ng) and clase(w["w"], FINALES) == "n"),
                       ("azar", lambda w, j, ng, r: fin(j, ng) and r.random() < 0.4)):
         for k in (1.5, 3.0, 4.5):
-            ps = []
+            ps, pss = [], []
             for rep in range(reps):
                 rng = np.random.default_rng([rep, int(k * 10)])
-                D2 = inyecta(datos, rng, k * med, 9.0, crit)
+                D2 = residuos_s(inyecta(datos, rng, k * med, 9.0, crit))
                 ps.append(prueba(pares(D2), "fin", nperm=nperm // 4, seed=rep)["p"])
-            out[f"{nom}/A{k}"] = {"p": ps, "detecta_p01": round(float(np.mean(np.array(ps) < 0.01)), 2)}
-            print(f"  control {nom} A={k}×mediana: p {ps}", flush=True)
+                pss.append(prueba(pares_salto(D2)[0], "fin", nperm=nperm // 4, seed=rep)["p"])
+            out[f"{nom}/A{k}"] = {"p": ps, "detecta_p01": round(float(np.mean(np.array(ps) < 0.01)), 2),
+                                  "p_salto": pss, "detecta_salto_p01": round(float(np.mean(np.array(pss) < 0.01)), 2)}
+            print(f"  control {nom} A={k}×mediana: p {ps} | sin contaminación {pss}", flush=True)
     return out
 
 
@@ -309,9 +394,11 @@ def calibra(datos: dict, med: float, reps=20, nperm=200) -> dict:
             for w in P["palabras"]:
                 lin[w["img"]].append(w)
             for ws in lin.values():
-                rs = [ws[i]["r"] for i in rng.permutation(len(ws))]
-                for w, r in zip(ws, rs):
-                    w["r"] = r
+                ws = [w for w in ws if w.get("r") is not None]
+                orden = rng.permutation(len(ws))
+                rs = [(ws[i]["r"], ws[i]["s"]) for i in orden]
+                for w, (r, sd) in zip(ws, rs):
+                    w["r"], w["s"] = r, sd
         ps0.append(prueba(pares(D), "fin", nperm=nperm, seed=rep)["p"])
         D2 = inyecta(D, rng, 3 * med, 9.0, lambda w, j, ng, r: j == ng - 1 and r.random() < 0.4)
         ps.append(prueba(pares(D2), "fin", nperm=nperm, seed=rep)["p"])
@@ -322,12 +409,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--datos", action="store_true", help="recalcula la oscuridad (caro)")
     ap.add_argument("--perm", type=int, default=2000)
+    ap.add_argument("--ampliado", action="store_true", help="E118b: las 56 páginas de scripts/analisis/ampliado.py")
     a = ap.parse_args()
     cfg = yaml.safe_load((RAIZ / "config/search.yaml").read_text())
     guard = CpuGuard(cfg.get("cpu_safety"), aux=True)
     datos = extrae(guard) if a.datos or not DATOS.exists() else json.loads(DATOS.read_text())
     datos = residuos(datos)
-    res = {}
+    res = {"paginas": len(datos), "folios": list(datos)}
     # comprobación: las primeras palabras de párrafo empiezan por letra alta
     pp = [w["w"] for D in datos.values() for w in D["palabras"] if w["parr"]]
     res["primeras_parrafo"] = {"n": len(pp), "con_letra_alta": round(sum(w[:1] in "ptkf" for w in pp) / max(len(pp), 1), 2)}
@@ -336,12 +424,19 @@ def main():
     for sin in (False, True):
         P = pares(datos, sin_parr=sin)
         k = "sin_letra_alta" if sin else "con_letra_alta"
-        res[k] = {"T1_final": prueba(P, "fin", a.perm), "T1b_principio": prueba(P, "ini", a.perm, seed=1),
+        Pb = pares(datos, sin_parr=sin, estandar=False)
+        res[k] = {"T1_final_bruto": prueba(Pb, "fin", a.perm, seed=5), "T1c_largo_bruto": prueba([dict(c, L=min(c["largo"], 7) // 2) for c in Pb], "L", a.perm, seed=6),
+                  "T1_final": prueba(P, "fin", a.perm), "T1b_principio": prueba(P, "ini", a.perm, seed=1),
                   "T1c_largo": prueba([dict(c, L=min(c["largo"], 7) // 2) for c in P], "L", a.perm, seed=2),
                   "T1d_posicion": {p: [int(sum(c["J"] for c in P if c["pos"] == p)), sum(1 for c in P if c["pos"] == p)] for p in ("2a", "medio", "ult")}}
+        Fs, Is = pares_salto(datos, sin_parr=sin)
+        res[k]["T1s_final_salto"] = prueba(Fs, "fin", a.perm, seed=3); res[k]["T1s_principio_salto"] = prueba(Is, "ini", a.perm, seed=4)
+        for tn in ("T1s_final_salto", "T1s_principio_salto"):
+            r = res[k][tn]
+            print(f"{k} {tn}: n {r['n']} recargas {r['recargas']} chi² {r['chi2']} (nulo {r['nulo']} ± {r['nulo_sd']}) z {r['z']} p {r['p']}", flush=True)
         S = glifos_saltos(datos, sin_parr=sin)
         res[k]["T2_tipo"] = asim_saltos(S, "tipo"); res[k]["T2_sub"] = asim_saltos(S, "sub")
-        for tn in ("T1_final", "T1b_principio", "T1c_largo"):
+        for tn in ("T1_final_bruto", "T1c_largo_bruto", "T1_final", "T1b_principio", "T1c_largo"):
             r = res[k][tn]
             print(f"{k} {tn}: n {r['n']} recargas {r['recargas']} chi² {r['chi2']} (nulo {r['nulo']} ± {r['nulo_sd']}) z {r['z']} p {r['p']}", flush=True)
         print(f"{k} T2: {res[k]['T2_tipo']}", flush=True)
@@ -361,17 +456,18 @@ def main():
                   {x: v.get("asim") for x, v in res[f"control_T2_{nom}_A{k}"]["sub"].items()}, flush=True)
     res["control_negativo_T1"] = calibra(datos, med)
     print("control negativo T1 (fracción p < 0,05; debe ser ~0,05):", res["control_negativo_T1"], flush=True)
-    (OUT / "recargas.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    (OUT / f"recargas{SUF}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
     escribe_md(res)
 
 
 def escribe_md(res: dict):
     L = ["# E118 · ¿Dónde se para el escriba? Recargas de pluma frente a las palabras", "",
-         "Generado por `scripts/analisis/recargas.py` (9 páginas de alta resolución). Recarga = subida de oscuridad entre palabras seguidas",
+         f"Generado por `scripts/analisis/recargas.py` ({res.get('paginas', 9)} páginas de alta resolución). Recarga = subida de oscuridad entre palabras seguidas",
          "> 2,5 × mediana (oscuridad corregida por la forma de los glifos). p por permutación dentro de página × posición × tinta gastada.", ""]
     for k in ("con_letra_alta", "sin_letra_alta"):
         L.append(f"## {k.replace('_', ' ')}")
-        for tn, tit in (("T1_final", "final de la palabra anterior"), ("T1b_principio", "principio de la siguiente"), ("T1c_largo", "largo de la anterior (glifos//2)")):
+        for tn, tit in (("T1_final_bruto", "SIN corregir el ruido por ancho: final"), ("T1c_largo_bruto", "SIN corregir: largo"), ("T1_final", "final de la palabra anterior"), ("T1b_principio", "principio de la siguiente"), ("T1c_largo", "largo de la anterior (glifos//2)"),
+                        ("T1s_final_salto", "final, SIN contar la propia palabra (a-1 → b)"), ("T1s_principio_salto", "principio, SIN contar la propia palabra (a → b+1)")):
             r = res[k][tn]
             L.append(f"- **{tit}**: {r['recargas']}/{r['n']} recargas · χ² {r['chi2']} (nulo {r['nulo']} ± {r['nulo_sd']}) · z {r['z']} · p {r['p']}")
             L.append("  - " + " · ".join(f"{c} {a}/{b} ({a / max(b, 1):.0%})" for c, (a, b) in r["por_clase"].items()))
@@ -382,14 +478,14 @@ def escribe_md(res: dict):
     L.append("## Controles positivos sintéticos (T1, 6 réplicas; detecta = fracción con p < 0,01)")
     for c, v in res["controles_T1"].items():
         if c != "mediana_dif":
-            L.append(f"- {c}: detecta {v['detecta_p01']} · p {v['p']}")
+            L.append(f"- {c}: detecta {v['detecta_p01']} · p {v['p']} | sin contaminación: detecta {v['detecta_salto_p01']} · p {v['p_salto']}")
     L.append(f"- Control NEGATIVO de T1 (fracción con p < 0,05, debe ser ~0,05): {res['control_negativo_T1']}")
     L.append(f"- T2 con recargas solo entre palabras: {json.dumps(res['control_T2_entre'], ensure_ascii=False)}")
     for c, v in res.items():
         if c.startswith("control_T2_") and c != "control_T2_entre":
             L.append(f"- {c}: {json.dumps(v['tipo'], ensure_ascii=False)}; internas: "
                      + " · ".join(f"{x} {y.get('asim')}" for x, y in v["sub"].items()))
-    (OUT / "recargas.md").write_text("\n".join(L) + "\n")
+    (OUT / f"recargas{SUF}.md").write_text("\n".join(L) + "\n")
 
 
 if __name__ == "__main__":

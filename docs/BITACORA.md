@@ -1630,6 +1630,23 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   las recargas caen entre palabras; ninguna frontera interna destaca. Lectura: indicio DÉBIL (no sobrevive a 3 pruebas × 2 versiones); con 9 páginas solo se ve
   un efecto fuerte. Para confirmarlo harían falta ~40-60 páginas de texto (descarga: pedir permiso). La versión final (2000 permutaciones) la lanza el relevo tras el nomenclátor.
 
+### E118b · Recargas en 56 PÁGINAS (usuario 2026-12-28: "Sí adelante dale caña a todo") · `scripts/analisis/ampliado.py`, `recargas.py --ampliado` → `results/imagenes/palabras_ampliado.json`, `glifos_ampliado.json`, `recargas_ampliado.{json,md}`
+- Descargadas 45 páginas más de archive.org (`voynich-manuscript-fhd`, 249 MB en total; procedencia y sha256 en `results/imagenes/procedencia.md`): recetas f103r-f116r
+  (las 16 que faltaban), biológica f75r-f84v (20) y herbario A (f3r, f6v, f8r, f8v, f17v, f22r, f42r, f42v, f49r) + f1r y f49v ya bajadas. NNN ↔ folio por miniaturas a ojo
+  (135 = f75r … 154 = f84v; 183 = f103r) y por el emparejamiento con ZL. Procesado E99/E100 aparte (no toca palabras.json/glifos.json): recetas 41-51 de ~50 líneas
+  emparejadas, biológica y herbario peor (figuras), 18.919 palabras, 52.697 glifos; anchos real/desplazado r 0,55 / 0,08 (alineación válida).
+- 7.031 pares, 525 recargas (≈ 1 cada 13 palabras). **Trampa encontrada**: las palabras CORTAS o raras "recargaban" más (1 glifo: 14 %, p 0,016) por RUIDO de medida
+  (menos píxeles → saltos mayores). Corregido dividiendo cada salto por la sd de ruido según el ancho (deciles): el efecto del largo desaparece (p 0,69-0,81).
+- Quedaban efectos débiles del final (p 0,024 / 0,036 sin letra alta) y del principio (p 0,012 / 0,004). Prueba SIN contaminación (la palabra clasificada no entra en la
+  resta: final con a-1 → b; principio con a → b+1): **final p 0,46 / 0,41; principio p 0,40 / 0,11** → nada. Potencia de esa prueba (controles sintéticos con la sd
+  recalculada): recargas solo tras `-n` detectadas en 6/6 ya con 1,5× la mediana; solo tras `-y/-dy` (la mitad de las palabras) solo con 4,5× (3×: 1/6).
+  Control negativo calibrado (0-5 % de p < 0,05).
+- Glifos: recargas ENTRE palabras (asimetría +0,09, IC 0,04-0,15), DENTRO nada (−0,003 ± 0,03); ninguna frontera interna destaca (control concentrado tras `qo`:
+  +0,25 / +0,60 detectado).
+- **Conclusión**: el escriba mojaba ENTRE palabras y no dentro (la palabra Voynich es una unidad de escritura, como en E106), pero NO elegía detrás de qué palabra:
+  no hay rastro de fronteras de un texto claro en la tinta. No distingue copiar de cifrar sobre la marcha si la unidad del escriba era la palabra Voynich entera.
+  Lo que no ve: preferencias suaves por una clase muy frecuente (-y/-dy) y recargas repartidas dentro de las palabras.
+
 ### E119 · CIFRA APILADA: agrupada (E117) + otra capa a la vez (usuario 2026-12-28: "Prepáralo todo y ponlo a la cola para cuando acabe lo actual") · `voynich/agrupada.py` (`mal_trocea`), `scripts/agrupada.py --tag _apilada`, `scripts/cola_apilada.sh` → `results/agrupada_apilada*.jsonl`
 - Motivo: cada truco "legible de corrido" se probó SOLO (verboso, nulos, abreviaturas, agrupada…); un lector entrenado aplica dos o tres a la vez. E117 ya junta
   agrupada + homófonos + nulos + nuestra tokenización verbosa; falta: (a) que NUESTRA agrupación de glifos esté MAL (el escriba usa otras unidades), (b) agrupada

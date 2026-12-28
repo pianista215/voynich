@@ -366,7 +366,7 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
   con requisito `state/nomen.ok` (el usuario: esperar a que acabe el nomenclátor). Parar: matar su bash y su python por PID. Al terminar deja `state/silaba.ok`.
 - **Cifra agrupada (E117, 2026-12-28)**: `scripts/cola_agrupada.sh` (CPU 6 hilos, nice; reanudable en `results/agrupada*.jsonl`), en el relevo como `cpu|agrupada`
   detrás de la sílaba por partes (requisito `state/nomen.ok`). Parar: matar su bash y su python por PID. Al terminar deja `state/agrupada.ok`.
-- **Recargas de pluma (E118) y cifra apilada (E119), 2026-12-28**: `cpu|recargas` (`scripts/cola_recargas.sh`, ~5 min, tras el nomenclátor; deja `state/recargas.ok`) y
+- **Recargas de pluma (E118) y cifra apilada (E119), 2026-12-28**: `cpu|recargas` (`scripts/cola_recargas.sh`, ~20 min, 9 y 56 páginas, tras el nomenclátor; deja `state/recargas.ok`) y
   `cpu|apilada` (`scripts/cola_apilada.sh`, CPU 6 hilos, nice, reanudable en `results/agrupada_apilada*.jsonl`; requisito `state/agrupada.ok`; deja `state/apilada.ok`).
   Parar: matar su bash y su python por PID.
 - **Todo script nuevo de CPU lleva `CpuGuard(cfg, aux=True)`** (aux: reanuda a 78 °C, no a 72; encima del KL2 la CPU no baja de ~77 y se quedaba pausado para siempre) (2026-12-24: `ruido_control.py` no lo tenía y con 8 hilos + GPU mantuvo la CPU a 84-86 °C).

@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-28T12:47:27+01:00",
- "commit": "d6b6eacc5a5b8ee096b1c1db6f74572e62352664",
+ "generado": "2026-12-28T13:47:36+01:00",
+ "commit": "76939f5ce2ab112797f3a6fc02a43b120d2a9539",
  "python": "3.10.12",
  "numpy": "2.2.6",
  "cupy": "14.2.0",
@@ -87,6 +87,32 @@
    "chaucer4.txt": {
     "sha256": "51baf8efd2f5bc1a961035fa5bcdd765265636cad5d7b73d4ed0426f66880b35",
     "bytes": 1483694
+   }
+  },
+  "fnhd": {
+   "ackermann_limpio.txt": {
+    "sha256": "88e6932b556c95696da6c0841add21cc063255e986b512433874bce2392d3019",
+    "bytes": 172313
+   },
+   "buch_natur_limpio.txt": {
+    "sha256": "99a325e674556cfaf3b2c7dc894f6d088c50c06ef6cca8e82cd9ce0133c475a2",
+    "bytes": 375541
+   },
+   "narrenschiff_limpio.txt": {
+    "sha256": "da73a222f55c922f2e25e6c37c46b2e2ac769be6aba67d457903b60c5d6b5cf2",
+    "bytes": 253749
+   },
+   "ring_limpio.txt": {
+    "sha256": "a47f4236198fea25965cb5e9b3311a35c85bdfc9580c36a9be678372292fe326",
+    "bytes": 362232
+   },
+   "teufels_netz_limpio.txt": {
+    "sha256": "a86aba7439d357e228181754f64645610f1cfef335f2f02449fc6f3e8a85f976",
+    "bytes": 374615
+   },
+   "wolkenstein_limpio.txt": {
+    "sha256": "dba5a8618ec3693c8a398adcb5bce8c185741b4b154c40a9b638e85a5929e655",
+    "bytes": 248178
    }
   },
   "fr": {
@@ -289,6 +315,28 @@
    "saint_nicolas_limpio.txt": {
     "sha256": "d91ae1ff8a799c5887e5b1a195e03fad17395740eb6ee52e90de753946433a5b",
     "bytes": 40300
+   }
+  },
+  "vec": {
+   "brendani_limpio.txt": {
+    "sha256": "61301632c8d683ea653b25fb4d09ad7683f85adbedfd9e0bf7417494c0dc36f4",
+    "bytes": 173259
+   },
+   "cucina_limpio.txt": {
+    "sha256": "81f72949a1390d7e57a541ff2e50b9d64443bdd2b4569051cf1978fb7c5ef573",
+    "bytes": 64645
+   },
+   "giustinian_limpio.txt": {
+    "sha256": "6c80eac788f8785197510124bbe69e56120ca3884acf70d033667459909506e3",
+    "bytes": 159322
+   },
+   "lio_mazor_limpio.txt": {
+    "sha256": "92a76cf8efaa3690d1f0b357c3246de0ad1ad1aa3680685ff6185378773d775e",
+    "bytes": 41578
+   },
+   "trattati_limpio.txt": {
+    "sha256": "e973e492927523b8c407b929e9189a9c3670d60af2f20b61de51a31145d40cde",
+    "bytes": 143000
    }
   }
  },

@@ -686,4 +686,4 @@ manifiesto).
 - 2026-12-29: usuario: "¿X e Y podrían aparecer en casi todas las palabras para coger solo trocitos de cada palabra? ¿Encaja estadísticamente?" → como fragmentos de un
   texto seguido NO (ligazón 0,00-0,09 frente a 0,21-0,55 con una lengua escondida); pero si cada trocito fuera una palabra entera, la prueba no vale (entre palabras la
   ligazón es ~0 también en las lenguas) → corregida la criba (corchetes solo con la prueba de entropía) y los trocitos de cada palabra van los primeros al ataque con
-  clave, también con lenguas sin vocales. Usuario: "si tuviera muchísimo texto lo encontraríamos con los otros cifrados" → solo si el relleno fuera poco (≲ 15-20 %).
+  clave, también con lenguas sin vocales. Usuario: "si tuviera muchísimo texto lo encontraríamos con los otros cifrados" → probablemente solo si el relleno fuera poco (cifra sin medir); con trocitos de cada palabra el relleno es ~60-65 % y no.

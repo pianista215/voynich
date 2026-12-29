@@ -1659,6 +1659,23 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   con 20 %: 90,6 %, 15,3 → la agrupada AGUANTA una tokenización equivocada. **la_abr f12: grupos 100 %, letras 86,3 % (techo 86,6 %), largas 36,3**; d12: 100 %,
   78,9 %, 28,1. Con troceo equivocado el acierto por glifo baja (86,8 %) solo por los trozos de más: el paso se juzga por la lectura (≥ 90 % de su techo y largas ≥ 8).
 
+### E120 · CAPAS APILADAS: tabla lado-del-texto × lado-de-los-glifos con VALIDACIÓN CRUZADA (usuario 2026-12-29: "¿Cómo vas a combinar los cifrados fáciles?" → "Muy bien adelante") · `voynich/derivadas.py` (`construye_sv`), `voynich/agrupada.py` (`cv`), `scripts/agrupada.py` (`bloques`), `scripts/cola_e120.sh` → `results/agrupada_e120*.jsonl`
+- Idea: cada truco fácil es una transformación del CORPUS (abreviar, quitar vocales, agrupar letras: lengua derivada) o de la TRANSCRIPCIÓN (unidad = glifo /
+  verbosa / aprendida, variantes fundidas k=t ch=sh l=r a=o e+, letra alta, dirección); el mismo motor de clave única (homófonos + nulos) y la lectura Viterbi
+  sirven para cualquier casilla. E117 = agrupada; E119 = agrupada × abreviada × troceo equivocado; E120 = SIN VOCALES (19 lenguas + latín/francés abreviados) ×
+  agrupada × glyph^/verbose/apr_todo × B/A × fwd/rev/wordrev, + variantes fundidas y sin letra alta (fwd).
+- Lenguas derivadas nuevas: `<l>_sv` de nl_xv, gml, pcd, cs_old, fnhd, vec y `la_abr_sv`, `fr_abr_sv` (techos −4,08…−4,31).
+- **Validación cruzada** (nueva, también para E117 y E119, que aún no habían arrancado): bloques de 50 palabras (~5 líneas), 1 de cada 5 apartado; la clave se aprende
+  con los otros 4 (corte entre bloques) y se LEE el apartado sin tocarla: `largas_test` y `delta_largas_test` frente a los mismos controles (wshuf y markov troceados
+  igual). Lo que solo da palabras en lo aprendido es sobreajuste. `--sin-cv` lo desactiva.
+- Control positivo con validación cruzada (1 semilla, 50.000 iteraciones, apartado / aprendido / techo de letras; largas apartado y del original):
+  la d12 91,7 / 91,1 / 91,5 %, 29,3 (orig. 29,8); la_sv d12 97,1 %, 17,3 (11,0); la_sv f12 70,6 %, 11,3; la_abr_sv d12 94,2 %, 9,2 (11,7); cs_old_sv d12 93,0 %, 6,4 (5,5);
+  it_sv d10 90,9 %, 8,4 (6,5). Grupos 100 % en todos. Sin vocales hay pocas palabras largas incluso en el original → criterio de paso: largas ≥ min(8, ½ del original).
+- Prueba real (verbose/B/fwd/la_sv_gd12): 20 s por configuración con sus dos controles (no 160 s como se estimó para E117) → E117 y E119 también serán mucho más cortos.
+  Sin señal en esa casilla (largas 2,4 / apartado 3,7 frente a controles 2,2 / 3,9).
+- Cola: `cpu|e120` detrás de E119; controles (la_sv, it_sv, cs_old_sv, fnhd_sv, la_abr_sv × f/d × 14/12/10, con validación cruzada) → solo lo que pasa → ~2.300 + ~1.500
+  configuraciones (~20 h).
+
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.

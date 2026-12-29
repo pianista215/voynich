@@ -54,6 +54,17 @@ def construye() -> None:
             _guarda(f"{l}_abr", langmodel.build(ROOT / "data/lang" / f"{l}_abr", tx[1::2] + tx[0::2]))
 
 
+def construye_sv(lids: list[str]) -> None:
+    """E120: versión SIN VOCALES de cualquier lengua con corpus (las que falten; también derivadas: la_abr -> la_abr_sv)."""
+    for lid in lids:
+        d = ROOT / "data/lang" / f"{lid}_sv"
+        if (d / "model.npz").exists():
+            continue
+        ws = (ROOT / "data/lang" / lid / "corpus.txt").read_text().split()
+        sv = [w for w in (re.sub("[aeiouy]", "", w) for w in ws) if w]
+        _guarda(f"{lid}_sv", langmodel.build(d, [" ".join(sv)]))
+
+
 def _guarda(lid, st):
     (ROOT / "data/lang" / lid / "stats.json").write_text(json.dumps(st, indent=1))
     print(f"[{lid}] {st['n_words']} palabras, {st['n_letters']} letras, techo {st['ceiling']:.3f} suelo {st['floor']:.3f}", flush=True)

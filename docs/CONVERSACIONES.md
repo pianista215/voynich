@@ -674,3 +674,7 @@ manifiesto).
   auditoría (sin problemas nuevos). La cadena CPU del checo no estaba en marcha (la CPU la ocupaban el nomenclátor y los análisis). AL REANUDAR: vigía, autosave, cadena
   `checo_gpu` (línea de config/relevo.txt: `scripts/cola.sh …`) y el relevo el ÚLTIMO (relanzará el nomenclátor y, si la CPU está libre, `checo_cpu`).
 - 2026-12-29 10:37: usuario: "Seguimos" → reanudado (CUDA OK tras reiniciar): vigía, autosave, cadena `checo_gpu`, relevo el último; el relevo relanzó el nomenclátor y `checo_cpu` (10:43).
+- 2026-12-29: usuario: "¿Cómo vas a combinar los diferentes cifrados fáciles para ver si sale algo?" → tabla: trucos del lado del texto (abreviar, sin vocales, agrupar
+  letras = lenguas derivadas) × trucos del lado de los glifos (unidad, variantes fundidas, letra alta, dirección), mismo motor; control positivo por casilla, palabras
+  largas como criterio y VALIDACIÓN CRUZADA nueva. Usuario: "Muy bien adelante" → E120 al relevo detrás de E119 (~20 h; 20 s por configuración); la validación
+  cruzada también para E117 y E119.

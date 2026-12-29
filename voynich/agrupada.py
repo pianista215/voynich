@@ -223,7 +223,7 @@ def mal_trocea(seq, pos, truth, tokerr, rng):
     return np.array(out, np.int32), np.array(op), truth
 
 
-def control(lang="la", fam="f", K=12, n=60000, nhom=34, nnul=6, frac=0.2, noise=0.02, seed=1, tokerr=0.0, **kw) -> dict:
+def control(lang="la", fam="f", K=12, n=60000, nhom=34, nnul=6, frac=0.2, noise=0.02, seed=1, tokerr=0.0, cv=False, **kw) -> dict:
     """Texto no visto de `lang` -> grupos -> homofónico de `nhom` glifos + `nnul` nulos (como nulos.control). Se resuelve con la
     lengua derivada y se LEE con Viterbi en la lengua original. acierto_grupo: glifo -> grupo; acierto_letra: lectura frente al
     texto original; largas: palabras reales de >= 6 letras por 1000 letras (E114) en la lectura."""
@@ -248,25 +248,33 @@ def control(lang="la", fam="f", K=12, n=60000, nhom=34, nnul=6, frac=0.2, noise=
     if tokerr > 0:
         seq, pos, truth = mal_trocea(seq, pos, truth, tokerr, rng)
     seq[rng.random(len(seq)) < noise] = -1
-    res = nulos.solve(seq, len(truth), lm, seed=seed, **kw)
-    s = seq[seq >= 0]
+    # E120: validación cruzada: la clave se aprende con el 80 % inicial y se LEE el 20 % final sin tocarla (cv=True)
+    cut = int(len(seq) * 0.8) if cv else len(seq)
+    res = nulos.solve(seq[:cut], len(truth), lm, seed=seed, **kw)
+    s = seq[:cut][seq[:cut] >= 0]
     sc, key = res[0]
     acc_g = float((key[s] == truth[s])[truth[s] != MAL].mean())
-    # lectura: grupos del texto descifrado (sin nulos; los cortes -1 se quitan, como en un texto continuo)
-    keep = (seq >= 0)
-    g = key[seq[keep]]
-    ok = g < nulos.NUL
-    gseq = g[ok].astype(int)
-    leido = lee(gseq, lang, grs).replace("·", "")
-    # acierto por posición: la lectura de cada glifo conservado frente a la letra original que lo produjo (los nulos
-    # verdaderos leídos como letra no cuentan)
-    pk = pos[keep][ok]
-    sel = pk >= 0
-    acc_l = float(np.mean(np.array(list(leido))[sel] == np.array([A[x] for x in letras[pk[sel]]]))) if sel.any() else 0.0
+
+    def lectura(sq, ps):
+        """grupos del texto descifrado (sin nulos; los cortes -1 se quitan, como en un texto continuo) -> lectura y acierto por
+        posición (la lectura de cada glifo conservado frente a la letra original que lo produjo; los nulos verdaderos no cuentan)"""
+        keep = sq >= 0
+        g = key[sq[keep]]
+        ok = g < nulos.NUL
+        leido = lee(g[ok].astype(int), lang, grs).replace("·", "")
+        pk = ps[keep][ok]
+        sel = pk >= 0
+        acc = float(np.mean(np.array(list(leido))[sel] == np.array([A[x] for x in letras[pk[sel]]]))) if sel.any() else 0.0
+        return leido, acc
+    leido, acc_l = lectura(seq[cut:], pos[cut:]) if cv else lectura(seq, pos)
     verdad = lee(m[letras], lang, grs)          # techo de la lectura: Viterbi sobre los grupos verdaderos
     acc_techo = float(np.mean([a == b for a, b in zip(verdad, "".join(A[x] for x in letras))]))
-    return {"lengua": lang, "fam": fam, "K": K, "tokerr": tokerr, "grupos": grs, "sc": [round(a, 4) for a, _ in res],
-            "acierto_grupo": round(acc_g, 3), "acierto_letra": round(acc_l, 3), "techo_lectura": round(acc_techo, 3),
-            "largas": round(silaba.largas_por_1000(leido, lang), 1), "largas_techo": round(silaba.largas_por_1000(verdad, lang), 1),
-            "largas_original": round(silaba.largas_por_1000("".join(A[x] for x in letras), lang), 1),
-            "leido": leido[:160], "original": "".join(A[x] for x in letras)[:160]}
+    out = {"lengua": lang, "fam": fam, "K": K, "tokerr": tokerr, "cv": cv, "grupos": grs, "sc": [round(a, 4) for a, _ in res],
+           "acierto_grupo": round(acc_g, 3), "acierto_letra": round(acc_l, 3), "techo_lectura": round(acc_techo, 3),
+           "largas": round(silaba.largas_por_1000(leido, lang), 1), "largas_techo": round(silaba.largas_por_1000(verdad, lang), 1),
+           "largas_original": round(silaba.largas_por_1000("".join(A[x] for x in letras), lang), 1),
+           "leido": leido[:160], "original": "".join(A[x] for x in letras)[:160]}
+    if cv:
+        tr, acc_tr = lectura(seq[:cut], pos[:cut])
+        out["acierto_letra_train"], out["largas_train"] = round(acc_tr, 3), round(silaba.largas_por_1000(tr, lang), 1)
+    return out

@@ -21,7 +21,8 @@ for x in (json.loads(l) for l in f.read_text().splitlines()) if f.exists() else 
         continue
     # con troceo equivocado (E119) el acierto por glifo baja solo por los trozos de más (deberían ser nulos): se juzga por la LECTURA (≥ 90 % de su techo)
     rec = x["acierto_grupo"] >= 0.9 if not x.get("tokerr") else x["acierto_letra"] >= 0.9 * x["techo_lectura"]
-    casos[(x["fam"], x["K"])].append(rec and x["largas"] >= 8)
+    # largas: ≥ 8 por 1000, o ≥ la mitad de las del texto original si la lengua tiene pocas (sin vocales: 5-11 en el original)
+    casos[(x["fam"], x["K"])].append(rec and x["largas"] >= min(8, 0.5 * x.get("largas_original", 16)))
 ok = sorted({k for k, v in casos.items() if sum(v) > len(v) / 2})
 fams = sorted({fam for fam, _ in ok})
 ks = sorted({K for _, K in ok}, reverse=True)

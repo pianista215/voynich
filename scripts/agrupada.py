@@ -33,12 +33,32 @@ ap.add_argument("--threads", type=int, default=6)
 ap.add_argument("--iters", type=int, default=50_000)
 ap.add_argument("--max-n", type=int, default=60_000)
 ap.add_argument("--control-langs", default="la,it,gmh,cs_old")
+ap.add_argument("--cv-control", action="store_true", help="E120: control positivo con validación cruzada (lee el 20 %% apartado)")
 ap.add_argument("--tokerr", default="0", help="E119: fracciones de troceo equivocado en el control, p.ej. 0.1,0.2")
+ap.add_argument("--sin-cv", action="store_true", help="sin validación cruzada (por defecto: clave con el 80 %%, se lee el 20 %% apartado)")
 ap.add_argument("--tag", default="", help="E119: '_apilada' -> results/agrupada_apilada_control.jsonl y agrupada_apilada*.jsonl")
 a = ap.parse_args()
 cfg = yaml.safe_load((ROOT / "config/search.yaml").read_text())
 guard = CpuGuard(cfg.get("cpu_safety"), aux=True)
 LANGS, FAMS, KS = a.langs.split(","), a.fams.split(","), [int(k) for k in a.ks.split(",")]
+
+
+def bloques(wsx, B=50):
+    """Validación cruzada: bloques de B palabras seguidas (~5 líneas); 1 de cada 5 se aparta para LEER con la clave aprendida en los
+    otros 4. Corte (-1) entre bloques para no inventar vecindades."""
+    tr, te = [], []
+    for b in range(0, len(wsx), B):
+        dst = te if (b // B) % 5 == 4 else tr
+        dst.extend(wsx[b:b + B]); dst.append(np.array([-1], np.int32))
+    return np.concatenate(tr).astype(np.int32), np.concatenate(te).astype(np.int32)
+
+
+def trocea(flat, lens):
+    """Corta una secuencia plana en 'palabras' con los largos dados (control markov con la misma estructura de bloques)."""
+    out, i = [], 0
+    for L in lens:
+        out.append(np.asarray(flat[i:i + L], np.int32)); i += L
+    return out
 
 
 def para():
@@ -52,11 +72,11 @@ if a.controles:
     CASOS = [(lang, fam, K, seed, te) for lang in a.control_langs.split(",") for te in map(float, a.tokerr.split(","))
              for fam in FAMS for K in KS for seed in (1, 2)]
     for lang, fam, K, seed, te in CASOS:
-        cid = f"{lang}/{fam}{K}/s{seed}" + (f"/te{te}" if te else "")
+        cid = f"{lang}/{fam}{K}/s{seed}" + (f"/te{te}" if te else "") + ("/cv" if a.cv_control else "")
         if cid in done:
             continue
         para(); t = time.time()
-        r = g.control(lang, fam, K, seed=seed, threads=a.threads, iters=a.iters, tokerr=te)
+        r = g.control(lang, fam, K, seed=seed, threads=a.threads, iters=a.iters, tokerr=te, cv=a.cv_control)
         r["id"], r["s"] = cid, round(time.time() - t)
         with OUT.open("a") as fh:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -82,9 +102,18 @@ if a.voynich:
                                 continue
                             para()
                             lm, grs, t = p.lang_model(lid), g.grupos(lid)["grupos"], time.time()
-                            rec = {"id": cid, "n": len(seq), "nsym": len(voc), "grupos": grs}
+                            rec = {"id": cid, "n": len(seq), "nsym": len(voc), "grupos": grs, "cv": not a.sin_cv}
                             for kind in ("real", "wshuf", "markov"):
-                                s = seq if kind == "real" else p.control_seq(seq, ws, kind, 1)
+                                if kind == "real":
+                                    wsk = ws
+                                elif kind == "wshuf":
+                                    wsk = [ws[i] for i in np.random.default_rng(1).permutation(len(ws))]
+                                else:
+                                    wsk = trocea(p.control_seq(seq, ws, "markov", 1), [len(w) for w in ws])
+                                if a.sin_cv:
+                                    s, st = np.concatenate(wsk), None
+                                else:
+                                    s, st = bloques(wsk)
                                 res = nulos.solve(s, len(voc), lm, threads=a.threads, iters=a.iters)
                                 x = s[s >= 0]; k0, k1 = res[0][1], res[1][1]
                                 gq = k0[s[s >= 0]]; gq = gq[gq < nulos.NUL].astype(int)
@@ -92,15 +121,24 @@ if a.voynich:
                                 rec[kind] = {"sc": round(res[0][0], 4), "sc2": round(res[1][0], 4),
                                              "ac2": round(float((k0[x] == k1[x]).mean()), 3), "nulo": round(float((k0[x] == nulos.NUL).mean()), 3),
                                              "largas": round(silaba.largas_por_1000(leido, lang), 2)}
+                                if st is not None:          # lectura del 20 % APARTADO con la misma clave
+                                    gt = k0[st[st >= 0]]; gt = gt[gt < nulos.NUL].astype(int)
+                                    lt = g.lee(gt, lang, grs).replace("·", "")
+                                    rec[kind]["largas_test"] = round(silaba.largas_por_1000(lt, lang), 2)
+                                    if kind == "real":
+                                        rec["texto_test"] = lt[:200]
                                 if kind == "real":
                                     rec["texto"] = leido[:200]
                                     rec["clave"] = {v: (grs[k] if k < len(grs) else "-") for v, k in zip(voc, k0)}
                             r, w, m = rec["real"], rec["wshuf"], rec["markov"]
                             rec["delta"] = round(r["sc"] - max(w["sc"], m["sc"]), 4)
                             rec["delta_largas"] = round(r["largas"] - max(w["largas"], m["largas"]), 2)
+                            if "largas_test" in r:
+                                rec["delta_largas_test"] = round(r["largas_test"] - max(w["largas_test"], m["largas_test"]), 2)
                             rec["s"] = round(time.time() - t)
                             with OUT.open("a") as fh:
                                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
                             print(f"{cid:28s} ac2 {r['ac2']:.2f} (w {w['ac2']:.2f} m {m['ac2']:.2f}) sc {r['sc']:.3f} Δ {rec['delta']:+.3f} "
-                                  f"largas {r['largas']} (w {w['largas']} m {m['largas']}) {rec['s']}s {rec['texto'][:50]}", flush=True)
+                                  f"largas {r['largas']} (w {w['largas']} m {m['largas']}) apartado {r.get('largas_test')} "
+                                  f"(w {w.get('largas_test')} m {m.get('largas_test')}) {rec['s']}s {rec['texto'][:50]}", flush=True)
                             guard.after_launch(time.time() - t, lambda: False)

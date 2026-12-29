@@ -1700,8 +1700,16 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   tipo, @ o =): ~150-180 reglas distintas por sección. **Control positivo con clave: 99-100 % de letras, ac2 1,00, sc 0,22-0,40** en las 6 reglas (o@+1, #@+1,
   ch@−1,+1, [q…y], #=−1,+1, o=+1,+2) × latín/italiano/checo × 3 semillas, al largo real (12.500-32.000 símbolos), 3-17 s por resolución. OJO: el markov de las
   verbosas llega a sc +0,13 y el de los corchetes a ac2 1,00 → criterio: **ac2 ≥ 0,8 Y sc ≥ 0,05 Y sc ≥ max(controles) + 0,05**.
-- **Cola** (relevo): `selector1` (~11 h: glyph, con letra alta, fwd, la/it/cs_old/gmh/fr) detrás de E119 y delante de E120 (más corta); `selector2` (~65 h: rev,
-  sin letra alta, las otras 14 lenguas, troceo eva) detrás de E120. Sin cubrir aún (pendiente si hay motivo): rev × 14 lenguas, sin letra alta × 14, eva × rev/sm.
+- **Cola** (relevo): `selector1` detrás de E119 y delante de E120 (más corta); `selector2` detrás de E120 (ver tandas abajo). Sin cubrir aún: rev × 14 lenguas,
+  sin letra alta × 14, eva × rev/sm, sin vocales para lo que no son trocitos de palabra.
+- **Trocitos de CADA palabra** (usuario: "X e Y en casi todas las palabras, para coger solo trocitos de cada palabra"): corchetes `pal`. Si los trocitos son
+  fragmentos de un texto seguido, NO encaja: mi 0,00-0,09 frente a 0,21-0,55 con latín/italiano/latín abreviado/checo sin vocales escondidos con la misma regla
+  ([o…q], [ch…y], [o…y], B y A, 2 semillas). **PERO** si cada trocito fuera una PALABRA ENTERA del claro, la ligazón entre trocitos es la de fin de palabra →
+  principio de la siguiente, casi 0 también en las lenguas (la 0,023, it 0,095, cs_old 0,023, la_abr 0,023, cs_old_sv 0,006): **la prueba mi no vale para los
+  corchetes** y el largo tampoco descarta (trocitos de hasta 4,5-4,9 glifos de media; palabras de 2,2 letras en vec_sv a 5,4 en latín). Corregido: a los corchetes
+  solo se les exige m1 → ~290 corchetes distintos por sección van al ataque con clave (los `pal`: 45 en B, 40 en A), también contra lenguas SIN VOCALES.
+- **Tandas (reordenadas)**: `selector1` (~12 h) = marcas sencillas y verbosas (5 lenguas) + trocitos de cada palabra (5 lenguas + la_sv, it_sv, cs_old_sv,
+  gmh_sv, fr_sv, la_abr); `selector2` (largo, >100 h) = corchetes en el texto y dos marcas, sin letra alta, rev, otras 14 lenguas, eva, resto.
 - **Respuesta a "¿encaja con la repetición?"**: la repetición encaja con el relleno, pero lo que se esconde tendría que variar como las letras y estar encadenado
   marca a marca. Lo que sigue a una marca concreta casi no varía (el Voynich es muy predecible glifo a glifo) y lo de marcas seguidas no está ligado. Las marcas
   sencillas no encajan; quedan los corchetes, las dos marcas a la vez y las verbosas, que solo el ataque con clave puede juzgar.

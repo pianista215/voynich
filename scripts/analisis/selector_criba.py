@@ -121,7 +121,12 @@ def umbral(rs):
 
 
 def pasa(x, U):
-    return x["N"] >= 500 and x["m1"] >= -0.05 and x.get("mi", -1) >= U
+    """Corchetes: solo m1. Si cada trocito fuera una palabra ENTERA del claro, entre trocitos seguidos hay un cambio de palabra, y la
+    información mutua entre la última letra de una palabra y la primera de la siguiente es casi 0 también en las lenguas (0,006-0,095):
+    ahí la prueba mi no vale (y las lenguas sin vocales tienen palabras de 2-3 letras, como los trocitos)."""
+    if x["N"] < 500 or x["m1"] < -0.05:
+        return False
+    return x["r"]["k"] == "b" or x.get("mi", -1) >= U
 
 
 def informe():
@@ -132,6 +137,7 @@ def informe():
          "- **m1** = H1 − ref ≥ −0,05: la sustitución no baja la entropía (ref = la lengua de MENOS entropía, trozo del mismo largo).",
          f"- **mi** ≥ {U:.3f} bits: lo que toman dos marcas seguidas son letras seguidas del claro y deben estar ligadas como en la lengua",
          "  (información mutua, que el homofónico conserva; se resta la del mismo texto barajado). Umbral = mitad del menor control.",
+         "  NO se exige a los corchetes: si cada trocito fuera una palabra entera del claro, entre trocitos la ligazón es ~0 también en las lenguas.",
          "frac = parte del texto que se aprovecha; rellH2 = entropía condicional del relleno. `@` = cada glifo tomado es una letra;",
          "`=` = lo tomado en cada marca es UN símbolo (verboso). `#` = el espacio como marca. pal/flujo = dentro de la palabra / ignorando espacios.", ""]
     ctl = [x for x in rs if x["cab"] == "control"]

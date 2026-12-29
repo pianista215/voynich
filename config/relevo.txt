@@ -34,7 +34,7 @@ cpu|agrupada|pgrep -f "bash scripts/[c]ola_agrupada.sh"|test -e state/agrupada.o
 # E119 (mismo OK): cifra APILADA = agrupada + troceo imperfecto / lenguas abreviadas / agrupación aprendida. Detrás de E117 y solo con lo que pasó su control.
 cpu|apilada|pgrep -f "bash scripts/[c]ola_apilada.sh"|test -e state/apilada.ok|scripts/cola_apilada.sh|test -e state/agrupada.ok
 # E121 (usuario 2026-12-29: "un carácter indicara que se tome la siguiente letra... o un carácter de inicio y otro de fin"): cifra de SELECTOR.
-# Tanda 1 (~11 h, glyph, con letra alta, fwd, 5 lenguas) delante de E120 (~20 h) por ser más corta; el resto (~65 h) detrás de E120.
+# Tanda 1 (~12 h: marcas + trocitos de cada palabra, glyph, con letra alta, fwd) delante de E120 (~20 h) por ser más corta; el resto (>100 h) detrás de E120.
 cpu|selector1|pgrep -f "bash scripts/[c]ola_selector.sh 1"|test -e state/selector1.ok|scripts/cola_selector.sh 1|test -e state/apilada.ok
 # E120 (usuario 2026-12-29: "Muy bien adelante"): capas apiladas (sin vocales / abreviado × agrupada × tokenización × variantes fundidas × letra alta × dirección)
 # con validación cruzada; ~20 s por configuración, ~20 h. Detrás de E119.

@@ -4,6 +4,7 @@ Dos condiciones necesarias para que lo seleccionado sea letra a letra (simple u 
 - **m1** = H1 − ref ≥ −0,05: la sustitución no baja la entropía (ref = la lengua de MENOS entropía, trozo del mismo largo).
 - **mi** ≥ 0.090 bits: lo que toman dos marcas seguidas son letras seguidas del claro y deben estar ligadas como en la lengua
   (información mutua, que el homofónico conserva; se resta la del mismo texto barajado). Umbral = mitad del menor control.
+  NO se exige a los corchetes: si cada trocito fuera una palabra entera del claro, entre trocitos la ligazón es ~0 también en las lenguas.
 frac = parte del texto que se aprovecha; rellH2 = entropía condicional del relleno. `@` = cada glifo tomado es una letra;
 `=` = lo tomado en cada marca es UN símbolo (verboso). `#` = el espacio como marca. pal/flujo = dentro de la palabra / ignorando espacios.
 
@@ -124,14 +125,14 @@ frac = parte del texto que se aprovecha; rellH2 = entropía condicional del rell
 
 | troceo/sección/letra alta | reglas | pasan m1 | pasan m1 y mi | de ellas verbosas (=) | mi máx. de una letra por glifo (@) |
 |---|---|---|---|---|---|
-| eva/A/ma | 1501 | 1128 | 302 | 30 | 0.986 |
-| eva/A/sm | 1496 | 1117 | 295 | 29 | 0.986 |
-| eva/B/ma | 1528 | 1098 | 398 | 23 | 0.955 |
-| eva/B/sm | 1524 | 1090 | 396 | 22 | 0.955 |
-| glyph/A/ma | 1491 | 1157 | 291 | 30 | 0.984 |
-| glyph/A/sm | 1485 | 1150 | 298 | 30 | 0.984 |
-| glyph/B/ma | 1548 | 1109 | 351 | 22 | 0.954 |
-| glyph/B/sm | 1547 | 1103 | 376 | 21 | 0.954 |
+| eva/A/ma | 1501 | 1128 | 840 | 30 | 0.986 |
+| eva/A/sm | 1496 | 1117 | 825 | 29 | 0.986 |
+| eva/B/ma | 1528 | 1098 | 773 | 23 | 0.955 |
+| eva/B/sm | 1524 | 1090 | 772 | 22 | 0.955 |
+| glyph/A/ma | 1491 | 1157 | 822 | 30 | 0.984 |
+| glyph/A/sm | 1485 | 1150 | 826 | 30 | 0.984 |
+| glyph/B/ma | 1548 | 1109 | 750 | 22 | 0.954 |
+| glyph/B/sm | 1547 | 1103 | 776 | 21 | 0.954 |
 
 ## eva/A/ma: las 20 de más información mutua
 

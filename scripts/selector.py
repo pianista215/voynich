@@ -32,6 +32,7 @@ ap.add_argument("--iters", type=int, default=50_000)
 ap.add_argument("--max-reglas", type=int, default=400, help="por cabecera (troceo/sección/letra alta)")
 ap.add_argument("--cabs", default="glyph/B/ma,glyph/A/ma", help="troceo/sección/letra alta (ma = con letra alta, sm = sin)")
 ap.add_argument("--tipos", default="m,b,u", help="m = marca, b = corchetes, u = dos marcas")
+ap.add_argument("--ambito", default="pal,flujo", help="pal = dentro de la palabra, flujo = ignorando espacios")
 ap.add_argument("--jaccard", type=float, default=0.9, help="se salta una regla que selecciona casi lo mismo que otra ya hecha")
 ap.add_argument("--min-n", type=int, default=2000)
 ap.add_argument("--max-n", type=int, default=60_000)
@@ -100,7 +101,8 @@ def reglas_que_pasan(cab):
     import selector_criba as C
     rs = [json.loads(x) for x in (ROOT / "results/selector_criba.jsonl").read_text().splitlines()]
     U, tipos = C.umbral(rs), a.tipos.split(",")
-    xs = [x for x in rs if x["cab"] == cab and x["N"] >= a.min_n and C.pasa(x, U) and x["r"]["k"] in tipos]
+    xs = [x for x in rs if x["cab"] == cab and x["N"] >= a.min_n and C.pasa(x, U) and x["r"]["k"] in tipos
+          and all(q.get("s", "pal") in a.ambito.split(",") for q in (x["r"]["r"] if x["r"]["k"] == "u" else [x["r"]]))]
     for x in xs:
         r = x["r"]
         for q in ([r] if r["k"] == "m" else r["r"] if r["k"] == "u" else []):

@@ -683,3 +683,7 @@ manifiesto).
   control positivo: las marcas sencillas NO encajan (lo que toman marcas seguidas está desligado: 0,02 bits frente a 0,18-0,62 de una lengua escondida); corchetes, dos
   marcas y verbosas pasan y van al ataque con clave (control 99-100 %), en el relevo: tanda 1 delante de E120, el resto detrás. Usuario: "Aunque alguna palabra hubiéramos
   cazado, ¿aún sin saber eso?" → no: si fuera así, ningún ataque anterior habría leído nada (el relleno se leía como letras; E60 solo quitaba tipos de glifo enteros).
+- 2026-12-29: usuario: "¿X e Y podrían aparecer en casi todas las palabras para coger solo trocitos de cada palabra? ¿Encaja estadísticamente?" → como fragmentos de un
+  texto seguido NO (ligazón 0,00-0,09 frente a 0,21-0,55 con una lengua escondida); pero si cada trocito fuera una palabra entera, la prueba no vale (entre palabras la
+  ligazón es ~0 también en las lenguas) → corregida la criba (corchetes solo con la prueba de entropía) y los trocitos de cada palabra van los primeros al ataque con
+  clave, también con lenguas sin vocales. Usuario: "si tuviera muchísimo texto lo encontraríamos con los otros cifrados" → solo si el relleno fuera poco (≲ 15-20 %).

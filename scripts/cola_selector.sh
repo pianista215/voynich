@@ -11,16 +11,22 @@ commit() { flock state/git.lock -c "git add results/selector* && git commit -qm 
 run() { nice -n 5 $PY -W ignore scripts/selector.py "$@" >> $LOG 2>&1; nice -n 5 $PY -W ignore scripts/selector.py --informe >> $LOG 2>&1; }
 L5=la,it,cs_old,gmh,fr
 L14=$($PY -c "import yaml; print(','.join(l for l in yaml.safe_load(open('config/languages.yaml')) if l not in '$L5'.split(',')))")
+SV6=la_sv,it_sv,cs_old_sv,gmh_sv,fr_sv,la_abr
 if [ "$1" = 1 ]; then
   nice -n 5 $PY -W ignore scripts/analisis/selector_criba.py >> $LOG 2>&1
   run --control
-  run --cabs glyph/B/ma,glyph/A/ma --dirs fwd --langs $L5
-  commit "E121: cifra de selector, tanda 1 (glyph, con letra alta, fwd, 5 lenguas)"
+  # la idea concreta del usuario: trocitos de CADA palabra entre un glifo de inicio y otro de fin (+ marcas sencillas y verbosas)
+  run --cabs glyph/B/ma,glyph/A/ma --dirs fwd --langs $L5 --tipos m
+  run --cabs glyph/B/ma,glyph/A/ma --dirs fwd --langs $L5,$SV6 --tipos b --ambito pal
+  commit "E121: cifra de selector, tanda 1 (marcas y trocitos de cada palabra; glyph, con letra alta, fwd)"
   touch state/selector1.ok
 else
-  run --cabs glyph/B/ma,glyph/A/ma --dirs rev --langs $L5;  commit "E121: selector, tanda 2 (rev)"
-  run --cabs glyph/B/sm,glyph/A/sm --dirs fwd --langs $L5;  commit "E121: selector, tanda 3 (sin letra alta)"
-  run --cabs glyph/B/ma,glyph/A/ma --dirs fwd --langs $L14; commit "E121: selector, tanda 4 (otras 14 lenguas)"
-  run --cabs eva/B/ma,eva/A/ma --dirs fwd --langs $L5;      commit "E121: selector, tanda 5 (troceo eva)"
+  run --cabs glyph/B/ma,glyph/A/ma --dirs fwd --langs $L5 --tipos b,u --ambito flujo,pal;  commit "E121: selector, tanda 2 (corchetes en el texto y dos marcas)"
+  run --cabs glyph/B/sm,glyph/A/sm --dirs fwd --langs $L5 --tipos m;                         commit "E121: selector, tanda 3 (sin letra alta)"
+  run --cabs glyph/B/sm,glyph/A/sm --dirs fwd --langs $L5,$SV6 --tipos b --ambito pal
+  run --cabs glyph/B/ma,glyph/A/ma --dirs rev --langs $L5 --tipos m,b --ambito pal;         commit "E121: selector, tanda 4 (rev)"
+  run --cabs glyph/B/ma,glyph/A/ma --dirs fwd --langs $L14 --tipos m,b --ambito pal;        commit "E121: selector, tanda 5 (otras 14 lenguas)"
+  run --cabs eva/B/ma,eva/A/ma --dirs fwd --langs $L5 --tipos m,b --ambito pal;             commit "E121: selector, tanda 6 (troceo eva)"
+  run --cabs glyph/B/sm,glyph/A/sm,glyph/B/ma,glyph/A/ma --dirs fwd,rev --langs $L5 --tipos b,u --ambito flujo,pal; commit "E121: selector, tanda 7 (resto)"
   touch state/selector.ok
 fi

@@ -4,6 +4,7 @@ MENOS entropía (19 lenguas + abreviadas + sin vocales) en trozos del mismo larg
 de relleno (debe ser repetitiva) y la misma regla sobre un control de Markov (¿la selección es especial o da igual?).
 Con y sin letra alta (decisión 16), secciones B y A, troceos glyph y eva. Control positivo: latín plantado con la regla.
 Uso: nice -n 5 .venv/bin/python -W ignore scripts/analisis/selector_criba.py   -> results/selector_criba.jsonl/.md
+     ... selector_criba.py --raros   (corchetes con un glifo RARO de inicio o fin; registros con "raro": true)
 """
 import json
 import os
@@ -45,6 +46,9 @@ def mide(ws, r, ref_cache):
             "rellH2": round(S.h2(rell), 3) if len(rell) > 100 else None}
 
 
+RAROS = "--raros" in sys.argv
+
+
 def main():
     done = set()
     if OUT.exists():
@@ -60,18 +64,22 @@ def main():
                 mk = S.markov_palabras(ws, 1)
                 cab = f"{sch}/{sec}/{'sm' if sm else 'ma'}"
                 t0 = time.time(); nuevos = []
-                rs = S.reglas(ws)
+                rs = S.reglas_raras(ws) if RAROS else S.reglas(ws)
                 for r in rs:
                     cid = f"{cab}/{S.rid(r)}"
                     if cid in done:
                         continue
-                    rec = {"id": cid, "cab": cab, "regla": S.nombre(r), "r": r, **mide(ws, r, None)}
+                    rec = {"id": cid, "cab": cab, "regla": S.nombre(r), "r": r, **({"raro": True} if RAROS else {}), **mide(ws, r, None)}
                     if rec["N"] >= 500:
                         c = mide(mk, r, None)
                         rec["markov"] = {k: c.get(k) for k in ("N", "H1", "H2", "m1", "mi")}
                     fh.write(json.dumps(rec, ensure_ascii=False) + "\n"); fh.flush(); nuevos.append(rec)
                     if (ROOT / "state/EMERGENCIA").exists():
                         sys.exit("EMERGENCIA")
+                if RAROS:
+                    print(f"{cab}: {len(rs)} reglas raras ({' '.join(S.raros(ws))}) {time.time()-t0:.0f}s", flush=True)
+                    guard.after_launch(time.time() - t0, lambda: False)
+                    continue
                 # uniones: dos marcas, cada una con su desplazamiento (las 30 mejores reglas simples de marca)
                 prev = [json.loads(x) for x in OUT.read_text().splitlines()]
                 simples = [x for x in prev if x["cab"] == cab and x["r"]["k"] == "m" and not x["r"]["c"] and x["N"] >= 2000

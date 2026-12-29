@@ -687,3 +687,7 @@ manifiesto).
   texto seguido NO (ligazón 0,00-0,09 frente a 0,21-0,55 con una lengua escondida); pero si cada trocito fuera una palabra entera, la prueba no vale (entre palabras la
   ligazón es ~0 también en las lenguas) → corregida la criba (corchetes solo con la prueba de entropía) y los trocitos de cada palabra van los primeros al ataque con
   clave, también con lenguas sin vocales. Usuario: "si tuviera muchísimo texto lo encontraríamos con los otros cifrados" → probablemente solo si el relleno fuera poco (cifra sin medir); con trocitos de cada palabra el relleno es ~60-65 % y no.
+- 2026-12-29 17:30: usuario: "Informe de situación" → todo en marcha, sin novedades (nomenclátor 266/288, checo+sur 27 %, 42 hallazgos todos descartados, CPU 76 °C).
+  Pregunta pendiente (¿glifos raros como inicio/fin y cifra agrupada o abreviada dentro de los corchetes?). Usuario: "Sí añádelo" → E121 ampliado: criba `--raros`,
+  `selector.py --raros solo` y `--grupos auto`; control positivo de la agrupada dentro de corchetes 97-100 % de grupos y 16-20 palabras largas/1000 (markov 1-2);
+  con un inicio raro y lo de dentro hay demasiado poco texto para una clave (~1.500 glifos). Al principio de `selector2` (~25 h).

@@ -1714,6 +1714,24 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   marca a marca. Lo que sigue a una marca concreta casi no varía (el Voynich es muy predecible glifo a glifo) y lo de marcas seguidas no está ligado. Las marcas
   sencillas no encajan; quedan los corchetes, las dos marcas a la vez y las verbosas, que solo el ataque con clave puede juzgar.
 
+- **Ampliación (usuario 2026-12-29: "sí, añádelo")**: (a) **glifos RAROS de inicio/fin**: corchetes con al menos un glifo fuera de los 14 más frecuentes
+  (≥ 20 apariciones: en B s p m ckh cth f h cph g c x cfh; 1.920 reglas por caso; `selector_criba.py --raros`, registros `"raro": true`, ~0,3 s por regla).
+  Las marcas raras SENCILLAS ya estaban (las 22 primeras); de las más raras (g, c, x, cfh) se toma demasiado poco texto. Con `pal`, un fin raro equivale a
+  "desde el inicio hasta el final de la palabra" ([o…g] dentro pal: 30.470 glifos, m1 +0,30). (b) **cifra AGRUPADA de E117 dentro de los trocitos**
+  (`scripts/selector.py --grupos "f,d 12" | auto`: cada lengua se cambia por sus derivadas `<l>_g{f|d}{K}`, se lee con Viterbi en la lengua original y se cuentan
+  palabras largas por 1000 letras, E114) y **abreviadas** (la_abr, fr_abr, la_abr_sv, fr_abr_sv). Todos los registros llevan ya `largas` (real, wshuf, markov).
+- Control positivo (latín agrupado escondido en el texto real de B, 1 semilla, 50.000 iteraciones):
+  | regla | la_gf12 grupos / largas (markov) | la_gd12 |
+  |---|---|---|
+  | [q…y] dentro flujo (N 31.564) | 100 % / 19,6 (1,6) | 100 % / 18,7 (1,6) |
+  | [o…y] dentro pal (trocitos, N 36.393) | 100 % / 18,5 (0,9) | 100 % / 17,0 (1,5) |
+  | [s…ckh] fuera flujo (raro, N 32.988) | 100 % / 18,5 (2,5) | 97,4 % / 16,2 (1,4) |
+  | [ckh…y] dentro flujo (raro, N 1.548) | 27 % / 5,0 (7,8) | 8 % / 4,8 (8,7) |
+  Lectura "aenonfecerditamorteanimarumeorum…". Funciona salvo con un inicio RARO y lo de dentro: ~1.500 glifos son demasiado pocos para una clave (por eso
+  `--min-n 2000`); eso NO se cuenta como descartado (decisión 15), solo no se puede atacar con clave (la criba sin clave sí lo mira con N ≥ 500).
+- Cola: al principio de `selector2` (detrás de E120): criba de raros (~1,5 h) → control → ataque raros (5 lenguas + fr_abr, la_abr; 150 reglas por sección, ~10 h)
+  → control agrupada → trocitos de cada palabra con agrupada `auto` (las familia/K que pasan E117; la, it, cs_old, la_abr; 60 reglas por sección) y con fr_abr,
+  la_abr_sv, fr_abr_sv (~13 h) → el resto de la tanda 2.
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.

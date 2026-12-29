@@ -190,6 +190,29 @@ def reglas(ws, nmarcas=22, ncorch=14):
     return out
 
 
+def raros(ws, ncorch=14, minc=20):
+    """Glifos poco frecuentes (fuera de los `ncorch` primeros, con >= minc apariciones): candidatos a INICIO/FIN raros
+    (usuario 2026-12-29, añadido a E121: "sí, añádelo")."""
+    cnt = Counter(t for w in ws for t in w)
+    return [t for t, c in cnt.most_common()[ncorch:] if c >= minc]
+
+
+def reglas_raras(ws, ncorch=14, minc=20):
+    """Corchetes con al menos un glifo RARO como inicio o fin (los de dos glifos frecuentes ya están en `reglas`)."""
+    cnt = Counter(t for w in ws for t in w)
+    tb = [t for t, _ in cnt.most_common(ncorch)]
+    rr = raros(ws, ncorch, minc)
+    out = []
+    for S in tb + rr:
+        for E in tb + rr:
+            if S not in rr and E not in rr:
+                continue
+            for d in ("dentro", "fuera"):
+                for s in ("pal", "flujo"):
+                    out.append({"k": "b", "S": S, "E": E, "d": d, "s": s})
+    return out
+
+
 def rid(r) -> str:
     return json.dumps(r, sort_keys=True, ensure_ascii=False)
 

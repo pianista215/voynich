@@ -1379,6 +1379,9 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   los controles (palabras barajadas, Markov).
 - Voynich: T palabras más frecuentes de la sección = códigos; el resto se deletrea por grupos de glifos (glyph_i, verbose, glyph). T ∈ {60, 30, 120} ×
   B/A × 16 lenguas (288 configuraciones, ~70 h). Primero T60/glyph_i (32, ~11 h). En el relevo (`cpu|nomen`). Pendiente: versión sin letra alta (decisión 16).
+- **Resultado (terminado 2026-12-29 19:38, 288 configuraciones)**: SIN señal. Mejor diferencia de legibilidad frente al mejor control 0,114 (glyph_i/T120/B/fr,
+  umbral de hallazgo 0,15) con acuerdo entre arranques PEOR que sus controles (Δ acuerdo −0,15) y texto galimatías ("caieseeremdeeefaeruecui…"); siguientes
+  gl_pt_xv T120/A 0,096 y gmh verbose/T30/A 0,089, igual de ilegibles. Versión sin letra alta (decisión 16) en el relevo (`cpu|nomen_sm`, ~23 h, detrás de E120).
 
 ### E106 · I8: ¿escribía por unidades? Huecos y uniones entre glifos dentro de la palabra · `scripts/analisis/unidades.py` → `results/imagenes/unidades.json`
 - Medida: en cada frontera interna de palabra (cortes de E100, 10.529 fronteras), racha más larga de columnas sin tinta en el cuerpo a ±0,3 glifos del corte;

@@ -691,3 +691,6 @@ manifiesto).
   Pregunta pendiente (¿glifos raros como inicio/fin y cifra agrupada o abreviada dentro de los corchetes?). Usuario: "Sí añádelo" → E121 ampliado: criba `--raros`,
   `selector.py --raros solo` y `--grupos auto`; control positivo de la agrupada dentro de corchetes 97-100 % de grupos y 16-20 palabras largas/1000 (markov 1-2);
   con un inicio raro y lo de dentro hay demasiado poco texto para una clave (~1.500 glifos). Al principio de `selector2` (~25 h).
+- 2026-12-29 20:00: usuario: "Cómo vamos" → nomenclátor terminado sin señal (mejor 0,114 < 0,15, galimatías); recargas repetidas (sin cambios); sílaba por partes arrancada;
+  2 hallazgos nuevos de anillos_checo (#155928 f105r, #156378 f111r) descartados: mismo artefacto (barajado igual en 7 páginas, bucles de sílabas). Faltaba el
+  nomenclátor sin letra alta (decisión 16) → `cpu|nomen_sm` en el relevo detrás de E120.

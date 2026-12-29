@@ -39,6 +39,8 @@ cpu|selector1|pgrep -f "bash scripts/[c]ola_selector.sh 1"|test -e state/selecto
 # E120 (usuario 2026-12-29: "Muy bien adelante"): capas apiladas (sin vocales / abreviado × agrupada × tokenización × variantes fundidas × letra alta × dirección)
 # con validación cruzada; ~20 s por configuración, ~20 h. Detrás de E119.
 cpu|e120|pgrep -f "bash scripts/[c]ola_e120.sh"|test -e state/e120.ok|scripts/cola_e120.sh|test -e state/apilada.ok
+# E105 sin letra alta (decisión 16), ~23 h: detrás de E120 y delante del resto del selector (>100 h).
+cpu|nomen_sm|pgrep -f "bash scripts/[c]ola_nomen_sm.sh"|test -e state/nomen_sm.ok|scripts/cola_nomen_sm.sh|test -e state/e120.ok
 cpu|selector2|pgrep -f "bash scripts/[c]ola_selector.sh 2"|test -e state/selector.ok|scripts/cola_selector.sh 2|test -e state/e120.ok
 # Desaparcadas para la GPU (usuario 2026-12-27: "Recupera todas las campañas que se puedan ejecutar y no hayamos lanzado sobre la gpu"), detrás de Flandes,
 # de la más corta a la más larga (~130 h solo con la GPU). anillos_brutal es solo de CPU: sigue aparcada.

@@ -47,8 +47,8 @@ Ver también `results/verificaciones.md` (análisis manual de cada caso).
 | 155514 | activo | descartado | [155514_cs_old_f58v.md](155514_cs_old_f58v.md) | legibilidad +0.270 sobre control | 2026-12-29 11:01 |  |
 | 155748 | activo | descartado | [155748_cs_old_f105r.md](155748_cs_old_f105r.md) | legibilidad +0.172 sobre control | 2026-12-29 11:01 |  |
 | 155819 | activo | descartado | [155819_cs_old_f105r.md](155819_cs_old_f105r.md) | legibilidad +0.153 sobre control | 2026-12-29 11:02 |  |
-| 155928 | activo |  | [155928_cs_old_f105r.md](155928_cs_old_f105r.md) | legibilidad +0.166 sobre control | 2026-12-29 18:01 |  |
-| 156378 | activo |  | [156378_cs_old_f111r.md](156378_cs_old_f111r.md) | legibilidad +0.173 sobre control | 2026-12-29 18:03 |  |
+| 155928 | activo | descartado | [155928_cs_old_f105r.md](155928_cs_old_f105r.md) | legibilidad +0.166 sobre control | 2026-12-29 18:01 |  |
+| 156378 | activo | descartado | [156378_cs_old_f111r.md](156378_cs_old_f111r.md) | legibilidad +0.173 sobre control | 2026-12-29 18:03 |  |
 | 1730 | retirado | descartado | [1730_la_f58r.md](1730_la_f58r.md) | legibilidad +0.159 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1814 | retirado | descartado | [1814_gl_pt_xv_f58r.md](1814_gl_pt_xv_f58r.md) | legibilidad +0.528 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1817 | retirado | descartado | [1817_gl_pt_xv_f58r.md](1817_gl_pt_xv_f58r.md) | legibilidad +0.514 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |

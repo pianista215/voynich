@@ -361,7 +361,7 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
 - **Checo antiguo + alemán del sur + véneto (E115, E116, 2026-12-28)**: `checo_gpu` y `checo_cpu` en `config/relevo.txt` (cadenas `cola.sh` con las 32 `<c>_checo` y `<c>_sur` intercaladas, ~80-90 h), detrás de Flandes y
   DELANTE de `desaparcadas_gpu`. Parada y reanudación como cualquier `cola.sh` (misma lista: ver la línea en `config/relevo.txt`).
 - **Nomenclátor (E105, 2026-12-26)**: `scripts/cola_nomen.sh` (CPU 6 hilos, nice; reanudable en `results/nomen.jsonl`), en el relevo como `cpu|nomen`.
-  Parar: matar su bash y su python por PID. Al terminar deja `state/nomen.ok`.
+  Parar: matar su bash y su python por PID. Al terminar deja `state/nomen.ok`. Sin letra alta: `cpu|nomen_sm` (`scripts/cola_nomen_sm.sh`, ~23 h, detrás de E120; `results/nomen_sm.jsonl`, deja `state/nomen_sm.ok`).
 - **Sílaba por partes (E112, 2026-12-27)**: `scripts/cola_silaba.sh` (CPU 6 hilos, nice; reanudable en `results/silaba*.jsonl`), en el relevo como `cpu|silaba`
   con requisito `state/nomen.ok` (el usuario: esperar a que acabe el nomenclátor). Parar: matar su bash y su python por PID. Al terminar deja `state/silaba.ok`.
 - **Cifra agrupada (E117, 2026-12-28)**: `scripts/cola_agrupada.sh` (CPU 6 hilos, nice; reanudable en `results/agrupada*.jsonl`), en el relevo como `cpu|agrupada`

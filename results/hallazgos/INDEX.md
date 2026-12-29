@@ -43,10 +43,10 @@ Ver también `results/verificaciones.md` (análisis manual de cada caso).
 | 147270 | activo |  | [147270_pcd_f111r.md](147270_pcd_f111r.md) | palabras z=4.0 (+4.4 sobre control, 5 largas) | 2026-12-27 12:17 |  |
 | 148205 | activo |  | [148205_pcd_f58r.md](148205_pcd_f58r.md) | palabras z=4.1 (+4.6 sobre control, 3 largas) | 2026-12-27 15:35 |  |
 | 148925 | activo |  | [148925_pcd_f58r.md](148925_pcd_f58r.md) | palabras z=3.7 (+4.7 sobre control, 3 largas) | 2026-12-27 17:06 |  |
-| 155124 | activo |  | [155124_cs_old_f58r.md](155124_cs_old_f58r.md) | legibilidad +0.230 sobre control | 2026-12-29 10:59 |  |
-| 155514 | activo |  | [155514_cs_old_f58v.md](155514_cs_old_f58v.md) | legibilidad +0.270 sobre control | 2026-12-29 11:01 |  |
-| 155748 | activo |  | [155748_cs_old_f105r.md](155748_cs_old_f105r.md) | legibilidad +0.172 sobre control | 2026-12-29 11:01 |  |
-| 155819 | activo |  | [155819_cs_old_f105r.md](155819_cs_old_f105r.md) | legibilidad +0.153 sobre control | 2026-12-29 11:02 |  |
+| 155124 | activo | descartado | [155124_cs_old_f58r.md](155124_cs_old_f58r.md) | legibilidad +0.230 sobre control | 2026-12-29 10:59 |  |
+| 155514 | activo | descartado | [155514_cs_old_f58v.md](155514_cs_old_f58v.md) | legibilidad +0.270 sobre control | 2026-12-29 11:01 |  |
+| 155748 | activo | descartado | [155748_cs_old_f105r.md](155748_cs_old_f105r.md) | legibilidad +0.172 sobre control | 2026-12-29 11:01 |  |
+| 155819 | activo | descartado | [155819_cs_old_f105r.md](155819_cs_old_f105r.md) | legibilidad +0.153 sobre control | 2026-12-29 11:02 |  |
 | 1730 | retirado | descartado | [1730_la_f58r.md](1730_la_f58r.md) | legibilidad +0.159 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1814 | retirado | descartado | [1814_gl_pt_xv_f58r.md](1814_gl_pt_xv_f58r.md) | legibilidad +0.528 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |
 | 1817 | retirado | descartado | [1817_gl_pt_xv_f58r.md](1817_gl_pt_xv_f58r.md) | legibilidad +0.514 sobre control | 2026-12-03 22:17 | 2026-12-03 22:18 |

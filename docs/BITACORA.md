@@ -1676,6 +1676,36 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Cola: `cpu|e120` detrás de E119; controles (la_sv, it_sv, cs_old_sv, fnhd_sv, la_abr_sv × f/d × 14/12/10, con validación cruzada) → solo lo que pasa → ~2.300 + ~1.500
   configuraciones (~20 h).
 
+### E121 · CIFRA DE SELECTOR: una marca dice qué glifos valen, o un glifo de inicio y otro de fin (usuario 2026-12-29) · `voynich/selector.py`, `scripts/analisis/selector_criba.py`, `scripts/selector.py`, `scripts/cola_selector.sh` → `results/selector_criba.{jsonl,md}`, `results/selector*.{jsonl,md}`
+- **Idea del usuario**: "un carácter indicara que se tome la siguiente letra o las siguientes dos o la anterior y la siguiente o las dos anteriores… o que haya un
+  carácter de inicio y otro de fin". El resto sería relleno (por eso el texto se repite tanto). Es nuevo: E60 quitaba tipos de glifo ENTEROS; aquí el mismo glifo
+  vale o no según lo que tenga al lado, y ningún ataque anterior habría leído nada si fuera así.
+- **Reglas** (`selector.reglas`; ~1.280 por caso, más ~400 uniones): marca = espacio (`#`) o uno de los 22 glifos más frecuentes; toma +1, +2, −1, −2, (+1,+2),
+  (−2,−1), (−1,+1), cada glifo una letra (`@`) o lo tomado = UN símbolo (`=`, verboso: marca+siguiente, pareja…); dentro de la palabra (`pal`) o ignorando espacios
+  (`flujo`). Corchetes inicio…fin con los 14 glifos más frecuentes (también inicio = fin, interruptor), quedándose con lo de dentro o de fuera. Uniones: dos marcas, cada
+  una con su desplazamiento (las 30 mejores de una marca). Troceos glyph y eva × secciones B y A × con y sin letra alta (decisión 16).
+- **Criba sin clave** (condiciones NECESARIAS para letra a letra, simple u homofónico con homófono al azar): (1) **m1**: la sustitución no baja la entropía →
+  H1(seleccionado) ≥ H1 de la lengua de MENOS entropía (19 + abreviadas + sin vocales; la mínima es pcd_sv ≈ 3,41 bits) en un trozo del mismo largo; (2) **mi**: lo que
+  toman dos marcas seguidas son letras seguidas del claro → su información mutua debe ser la de la lengua (el homofónico la CONSERVA: I(C1;C2) = I(P1;P2)); se resta la del
+  texto barajado (sesgo). Las lecturas erróneas (decisión 17) SUBEN la entropía y BAJAN la mi solo un poco: control con 2 % de glifos cambiados.
+- **Control positivo de la criba** (latín, italiano, checo, alemán, checo sin vocales y latín abreviado ESCONDIDOS en el texto real de B con 6 reglas, 3 semillas):
+  m1 ≥ +1,05 siempre; mi 0,18-0,62 (la menor, la_abr y cs_old_sv). Umbral mi = mitad del menor = **0,09 bits**.
+- **Resultado de la criba** (glyph/B con letra alta; los otros 7 casos iguales): de 246 reglas de una letra por glifo pasan **6**; la mediana de mi con una toma por
+  marca es **0,024 bits** (controles 0,18-0,62). Lo que toman marcas seguidas está casi DESLIGADO: no son letras seguidas de una lengua. Ejemplos: primer glifo de
+  cada palabra (`#@+1`, acróstico) H1 3,33 < 3,42 y mi 0,063; último glifo (`#@-1`) H1 2,37 (imposible); glifo tras `o` H1 −0,61 por debajo. Pasan sobre todo
+  CORCHETES (216 de 769) y UNIONES (107 de 398), pero porque sus tomas quedan a 1-3 glifos y la propia estructura local del Voynich da esa ligazón: la criba no puede
+  juzgarlas → ataque con clave. Verbosas: pasan 22 de 135. Total que pasa: ~300-400 reglas por caso.
+- **Ataque con clave** (`scripts/selector.py`): lo seleccionado → homofónico + nulos de E60 (`nulos.solve`, 50k iteraciones, 8 arranques); controles wshuf (palabras
+  barajadas y después la regla) y markov (cadena de glifos y espacios y después la regla). Se salta una regla que selecciona ≥ 90 % lo mismo que otra ya hecha (del mismo
+  tipo, @ o =): ~150-180 reglas distintas por sección. **Control positivo con clave: 99-100 % de letras, ac2 1,00, sc 0,22-0,40** en las 6 reglas (o@+1, #@+1,
+  ch@−1,+1, [q…y], #=−1,+1, o=+1,+2) × latín/italiano/checo × 3 semillas, al largo real (12.500-32.000 símbolos), 3-17 s por resolución. OJO: el markov de las
+  verbosas llega a sc +0,13 y el de los corchetes a ac2 1,00 → criterio: **ac2 ≥ 0,8 Y sc ≥ 0,05 Y sc ≥ max(controles) + 0,05**.
+- **Cola** (relevo): `selector1` (~11 h: glyph, con letra alta, fwd, la/it/cs_old/gmh/fr) detrás de E119 y delante de E120 (más corta); `selector2` (~65 h: rev,
+  sin letra alta, las otras 14 lenguas, troceo eva) detrás de E120. Sin cubrir aún (pendiente si hay motivo): rev × 14 lenguas, sin letra alta × 14, eva × rev/sm.
+- **Respuesta a "¿encaja con la repetición?"**: la repetición encaja con el relleno, pero lo que se esconde tendría que variar como las letras y estar encadenado
+  marca a marca. Lo que sigue a una marca concreta casi no varía (el Voynich es muy predecible glifo a glifo) y lo de marcas seguidas no está ligado. Las marcas
+  sencillas no encajan; quedan los corchetes, las dos marcas a la vez y las verbosas, que solo el ataque con clave puede juzgar.
+
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.

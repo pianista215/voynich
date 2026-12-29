@@ -33,9 +33,13 @@ cpu|silaba|pgrep -f "bash scripts/[c]ola_silaba.sh"|test -e state/silaba.ok|scri
 cpu|agrupada|pgrep -f "bash scripts/[c]ola_agrupada.sh"|test -e state/agrupada.ok|scripts/cola_agrupada.sh|test -e state/nomen.ok
 # E119 (mismo OK): cifra APILADA = agrupada + troceo imperfecto / lenguas abreviadas / agrupación aprendida. Detrás de E117 y solo con lo que pasó su control.
 cpu|apilada|pgrep -f "bash scripts/[c]ola_apilada.sh"|test -e state/apilada.ok|scripts/cola_apilada.sh|test -e state/agrupada.ok
+# E121 (usuario 2026-12-29: "un carácter indicara que se tome la siguiente letra... o un carácter de inicio y otro de fin"): cifra de SELECTOR.
+# Tanda 1 (~11 h, glyph, con letra alta, fwd, 5 lenguas) delante de E120 (~20 h) por ser más corta; el resto (~65 h) detrás de E120.
+cpu|selector1|pgrep -f "bash scripts/[c]ola_selector.sh 1"|test -e state/selector1.ok|scripts/cola_selector.sh 1|test -e state/apilada.ok
 # E120 (usuario 2026-12-29: "Muy bien adelante"): capas apiladas (sin vocales / abreviado × agrupada × tokenización × variantes fundidas × letra alta × dirección)
 # con validación cruzada; ~20 s por configuración, ~20 h. Detrás de E119.
 cpu|e120|pgrep -f "bash scripts/[c]ola_e120.sh"|test -e state/e120.ok|scripts/cola_e120.sh|test -e state/apilada.ok
+cpu|selector2|pgrep -f "bash scripts/[c]ola_selector.sh 2"|test -e state/selector.ok|scripts/cola_selector.sh 2|test -e state/e120.ok
 # Desaparcadas para la GPU (usuario 2026-12-27: "Recupera todas las campañas que se puedan ejecutar y no hayamos lanzado sobre la gpu"), detrás de Flandes,
 # de la más corta a la más larga (~130 h solo con la GPU). anillos_brutal es solo de CPU: sigue aparcada.
 # E115+E116 (usuario 2026-12-28: "Mira el checo antiguo", "añade esos también a la búsqueda con el checo"): 16 <c>_checo + 16 <c>_sur (fnhd, vec) intercaladas,

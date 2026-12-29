@@ -678,3 +678,8 @@ manifiesto).
   letras = lenguas derivadas) × trucos del lado de los glifos (unidad, variantes fundidas, letra alta, dirección), mismo motor; control positivo por casilla, palabras
   largas como criterio y VALIDACIÓN CRUZADA nueva. Usuario: "Muy bien adelante" → E120 al relevo detrás de E119 (~20 h; 20 s por configuración); la validación
   cruzada también para E117 y E119.
+- 2026-12-29: usuario: "¿Y si un carácter indicara que se tome la siguiente letra o las dos siguientes o la anterior y la siguiente…? ¿O un carácter de inicio y otro de
+  fin? ¿Encaja con la cantidad de caracteres repetidos? Apunta la idea e implementa algo que busque en ese sentido" → E121 (cifra de selector). Criba sin clave con
+  control positivo: las marcas sencillas NO encajan (lo que toman marcas seguidas está desligado: 0,02 bits frente a 0,18-0,62 de una lengua escondida); corchetes, dos
+  marcas y verbosas pasan y van al ataque con clave (control 99-100 %), en el relevo: tanda 1 delante de E120, el resto detrás. Usuario: "Aunque alguna palabra hubiéramos
+  cazado, ¿aún sin saber eso?" → no: si fuera así, ningún ataque anterior habría leído nada (el relleno se leía como letras; E60 solo quitaba tipos de glifo enteros).

@@ -673,3 +673,4 @@ manifiesto).
   cadena checo GPU (29491) y SIGINT a su búsqueda (`slots_sur`, checkpoint batch.npz 21:20:43, 16 'running' se retoman), autosave (4245) y vigía (4244); refind (38) / export /
   auditoría (sin problemas nuevos). La cadena CPU del checo no estaba en marcha (la CPU la ocupaban el nomenclátor y los análisis). AL REANUDAR: vigía, autosave, cadena
   `checo_gpu` (línea de config/relevo.txt: `scripts/cola.sh …`) y el relevo el ÚLTIMO (relanzará el nomenclátor y, si la CPU está libre, `checo_cpu`).
+- 2026-12-29 10:37: usuario: "Seguimos" → reanudado (CUDA OK tras reiniciar): vigía, autosave, cadena `checo_gpu`, relevo el último; el relevo relanzó el nomenclátor y `checo_cpu` (10:43).

@@ -1713,7 +1713,6 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Respuesta a "¿encaja con la repetición?"**: la repetición encaja con el relleno, pero lo que se esconde tendría que variar como las letras y estar encadenado
   marca a marca. Lo que sigue a una marca concreta casi no varía (el Voynich es muy predecible glifo a glifo) y lo de marcas seguidas no está ligado. Las marcas
   sencillas no encajan; quedan los corchetes, las dos marcas a la vez y las verbosas, que solo el ataque con clave puede juzgar.
-
 - **Ampliación (usuario 2026-12-29: "sí, añádelo")**: (a) **glifos RAROS de inicio/fin**: corchetes con al menos un glifo fuera de los 14 más frecuentes
   (≥ 20 apariciones: en B s p m ckh cth f h cph g c x cfh; 1.920 reglas por caso; `selector_criba.py --raros`, registros `"raro": true`, ~0,3 s por regla).
   Las marcas raras SENCILLAS ya estaban (las 22 primeras); de las más raras (g, c, x, cfh) se toma demasiado poco texto. Con `pal`, un fin raro equivale a

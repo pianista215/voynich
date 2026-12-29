@@ -694,3 +694,6 @@ manifiesto).
 - 2026-12-29 20:00: usuario: "Cómo vamos" → nomenclátor terminado sin señal (mejor 0,114 < 0,15, galimatías); recargas repetidas (sin cambios); sílaba por partes arrancada;
   2 hallazgos nuevos de anillos_checo (#155928 f105r, #156378 f111r) descartados: mismo artefacto (barajado igual en 7 páginas, bucles de sílabas). Faltaba el
   nomenclátor sin letra alta (decisión 16) → `cpu|nomen_sm` en el relevo detrás de E120.
+- 2026-12-29 20:57: usuario: "Para por hoy" → parada nocturna: relevo, sílaba por partes (bash + python), cadenas `cola.sh` GPU y CPU, SIGINT a los dos `vms search`
+  (checkpoints batch.npz y batch_cpu.npz a las 20:57; 16 + 16 'running' se retoman), autosave y vigía; refind (44 hallazgos, todos descartados), export y auditoría
+  (sin cambios: 6 NaN antiguos). Al reanudar: CUDA → vigía → autosave → cadena `checo_gpu` (config/relevo.txt) → relevo el último (relanza sílaba y `checo_cpu`).

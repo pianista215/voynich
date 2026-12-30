@@ -1847,6 +1847,27 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   se repite fuera de muestra. Descartada una diferencia de vocabulario entre colores de ≥ 20 % de las palabras frecuentes; una diferencia menor (≤ 10 %) no se
   puede descartar con este texto (decisión 15). Las estrellas alternan por adorno; no hay indicio de dos clases de recetas.
 
+### E127 · Los 12 rótulos junto a las CARAS de f67r2 (usuario 2026-12-30: "Bájalo y vamos a pensar sobre él. Yo no tengo tan claro que sean meses o signos… centrarse en la parte derecha donde hay dos caras rojas y dos caras blancas y luego se van alternando. El texto justo debajo de las caras. ¿Se parece algo entre ellos?") · `scripts/analisis/caras_f67r2.py` → `results/caras_f67r2.md`
+
+- **Foto**: archive.org `voynich-manuscript-fhd`, Voynich-New-121.jpg (f67r1 + f67r2; `results/imagenes/procedencia.md`). Revisado a ojo: los 12 loci `Ls` de ZL
+  son los rótulos escritos junto a cada cara (radiales, hacia el centro), en el sentido del reloj desde las 9: qotoear, dchdar, y,saldal, ytodal, tol daiin,
+  otar,dy, cho dal,g, ytchodly, octhys, ytokar, otolor, okodar (lectura de la foto compatible con ZL; k/t dudosos en okodar).
+- **Caras**: lunas con la media luna sombreada en ROJO o en OCRE claro; color: **R B R B R B B R R B R B** (las dos blancas y las dos rojas seguidas, de las
+  2 a las 5 en punto, son las que vio el usuario): una alternancia con UNA pareja vecina cambiada (F5-F6). La media luna está en el mismo lado en todas
+  (vista con la cara hacia fuera): no parece marcar fases.
+- **Parecido** (distancia de edición sobre glifos, y bigramas compartidos; con y sin letra alta):
+  - Entre los 12: 0,71 frente a 0,79 ± 0,04 de 12 palabras del texto (p 0,03-0,05) pero 0,74 ± 0,04 de 12 rótulos astronómicos cualesquiera (p 0,21-0,32):
+    se parecen como se parecen los rótulos entre sí (estilo de rótulo: o-/y- + galga, -dal/-dar/-ar), no más. Bigramas: p 0,09-0,19.
+  - **Por color: nada** (los de distinto color se parecen incluso algo más; p exacto entre los 924 repartos 6/6 = 0,97; bigramas 0,12-0,13).
+  - **Vecinos en el círculo**: por edición se parecen algo más (0,65 frente a 0,71 ± 0,03; p 0,016 / 0,041), por bigramas no (p 0,53-0,60): débil y con
+    varias pruebas.
+  - Parejas más parecidas: ytodal ~ ytokar (las dos blancas, OPUESTAS en el círculo, 4 y 10), qotoear ~ okodar (vecinas), y,saldal ~ ytodal (vecinas),
+    otolor ~ okodar (vecinas), dchdar ~ okodar.
+- **Son palabras casi únicas**: qotoear, ytodal, ytchodly, octhys, ytokar solo salen aquí; otolor también en un rótulo de f77v; saldal en f87r; dchdar en
+  f39r y f104v; okodar 5 veces (dos en esta página: también en el centro). Las de dos palabras usan piezas corrientes (tol, daiin, otar, dy, cho, dal).
+- Conclusión: los rótulos no se agrupan por el color de la cara; quizá algo por vecindad (débil). Ideas siguientes: comparar cada rótulo con el párrafo de SU
+  sector (anillo del medio) y con el rótulo rojo de fuera del mismo sector; mirar los opuestos (6 parejas).
+
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN
   INICIALIZAR (basura). `transposition.decimation_decode` recorta ahora al mayor largo coprimo con K. 105464 verificado: legibilidad −0,12…+0,02 en las 7 páginas

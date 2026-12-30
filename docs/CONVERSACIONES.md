@@ -714,3 +714,6 @@ manifiesto).
   alternan en el 95 % de los casos), cada línea asignada a su estrella. El indicio NO se confirma: 23 páginas p 0,09-0,23; las 17 de E126c con los tramos bien
   hechos p 0,12-0,21; las 6 páginas nuevas p 0,7; fuera de muestra AUC 0,53-0,56 (p 0,13-0,32). Control: la prueba ve un cambio del 20 % de las palabras
   frecuentes, no uno del 10 %.
+- 2026-12-30 15:10: usuario: "Bájalo y vamos a pensar sobre él… no tengo tan claro que sean meses o signos… la parte derecha donde hay dos caras rojas y dos
+  caras blancas y luego se van alternando. El texto justo debajo de las caras. ¿Se parece algo entre ellos?" → descargada la foto de f67r (archive.org,
+  4 imágenes del desplegable); E127: colores R B R B R B B R R B R B; los rótulos no se parecen por color; algo por vecindad (débil); casi todos únicos.

@@ -52,7 +52,12 @@ SIGNOS = {
 def rotulos():
     P = pages()
     f1 = [l for t, l in P["f67r1"].items if t == "R"]
-    f2 = [l for t, l in P["f67r2"].items if t == "L"][:12]
+    L2 = [l for t, l in P["f67r2"].items if t == "L"]
+    f2 = L2[:12]
+    caras = L2[19:31]      # E126b bis: los 12 rótulos junto a las caras (lunas/planetas), loci Ls de ZL (tras los 7 encabezados de sector)
+    assert caras[0] == "qotoear" and caras[-1] == "okodar", caras
+    if "--caras" in sys.argv:
+        return {"f67r2 (12 rótulos junto a las caras)": caras}
     return {"f67r1 (12 radios)": f1, "f67r2 (12 rótulos del círculo)": f2}
 
 
@@ -213,7 +218,7 @@ def main():
                     fila = f"| {nom} | {esq} | {tipo} | {lid} | {sc[0][0]:.1f} | {sc[1][0]:.1f} | {z:.1f} | {p:.3f} | {ini} |"
                     print(fila, flush=True)
                     o.append(fila)
-    (ROOT / "results/rotulos.md").write_text("\n".join(o) + "\n")
+    (ROOT / f"results/rotulos{'_caras' if '--caras' in sys.argv else ''}.md").write_text("\n".join(o) + "\n")
 
 
 if __name__ == "__main__":

@@ -97,3 +97,15 @@ NNN ↔ folio por la secuencia de imágenes (miniaturas revisadas a ojo: 135 = f
 | f42r | 083 | 2843x3743 | d92332cff2e2b38079d00a739564cbff5862e1873d127854619ca446ea8bcd6b |
 | f42v | 084 | 2882x3769 | 19bae1cac758a26a354aa806ea7e9cb561ab721405c27e3c51b1100e5555ea9b |
 | f49r | 097 | 2837x3762 | 5fdf6f0da7359ef5ff75c14cc471e8ea0ed3f93cb9d5bb2e78ef7d07219917cc |
+
+## f67r (folio desplegable de las ruedas), descargado el 2026-12-30 (usuario: "Bájalo")
+Mismo item de archive.org (`voynich-manuscript-fhd`). En `data/raw/imagenes/ia_f67/`. La 121 tiene las dos ruedas de la cara f67r: f67r1 (izquierda, sol con
+rayos) y f67r2 (derecha, 12 caras). 122-124 son las vistas siguientes del desplegable (no usadas todavía).
+
+| imagen | contenido | px | sha256 |
+|---|---|---|---|
+| Voynich-New-121.jpg | f67r1 + f67r2 | 4972x3738 | 480c67629e194825c08155dbcb66bc475e0e974ca8835671de200ede8d01dc82 |
+| Voynich-New-122.jpg | siguiente vista (f67v) | 5059x3753 | afc1ebc1b7190741788eae3e324d632fb625a544617dcb1dd9eecb83db751911 |
+| Voynich-New-123.jpg | desplegable (3 paneles) | 7993x3828 | 3fb130a3e1977206527719ae79558614ed38ac6cd71478456e4c6c3051c13488 |
+| Voynich-New-124.jpg | desplegable (3 paneles) | 8135x3843 | 1a7cf858b025597871c15d5457c469aa8e1c026aa9767aad56db70b7265b6418 |
+

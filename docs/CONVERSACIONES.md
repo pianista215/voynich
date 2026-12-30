@@ -706,3 +706,7 @@ manifiesto).
 - 2026-12-30 12:10: usuario: "Adelante haz el Llull" → E125 (`scripts/analisis/llull.py`, minutos de CPU). Controles positivos OK (tabla completa, parcial y copiada
   en orden). Voynich: rellena su tabla principio×final más que una lengua (68 % frente a 22-53 %), pero las combinaciones no salen en proporción a los márgenes
   (KL 0,5 bits frente a 0,01 de una tabla de Llull) ni las palabras seguidas cambian una casilla cada vez → descartado.
+- 2026-12-30 13:00: usuario: "Sigue pensando en ideas. Igual hay algo en la imagen que no estamos viendo y da pistas" → E126, tres pruebas con lo ya descargado:
+  (a) etiquetas de farmacia en el herbario: sin exceso; (b) 12 rótulos en círculo de f67r1/f67r2 = meses o signos en orden: sin señal (control con poder
+  moderado); (c) estrellas de las recetas: alternan roja/clara (adorno), y las palabras de los párrafos de estrella roja difieren algo de las de los claros
+  (p ≈ 0,01-0,02, clasificador AUC 0,60): indicio débil, por confirmar asignando cada línea a su estrella.

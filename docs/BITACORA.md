@@ -1798,6 +1798,33 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   márgenes (KL 0,5 bits, 30-40 veces lo de una tabla de Llull; igual que una lengua). Palabras seguidas: +0,01-0,03 (la autocopia ya conocida), nada que ver con
   copiar una tabla en orden (+0,60). Un glifo mal leído (decisión 17) no puede bajar un KL de 0,5 a 0,01.
 
+### E126 · PISTAS EN LA IMAGEN (usuario 2026-12-30: "Sigue pensando en ideas. Igual hay algo en la imagen que no estamos viendo y da pistas") · `scripts/analisis/farmacia_herbario.py`, `rotulos.py`, `estrellas.py`, `estrellas_auc.py` → `results/rotulos.md`, `results/estrellas.md`, `results/imagenes/estrellas.json`
+- Repaso previo de lo ya hecho con imágenes (E24 etiquetas/página, E58 nombres de planta, E68 zodiaco, E99-E110 fotos, E118 recargas) para no repetir.
+- **E126a · Etiquetas de FARMACIA en el herbario** (¿la etiqueta de la planta pequeña = nombre de la planta dibujada en una página del herbario?): de 225
+  etiquetas (≥ 4 glifos), 74 salen en el herbario frente a 147 ± 5 de palabras de los párrafos de farmacia del mismo largo; "específicas" (≤ 2 páginas, ≤ 4 veces
+  en el MS) 7 frente a 14 ± 3,5. **Sin exceso** (las etiquetas son vocabulario propio, como ya decía E24). Las 7 parejas (f89r2 sodar → f53r, f89v2 chokam → f52r,
+  f99v olsy → f5r, f100v okcheor → f93r, f101v olkor → f95r, f102v2 sarol → f39v, f89v2 chtchy → f42v/f47r) quedan para comparar los dibujos a ojo si se
+  descargan esas fotos (no las tenemos: hace falta permiso).
+- **E126b · Rótulos en círculo de 12 = meses o signos en orden** (f67r1: 12 radios; f67r2: 12 rótulos del círculo; orden de ZL): UNA clave común glifo → letra
+  o nulo, con letras saltadas (abreviatura), alineamiento EM duro; 24 rotaciones/sentidos frente a 40 órdenes al azar de la MISMA lista (las listas falsas del
+  corpus no sirven: meses y signos comparten terminaciones y encajan mejor que cualquier lista, z 2-5 en todo; primera versión descartada). Listas: meses en 13
+  variantes (la, la ablativo, it, ca, los meses del propio zodiaco, osp, gp, fr, gmh ×2, enm, dum, cs_old) y signos en 7 lenguas; glyph y eva.
+  Control positivo (meses cifrados con clave verbosa al azar, homófonos, 15 % nulos, 10 % letras saltadas): rotación correcta 8/9, p ≤ 0,05 en 6/9 (poder
+  moderado). **Voynich: 5 de 80 con p ≤ 0,05 (lo esperable por azar: 4) y no repiten entre glyph y eva → sin señal.** Con este poder, no descarta del todo.
+- **E126c · ESTRELLAS de las recetas (f103-f116)**: cada párrafo lleva una estrella; unas con el centro (o la estrella entera) ROJO y otras claras; un tercer
+  tipo raro con el centro oscuro. Detección automática de manchas rojas en el margen asignadas a la 1.ª línea de párrafo de ZL (posiciones de E118b); fuera
+  f104r, f108r, f111r, f111v, f112r y f114r (posiciones de línea mal emparejadas). 216 párrafos en 17 páginas (103 rojas, 113 sin rojo), revisado a ojo.
+  - Las estrellas **ALTERNAN** roja/clara (rachas 162 frente a 119 ± 7 al azar; f103v, f105r, f113v, f115v casi estrictas): el adorno habitual de la época
+    (colores alternos en calderones e iniciales), por sí solo no dice nada.
+  - Texto según el color (permutando el color dentro de cada página): glifos p 0,16-0,21, letra alta p 0,4-0,5, largo p 0,5-0,6; **palabras p 0,016 (sin
+    letra alta 0,008-0,010)**, también con un nulo que conserva la alternancia (girar la secuencia de cada página) y sin el primer párrafo de cada página
+    (p 0,008). Bayes ingenuo dejando fuera cada página: AUC 0,596 frente a 0,494 ± 0,054 (p 0,017). Palabras más propias de los SIN rojo: qokeey (31/70),
+    qokeedy (31/59), cheey; de los ROJOS: qotar (17/4), okaiin (44/29), aiiin (13/5).
+  - **INDICIO DÉBIL, SIN CONFIRMAR** (unas 8 medidas probadas; p ≈ 0,01-0,02). Ojo: en f111r-f111v hay ~20 estrellas y ZL solo marca 6-8 párrafos: el
+    "párrafo" de ZL no es siempre el tramo de una estrella. Para confirmarlo: asignar cada LÍNEA a la estrella que tiene encima (detectar también las claras,
+    p. ej. por forma), recuperar las 6 páginas excluidas y repetir. Si se confirma: dos clases de entradas alternas → atacar cada clase por separado (¿una clave
+    o un alfabeto por tipo de estrella?).
+
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN
   INICIALIZAR (basura). `transposition.decimation_decode` recorta ahora al mayor largo coprimo con K. 105464 verificado: legibilidad −0,12…+0,02 en las 7 páginas

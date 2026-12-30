@@ -1968,6 +1968,28 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   virtudes, pecados (SALIGIA), sacramentos, las 7 santas del canon, las 7 iglesias. 1344 parejas (solo las que llevan alguna lista nueva). En cadena tras _amplia.
 - Hermes Trismegisto: sus listas conocidas (15 estrellas, piedras y hierbas del Liber Hermetis; 36 decanos) no son de 12 ni de 8.
 
+- **Control del modo permisivo (E128f)**, 12 casos (3 parejas × 4 semillas), letras saltadas 0,35; casos con p ≤ 0,05 (orientación correcta):
+
+  | alineamiento | sin errores de segmentación | con 3 ligaduras + 10 % de glifos partidos |
+  |---|---|---|
+  | estricto (el de siempre) | 8/12 (9/12) | 6/12 (5/12) |
+  | permisivo, penalización 1 | 5/12 (4/12) | 2/12 (6/12) |
+  | permisivo, penalización 3 | 5/12 (6/12) | 7/12 (6/12) |
+
+  El estricto ya absorbe bien los glifos partidos (una mitad → nulo); el permisivo con penalización 1 inventa demasiado. Con penalización 3 (por defecto
+  desde ahora) gana un poco si hay errores de segmentación y pierde sin ellos → se usará como SEGUNDA pasada ("con y sin"), no en lugar del estricto.
+  Ficheros `results/rueda_control_s35[_l3_p10]_perm_pen{1,3}.md`.
+
+### E128h · HERMES (15) Y OTRAS LENGUAS (usuario 2026-12-30: "aunque no encaje porque son 15 prueba subconjuntos. También prueba en otros idiomas… checo, francés, occitano, alemán del sur") · `scripts/analisis/rueda2.py` (TANDA=lenguas|hermes|alquimia) → `results/rueda2_<tanda>.md`
+- Hermes: Agrippa I.32 ("the doctrine of Hermes, and Thebit"; esotericarchives.com): 15 estrellas (Algol … Deneb Algedi), sus 15 piedras y sus 15 hierbas, en
+  orden. Ventanas de 12 o de 8 nombres SEGUIDOS (lista circular) con todas las rotaciones; subconjuntos sueltos no (455 o 6435 formas: encaja todo).
+  Control (piedras, ventana de 12 al azar + planetas, clave verbosa, saltadas 0,35, 20 barajadas): 2 de 4 con p = 0, 1 con 0,15, 1 fallo.
+- Lenguas: meses, signos, números 1-12 frente a números/vientos/rueda de elementos/planetas/días/metales de la MISMA lengua: fr, oc, ca, osp, cs_old
+  (dígrafos), alemán del sur (Pfinztag, Ertag), it, enm, dum. 108 parejas. Grafías aproximadas de la época (sin fuente para cada una).
+- Más rápido: las 3 mejores orientaciones de cada lista (real o barajada) se calculan una vez y sirven para todas sus parejas. La tanda de alquimia
+  (E128g, 672 parejas) se pasa aquí en vez de `rueda.py nulo` (cadena anterior cancelada antes de empezar). NN = 50 por lista.
+- En cadena tras `rueda.py nulo` de _amplia: lenguas → hermes → alquimia.
+
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN
   INICIALIZAR (basura). `transposition.decimation_decode` recorta ahora al mayor largo coprimo con K. 105464 verificado: legibilidad −0,12…+0,02 en las 7 páginas

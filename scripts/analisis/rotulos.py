@@ -72,7 +72,7 @@ def glifos(lbl, esquema):
 # como cualquier entrada de la clave, su coste de clave en `ajusta`. Sin la variable, el alineamiento es el de siempre (resultados anteriores intactos).
 import os  # noqa: E402
 PERMISIVO = os.environ.get("VMS_PERMISIVO") == "1"
-PEN_MULTI = float(os.environ.get("VMS_PEN_MULTI", "1.0"))
+PEN_MULTI = float(os.environ.get("VMS_PEN_MULTI", "3.0"))   # E128f: con 1,0 pierde potencia en el control; 3,0 ≈ estricto
 
 
 def alinea(g, w, lp, salto):

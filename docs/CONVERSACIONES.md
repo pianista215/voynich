@@ -731,3 +731,6 @@ manifiesto).
 - 2026-12-30 19:00: "Recuerda que lo que pensamos que es un glifo podrían ser dos o al revés… seamos permisivos" → E128f (alineamiento permisivo + control con
   ligaduras y glifos partidos; decisión 17 ampliada). "Vale, si acabas sin acierto quiero que sigas explorando posibilidades." "Hermes Trimegisto… alquimistas…
   oro plata"; "Incluso viento fuego aire" → E128g: alquimia, elementos, metales y listas de 7 con hueco, en cadena.
+- 2026-12-30 19:30: "aunque no encaje porque son 15 prueba subconjuntos. También prueba en otros idiomas (checo, francés, occitano, alemán del sur…)" → E128h:
+  ventanas de 12/8 de las 15 estrellas, piedras y hierbas de Hermes (Agrippa); listas en 9 lenguas emparejadas dentro de cada lengua; programa con caché.
+  Control del modo permisivo: pierde potencia sin errores de segmentación; se hará como segunda pasada con penalización 3.

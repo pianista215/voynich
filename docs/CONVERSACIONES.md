@@ -739,3 +739,8 @@ manifiesto).
 - 2026-12-30 21:30: "Piensa también si pueden ser fases del día (amanecer atardecer noche etc) o si pueden ser grados de sabiduría (ignorante... Etc)" →
   E128j: partes del día de Censorino (17) e Isidoro (3 + 7 de la noche), grados del clero, edades, grados del alma (Agustín), escala de Llull, coros
   angélicos; en cadena delante de la alquimia. Antes: apóstoles + santas del canon (p 0,013) descartada (no se sostiene en eva, clave degenerada).
+- 2026-12-30 22:00: "Si usamos primero o comienzo… en todos los idiomas para esa palabra que se repite en ambas ruedas, ¿sale algo potable?" → E128k (cuna okodar = W).
+  Usuario: "lo estás probando en todas las combinaciones de cifrados…? aquí no estamos intentando adivinar el cifrado, estamos intentando adivinar si una
+  palabra significa X y de ahí sacar el cifrado… revisa esto bien" → revisado: la primera versión solo cubría sustitución (las dos o de okodar = misma letra
+  dejaba fuera primo/principio/origo). Ampliada a 6 familias (sustitución, verbosa, posicional, posicional+verbosa, abreviada, anagrama) × sentido × letra alta,
+  con control positivo por familia.

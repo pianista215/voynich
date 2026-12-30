@@ -2017,6 +2017,22 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Orden de la cadena (cortas primero): lenguas → hermes → dia → alquimia. Al cancelar la cadena anterior con TaskStop también murió el python de "lenguas"
   (≈ 20 min perdidos): TaskStop mata el árbol entero; para reordenar, matar SOLO el bash por PID.
 
+### E128k · ¿okodar = "PRIMERO / COMIENZO"? CUNA EN TODAS LAS FAMILIAS (usuario 2026-12-30: "Si usamos primero o comienzo… en todos los idiomas para esa palabra que se repite en ambas ruedas, ¿sale algo potable?"; y "aquí no estamos intentando adivinar el cifrado, estamos intentando adivinar si una palabra significa X y de ahí sacar el cifrado… revisa esto bien… para no perder posibles resultados buenos") · `scripts/analisis/okodar_primero.py`
+- okodar: 5 veces en ZL (cara y centro de f67r2, círculos de f70r2 y de la Rosa, f1v) → candidata a marca de "comienzo" de un círculo.
+- Método: suponer okodar = W (primero, principio, comienzo, inicio, origen, cabeza, oriente, uno… en las 19 lenguas, grafías aproximadas). Para cada
+  FAMILIA de cifrado se enumeran TODAS las claves parciales que leen okodar como W; con cada una se leen las palabras del manuscrito hechas solo con esas
+  unidades (ar 339, or 367, dar 291, okar 128, dor 67, kar 58… 1896 tokens) y se cuentan las que salen palabra de la lengua; mejor clave frente a 200
+  palabras al azar de la misma lengua y LONGITUD con el mismo proceso.
+- Primera versión (solo sustitución y "permisiva"): REVISADA por petición del usuario. Fallo: la sustitución obliga a que las dos o de okodar sean la misma
+  letra (primo, principio, origo, initium… ni se probaban) y la permisiva perdía potencia en italiano (p 0,3-0,7 con la palabra verdadera).
+- Familias ahora: sustitución (+ nulos, homófonos), verbosa (2 glifos → 1 letra, glifo → 2 letras), POSICIONAL (clave distinta al principio, en medio y al
+  final de la palabra: las dos o pueden ser letras distintas), posicional + verbosa, ABREVIADA (faltan letras de W, siempre la primera; al leer el resto
+  cuenta la palabra abreviada) y ANAGRAMA (letras desordenadas). Cada una en los dos sentidos (palabra al revés) y con y sin la letra alta (decisión 16).
+  Control positivo por familia, con texto cifrado con esa familia (`results/okodar_primero_control.md`).
+- Limitación conocida: con UNA palabra de cuna la familia posicional casi no deja leer nada más (las unidades de okodar en otras posiciones no están en la
+  clave). Siguiente paso posible si algo destaca: hacer crecer la clave a TODO el texto con el solver de E70 (`voynich/frase.py`, símbolos congelados) y
+  comparar con cunas al azar.
+
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN
   INICIALIZAR (basura). `transposition.decimation_decode` recorta ahora al mayor largo coprimo con K. 105464 verificado: legibilidad −0,12…+0,02 en las 7 páginas

@@ -2049,6 +2049,43 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   clave). Siguiente paso posible si algo destaca: hacer crecer la clave a TODO el texto con el solver de E70 (`voynich/frase.py`, símbolos congelados) y
   comparar con cunas al azar.
 
+- **Resultados con el nulo corregido** (`results/okodar_primero{,_llave,_fin}.md`; p ≤ 0,05 / por azar sobre las que encajan):
+  comienzo: sustitución 19 / 6,1, anagrama 4 / 5,2, verbosa 16 / 23, posicional 21 / 13, posic+verbosa 8 / 26, abreviada 23 / 26.
+  llave: sustitución 12 / 3,6 (p ≤ 0,01: 5 / 0,7), anagrama 7 / 4,6, abreviada 39 / 25, posicionales 0. fin: sustitución 10 / 8,4, el resto ≤ azar.
+  Arriba en sustitución: la familia de "uno" (oon enm, een nl_xv/dum, ein gmh, uno osp/it: o,k → nulo; ar → on/en/in/no), **inicio/inizio (it, vec;
+  p 0,010-0,025: or/ar → "io", dar/dor → "cio")**, **llaue (osp_xv/osp_med, p 0,005-0,01: or → la, ar → ue…)**, inici (ca, al revés), ende (gml/nl_xv), last.
+  Latín initio/initia/initium solo en abreviada (p 0,025; familia con exceso general y poca potencia).
+- **Señuelos (control de sesgo; `GRUPO=senuelo`, `results/okodar_primero_senuelo.md`)**: las candidatas son palabras FRECUENTES (letras y trozos
+  frecuentes) y el nulo palabras al azar → ¿sesgo? 4 palabras de la misma longitud y rango de frecuencia por cada candidata de los tres grupos, sin ese
+  significado: sustitución 44 / 54,7 por azar (sin exceso; 8 % de las palabras distintas con p ≤ 0,05 frente al 22 % de las candidatas de comienzo y llave,
+  13 % de fin). **El exceso de las candidatas NO lo explica la frecuencia.** Abreviada: 10 % en señuelos = comienzo y fin (llave 17 %).
+- **Decisión del usuario (2026-12-30)**: "tampoco te pases de peligroso… vamos a estar descartando una pista… solo porque salga una palabra muchas veces";
+  y con clave parcial salen "medias palabras" (faltan letras, puede haber nulos desconocidos) → los controles de sesgo CALIBRAN, no filtran; las mejores
+  candidatas pasan a la prueba siguiente, y toda cuna que dé indicio entra en la lista de **pistas abiertas** (abajo) aunque una prueba con clave a
+  medias salga negativa.
+
+### E128l · La clave de okodar = W CRECE al texto entero (preparado, SIN LANZAR) · `scripts/analisis/okodar_crece.py`
+- Clave de la candidata (solo sustitución y abreviada: glifo → letra o nulo) congelada en el solver de E70 (`frase.crece`), troceo glifo, texto entero,
+  glifos nulos quitados; ganancia = con clave − libre. Frente a 20 señuelos que encajan en okodar y leen el manuscrito IGUAL O MEJOR (los de más tokens
+  entre 200): así la repetición de or/ar/dar no cuenta, cuenta el RESTO de la clave. Tiene su control positivo (`... okodar_crece.py cp`: it/la cifrados
+  con homófonos, la cuna es la palabra cifrada de 5-6 símbolos más frecuente). Aprobado por el usuario; pendiente de pasar el control y lanzar.
+
+### E128m · Con okodar = W, ¿el RESTO DE LA RUEDA sale palabras? (usuario 2026-12-30: "si en esas sustituciones el resto de la ruleta infiere palabras
+reales o no… no sobre el libro entero sino sobre esos trozos del círculo") · `scripts/analisis/okodar_rueda.py`
+- Los 18 rótulos restantes de f67r2 (12 caras + 8 del centro menos los dos okodar). Con inicio: c[ch]cio, [y][t]inio, i[t]i[l]io, [s]i[i]o, ioi[n]…
+- Puntuación estricta: los glifos libres (q t e ch y s l i n cth g cph p h) por recocido + pulido glifo a glifo (homófonos y hasta 2 nulos, como la familia):
+  rótulos que salen palabra (exacta 1, a una letra 0,5; abreviada admite suspensiones y contracciones). Puntuación LAXA (sin adivinar el resto): cada glifo
+  libre es comodín (letra o nada) independiente en cada rótulo; cuenta los rótulos compatibles con alguna palabra. Las dos frente a 200 señuelos que
+  encajan en okodar (nulos_de). Con y sin letra alta inicial (galgo/pedestal) del rótulo.
+- Control positivo (`... okodar_rueda.py cp`): 18 palabras reales al azar (largos de los rótulos) cifradas con homófonos en las que o/k/d/a/r llevan las
+  letras de la clave verdadera; mismos señuelos. Primera versión con fallos (optimizador corto: la verdadera solo 13-14 de 18; patrón de la cuna distinto
+  del de okodar → 17-26 señuelos): aun así latín initio 15,5-17,5 frente a 10 ± 1 de los señuelos. Corregidos los dos y repetido.
+
+### PISTAS ABIERTAS (cunas con indicio; una prueba negativa con clave a medias NO las cierra, solo baja su prioridad — usuario 2026-12-30)
+- okodar (f67r2, ruedas) = inicio / inizio (it, vec; sustitución con homófonos o→i k→n d→c a→i r→o) · llaue (osp_xv, osp_med; o→l k→∅ d→a a→u r→e) ·
+  "uno": een (nl_xv, dum), ein (gmh), oon (enm), uno (osp_xv, osp_med, it) · inici (ca, al revés) · initio / initia / initium (la, la_rit, abreviada) ·
+  ende (gml, nl_xv), last (enm) · verbosa/posicional (fuera del solver): erste/ersten (fnhd, gmh), eerst (nl_xv, dum), primier (oc).
+
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN
   INICIALIZAR (basura). `transposition.decimation_decode` recorta ahora al mayor largo coprimo con K. 105464 verificado: legibilidad −0,12…+0,02 en las 7 páginas

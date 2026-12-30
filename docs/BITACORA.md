@@ -2032,6 +2032,14 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   final de la palabra: las dos o pueden ser letras distintas), posicional + verbosa, ABREVIADA (faltan letras de W, siempre la primera; al leer el resto
   cuenta la palabra abreviada) y ANAGRAMA (letras desordenadas). Cada una en los dos sentidos (palabra al revés) y con y sin la letra alta (decisión 16).
   Control positivo por familia, con texto cifrado con esa familia (`results/okodar_primero_control.md`).
+- **Control positivo** (`results/okodar_primero_control.md`, latín e italiano, 3 semillas; p ≤ 0,05 con la palabra verdadera): sustitución 12/12
+  (también al revés), anagrama 6/6, verbosa 2/6, abreviada 2/6, posicional 1/6, posicional+verbosa 0/6. → Solo sustitución y anagrama pueden DESCARTAR;
+  en las otras cuatro, "no sale" no cuenta (decisión 15): hay demasiadas claves para una sola palabra; harían falta más cunas o el crecimiento de E70.
+- Usuario: "Inicio y okodar tienen las mismas letras… homófonos": inicio/initio/inizio tienen la misma letra en 1, 3 y 5 (o-k-o-d-a-r con a y o → i):
+  encajan con UNA clave de sustitución (o→i k→n d→c a→i r→o; or/ar → io, dar/dor → cio). Si a/o es confusión de transcripción (okodor), sin homófonos.
+  Añadidas a la tanda «llave» (initio, inicio en latín y romances).
+- Tandas encadenadas (usuario: "si no sale nada… llave comienzo inicio primero arranque. Y si no… lo contrario: fin final último cénit"): GRUPO=comienzo →
+  llave → fin (`results/okodar_primero{,_llave,_fin}.md`).
 - Limitación conocida: con UNA palabra de cuna la familia posicional casi no deja leer nada más (las unidades de okodar en otras posiciones no están en la
   clave). Siguiente paso posible si algo destaca: hacer crecer la clave a TODO el texto con el solver de E70 (`voynich/frase.py`, símbolos congelados) y
   comparar con cunas al azar.

@@ -50,6 +50,10 @@ FAM = {   # nulos, parejas de glifos → letra, glifo → 2 letras, posicional, 
     "anagrama": dict(nul=2, par=0, dos=0, pos=False, abr=False, bolsa=True),
 }
 
+import os  # noqa: E402
+GRUPO = os.environ.get("GRUPO", "comienzo")   # comienzo | llave (llave, arranque, inicio…) | fin (fin, final, último, cénit, occidente…)
+SUF = "" if GRUPO == "comienzo" else "_" + GRUPO
+
 # Grafías aproximadas de la época (sin fuente para cada una). "oriente" porque en un círculo astronómico el comienzo suele ser el este; "uno" porque primero = 1.
 CAND = {
     "la": "primus prima primum primo principium principio initium origo caput exordium oriens ortus incipit unus una",
@@ -72,6 +76,54 @@ CAND = {
     "nl_xv": "eerst eerste begin beghinsel oost een",
     "cs_old": "prwni prwy pocziatek poczatek wychod jeden",
 }
+# Usuario 2026-12-30: "si no sale nada (en todos los idiomas) prueba también: llave comienzo inicio primero arranque. Y si no sale nada asumamos lo
+# contrario: fin final último cénit etc"
+LLAVE = {
+    "la": "clauis clauem claues initio inicio initium inicium incipit exordium primus principium",
+    "la_rit": "clauis clauem initio inicio initium incipit primus",
+    "it": "chiaue chiaui inizio inicio cominciamento comincia principio primo mossa",
+    "vec": "chiaue inizio inicio prinzipio primo",
+    "fr": "clef clef clez commencement commence debut premier primier",
+    "pcd": "clef clef commenchement commenche premier",
+    "oc": "clau claus comensamen comenssa comensar premier",
+    "ca": "clau claus comensament comença començar inici inicio primer",
+    "osp_med": "llaue llaues claue comienço comiença inicio principio primero arranque",
+    "osp_xv": "llaue llaues comienço comiença inicio principio primero arranque",
+    "gp": "chaue chaues começo começa inicio primeiro",
+    "gl_pt_xv": "chaue chaues começo começa começamento inicio primeiro",
+    "enm": "keye key kay bigynnyng bigynne first",
+    "gmh": "sluzzel slussel anevanc anegenge beginne erste",
+    "fnhd": "schlussel schlüssel anfang anheben beginnen erste",
+    "gml": "slotel slutel anbegin begin erste",
+    "dum": "slotel sleutel beghin beghinne eerste",
+    "nl_xv": "slotel sleutel begin beghinne eerste",
+    "cs_old": "klicz kljucz pocziatek poczatek zaczatek prwni",
+}
+FIN = {
+    "la": "finis finem fine ultimus ultima ultimum extremus postremus terminus occidens occasus zenith zenit summum consummatum explicit",
+    "la_rit": "finis finem ultimus terminus explicit amen",
+    "it": "fine fino finale ultimo ultima estremo termine ponente occidente zenit",
+    "vec": "fin fine ultimo ultima ponente zenit",
+    "fr": "fin final finable derrain derrenier dernier darrenier terme occident couchant zenith",
+    "pcd": "fin dererain darrain terme occident",
+    "oc": "fin fi darrier derrier ultim terme ponen occident",
+    "ca": "fi fin final darrer derrer ultim terme ponent occident zenit",
+    "osp_med": "fin final postrero postrimero ultimo cabo termino occidente poniente zenit cenit",
+    "osp_xv": "fin final postrero postrimero ultimo cabo termino occidente poniente zenit cenit",
+    "gp": "fin fim cabo derradeiro postremeiro termo ocidente",
+    "gl_pt_xv": "fin fim cabo derradeiro postremeiro derradeira termo ocidente",
+    "enm": "ende end laste last fynal terme west occident zenith",
+    "gmh": "ende jungeste lest leste letste zil west abent",
+    "fnhd": "ende end letst letzt zil west abend zenit",
+    "gml": "ende leste lateste west",
+    "dum": "ende einde leste lest laetste west",
+    "nl_xv": "einde ende leste laetste west",
+    "cs_old": "konec skonanie posledni poslednie zapad",
+}
+if GRUPO == "llave":
+    CAND = LLAVE
+elif GRUPO == "fin":
+    CAND = FIN
 
 
 def guard():
@@ -350,7 +402,7 @@ def main():
         for r in pool.imap_unordered(t_real, tareas):
             res += r
             print(f"{r[0][1]} alta {r[0][5]}: {len(r)} pruebas, mejor p {min(x[0] for x in r):.3f}", flush=True)
-    o = ["# E128k · ¿okodar = «primero / comienzo / principio / oriente / uno»? (cuna en todas las familias de cifrado)", "",
+    o = [f"# E128k · ¿okodar = {dict(comienzo='«primero / comienzo / principio / oriente / uno»', llave='«llave / comienzo / inicio / primero / arranque»', fin='«fin / final / último / cénit / occidente»')[GRUPO]}? (cuna en todas las familias de cifrado)", "",
          "Clave parcial fijada por okodar = palabra (todas las claves posibles de cada familia); se leen todas las palabras del manuscrito hechas solo con "
          "esos glifos y se cuentan los tokens que salen palabra de la lengua (≥ 2 letras). p frente a 200 palabras al azar de la misma lengua y longitud, "
          "tratadas igual. Familias y controles: ver el script y `results/okodar_primero_control.md`.", ""]
@@ -365,8 +417,8 @@ def main():
         kk = " ".join(f"{''.join(u)}{'' if c is None else '_' + c}→{s or '∅'}" for (u, c), s in K) if K else "no encaja"
         o.append(f"| {fam} | {se} | {lang} | {w} | {q} | {tok} | {tip} | {m:.0f} ± {sd:.0f} | {p:.3f} | {kk} | "
                  + ", ".join(f"{c}× {v}→{s}" for c, v, s in ej) + " |")
-    (ROOT / "results/okodar_primero.md").write_text("\n".join(o) + "\n")
-    json.dump([r[:10] for r in res], open(ROOT / "results/okodar_primero.json", "w"), indent=0)
+    (ROOT / f"results/okodar_primero{SUF}.md").write_text("\n".join(o) + "\n")
+    json.dump([r[:10] for r in res], open(ROOT / f"results/okodar_primero{SUF}.json", "w"), indent=0)
 
 
 if __name__ == "__main__":

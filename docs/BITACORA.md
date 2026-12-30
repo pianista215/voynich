@@ -1874,6 +1874,15 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **E127c · meses/signos con los rótulos de las CARAS** (`rotulos.py --caras` → `results/rotulos_caras.md`; misma prueba que E126b): con 40 órdenes al azar,
   12 de 40 filas con p ≤ 0,05 (el azar daría ~2), varias en glyph y eva a la vez (signos it/osp "pesci/piscis ←", meses enm "september →", gmh "wimmat ←",
   fr). Las filas no son independientes (nombres parecidos entre lenguas) y el nulo de 40 es grueso: repetición con 400 en `rotulos_caras_fino.py`.
+  - **Con 400 órdenes** (`rotulos_caras_fino.py` → `results/rotulos_caras_fino.md`; filas marcadas + latín): p 0,010 (signos ca, glyph; eva 0,40), 0,015
+    (meses enm glyph; eva 0,037), 0,015-0,028 (signos osp), 0,018 (meses gmh glyph; eva 0,09), 0,045-0,11 (meses fr), 0,055-0,068 (signos it); latín NADA
+    (meses 0,38-0,45, signos 0,21-0,54); checo 0,18-0,76. Los arranques se CONTRADICEN: la cara de las 9 (qotoear) = septiembre (enm, sentido del reloj),
+    octubre (gmh, al revés), Piscis (osp/it, al revés: ≈ febrero-marzo), Escorpio (ca).
+- **E127d · control negativo** (`rotulos_caras_control.py` → `results/rotulos_caras_control.md`): sospecha de que el efecto venga de que los rótulos VECINOS
+  se parecen (E127) igual que los nombres vecinos (septembER-octobER…). 12 juegos falsos de rótulos astronómicos al azar y 12 ordenados con vecinos igual de
+  parecidos (0,648 frente a 0,646 de las caras), con las 4 listas de E127c: 4/48 y 4/48 pruebas con p ≤ 0,05 (≈ azar) y 0/12 juegos con ≥ 3 de 4 (las caras:
+  4 de 4). La sospecha NO se confirma… pero esas 4 listas se eligieron porque las caras salían bien: repetición justa con las 20 listas (`TODAS=1`,
+  `results/rotulos_caras_control_todas.md`; las caras: 6 de 20 en glyph).
 
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN

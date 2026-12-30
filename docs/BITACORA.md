@@ -1955,6 +1955,19 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Conclusión: con este tipo de cifra, acertar la lista de la rueda NO se vería "claro" en el resto de la página; la prueba no tiene potencia y no se aplica al
   real (no descartaría nada). Haría falta más texto con contenido conocido.
 
+### E128f · GLIFOS QUE PUEDEN SER DOS O DOS QUE PUEDEN SER UNO (usuario 2026-12-30: "seamos permisivos en esta búsqueda y las consecuentes")
+- `VMS_PERMISIVO=1` (`rotulos.alinea`): además de glifo → letra/nulo y letra saltada, 1 glifo → 2 letras (ligadura) y 2 glifos seguidos → 1 letra, con
+  penalización `VMS_PEN_MULTI` (1,0) y su coste de clave. Sin la variable, todo igual que antes (comprobado: `cifra` por defecto da lo mismo).
+- Control: `rotulos.cifra(ligas=, parte=)` mete bigramas escritos con un glifo y glifos leídos partidos en dos; `rueda.py control` con LIGAS, PARTE,
+  VMS_PERMISIVO → `results/rueda_control_s35[_l3_p10][_perm].md`. Decisión 17 ampliada en CLAUDE.md.
+
+### E128g · ALQUIMIA, ELEMENTOS Y LISTAS DE 7 (usuario: "Hermes Trimegisto… alquimistas… elementos estilo oro plata"; "Incluso viento fuego aire") · `LISTAS=alquimia rueda.py real|nulo` → `results/rueda_*_alquimia.md`
+- 12: procesos de Ripley; elemento de cada signo desde Aries (ignis terra aer aqua ×3, la/it); cualidad (mobile fixum commune ×4).
+  8: rueda de elementos y cualidades (ignis calidum aer humidum aqua frigidum terra siccum; la/it), elementos y humores.
+  7 con una palabra del centro LIBRE (8 huecos probados, también en el nulo): metales (Saturno…Luna), planetas (la/it), días (la/it), artes, dones,
+  virtudes, pecados (SALIGIA), sacramentos, las 7 santas del canon, las 7 iglesias. 1344 parejas (solo las que llevan alguna lista nueva). En cadena tras _amplia.
+- Hermes Trismegisto: sus listas conocidas (15 estrellas, piedras y hierbas del Liber Hermetis; 36 decanos) no son de 12 ni de 8.
+
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN
   INICIALIZAR (basura). `transposition.decimation_decode` recorta ahora al mayor largo coprimo con K. 105464 verificado: legibilidad −0,12…+0,02 en las 7 páginas

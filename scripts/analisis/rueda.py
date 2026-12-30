@@ -79,10 +79,42 @@ OCHO2 = {
     "numeros8_la": "unus duo tres quattuor quinque sex septem octo",
     "algorismo": "additio subtractio mediatio duplatio multiplicatio diuisio progressio radix",                 # Sacrobosco sin numeratio
 }
+# E128g (usuario 2026-12-30: "El Hermes trimegisto y todos estos… que les gustaba tanto a los alquimistas… elementos estilo oro plata"). Alquimia y
+# listas de 7 (con 7 nombres, una de las 8 palabras del centro queda LIBRE: se prueban los 8 huecos, también en el nulo).
+DOCE3 = {
+    "procesos_ripley": "calcinatio solutio separatio coniunctio putrefactio congelatio cibatio sublimatio fermentatio exaltatio multiplicatio proiectio",
+    # usuario: "Incluso viento fuego aire esta clase de cosas": elemento de cada signo desde Aries (triplicidades) y cualidad (móvil, fijo, común)
+    "elementos12_la": "ignis terra aer aqua ignis terra aer aqua ignis terra aer aqua",
+    "elementos12_it": "fuoco terra aria acqua fuoco terra aria acqua fuoco terra aria acqua",
+    "cualidad12_la": "mobile fixum commune mobile fixum commune mobile fixum commune mobile fixum commune",
+}
+OCHO3 = {
+    "elementos_cualidades": "ignis calidum aer humidum aqua frigidum terra siccum",     # rota: cada cualidad entre los dos elementos que la comparten
+    "elementos_humores": "ignis cholera aer sanguis aqua phlegma terra melancholia",
+    "elementos_cualidades_it": "fuoco caldo aria umido acqua freddo terra secco",
+}
+SIETE = {
+    "metales7": "plumbum stannum ferrum aurum cuprum argentumuiuum argentum",           # Saturno … Luna (orden caldeo)
+    "planetas7_la": "saturnus iupiter mars sol uenus mercurius luna",
+    "planetas7_it": "saturno giove marte sole venere mercurio luna",
+    "dias7_la": "solis lunae martis mercurii iouis ueneris saturni",
+    "dias7_it": "domenica lunedi martedi mercoledi giovedi venerdi sabato",
+    "artes7": "grammatica rhetorica dialectica arithmetica musica geometria astronomia",
+    "dones7": "sapientia intellectus consilium fortitudo scientia pietas timor",            # Is 11,2
+    "virtudes7": "fides spes caritas prudentia iustitia fortitudo temperantia",
+    "pecados7": "superbia auaritia luxuria ira gula inuidia acedia",                        # SALIGIA
+    "sacramentos7": "baptismus confirmatio eucharistia paenitentia unctio ordo matrimonium",
+    "santas7_canon": "felicitas perpetua agatha lucia agnes caecilia anastasia",            # Nobis quoque
+    "iglesias7": "ephesus smyrna pergamus thyatira sardis philadelphia laodicia",           # Ap 1,11
+}
 import os
 SUF = ""
+NUEVAS = set()
 if os.environ.get("LISTAS") == "amplia":
     DOCE.update(DOCE2); OCHO.update(OCHO2); SUF = "_amplia"
+elif os.environ.get("LISTAS") == "alquimia":   # solo las parejas con al menos una lista NUEVA (las demás ya están en _amplia)
+    DOCE.update(DOCE2); DOCE.update(DOCE3); OCHO.update(OCHO2); OCHO.update(OCHO3); OCHO.update(SIETE); SUF = "_alquimia"
+    NUEVAS = set(DOCE3) | set(OCHO3) | set(SIETE)
 TOP = 3
 SALTA = float(os.environ.get("SALTA", "0.10"))   # control: letras saltadas (0,35 ≈ largo de los rótulos reales, abreviados)
 LIGAS = int(os.environ.get("LIGAS", "0"))        # E128f: bigramas escritos con un solo glifo en el control
@@ -101,11 +133,29 @@ def rueda():
 
 def orient(W):
     n = len(W)
+    if n == 7:   # 7 nombres para 8 palabras: hueco en la posición h (r codifica r + 100·h)
+        out = []
+        for d in (1, -1):
+            for r in range(7):
+                base = [W[(r + d * k) % 7] for k in range(7)]
+                for h in range(8):
+                    out.append((d, r + 100 * h, base[:h] + [None] + base[h:]))
+        return out
     return [(d, r, [W[(r + d * k) % n] for k in range(n)]) for d in (1, -1) for r in range(n)]
 
 
+def aj(G, W):
+    """rotulos.ajusta sin las palabras libres (None)."""
+    return R.ajusta([g for g, w in zip(G, W) if w is not None], [w for w in W if w is not None])
+
+
+def nombre9(W, o):
+    r = o[1] % 100
+    return f"{W[r]} {'→' if o[0] == 1 else '←'}" + (f" (hueco {o[1] // 100 + 1})" if o[1] >= 100 else "")
+
+
 def mejores(G, W):
-    sc = sorted((R.ajusta(G, Wo), d, r, Wo) for d, r, Wo in orient(W))
+    sc = sorted((aj(G, Wo), d, r, Wo) for d, r, Wo in orient(W))
     return sc[:TOP]
 
 
@@ -115,7 +165,7 @@ def par(GA, GB, WA, WB):
     b = mejores(GB, WB)
     best = None
     for (ca, da, ra, Wa), (cb, db, rb, Wb) in itertools.product(a, b):
-        cj = R.ajusta(GA + GB, Wa + Wb)
+        cj = aj(GA + GB, Wa + Wb)
         st = cj - (ca + cb)
         if best is None or st < best[0]:
             best = (st, cj, ca, cb, (da, ra), (db, rb))
@@ -194,7 +244,7 @@ def main():
         (ROOT / f"results/rueda_control_s{int(SALTA*100)}{f'_l{LIGAS}' if LIGAS else ''}{f'_p{int(PARTE*100)}' if PARTE else ''}{SUF}.md").write_text("\n".join(o) + "\n")
         print("\n".join(o))
     elif modo == "real":
-        args = [(a, b, e) for a in DOCE for b in OCHO for e in ("glyph", "eva")]
+        args = [(a, b, e) for a in DOCE for b in OCHO for e in ("glyph", "eva") if not NUEVAS or a in NUEVAS or b in NUEVAS]
         with Pool(4) as p:
             res = p.map(tarea_real, args)
         json.dump([(a, b, e, list(map(lambda x: x if not isinstance(x, tuple) else list(x), r))) for a, b, e, r in res],
@@ -205,7 +255,7 @@ def main():
              "| lista 12 (caras) | lista 8 (centro) | esquema | estadístico | conjunto | caras | centro | cara de las 9 = | centro de las 9 = |", "|---|---|---|---|---|---|---|---|---|"]
         for a, b, e, (st, cj, ca, cb, oa, ob) in res[:40]:
             WA = normalize_words(DOCE[a]); WB = normalize_words(OCHO[b])
-            o.append(f"| {a} | {b} | {e} | {st:.1f} | {cj:.1f} | {ca:.1f} | {cb:.1f} | {WA[oa[1]]} {'→' if oa[0] == 1 else '←'} | {WB[ob[1]]} {'→' if ob[0] == 1 else '←'} |")
+            o.append(f"| {a} | {b} | {e} | {st:.1f} | {cj:.1f} | {ca:.1f} | {cb:.1f} | {nombre9(WA, oa)} | {nombre9(WB, ob)} |")
         (ROOT / f"results/rueda_real{SUF}.md").write_text("\n".join(o) + "\n")
         print("\n".join(o))
     elif modo == "nulo":
@@ -230,7 +280,7 @@ def main():
              "| lista 12 | lista 8 | esquema | estadístico | nulo (media ± desv.) | p | cara de las 9 = | centro de las 9 = |", "|---|---|---|---|---|---|---|---|"]
         for p_, (a, b, e), r, m, sd in filas[:30]:
             WA = normalize_words(DOCE[a]); WB = normalize_words(OCHO[b]); oa, ob = r[4], r[5]
-            o.append(f"| {a} | {b} | {e} | {r[0]:.1f} | {m:.1f} ± {sd:.1f} | {p_:.3f} | {WA[oa[1]]} {'→' if oa[0] == 1 else '←'} | {WB[ob[1]]} {'→' if ob[0] == 1 else '←'} |")
+            o.append(f"| {a} | {b} | {e} | {r[0]:.1f} | {m:.1f} ± {sd:.1f} | {p_:.3f} | {nombre9(WA, oa)} | {nombre9(WB, ob)} |")
         (ROOT / f"results/rueda_nulo{SUF}.md").write_text("\n".join(o) + "\n")
         print("\n".join(o))
 

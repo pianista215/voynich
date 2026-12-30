@@ -728,3 +728,6 @@ manifiesto).
 - 2026-12-30 18:30: "Mira esas figuras. Santas… reglas de matemáticas… música… Ciudades. Prueba todo lo que se te ocurra. Si la clave encaja se tiene que ver claro"
   → E128d: 25 listas nuevas con orden fijo (santos y santas del canon, letanía, tonos, algorismo, piedras, profetas, casas, dioses…), 1296 parejas en cadena tras la
   calibración. E128e: el control de "leer el resto de la página con la clave" falla incluso con la lista verdadera: con 20 palabras no se vería claro.
+- 2026-12-30 19:00: "Recuerda que lo que pensamos que es un glifo podrían ser dos o al revés… seamos permisivos" → E128f (alineamiento permisivo + control con
+  ligaduras y glifos partidos; decisión 17 ampliada). "Vale, si acabas sin acierto quiero que sigas explorando posibilidades." "Hermes Trimegisto… alquimistas…
+  oro plata"; "Incluso viento fuego aire" → E128g: alquimia, elementos, metales y listas de 7 con hueco, en cadena.

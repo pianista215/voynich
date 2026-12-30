@@ -1,4 +1,4 @@
-# Auditoría de cobertura (2026-12-29 20:57)
+# Auditoría de cobertura (2026-12-30 23:27)
 
 ## 1. Pendientes sin modelo de lengua
 - ninguno ✅
@@ -6,7 +6,7 @@
 ## 2. Estados incoherentes
 - 'done' sin resultado: 0 ✅
 - resultados con NaN: 6 ❌ [66804, 66984, 75099, 82991, 83031, 129686]
-- 'running' ahora: {'cpu': 16, 'gpu': 16} (≤ 16 por trabajador = 1 lote)
+- 'running' ahora: {'gpu': 16} (≤ 16 por trabajador = 1 lote)
 
 ## 3. Reales sin control encolado (nunca podrían ser hallazgo)
 - ninguno ✅
@@ -100,7 +100,7 @@
 - transp_nuevas: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, nl_xv, gml, pcd, cs_old, fnhd, vec
 - transp_sur: faltan la, osp_med, osp_xv, ca, gp, gl_pt_xv, it, enm, gmh, la_rit, fr, oc, dum, nl_xv, gml, pcd, cs_old
 
-## 5. Casi hallazgos (≥ mitad de un umbral, word_z ≥ 1): 1239
+## 5. Casi hallazgos (≥ mitad de un umbral, word_z ≥ 1): 1256
 Para revisión manual: no son hallazgos, pero así no se pierde nada por un umbral.
 
 | job | campaña | página | esquema | dir | lengua | modo | pos/crib | ΔL | Δwz | wz | largas | inicio |

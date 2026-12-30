@@ -744,3 +744,11 @@ manifiesto).
   palabra significa X y de ahí sacar el cifrado… revisa esto bien" → revisado: la primera versión solo cubría sustitución (las dos o de okodar = misma letra
   dejaba fuera primo/principio/origo). Ampliada a 6 familias (sustitución, verbosa, posicional, posicional+verbosa, abreviada, anagrama) × sentido × letra alta,
   con control positivo por familia.
+- 2026-12-30 22:40-23:30: resultados de E128k (exceso en sustitución: inicio/inizio, llaue, la familia de "uno"; señuelos de igual frecuencia SIN exceso →
+  no es sesgo de frecuencia). Usuario: "tampoco te pases de peligroso… descartando una pista… solo porque salga una palabra muchas veces" → los controles
+  de sesgo calibran, no filtran; lista de PISTAS ABIERTAS en la bitácora. Usuario: "si en esas sustituciones el resto de la ruleta infiere palabras reales…
+  sobre esos trozos del círculo" → E128m (`okodar_rueda.py`, estricta + laxa con comodines, porque "faltan muchas letras… puede haber algún nulo que
+  todavía no conocemos"). E128l (crecer la clave al texto entero) aprobado, sin lanzar.
+- 2026-12-30 23:30: "para ahora y mañana le damos" → parada nocturna. PENDIENTE al reanudar: (1) control de E128m (`okodar_rueda.py cp`, se paró con 2/12
+  casos: it inicio p 0,005 y 0,37) y después la prueba real; (2) control de E128l (`okodar_crece.py cp`) y lanzarla; (3) tanda «alquimia» de la rueda
+  (`TANDA=alquimia NN=50 rueda2.py`, cortada a medias, no reanudable); (4) pasada permisiva de las tandas de la rueda.

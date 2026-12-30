@@ -90,6 +90,8 @@ reanudable y acelerada por GPU (RTX 3080 Ti, 12 GB), probando **lenguas candidat
    `aiin`/`aiiin`, espacios y medios espacios). Todo encaje estructural o por diccionario debe TOLERAR al menos un glifo mal leído (K ≥ 1) y,
    donde se pueda, usar las lecturas alternativas de ZL (`[a:b]`) y la transcripción de Takahashi (IT2a) como variantes. Un encaje que falla
    por un solo glifo NO cuenta como descartado; informar también del resultado tolerante.
+   **También la SEGMENTACIÓN** (usuario 2026-12-30): lo que tomamos por un glifo pueden ser dos y dos pueden ser uno → ser "permisivos": los alineamientos
+   admiten 1 glifo → 2 letras y 2 glifos → 1 letra (`VMS_PERMISIVO=1` en `scripts/analisis/rotulos.py`, E128f), con control positivo con ligaduras y glifos partidos.
 12. **Tres ataques nuevos a la cola** (usuario 2026-12-09): (a) cada palabra = 1-2 letras, clave única para todo el
    manuscrito (E54, `voynich/pareja.py`); (b) grupo final = terminación abreviada (E51); (c) primera palabra de cada
    página de herbario = nombre de planta. Cada uno con su control positivo antes de gastar horas.

@@ -85,6 +85,10 @@ if os.environ.get("LISTAS") == "amplia":
     DOCE.update(DOCE2); OCHO.update(OCHO2); SUF = "_amplia"
 TOP = 3
 SALTA = float(os.environ.get("SALTA", "0.10"))   # control: letras saltadas (0,35 ≈ largo de los rótulos reales, abreviados)
+LIGAS = int(os.environ.get("LIGAS", "0"))        # E128f: bigramas escritos con un solo glifo en el control
+PARTE = float(os.environ.get("PARTE", "0"))      # E128f: glifos leídos partidos en dos en el control
+if R.PERMISIVO:
+    SUF += "_perm"
 
 
 def rueda():
@@ -155,7 +159,7 @@ def tarea_control(arg):
     ra, rb = int(rng.integers(12)), int(rng.integers(8))
     textoA = " ".join(WA[(ra + k) % 12] for k in range(12)); textoB = " ".join(WB[(rb + k) % 8] for k in range(8))
     # MISMA clave para las dos listas: se cifra el texto unido y se parte
-    G = R.cifra(textoA + " " + textoB, rng, salta=SALTA)
+    G = R.cifra(textoA + " " + textoB, rng, salta=SALTA, ligas=LIGAS, parte=PARTE)
     GA, GB = G[:12], G[12:]
     t = time.time()
     if modo == "verdad":
@@ -179,7 +183,7 @@ def main():
         with Pool(4) as p:
             res = p.map(tarea_control, args)
         o = ["# E128 · Control positivo del ataque a la rueda (12 + 8 con la misma clave verbosa al azar)", "",
-             f"Letras saltadas: {SALTA}.", "",
+             f"Letras saltadas: {SALTA}. Ligaduras (bigrama = 1 glifo): {LIGAS}. Glifos partidos en dos: {PARTE}. Alineamiento permisivo: {R.PERMISIVO}.", "",
              "| listas | semilla | largo medio (glifos) | estadístico con las listas verdaderas | ¿orientaciones correctas? | p (40 barajadas) | estadístico con lista B equivocada |",
              "|---|---|---|---|---|---|---|"]
         for a, b in (("meses_it", "vientos8_it"), ("meses_ca", "vientos8_ca"), ("meses_la", "vientos8_la")):
@@ -187,7 +191,7 @@ def main():
                 v = [x for x in res if x[0] == a and x[2] == s and x[3] == "verdad"][0]
                 f = [x for x in res if x[0] == a and x[2] == s and x[3] == "falsa"][0]
                 o.append(f"| {a} + {b} | {s} | {v[5][2]:.1f} | {v[4]:.1f} | {'sí' if v[5][0] else 'NO'} | {v[5][1]:.3f} | {f[4]:.1f} |")
-        (ROOT / f"results/rueda_control_s{int(SALTA*100)}.md").write_text("\n".join(o) + "\n")
+        (ROOT / f"results/rueda_control_s{int(SALTA*100)}{f'_l{LIGAS}' if LIGAS else ''}{f'_p{int(PARTE*100)}' if PARTE else ''}{SUF}.md").write_text("\n".join(o) + "\n")
         print("\n".join(o))
     elif modo == "real":
         args = [(a, b, e) for a in DOCE for b in OCHO for e in ("glyph", "eva")]

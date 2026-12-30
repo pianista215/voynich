@@ -67,8 +67,17 @@ def glifos(lbl, esquema):
 
 
 # ------------------------------------------------------------------ alineamiento
+# E128f (usuario 2026-12-30: "lo que pensamos que es un glifo podrían ser dos o al revés. Dos ser uno. Seamos permisivos"). Con VMS_PERMISIVO=1 el
+# alineamiento admite además UN glifo → DOS letras (ligadura) y DOS glifos seguidos → UNA letra (un glifo partido en dos); cada uso paga PEN_MULTI y,
+# como cualquier entrada de la clave, su coste de clave en `ajusta`. Sin la variable, el alineamiento es el de siempre (resultados anteriores intactos).
+import os  # noqa: E402
+PERMISIVO = os.environ.get("VMS_PERMISIVO") == "1"
+PEN_MULTI = float(os.environ.get("VMS_PEN_MULTI", "1.0"))
+
+
 def alinea(g, w, lp, salto):
-    """Viterbi: glifo → letra (lp[g][x]) o nulo (lp[g][None]); letra sin glifo = salto. Devuelve (coste, pares)."""
+    """Viterbi: glifo → letra (lp[g][x]) o nulo (lp[g][None]); letra sin glifo = salto. Devuelve (coste, pares).
+    Permisivo: glifo → bigrama de letras (clave g → "xy") y pareja de glifos → letra (clave (g1, g2) → x)."""
     n, m = len(g), len(w)
     D = np.full((n + 1, m + 1), 1e18)
     B = np.zeros((n + 1, m + 1), int)
@@ -90,6 +99,15 @@ def alinea(g, w, lp, salto):
                 c = D[i, j - 1] + salto
                 if c < best:
                     best, b = c, 3
+            if PERMISIVO:
+                if i and j >= 2:
+                    c = D[i - 1, j - 2] - lp(g[i - 1], w[j - 2] + w[j - 1]) + PEN_MULTI
+                    if c < best:
+                        best, b = c, 4
+                if i >= 2 and j:
+                    c = D[i - 2, j - 1] - lp((g[i - 2], g[i - 1]), w[j - 1]) + PEN_MULTI
+                    if c < best:
+                        best, b = c, 5
             D[i, j], B[i, j] = best, b
     pares, i, j = [], n, m
     while i or j:
@@ -98,6 +116,10 @@ def alinea(g, w, lp, salto):
             pares.append((g[i - 1], w[j - 1])); i -= 1; j -= 1
         elif b == 2:
             pares.append((g[i - 1], None)); i -= 1
+        elif b == 4:
+            pares.append((g[i - 1], w[j - 2] + w[j - 1])); i -= 1; j -= 2
+        elif b == 5:
+            pares.append(((g[i - 2], g[i - 1]), w[j - 1])); i -= 2; j -= 1
         else:
             j -= 1
     return D[n, m], pares
@@ -159,24 +181,38 @@ def falsas(lid, lista, n, rng):
     return out
 
 
-def cifra(lista, rng, nulos=0.15, salta=0.10):
-    """Clave verbosa al azar: cada letra → 1-2 glifos; vocales con 2 homófonos; glifos nulos sueltos; letras saltadas."""
+def cifra(lista, rng, nulos=0.15, salta=0.10, ligas=0, parte=0.0):
+    """Clave verbosa al azar: cada letra → 1-2 glifos; vocales con 2 homófonos; glifos nulos sueltos; letras saltadas.
+    E128f: `ligas` bigramas frecuentes se escriben con UN glifo propio (ligadura); `parte` = probabilidad de que un glifo de un rótulo
+    se lea partido en dos (error de segmentación al transcribir, siempre igual para ese glifo)."""
     sim = [f"g{i}" for i in range(30)]
     clave = {}
     for x in "abcdefghiklmnopqrstuwxyz":
         k = 2 if x in "aeiou" else 1
         clave[x] = [tuple(rng.choice(sim, rng.integers(1, 3))) for _ in range(k)]
+    bis = ["us", "er", "um", "en", "on", "an", "ar", "or", "is", "es", "re", "in", "nt", "ra", "ti", "ri"]
+    liga = {b: (f"L{i}",) for i, b in enumerate(rng.choice(bis, ligas, replace=False))} if ligas else {}
+    partido = {x: (x + "a", x + "b") for x in sim if rng.random() < parte} if parte else {}
     out = []
     for w in lista.split():
-        g = []
-        for x in w:
+        g, i = [], 0
+        while i < len(w):
+            if w[i:i + 2] in liga:
+                if rng.random() >= salta:
+                    g += list(liga[w[i:i + 2]])
+                i += 2
+                continue
+            x = w[i]; i += 1
             if rng.random() < salta:
                 continue
             h = clave[x]
             g += list(h[rng.integers(len(h))])
             if rng.random() < nulos:
                 g.append("n" + str(rng.integers(3)))
-        out.append(tuple(g))
+        g2 = []
+        for x in g:
+            g2 += list(partido.get(x, (x,)))
+        out.append(tuple(g2))
     return out
 
 

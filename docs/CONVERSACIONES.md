@@ -697,3 +697,9 @@ manifiesto).
 - 2026-12-29 20:57: usuario: "Para por hoy" → parada nocturna: relevo, sílaba por partes (bash + python), cadenas `cola.sh` GPU y CPU, SIGINT a los dos `vms search`
   (checkpoints batch.npz y batch_cpu.npz a las 20:57; 16 + 16 'running' se retoman), autosave y vigía; refind (44 hallazgos, todos descartados), export y auditoría
   (sin cambios: 6 NaN antiguos). Al reanudar: CUDA → vigía → autosave → cadena `checo_gpu` (config/relevo.txt) → relevo el último (relanza sílaba y `checo_cpu`).
+- 2026-12-30 10:08: usuario: "Continuamos. Después de lanzar todo sigue pensando ideas que no hayamos probado o mira cosas pendientes de implementar que estuvieran
+  como idea en la bitácora" → reanudado (CUDA OK, vigía, autosave, `checo_gpu`, relevo; el relevo relanzó sílaba y `checo_cpu`). Pendientes de la bitácora:
+  regla florentina CON nulos (E122, en curso; control: los nulos verdaderos salen primeros), `vms verify` con decimación arreglado (hallazgo 105464), E67 bis
+  (40 configuraciones atascadas, preparado desde el 20 y nunca lanzado) al relevo. Ideas nuevas: E123 escrito por columnas y copiado por filas → descartado
+  (la ligazón está en la línea); E124 CONTRACCIÓN (primera + última letra de cada palabra, la abreviatura medieval más común) → control 94-99 % en latín,
+  italiano y francés; al relevo (tanda corta de 5 lenguas detrás de E67 bis, el resto detrás del selector 1).

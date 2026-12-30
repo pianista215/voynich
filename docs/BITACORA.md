@@ -1997,7 +1997,10 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   `results/rueda_nulo.md` (E128: 9 frente a ≈ 16, 5 frente a ≈ 5,5: tampoco había exceso).
 - Las parejas con p = 0 son mezclas sin sentido (mártires del canon + planetas en italiano, tribus + santas de la letanía, piedras + fases de Isidoro…).
   Con sentido solo dos: horas 1-12 + horas canónicas (comparten prima/tertia/sexta/nona, el mismo artefacto que los vientos) y **apóstoles del canon +
-  santas del canon** (no comparten palabras) → recalibradas aparte con 300 barajadas nuevas (`scratchpad/calib_canon.py`).
+  santas del canon** (no comparten palabras) → recalibradas aparte con 300 barajadas nuevas (`scripts/analisis/rueda_calib_canon.py`).
+- **Apóstoles + santas del canon** (`results/rueda_canon.md`): p = 0,013 con 300 barajadas; 16 juegos de rótulos falsos dan 0/16 con p ≤ 0,05
+  (`rueda_falsos_canon.py`). Pero entre 1296 pruebas se esperan ≈ 17 así; en eva la misma pareja da p = 0,93; y la clave es degenerada (o/s/p/cph → a,
+  ch/r/n/y → s: "iohannes" → iahanas, "thomas" → msmas): encajan las terminaciones -as/-us, no los nombres. **No cuenta.**
 
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN

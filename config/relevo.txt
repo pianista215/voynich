@@ -30,6 +30,8 @@ cpu|recargas|pgrep -f "bash scripts/[c]ola_recargas.sh"|test -e state/recargas.o
 cpu|silaba|pgrep -f "bash scripts/[c]ola_silaba.sh"|test -e state/silaba.ok|scripts/cola_silaba.sh|test -e state/nomen.ok
 # E67 bis (pendiente desde 2026-12-20, preparado y sin lanzar): 40 configuraciones atascadas ("iiii") con el modelo sin premio a rachas, ~2 h.
 cpu|parte_bis|pgrep -f "bash scripts/[c]ola_parte_bis.sh"|test -e state/parte_bis.ok|scripts/cola_parte_bis.sh
+# E124 (2026-12-30, idea nueva tras "sigue pensando ideas"): CONTRACCIÓN = principio + final de cada palabra del claro. Control latín/italiano 94-99 %.
+cpu|contraccion1|pgrep -f "bash scripts/[c]ola_contraccion.sh 1"|test -e state/contraccion1.ok|scripts/cola_contraccion.sh 1
 # E117 (usuario 2026-12-28: "Prepáralo y mételo consecuentemente a la cola"): cifra agrupada. Trabajo cpu (uno a la vez): detrás del nomenclátor y de la
 # sílaba por partes (más corta). Controles (~45 min) → solo lo que pasa → Voynich fwd/rev/wordrev + sin letra alta (~20 h por dirección).
 cpu|agrupada|pgrep -f "bash scripts/[c]ola_agrupada.sh"|test -e state/agrupada.ok|scripts/cola_agrupada.sh|test -e state/nomen.ok
@@ -40,6 +42,7 @@ cpu|apilada|pgrep -f "bash scripts/[c]ola_apilada.sh"|test -e state/apilada.ok|s
 cpu|selector1|pgrep -f "bash scripts/[c]ola_selector.sh 1"|test -e state/selector1.ok|scripts/cola_selector.sh 1|test -e state/apilada.ok
 # E120 (usuario 2026-12-29: "Muy bien adelante"): capas apiladas (sin vocales / abreviado × agrupada × tokenización × variantes fundidas × letra alta × dirección)
 # con validación cruzada; ~20 s por configuración, ~20 h. Detrás de E119.
+cpu|contraccion2|pgrep -f "bash scripts/[c]ola_contraccion.sh 2"|test -e state/contraccion.ok|scripts/cola_contraccion.sh 2|test -e state/contraccion1.ok
 cpu|e120|pgrep -f "bash scripts/[c]ola_e120.sh"|test -e state/e120.ok|scripts/cola_e120.sh|test -e state/apilada.ok
 # E105 sin letra alta (decisión 16), ~23 h: detrás de E120 y delante del resto del selector (>100 h).
 cpu|nomen_sm|pgrep -f "bash scripts/[c]ola_nomen_sm.sh"|test -e state/nomen_sm.ok|scripts/cola_nomen_sm.sh|test -e state/e120.ok

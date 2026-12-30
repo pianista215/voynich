@@ -1913,6 +1913,11 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   coherente en los dos anillos (cara de las 9 = septentrio, centro de las 9 = aquilo, ambos al revés del reloj). Ojo: las dos listas comparten palabras
   (abarata compartir la clave): calibración con listas barajadas por pareja en marcha (`rueda.py nulo`, 100 por pareja).
 
+- **Calibración (100 barajadas por pareja, `results/rueda_nulo.md`)**: p ≤ 0,05 en 9 de 276 (por azar ≈ 14); p ≤ 0,01 en 5 (≈ 2,8). Vientos 12 + vientos 8 latinos
+  bajan a p = 0,05: su estadístico era el mejor porque las dos listas comparten palabras (también las barajadas). Las de p < 0,01 son mezclas sin sentido
+  (apóstoles italianos + vientos italianos, signos italianos + vientos latinos, apóstoles latinos + vientos catalanes) y E127e ya mostró que esta p sale inflada.
+  **Sin señal**: ninguna pareja coherente destaca.
+
 ### E128b · ¿FASES DE LA LUNA? SIMETRÍA EN ESPEJO (usuario 2026-12-30: "podrían ser las fases de la luna… qué ideas raras pero que encajen podrían tener esta duplicidad 8/12") · `scripts/analisis/espejo.py` → `results/espejo_f67r2.md`
 - Fuente: Isidoro, Etym. III.54 *De formis lunae* (The Latin Library, `data/raw/isidoro_luna/etym3.html`, no versionado): bicornis, sectilis, dimidia, plena,
   dimidia, sectilis, bicornis + III.55 interlunium = 8 formas en círculo, SIMÉTRICAS (mismo nombre a ambos lados de la llena). Si el centro (8) o las caras (12)

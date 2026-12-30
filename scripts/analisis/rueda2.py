@@ -192,8 +192,8 @@ def main():
     json.dump(filas, open(ROOT / f"results/rueda2_{TANDA}.json", "w"), indent=0)
     ps = np.array([f[0] for f in filas])
     o = [f"# E128h · Rueda de f67r2, tanda «{TANDA}» (12 caras + 8 del centro con UNA clave)", "",
-         f"{len(filas)} parejas × esquema, {NN} barajadas por lista. p ≤ 0,05: {int((ps <= 0.05).sum())} (por azar ≈ {0.05 * len(filas):.0f}); "
-         f"p ≤ 0,02: {int((ps <= 0.02).sum())} (≈ {0.02 * len(filas):.1f}). Con {NN} barajadas la p mínima posible es {1 / (NN + 1):.3f}.", "",
+         f"{len(filas)} parejas × esquema, {NN} barajadas por lista. p ≤ 0,05: {int((ps <= 0.05).sum())} (por azar ≈ {(int(0.05 * (NN + 1) - 1) + 1) / (NN + 1) * len(filas):.0f}); "
+         f"p ≤ 0,02: {int((ps <= 0.02).sum())} (≈ {(int(0.02 * (NN + 1) - 1) + 1) / (NN + 1) * len(filas):.1f}). Con {NN} barajadas la p mínima posible es {1 / (NN + 1):.3f}.", "",
          "| caras | centro | esquema | estadístico | nulo (media ± desv.) | p | caras desde las 9 (3 primeras) | centro desde las 9 (3 primeras) |",
          "|---|---|---|---|---|---|---|---|"]
     for p, a, b, e, st, m, sd, Wa, Wb, oa, ob in filas[:40]:

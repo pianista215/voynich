@@ -734,3 +734,5 @@ manifiesto).
 - 2026-12-30 19:30: "aunque no encaje porque son 15 prueba subconjuntos. También prueba en otros idiomas (checo, francés, occitano, alemán del sur…)" → E128h:
   ventanas de 12/8 de las 15 estrellas, piedras y hierbas de Hermes (Agrippa); listas en 9 lenguas emparejadas dentro de cada lengua; programa con caché.
   Control del modo permisivo: pierde potencia sin errores de segmentación; se hará como segunda pasada con penalización 3.
+- 2026-12-30 21:00: "¿Alguna noticia?" → tanda amplia (santos, música, matemáticas, piedras, horas…) calibrada: sin señal (E128i). Detectado y corregido
+  el cálculo de "lo esperable por azar" con p discreta (era más alto de lo que decíamos: la calibración de E128 tampoco tenía exceso).

@@ -276,7 +276,7 @@ def main():
         ps = np.array([f[0] for f in filas])
         o = ["# E128 · Ataque a la rueda: p de cada pareja frente a sus listas barajadas", "",
              f"{len(filas)} parejas (lista de 12 × lista de 8 × esquema), {NN} barajadas cada una. Parejas con p ≤ 0,05: {int((ps <= 0.05).sum())} "
-             f"(por azar ≈ {0.05 * len(filas):.0f}); p ≤ 0,01: {int((ps <= 0.01).sum())} (≈ {0.01 * len(filas):.1f}).", "",
+             f"(por azar ≈ {(int(0.05 * NN) + 1) / (NN + 1) * len(filas):.0f}); p ≤ 0,01: {int((ps <= 0.01).sum())} (≈ {(int(0.01 * NN) + 1) / (NN + 1) * len(filas):.1f}; con {NN} barajadas p = 0 ocurre por azar 1 vez de cada {NN + 1}).", "",
              "| lista 12 | lista 8 | esquema | estadístico | nulo (media ± desv.) | p | cara de las 9 = | centro de las 9 = |", "|---|---|---|---|---|---|---|---|"]
         for p_, (a, b, e), r, m, sd in filas[:30]:
             WA = normalize_words(DOCE[a]); WB = normalize_words(OCHO[b]); oa, ob = r[4], r[5]

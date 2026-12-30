@@ -1913,7 +1913,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   coherente en los dos anillos (cara de las 9 = septentrio, centro de las 9 = aquilo, ambos al revés del reloj). Ojo: las dos listas comparten palabras
   (abarata compartir la clave): calibración con listas barajadas por pareja en marcha (`rueda.py nulo`, 100 por pareja).
 
-- **Calibración (100 barajadas por pareja, `results/rueda_nulo.md`)**: p ≤ 0,05 en 9 de 276 (por azar ≈ 14); p ≤ 0,01 en 5 (≈ 2,8). Vientos 12 + vientos 8 latinos
+- **Calibración (100 barajadas por pareja, `results/rueda_nulo.md`)**: p ≤ 0,05 en 9 de 276 (por azar ≈ 16; corregido en E128i: con 100 barajadas la p es discreta y p ≤ 0,05 sale 6 veces de cada 101); p ≤ 0,01 en 5 (≈ 5,5). Vientos 12 + vientos 8 latinos
   bajan a p = 0,05: su estadístico era el mejor porque las dos listas comparten palabras (también las barajadas). Las de p < 0,01 son mezclas sin sentido
   (apóstoles italianos + vientos italianos, signos italianos + vientos latinos, apóstoles latinos + vientos catalanes) y E127e ya mostró que esta p sale inflada.
   **Sin señal**: ninguna pareja coherente destaca.
@@ -1989,6 +1989,15 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Más rápido: las 3 mejores orientaciones de cada lista (real o barajada) se calculan una vez y sirven para todas sus parejas. La tanda de alquimia
   (E128g, 672 parejas) se pasa aquí en vez de `rueda.py nulo` (cadena anterior cancelada antes de empezar). NN = 50 por lista.
 - En cadena tras `rueda.py nulo` de _amplia: lenguas → hermes → alquimia.
+
+### E128i · TANDA AMPLIA CALIBRADA (santos, música, matemáticas, piedras, horas, Isidoro, vicios…) · `LISTAS=amplia NN=30 rueda.py nulo`
+- 1296 parejas (DOCE2 + OCHO2 + las de E128 × glyph/eva), 30 barajadas cada una (`results/rueda_nulo_amplia.md/.json`).
+- **Sin señal**: p ≤ 0,05 en 73 (por azar ≈ 84); p = 0 en 31 (por azar ≈ 42). OJO, error corregido: con N barajadas la p es discreta y p = 0 sale por
+  azar 1 vez de cada N + 1; los "por azar" de los informes usaban 0,05·n y 0,01·n (subestimaban lo esperable). Corregido en `rueda.py`, `rueda2.py` y en
+  `results/rueda_nulo.md` (E128: 9 frente a ≈ 16, 5 frente a ≈ 5,5: tampoco había exceso).
+- Las parejas con p = 0 son mezclas sin sentido (mártires del canon + planetas en italiano, tribus + santas de la letanía, piedras + fases de Isidoro…).
+  Con sentido solo dos: horas 1-12 + horas canónicas (comparten prima/tertia/sexta/nona, el mismo artefacto que los vientos) y **apóstoles del canon +
+  santas del canon** (no comparten palabras) → recalibradas aparte con 300 barajadas nuevas (`scratchpad/calib_canon.py`).
 
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN

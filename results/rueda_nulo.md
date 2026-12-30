@@ -1,6 +1,6 @@
 # E128 · Ataque a la rueda: p de cada pareja frente a sus listas barajadas
 
-276 parejas (lista de 12 × lista de 8 × esquema), 100 barajadas cada una. Parejas con p ≤ 0,05: 9 (por azar ≈ 14); p ≤ 0,01: 5 (≈ 2.8).
+276 parejas (lista de 12 × lista de 8 × esquema), 100 barajadas cada una. Parejas con p ≤ 0,05: 9 (por azar ≈ 16; con 100 barajadas p ≤ 0,05 sale por azar 6 veces de cada 101); p ≤ 0,01: 5 (≈ 5.5).
 
 | lista 12 | lista 8 | esquema | estadístico | nulo (media ± desv.) | p | cara de las 9 = | centro de las 9 = |
 |---|---|---|---|---|---|---|---|

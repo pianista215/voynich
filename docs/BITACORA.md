@@ -1898,6 +1898,21 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   PINTURA de plantas y figuras (f49r, f6v, f3r, f75r…), no tinta distinta. Para retomarlo: separar texto de pintura (máscara de trazo fino) y mirar solo líneas
   de texto. Prototipo en el scratchpad (no versionado): tinta.py.
 
+### E128 · ATAQUE A LA RUEDA DE f67r2 (usuario 2026-12-30: "me centraría en si somos capaces de atacar esa colección del círculo. Con conceptos, nombres, signos, constelaciones, cualquier cosa. Si sacáramos eso el resto saldría solo") · `scripts/analisis/rueda.py` → `results/rueda_control_s*.md`, `results/rueda_real.md`, `results/rueda_nulo.md`
+
+- **Geometría** (foto): las 8 palabras del centro están cada ~45° alrededor de una ESTRELLA DE 8 PUNTAS (≈ rosa de los vientos), en el sentido del reloj
+  desde las 9: s.air (9, junto a la línea de puntos que va hacia la cara F10/okodar), soear, cpheey (12), okodar (~2-3), oepchod, s.acthhy, osar (6), oran.
+  Galgas (pregunta del usuario sobre la "k"): centro – – p k p t – –; caras (desde las 9) t – – t t t – t t(cth) t+k t k: la k solo en ytokar y okodar (y en
+  la okodar del centro).
+- **Método**: UNA clave (glifo → letra o nulo, letras saltadas; EM duro de E126b) para leer A LA VEZ las 12 caras como lista de 12 en orden circular y las 8
+  del centro como lista de 8. Estadístico = coste de compartir la clave (conjunto − por separado). Listas de 12: meses (13), signos (7), 12 vientos de Isidoro
+  (la), apóstoles (la, it); de 8: vientos (it, ca, oc, la), 7 planetas + tierra (la, it). 23 × 6 × 2 esquemas = 276 parejas.
+- **Control positivo** (misma clave verbosa al azar para las dos listas; 12 por nivel): rótulos de 8-11 glifos: orientación correcta 10/12, p ≤ 0,05 10/12;
+  6-8 glifos: 9/12 y 7/12; 3-6 glifos: 0/12 y 2/12. Los reales miden 6,2 (caras) y 4,75 (centro): potencia JUSTA (lo que no salga no queda descartado).
+- **Primeros resultados (sin calibrar)**: la mejor pareja en eva Y en glyph es la misma, **12 vientos de Isidoro + 8 vientos latinos**, con orientación
+  coherente en los dos anillos (cara de las 9 = septentrio, centro de las 9 = aquilo, ambos al revés del reloj). Ojo: las dos listas comparten palabras
+  (abarata compartir la clave): calibración con listas barajadas por pareja en marcha (`rueda.py nulo`, 100 por pareja).
+
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN
   INICIALIZAR (basura). `transposition.decimation_decode` recorta ahora al mayor largo coprimo con K. 105464 verificado: legibilidad −0,12…+0,02 en las 7 páginas

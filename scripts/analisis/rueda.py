@@ -1,0 +1,201 @@
+"""E128 · ATAQUE A LA RUEDA DE f67r2 (usuario 2026-12-30: "me centraría en si somos capaces de atacar esa colección del círculo. Con conceptos, nombres,
+signos, constelaciones, cualquier cosa. Si sacáramos eso el resto saldría solo").
+La rueda tiene 12 caras (lunas) con un rótulo cada una y, en el centro, 8 palabras alrededor de una ESTRELLA DE 8 PUNTAS (rosa de los vientos), empezando a
+las 9 en punto, donde sale una línea de puntos. Idea: UNA SOLA clave (glifo → letra o nulo; letras que el escriba se salta) debe leer A LA VEZ las 12 caras
+como una lista de 12 nombres en orden circular y las 8 del centro como una lista de 8 en orden circular. Lo conjunto da mucha más potencia que cada lista
+por separado (E126b/E127c: con 12 rótulos sueltos la prueba no discrimina).
+Listas de 12: meses (13 lenguas), signos (7), 12 vientos de Isidoro (la), apóstoles (la, it). Listas de 8: 8 vientos (it, ca, oc, la), 7 planetas + tierra
+(orden caldeo, la/it) y días de la semana + domingo repetido no (solo 7: fuera).
+Búsqueda: para cada lista A (12) se toman las 3 mejores orientaciones (de 24) ajustando solo las caras; para cada lista B (8), las 3 mejores (de 16) solo con
+el centro; después el ajuste CONJUNTO (misma clave) de las 9 combinaciones. Estadístico: coste conjunto − (coste caras + coste centro) por separado =
+lo que cuesta COMPARTIR la clave (pequeño si las dos listas son la lectura verdadera). Nulo: listas A y B barajadas (mismo procedimiento).
+Control positivo (revisar antes de lanzar, decisión 15): pares reales (meses + vientos de la misma lengua) cifrados con claves verbosas al azar
+(`rotulos.cifra`), largos reales de las listas.
+Uso: nice -n 10 .venv/bin/python scripts/analisis/rueda.py control | real | nulo  -> results/rueda_*.md
+"""
+import itertools
+import json
+import sys
+import time
+import zlib
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts/analisis"))
+import rotulos as R  # noqa: E402
+from voynich.gpu.safety import CpuGuard  # noqa: E402
+from voynich.langmodel import normalize_words  # noqa: E402
+from voynich.search import pages  # noqa: E402
+
+DOCE = {f"meses_{k}": v for k, v in R.MESES.items()}
+DOCE.update({f"signos_{k}": v for k, v in R.SIGNOS.items()})
+DOCE.update({
+    # Isidoro, Etym. XIII.11, en orden de la rosa (E, SE… en el sentido de las agujas vistas desde el norte arriba): subsolano, euro, euroaustro, austro,
+    # austroafrico, africo, favonio, coro, circio, septentrion, aquilon, vulturno
+    "vientos12_la": "subsolanus eurus euroauster auster austroafricus africus fauonius corus circius septentrio aquilo uulturnus",
+    "apostoles_la": "petrus andreas iacobus iohannes philippus bartholomaeus thomas matthaeus iacobus simon iudas matthias",
+    "apostoles_it": "piero andrea iacopo giovanni filippo bartolomeo tomaso matteo iacopo simone giuda mattia",
+})
+OCHO = {
+    "vientos8_it": "tramontana greco levante scirocco ostro libeccio ponente maestro",
+    "vientos8_ca": "tramuntana gregal llevant xaloc migjorn garbi ponent mestral",
+    "vientos8_oc": "tramontana grec levant eissalot miegjorn labech ponent mistral",
+    "vientos8_la": "septentrio aquilo subsolanus eurus auster africus fauonius corus",
+    "planetas8_la": "saturnus iupiter mars sol uenus mercurius luna terra",
+    "planetas8_it": "saturno giove marte sole venere mercurio luna terra",
+}
+TOP = 3
+import os
+SALTA = float(os.environ.get("SALTA", "0.10"))   # control: letras saltadas (0,35 ≈ largo de los rótulos reales, abreviados)
+
+
+def rueda():
+    P = pages()
+    L = [l for t, l in P["f67r2"].items if t == "L"]
+    caras, centro = L[19:31], L[31:39]
+    assert caras[0] == "qotoear" and caras[-1] == "okodar" and centro[0] == "s.air" and centro[-1] == "oran", (caras, centro)
+    return caras, centro
+
+
+def orient(W):
+    n = len(W)
+    return [(d, r, [W[(r + d * k) % n] for k in range(n)]) for d in (1, -1) for r in range(n)]
+
+
+def mejores(G, W):
+    sc = sorted((R.ajusta(G, Wo), d, r, Wo) for d, r, Wo in orient(W))
+    return sc[:TOP]
+
+
+def par(GA, GB, WA, WB):
+    """Mejor combinación conjunta. Devuelve (estadístico, coste conjunto, coste A, coste B, orientación A, orientación B)."""
+    a = mejores(GA, WA)
+    b = mejores(GB, WB)
+    best = None
+    for (ca, da, ra, Wa), (cb, db, rb, Wb) in itertools.product(a, b):
+        cj = R.ajusta(GA + GB, Wa + Wb)
+        st = cj - (ca + cb)
+        if best is None or st < best[0]:
+            best = (st, cj, ca, cb, (da, ra), (db, rb))
+    return best
+
+
+def guard():
+    return CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"), aux=True)
+
+
+def tarea_real(arg):
+    na, nb, esq = arg
+    g = guard()
+    caras, centro = rueda()
+    GA = [R.glifos(x, esq) for x in caras]
+    GB = [R.glifos(x, esq) for x in centro]
+    t = time.time()
+    r = par(GA, GB, normalize_words(DOCE[na]), normalize_words(OCHO[nb]))
+    g.after_launch(time.time() - t, lambda: False)
+    return na, nb, esq, r
+
+
+def tarea_nulo(arg):
+    na, nb, esq, s = arg
+    g = guard()
+    caras, centro = rueda()
+    GA = [R.glifos(x, esq) for x in caras]
+    GB = [R.glifos(x, esq) for x in centro]
+    rng = np.random.default_rng(zlib.crc32(f"{na}{nb}{esq}{s}".encode()))
+    t = time.time()
+    r = par(GA, GB, list(rng.permutation(normalize_words(DOCE[na]))), list(rng.permutation(normalize_words(OCHO[nb]))))
+    g.after_launch(time.time() - t, lambda: False)
+    return na, nb, esq, s, r[0]
+
+
+def tarea_control(arg):
+    lid_a, lid_b, s, modo = arg
+    g = guard()
+    rng = np.random.default_rng(1000 + s)
+    WA = normalize_words(DOCE[lid_a]); WB = normalize_words(OCHO[lid_b])
+    ra, rb = int(rng.integers(12)), int(rng.integers(8))
+    textoA = " ".join(WA[(ra + k) % 12] for k in range(12)); textoB = " ".join(WB[(rb + k) % 8] for k in range(8))
+    # MISMA clave para las dos listas: se cifra el texto unido y se parte
+    G = R.cifra(textoA + " " + textoB, rng, salta=SALTA)
+    GA, GB = G[:12], G[12:]
+    t = time.time()
+    if modo == "verdad":
+        r = par(GA, GB, WA, WB)
+        ok = r[4] == (1, ra) and r[5] == (1, rb)
+        nul = np.array([par(GA, GB, list(rng.permutation(WA)), list(rng.permutation(WB)))[0] for _ in range(40)])
+        ok = (ok, float(np.mean(nul <= r[0])), float(np.mean([len(x) for x in G])))
+    else:     # misma cifra, lista B equivocada (otra lengua u otro concepto): ¿el estadístico distingue?
+        otra = {"vientos8_it": "planetas8_it", "vientos8_ca": "planetas8_la", "vientos8_la": "planetas8_la"}[lid_b]
+        r = par(GA, GB, WA, normalize_words(OCHO[otra]))
+        ok = None
+    g.after_launch(time.time() - t, lambda: False)
+    return lid_a, lid_b, s, modo, r[0], ok
+
+
+def main():
+    modo = sys.argv[1]
+    if modo == "control":
+        args = [(a, b, s, m) for a, b in (("meses_it", "vientos8_it"), ("meses_ca", "vientos8_ca"), ("meses_la", "vientos8_la"))
+                for s in range(4) for m in ("verdad", "falsa")]
+        with Pool(4) as p:
+            res = p.map(tarea_control, args)
+        o = ["# E128 · Control positivo del ataque a la rueda (12 + 8 con la misma clave verbosa al azar)", "",
+             f"Letras saltadas: {SALTA}.", "",
+             "| listas | semilla | largo medio (glifos) | estadístico con las listas verdaderas | ¿orientaciones correctas? | p (40 barajadas) | estadístico con lista B equivocada |",
+             "|---|---|---|---|---|---|---|"]
+        for a, b in (("meses_it", "vientos8_it"), ("meses_ca", "vientos8_ca"), ("meses_la", "vientos8_la")):
+            for s in range(4):
+                v = [x for x in res if x[0] == a and x[2] == s and x[3] == "verdad"][0]
+                f = [x for x in res if x[0] == a and x[2] == s and x[3] == "falsa"][0]
+                o.append(f"| {a} + {b} | {s} | {v[5][2]:.1f} | {v[4]:.1f} | {'sí' if v[5][0] else 'NO'} | {v[5][1]:.3f} | {f[4]:.1f} |")
+        (ROOT / f"results/rueda_control_s{int(SALTA*100)}.md").write_text("\n".join(o) + "\n")
+        print("\n".join(o))
+    elif modo == "real":
+        args = [(a, b, e) for a in DOCE for b in OCHO for e in ("glyph", "eva")]
+        with Pool(4) as p:
+            res = p.map(tarea_real, args)
+        json.dump([(a, b, e, list(map(lambda x: x if not isinstance(x, tuple) else list(x), r))) for a, b, e, r in res],
+                  open(ROOT / "results/rueda_real.json", "w"), indent=0)
+        res.sort(key=lambda x: x[3][0])
+        o = ["# E128 · Ataque a la rueda de f67r2: 12 caras + 8 del centro con UNA clave", "",
+             "Estadístico = coste de compartir la clave (conjunto − por separado); cuanto MÁS BAJO, mejor encajan las dos listas a la vez.", "",
+             "| lista 12 (caras) | lista 8 (centro) | esquema | estadístico | conjunto | caras | centro | cara de las 9 = | centro de las 9 = |", "|---|---|---|---|---|---|---|---|---|"]
+        for a, b, e, (st, cj, ca, cb, oa, ob) in res[:40]:
+            WA = normalize_words(DOCE[a]); WB = normalize_words(OCHO[b])
+            o.append(f"| {a} | {b} | {e} | {st:.1f} | {cj:.1f} | {ca:.1f} | {cb:.1f} | {WA[oa[1]]} {'→' if oa[0] == 1 else '←'} | {WB[ob[1]]} {'→' if ob[0] == 1 else '←'} |")
+        (ROOT / "results/rueda_real.md").write_text("\n".join(o) + "\n")
+        print("\n".join(o))
+    elif modo == "nulo":
+        NN = int(os.environ.get("NN", "100"))
+        real = {(a, b, e): r for a, b, e, r in json.load(open(ROOT / "results/rueda_real.json"))}
+        args = [(a, b, e, s) for (a, b, e) in real for s in range(NN)]
+        with Pool(4) as p:
+            res = p.map(tarea_nulo, args, chunksize=20)
+        nul = {}
+        for a, b, e, s, st in res:
+            nul.setdefault((a, b, e), []).append(st)
+        filas = []
+        for k, r in real.items():
+            v = np.array(nul[k])
+            filas.append((float(np.mean(v <= r[0])), k, r, float(v.mean()), float(v.std())))
+        filas.sort(key=lambda x: (x[0], x[2][0]))
+        json.dump([(p_, list(k), r, m, sd) for p_, k, r, m, sd in filas], open(ROOT / "results/rueda_nulo.json", "w"), indent=0)
+        ps = np.array([f[0] for f in filas])
+        o = ["# E128 · Ataque a la rueda: p de cada pareja frente a sus listas barajadas", "",
+             f"{len(filas)} parejas (lista de 12 × lista de 8 × esquema), {NN} barajadas cada una. Parejas con p ≤ 0,05: {int((ps <= 0.05).sum())} "
+             f"(por azar ≈ {0.05 * len(filas):.0f}); p ≤ 0,01: {int((ps <= 0.01).sum())} (≈ {0.01 * len(filas):.1f}).", "",
+             "| lista 12 | lista 8 | esquema | estadístico | nulo (media ± desv.) | p | cara de las 9 = | centro de las 9 = |", "|---|---|---|---|---|---|---|---|"]
+        for p_, (a, b, e), r, m, sd in filas[:30]:
+            WA = normalize_words(DOCE[a]); WB = normalize_words(OCHO[b]); oa, ob = r[4], r[5]
+            o.append(f"| {a} | {b} | {e} | {r[0]:.1f} | {m:.1f} ± {sd:.1f} | {p_:.3f} | {WA[oa[1]]} {'→' if oa[0] == 1 else '←'} | {WB[ob[1]]} {'→' if ob[0] == 1 else '←'} |")
+        (ROOT / "results/rueda_nulo.md").write_text("\n".join(o) + "\n")
+        print("\n".join(o))
+
+
+if __name__ == "__main__":
+    main()

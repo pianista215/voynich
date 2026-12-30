@@ -1883,6 +1883,11 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   parecidos (0,648 frente a 0,646 de las caras), con las 4 listas de E127c: 4/48 y 4/48 pruebas con p ≤ 0,05 (≈ azar) y 0/12 juegos con ≥ 3 de 4 (las caras:
   4 de 4). La sospecha NO se confirma… pero esas 4 listas se eligieron porque las caras salían bien: repetición justa con las 20 listas (`TODAS=1`,
   `results/rotulos_caras_control_todas.md`; las caras: 6 de 20 en glyph).
+  - **Repetición justa (20 listas, 12 juegos falsos con vecinos parecidos)**: los juegos falsos dan 31/240 pruebas con p ≤ 0,05 (13 %: la prueba se infla
+    con listas parecidas entre sí y rótulos de vecinos parecidos); listas con p ≤ 0,05 por juego: 4, 3, 2, 1, 1, 1, 1, **6**, 4, 3, 1, 4. Las caras (6/20)
+    quedan igualadas por 1 de 12 juegos falsos (p ≈ 0,15). **Conclusión E127c-e: los rótulos de las caras NO encajan con meses ni signos más que rótulos
+    cualesquiera** (y los arranques se contradecían). Nota de método: con listas de 12 nombres correlacionadas, la "p" de E126b no es nominal (≈ 13 % de
+    falsos positivos con 40 órdenes): los resultados de E126b sobre f67r1 y el anillo rojo (5/80) siguen siendo nulos.
 
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN

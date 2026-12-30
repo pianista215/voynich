@@ -717,3 +717,6 @@ manifiesto).
 - 2026-12-30 15:10: usuario: "Bájalo y vamos a pensar sobre él… no tengo tan claro que sean meses o signos… la parte derecha donde hay dos caras rojas y dos
   caras blancas y luego se van alternando. El texto justo debajo de las caras. ¿Se parece algo entre ellos?" → descargada la foto de f67r (archive.org,
   4 imágenes del desplegable); E127: colores R B R B R B B R R B R B; los rótulos no se parecen por color; algo por vecindad (débil); casi todos únicos.
+- 2026-12-30 15:30: E127b-e (seguimiento de f67r2): rótulo de cara frente a su sector: nada. Meses/signos con los rótulos de las caras: algunas listas salían
+  bien (p 0,01-0,02) pero con arranques contradictorios y latín nulo; el control justo (juegos falsos de rótulos con vecinos igual de parecidos, 20 listas)
+  iguala a las caras (p ≈ 0,15) → no encajan con meses ni signos más que rótulos cualesquiera.

@@ -100,9 +100,10 @@ def main():
     with Pool(4) as pl:
         res = pl.map(uno, args)
     o = ["# E127d · Control negativo de E127c: juegos falsos de 12 rótulos astronómicos", "",
-         f"{len(ref)} rótulos de referencia; {NJ} juegos por versión × 4 listas (meses enm, gmh, fr; signos osp), esquema glyph, 40 órdenes al azar.", "",
+         (f"{len(ref)} rótulos de referencia; {NJ} juegos × las {len(LISTAS)} listas de E126b, esquema glyph, 40 órdenes al azar." if TODAS else
+          f"{len(ref)} rótulos de referencia; {NJ} juegos por versión × 4 listas (meses enm, gmh, fr; signos osp), esquema glyph, 40 órdenes al azar."), "",
          ("Las caras de f67r2 (E127c, glyph, 40 órdenes): 6 de 20 listas con p ≤ 0,05." if TODAS else "Las caras de f67r2 (E127c, mismas 4 listas, glyph, 40 órdenes): 4 de 4 con p ≤ 0,05."), "",
-         "| versión | distancia media de vecinos | pruebas con p ≤ 0,05 | juegos con ≥ 3 de 4 listas p ≤ 0,05 |", "|---|---|---|---|"]
+         f"| versión | distancia media de vecinos | pruebas con p ≤ 0,05 | juegos con ≥ 3 de {len(LISTAS)} listas p ≤ 0,05 |", "|---|---|---|---|"]
     for ver in (("vecinos parecidos",) if TODAS else ("azar", "vecinos parecidos")):
         ps = [(s, p) for v, s, t, l, p in res if v == ver]
         porj = {}
@@ -114,7 +115,7 @@ def main():
             o += ["", f"Listas con p ≤ 0,05 por juego (de {len(LISTAS)}): " + ", ".join(str(sum(x)) for x in porj.values()) +
                   f". Las caras de f67r2 (glyph, 40 órdenes): {CARAS_GLYPH}/{len(LISTAS)}; juegos falsos con tantas o más: "
                   f"{sum(sum(x) >= CARAS_GLYPH for x in porj.values())}/{len(porj)}.", ""]
-    o += ["", "Detalle (p por lista: enm, gmh, fr, osp):", ""]
+    o += ["", "Detalle (p por lista: " + ", ".join(f"{t} {l}" for t, l in LISTAS) + "):", ""]
     for ver, s, v, lbls in info:
         ps = [p for vr, ss, t, l, p in res if vr == ver and ss == s]
         o.append(f"- {ver} #{s} (vecinos {v:.2f}): {' '.join(f'{p:.3f}' for p in ps)} — {', '.join(lbls)}")

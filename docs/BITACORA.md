@@ -2037,7 +2037,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   en las otras cuatro, "no sale" no cuenta (decisión 15): hay demasiadas claves para una sola palabra; harían falta más cunas o el crecimiento de E70.
 - Usuario: "Inicio y okodar tienen las mismas letras… homófonos": inicio/initio/inizio tienen la misma letra en 1, 3 y 5 (o-k-o-d-a-r con a y o → i):
   encajan con UNA clave de sustitución (o→i k→n d→c a→i r→o; or/ar → io, dar/dor → cio). Si a/o es confusión de transcripción (okodor), sin homófonos.
-  Añadidas a la tanda «llave» (initio, inicio en latín y romances).
+  Añadidas a la tanda «llave» (initio, inicio en latín y romances; e initia, plural de initium, a propuesta del usuario: o→i k→n d→t a→i r→a).
 - Tandas encadenadas (usuario: "si no sale nada… llave comienzo inicio primero arranque. Y si no… lo contrario: fin final último cénit"): GRUPO=comienzo →
   llave → fin (`results/okodar_primero{,_llave,_fin}.md`).
 - **Error detectado y corregido (antes de informar)**: en la primera pasada real (`results/okodar_primero_v1_sesgado.md`, retirado) las palabras al azar que

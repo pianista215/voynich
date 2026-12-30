@@ -79,8 +79,8 @@ CAND = {
 # Usuario 2026-12-30: "si no sale nada (en todos los idiomas) prueba también: llave comienzo inicio primero arranque. Y si no sale nada asumamos lo
 # contrario: fin final último cénit etc"
 LLAVE = {
-    "la": "clauis clauem claues initio inicio initium inicium incipit exordium primus principium",
-    "la_rit": "clauis clauem initio inicio initium incipit primus",
+    "la": "clauis clauem claues initio inicio initia inicia initium inicium incipit exordium primus principium",
+    "la_rit": "clauis clauem initio inicio initia initium incipit primus",
     "it": "chiaue chiaui inizio inicio cominciamento comincia principio primo mossa",
     "vec": "chiaue inizio inicio prinzipio primo",
     "fr": "clef clef clez commencement commence debut premier primier",

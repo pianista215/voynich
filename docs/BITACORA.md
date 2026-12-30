@@ -2043,7 +2043,8 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - **Error detectado y corregido (antes de informar)**: en la primera pasada real (`results/okodar_primero_v1_sesgado.md`, retirado) las palabras al azar que
   NO encajaban en okodar con la familia contaban como 0 → cualquier candidata que encajara parecía buena (sustitución: 23 con p ≤ 0,05 frente a 6 por
   azar; Dutch/alemán "eerst", "erste" arriba por leer or→et, ar→te). Ahora el nulo son 200 palabras de la misma longitud que TAMBIÉN encajan. El control
-  por familia tenía el mismo sesgo → repetido. (Ojo: la tabla de potencias de arriba es la del control sesgado; se sustituye al acabar.)
+  por familia tenía el mismo sesgo → repetido. **Control corregido**: sustitución 10/12, anagrama 5/6, verbosa 2/6, abreviada 2/6, posicional 1/6,
+  posicional+verbosa 0/6 (casi igual que antes: la palabra verdadera también gana a las que encajan). Siguen descartando solo sustitución y anagrama.
 - Limitación conocida: con UNA palabra de cuna la familia posicional casi no deja leer nada más (las unidades de okodar en otras posiciones no están en la
   clave). Siguiente paso posible si algo destaca: hacer crecer la clave a TODO el texto con el solver de E70 (`voynich/frase.py`, símbolos congelados) y
   comparar con cunas al azar.

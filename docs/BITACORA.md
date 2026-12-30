@@ -1868,6 +1868,13 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Conclusión: los rótulos no se agrupan por el color de la cara; quizá algo por vecindad (débil). Ideas siguientes: comparar cada rótulo con el párrafo de SU
   sector (anillo del medio) y con el rótulo rojo de fuera del mismo sector; mirar los opuestos (6 parejas).
 
+- **E127b · rótulo de cara frente al texto de SU sector** (`scripts/analisis/caras_sector.py` → `results/caras_sector.md`): distancia a la palabra más
+  parecida del párrafo del mismo sector (y su encabezado) y al rótulo rojo de fuera, frente a los 12 giros y 5000 asignaciones al azar. **Nada**: párrafo
+  p 0,53-0,67, rótulo rojo p 0,88-0,92 (con y sin letra alta). Pocas coincidencias sueltas (octhys ~ octhole, ytokar ~ ytoeopchey, y saldal ~ saral).
+- **E127c · meses/signos con los rótulos de las CARAS** (`rotulos.py --caras` → `results/rotulos_caras.md`; misma prueba que E126b): con 40 órdenes al azar,
+  12 de 40 filas con p ≤ 0,05 (el azar daría ~2), varias en glyph y eva a la vez (signos it/osp "pesci/piscis ←", meses enm "september →", gmh "wimmat ←",
+  fr). Las filas no son independientes (nombres parecidos entre lenguas) y el nulo de 40 es grueso: repetición con 400 en `rotulos_caras_fino.py`.
+
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN
   INICIALIZAR (basura). `transposition.decimation_decode` recorta ahora al mayor largo coprimo con K. 105464 verificado: legibilidad −0,12…+0,02 en las 7 páginas

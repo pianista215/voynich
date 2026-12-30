@@ -2040,6 +2040,10 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   Añadidas a la tanda «llave» (initio, inicio en latín y romances).
 - Tandas encadenadas (usuario: "si no sale nada… llave comienzo inicio primero arranque. Y si no… lo contrario: fin final último cénit"): GRUPO=comienzo →
   llave → fin (`results/okodar_primero{,_llave,_fin}.md`).
+- **Error detectado y corregido (antes de informar)**: en la primera pasada real (`results/okodar_primero_v1_sesgado.md`, retirado) las palabras al azar que
+  NO encajaban en okodar con la familia contaban como 0 → cualquier candidata que encajara parecía buena (sustitución: 23 con p ≤ 0,05 frente a 6 por
+  azar; Dutch/alemán "eerst", "erste" arriba por leer or→et, ar→te). Ahora el nulo son 200 palabras de la misma longitud que TAMBIÉN encajan. El control
+  por familia tenía el mismo sesgo → repetido. (Ojo: la tabla de potencias de arriba es la del control sesgado; se sustituye al acabar.)
 - Limitación conocida: con UNA palabra de cuna la familia posicional casi no deja leer nada más (las unidades de okodar en otras posiciones no están en la
   clave). Siguiente paso posible si algo destaca: hacer crecer la clave a TODO el texto con el solver de E70 (`voynich/frase.py`, símbolos congelados) y
   comparar con cunas al azar.

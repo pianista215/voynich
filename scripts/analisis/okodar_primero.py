@@ -5,7 +5,7 @@ si una palabra significa X y de ahí sacar el cifrado… revisa esto bien… par
 Método (cuna o "crib"): suponer okodar = W en la lengua L. Para CADA FAMILIA de cifrado, se enumeran TODAS las claves parciales con las que los glifos de
 okodar se leen W; con cada clave se leen todas las palabras del manuscrito (texto y rótulos) hechas solo con unidades de esa clave (ar, or, dar, okar, kar,
 dor, okor…) y se cuentan los tokens que salen palabra de L (≥ 2 letras). Se queda la mejor clave. Nulo: 200 palabras al azar de L con la MISMA longitud que
-W, mismo proceso (también se quedan con su mejor clave) → p = (1 + nº con tanto o más) / 201.
+W que TAMBIÉN encajan en okodar con esa familia, mismo proceso (también se quedan con su mejor clave) → p = (1 + nº con tanto o más) / (n + 1).
 
 Familias (lo que una palabra conocida PUEDE haber sufrido al cifrarse):
   sustitucion   glifo → letra o nulo (≤ 2 nulos); homófonos permitidos (dos glifos pueden dar la misma letra)
@@ -282,13 +282,23 @@ def puntua(g0, w, fam, voc, lx):
     return best
 
 
-def nulos_de(pool, n, seed):
+def nulos_de(pool, n, seed, g0=None, fam=None):
+    """NNULO palabras al azar de la misma longitud (±1-2 si faltan) que TAMBIÉN encajan en g0 con la familia (corregido 2026-12-30: antes las que no
+    encajaban contaban como 0 y cualquier candidata que encajara parecía buena)."""
     rng = np.random.default_rng(seed)
     for d in (0, 1, 2):
         cand = [w for w in pool if abs(len(w) - n) <= d]
-        if len(cand) >= NNULO:
-            return [cand[i] for i in rng.choice(len(cand), NNULO, replace=False)]
-    return cand
+        rng.shuffle(cand)
+        if g0 is not None:
+            ok = []
+            for w in cand:
+                if claves(g0, w, fam):
+                    ok.append(w)
+                    if len(ok) >= NNULO:
+                        break
+            cand = ok
+        if len(cand) >= NNULO or d == 2:
+            return cand[:NNULO]
 
 
 def prueba(g0, cands, fam, voc, lx, semilla, g=None):
@@ -298,12 +308,14 @@ def prueba(g0, cands, fam, voc, lx, semilla, g=None):
     for w in cands:
         if len(w) not in cache:
             t = time.time()
-            cache[len(w)] = np.array([puntua(g0, x, fam, voc, lx)[0] for x in nulos_de(lx.pool, len(w), semilla * 31 + len(w))])
+            nl = nulos_de(lx.pool, len(w), semilla * 31 + len(w), g0, fam)
+            cache[len(w)] = np.array([puntua(g0, x, fam, voc, lx)[0] for x in nl]) if nl else np.zeros(0)
             if g:
                 g.after_launch(time.time() - t, lambda: False)
         nul = cache[len(w)]
         tok, tip, K, ej = puntua(g0, w, fam, voc, lx)
-        filas.append((w, tok, tip, K, ej, float(nul.mean()), float(nul.std()), float((1 + (nul >= tok).sum()) / (len(nul) + 1)) if K else 1.0))
+        filas.append((w, tok, tip, K, ej, float(nul.mean()) if len(nul) else 0.0, float(nul.std()) if len(nul) else 0.0,
+                      float((1 + (nul >= tok).sum()) / (len(nul) + 1)) if K and len(nul) else 1.0, len(nul)))
     return filas
 
 
@@ -361,19 +373,19 @@ def t_control(arg):
     # la prueba invierte la okodar y el vocabulario para leer "al revés": aquí se cifra al revés y la prueba lo deshace
     g0p = g0[::-1] if sentido == "rev" else g0
     vocp = Counter({v[::-1] if sentido == "rev" else v: k for v, k in voc.items()})
-    (w, tok, tip, K, ej, m, sd, p), = prueba(g0p, [w0], fam, vocp, lx, s, g)
-    return lang, fam, s, sentido, w0, len(g0), tok, m, sd, p
+    (w, tok, tip, K, ej, m, sd, p, nn), = prueba(g0p, [w0], fam, vocp, lx, s, g)
+    return lang, fam, s, sentido, w0, len(g0), tok, m, sd, p, nn
 
 
 def control():
     tareas = [(lang, fam, s, se) for fam in FAM for lang in ("la", "it") for s in range(3) for se in (("fwd", "rev") if fam == "sustitucion" else ("fwd",))]
     o = ["# E128k · Control positivo de «okodar = primero», por familia de cifrado", "",
          "Texto conocido (~37 000 palabras) cifrado con la familia; la okodar sintética es una palabra de 5-7 letras del texto (frecuencia ≥ 3); léxico SIN el "
-         "trozo cifrado. Misma prueba que la real (200 palabras al azar de la misma longitud). `rev`: palabras escritas al revés.", "",
+         "trozo cifrado. Misma prueba que la real (200 palabras al azar de la misma longitud que TAMBIÉN encajan). `rev`: palabras escritas al revés.", "",
          "| familia | lengua | semilla | sentido | palabra | glifos | leídos | nulo | p |", "|---|---|---|---|---|---|---|---|---|"]
     with Pool(3) as pool:
-        for lang, fam, s, se, w0, ng, tok, m, sd, p in pool.imap(t_control, tareas):
-            o.append(f"| {fam} | {lang} | {s} | {se} | {w0} | {ng} | {tok} | {m:.0f} ± {sd:.0f} | {p:.3f} |"); print(o[-1], flush=True)
+        for lang, fam, s, se, w0, ng, tok, m, sd, p, nn in pool.imap(t_control, tareas):
+            o.append(f"| {fam} | {lang} | {s} | {se} | {w0} | {ng} | {tok} | {m:.0f} ± {sd:.0f} (n={nn}) | {p:.3f} |"); print(o[-1], flush=True)
     (ROOT / "results/okodar_primero_control.md").write_text("\n".join(o) + "\n")
 
 
@@ -390,8 +402,8 @@ def t_real(arg):
         for se in (("fwd",) if FAM[fam].get("bolsa") else ("fwd", "rev")):
             gg = g0[::-1] if se == "rev" else g0
             vv = Counter({(v[::-1] if se == "rev" else v): c for v, c in voc.items()})
-            for w, tok, tip, K, ej, m, sd, p in prueba(gg, cands, fam, vv, lx, sum(map(ord, lang + fam + se)) + quita, g):
-                res.append((p, lang, w, fam, se, "quitada" if quita else "puesta", tok, tip, m, sd, K, ej))
+            for w, tok, tip, K, ej, m, sd, p, nn in prueba(gg, cands, fam, vv, lx, sum(map(ord, lang + fam + se)) + quita, g):
+                res.append((p, lang, w, fam, se, "quitada" if quita else "puesta", tok, tip, m, sd, K, ej, nn))
     return res
 
 
@@ -404,7 +416,7 @@ def main():
             print(f"{r[0][1]} alta {r[0][5]}: {len(r)} pruebas, mejor p {min(x[0] for x in r):.3f}", flush=True)
     o = [f"# E128k · ¿okodar = {dict(comienzo='«primero / comienzo / principio / oriente / uno»', llave='«llave / comienzo / inicio / primero / arranque»', fin='«fin / final / último / cénit / occidente»')[GRUPO]}? (cuna en todas las familias de cifrado)", "",
          "Clave parcial fijada por okodar = palabra (todas las claves posibles de cada familia); se leen todas las palabras del manuscrito hechas solo con "
-         "esos glifos y se cuentan los tokens que salen palabra de la lengua (≥ 2 letras). p frente a 200 palabras al azar de la misma lengua y longitud, "
+         "esos glifos y se cuentan los tokens que salen palabra de la lengua (≥ 2 letras). p frente a 200 palabras al azar de la misma lengua y longitud que también encajan en okodar, "
          "tratadas igual. Familias y controles: ver el script y `results/okodar_primero_control.md`.", ""]
     o += ["| familia | pruebas | encajan | p ≤ 0,05 | por azar | p ≤ 0,01 | por azar |", "|---|---|---|---|---|---|---|"]
     for fam in FAM:
@@ -413,9 +425,9 @@ def main():
     o += ["", "(«por azar» sobre las que encajan: una palabra que no se puede leer en okodar con esa familia da p = 1.)", "",
           "| familia | sentido | lengua | palabra | letra alta | tokens leídos | tipos | nulo | p | clave | ejemplos (veces, glifos → lectura) |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]
-    for p, lang, w, fam, se, q, tok, tip, m, sd, K, ej in sorted(res, key=lambda r: (r[0], -r[6]))[:80]:
+    for p, lang, w, fam, se, q, tok, tip, m, sd, K, ej, nn in sorted(res, key=lambda r: (r[0], -r[6]))[:80]:
         kk = " ".join(f"{''.join(u)}{'' if c is None else '_' + c}→{s or '∅'}" for (u, c), s in K) if K else "no encaja"
-        o.append(f"| {fam} | {se} | {lang} | {w} | {q} | {tok} | {tip} | {m:.0f} ± {sd:.0f} | {p:.3f} | {kk} | "
+        o.append(f"| {fam} | {se} | {lang} | {w} | {q} | {tok} | {tip} | {m:.0f} ± {sd:.0f} (n={nn}) | {p:.3f} | {kk} | "
                  + ", ".join(f"{c}× {v}→{s}" for c, v, s in ej) + " |")
     (ROOT / f"results/okodar_primero{SUF}.md").write_text("\n".join(o) + "\n")
     json.dump([r[:10] for r in res], open(ROOT / f"results/okodar_primero{SUF}.json", "w"), indent=0)

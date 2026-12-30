@@ -703,3 +703,6 @@ manifiesto).
   (40 configuraciones atascadas, preparado desde el 20 y nunca lanzado) al relevo. Ideas nuevas: E123 escrito por columnas y copiado por filas → descartado
   (la ligazón está en la línea); E124 CONTRACCIÓN (primera + última letra de cada palabra, la abreviatura medieval más común) → control 94-99 % en latín,
   italiano y francés; al relevo (tanda corta de 5 lenguas detrás de E67 bis, el resto detrás del selector 1).
+- 2026-12-30 12:10: usuario: "Adelante haz el Llull" → E125 (`scripts/analisis/llull.py`, minutos de CPU). Controles positivos OK (tabla completa, parcial y copiada
+  en orden). Voynich: rellena su tabla principio×final más que una lengua (68 % frente a 22-53 %), pero las combinaciones no salen en proporción a los márgenes
+  (KL 0,5 bits frente a 0,01 de una tabla de Llull) ni las palabras seguidas cambian una casilla cada vez → descartado.

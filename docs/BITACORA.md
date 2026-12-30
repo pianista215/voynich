@@ -1774,6 +1774,30 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Cola: `cpu|contraccion1` (5 lenguas, B/A/todo × fwd/rev/wordrev, con y sin letra alta, ~2,5 h; detrás de E67 bis) y `cpu|contraccion2` (19 lenguas, troceo fijo
   y aprendido, ~12 h; detrás de la tanda 1 del selector).
 
+### E125 · COMBINATORIA DE LLULL: ¿palabras = combinaciones de pocas casillas, como en las tablas del Ars? (idea n.º 3 de 2026-12-22; usuario 2026-12-30: "Adelante haz el Llull") · `scripts/analisis/llull.py` → `results/llull.md`
+- Hipótesis: como en el Ars de Llull (letras B-K = conceptos, combinadas en tablas fijas de 2-3), cada palabra = casilla1 + casilla2 (+ casilla3) con pocos
+  valores por casilla. Predicciones: (a) casillas INDEPENDIENTES (tabla completa: todas las combinaciones de los valores frecuentes usadas); (b) si la tabla es
+  PARCIAL (combinaciones prohibidas), las usadas salen en proporción al producto de márgenes (cuasi-independencia); (c) si se copió una tabla, palabras seguidas
+  que cambian UNA sola casilla (cuentakilómetros).
+- Método, igual para todos los textos: troceo en K = 2 o 3 casillas no vacías aprendido del propio texto (EM + pulido por longitud de descripción, tipo Morfessor;
+  palabras con ≥ 2 apariciones); relleno de la tabla de valores frecuentes (cubren el 80 %) frente al esperado si fueran independientes; KL entre la tabla y el
+  modelo de cuasi-independencia (IPF con las casillas vacías como prohibidas) frente al KL de una muestra del propio modelo; pares seguidos en la línea que
+  cambian una sola casilla frente a otra línea cercana (decisión 14). Voynich B y A, glyph y eva, con y sin letra alta (decisión 16). Lenguas: 24.000 palabras.
+- **Controles positivos (todos OK)**: Llull de 2 y 3 casillas (9 y 20 conceptos, cada uno escrito con 1-3 letras) → troceo exacto, relleno 1,00 = esperado,
+  KL = KL_sim (0,001-0,006); con 30 % de combinaciones prohibidas → relleno 0,69 y KL = KL_sim; tabla "3 de 9" copiada en orden → una casilla 0,71 frente a 0,11.
+- **Resultado**:
+  | texto (K = 2) | tabla | relleno (esperado) | KL cuasi / sim | una casilla real / nulo |
+  |---|---|---|---|---|
+  | Llull parcial (control) | 6×6 | 0,69 (1,00) | 0,001 / 0,001 | 0,223 / 0,222 |
+  | lenguas (la, it, ca, osp_xv, fr, gmh, cs_old, enm) | 25×6…25×22 | 0,22-0,53 (0,86-1,00) | 0,16-0,59 / ≤ 0,008 | +0,00…+0,03 |
+  | Voynich B glyph (con / sin letra alta) | 19×21 | 0,68 (1,00) | 0,55 / 0,013 | 0,133 / 0,118 |
+  | Voynich A glyph (con / sin letra alta) | 25×11 | 0,68-0,69 (0,97) | 0,49 / 0,02 | 0,193 / 0,167 |
+  Con K = 3: Voynich relleno 0,20-0,28 (esperado 0,78-0,93), KL 0,39-0,73 frente a 0,01-0,02; lenguas 0,06-0,12 y 0,44-0,80. Eva igual que glyph.
+- **Conclusión: DESCARTADO** (ni tabla completa, ni tabla parcial, ni copia de tablas). El Voynich rellena su tabla de principio×final más que una lengua (68 %
+  frente a 22-53 %: el troceo ch·edy, qok·eedy, d·aiin combina más libremente que raíz·terminación), pero las combinaciones usadas NO salen en proporción a sus
+  márgenes (KL 0,5 bits, 30-40 veces lo de una tabla de Llull; igual que una lengua). Palabras seguidas: +0,01-0,03 (la autocopia ya conocida), nada que ver con
+  copiar una tabla en orden (+0,60). Un glifo mal leído (decisión 17) no puede bajar un KL de 0,5 a 0,01.
+
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN
   INICIALIZAR (basura). `transposition.decimation_decode` recorta ahora al mayor largo coprimo con K. 105464 verificado: legibilidad −0,12…+0,02 en las 7 páginas
@@ -1976,7 +2000,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   2. **HECHO (E89): no encaja como capa única.** **Lengua de juego o jerga** (jerigonza castellana: sílaba + "p" + vocal repetida; furbesco italiano; Rotwelsch alemán): añadir sílabas de relleno
      predecibles BAJA la entropía y crea repeticiones, justo lo raro del Voynich. Prueba barata sin GPU: aplicar cada juego a los corpus y comparar h2,
      repeticiones seguidas y largo de palabra con el Voynich (como E19); solo si alguno se acerca, atacar quitando el relleno.
-  3. **Combinatoria de Llull** (Ars, muy leída en Cataluña, Italia y Bohemia en el s. XV): letras B-K = conceptos, combinadas en tablas fijas de 2-3
+  3. **HECHO (E125, 2026-12-30): descartado.** **Combinatoria de Llull** (Ars, muy leída en Cataluña, Italia y Bohemia en el s. XV): letras B-K = conceptos, combinadas en tablas fijas de 2-3
      elementos. Encajaría con la estructura rígida de casillas de las palabras del Voynich. Prueba barata: ¿el vocabulario se explica como producto de
      pocas casillas con alfabetos pequeños, y las combinaciones usadas se parecen a una tabla completa (todas las de 3 de 9) más que a una lengua?
   4. **HECHO (E89): sin señal.** **Vocabulario inventado con sufijos por tema** (como la Lingua Ignota de Hildegarda, s. XII: los árboles acababan en -buz): palabras = códigos y la

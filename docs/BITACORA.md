@@ -1820,10 +1820,32 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
     letra alta 0,008-0,010)**, también con un nulo que conserva la alternancia (girar la secuencia de cada página) y sin el primer párrafo de cada página
     (p 0,008). Bayes ingenuo dejando fuera cada página: AUC 0,596 frente a 0,494 ± 0,054 (p 0,017). Palabras más propias de los SIN rojo: qokeey (31/70),
     qokeedy (31/59), cheey; de los ROJOS: qotar (17/4), okaiin (44/29), aiiin (13/5).
-  - **INDICIO DÉBIL, SIN CONFIRMAR** (unas 8 medidas probadas; p ≈ 0,01-0,02). Ojo: en f111r-f111v hay ~20 estrellas y ZL solo marca 6-8 párrafos: el
+  - **(NO CONFIRMADO en E126d)** **INDICIO DÉBIL, SIN CONFIRMAR** (unas 8 medidas probadas; p ≈ 0,01-0,02). Ojo: en f111r-f111v hay ~20 estrellas y ZL solo marca 6-8 párrafos: el
     "párrafo" de ZL no es siempre el tramo de una estrella. Para confirmarlo: asignar cada LÍNEA a la estrella que tiene encima (detectar también las claras,
     p. ej. por forma), recuperar las 6 páginas excluidas y repetir. Si se confirma: dos clases de entradas alternas → atacar cada clase por separado (¿una clave
     o un alfabeto por tipo de estrella?).
+
+### E126d · CONFIRMACIÓN de las estrellas de las recetas (usuario 2026-12-30: "Adelante") · `scripts/analisis/estrellas2.py`, `estrellas2_control.py` → `results/estrellas2.md`, `results/estrellas2_despl.md`, `results/estrellas2_control.md`, `results/imagenes/estrellas_manual.json`, `results/imagenes/estrellas_grupos.json`
+
+- **Anotación**: la detección automática de las estrellas CLARAS (por forma: perfil de tinta en el margen, borde del texto por franjas) no fue fiable
+  (estrellas pegadas en f113r, borde del texto mal estimado en f105r/f113r/f114r). Se anotaron **A OJO** las 23 páginas f103r-f116r: posición en líneas
+  (recta línea → altura con las alturas de E118b) y color (R = centro o pétalos rojos, C = clara), sin mirar el texto: **321 estrellas, 161 rojas, 160
+  claras**. f111r tiene 17 estrellas (ZL marca 6 párrafos). Las 6 páginas que E126c dejó fuera entran ahora.
+- **Alternancia casi perfecta**: 284 de 298 estrellas seguidas cambian de color (rachas 307 frente a 181 ± 8). Excepciones: f103r (varias C C), f108r (muchas
+  claras seguidas: ¿pintura sin acabar?), f104r y f115r (una R R), f108v (una C C). Es el adorno alterno de la época.
+- **Grupos**: cada estrella abre un grupo de líneas hasta la siguiente estrella (o hasta un comienzo de párrafo de ZL sin estrella); la estrella se pega al
+  comienzo de ZL a ≤ 1,6 líneas (272 de 321 caen en uno). 321 grupos, 1010 de 1084 líneas. Robustez: desplazamiento común por página (`VMS_DESPL=1`, ±1 línea).
+- **Resultado (divergencia de palabras, permutando el color dentro de cada página; con / sin letra alta)**:
+  - 23 páginas: p 0,092 / 0,226 (con desplazamiento 0,084 / 0,152); glifos 0,19-0,21; largo 0,11-0,14.
+  - **Las 17 páginas de E126c con los grupos bien hechos: p 0,116 / 0,206** (E126c daba 0,016 / 0,008: el efecto se deshace al corregir los tramos).
+  - **Réplica en las 6 páginas nuevas: p 0,69 / 0,74** (con desplazamiento 0,96).
+  - Fuera de muestra (Bayes ingenuo entrenado con las 17, adivina el color en las 6): AUC 0,564 / 0,527 frente a 0,496 ± 0,06 (p 0,13 / 0,32).
+  - Las palabras más desequilibradas ya no son las de E126c (qokeey, qokeedy, qotar…): ahora qol, otchedy, kain / okal, qotchedy (cuentas pequeñas).
+- **Control positivo de potencia** (dialecto inyectado en los grupos rojos: cada palabra de las 150 más frecuentes cambiada por su pareja con probabilidad q;
+  8 semillas): 23 páginas detecta q = 0,2 en 6/8 y q = 0,3 en 8/8, pero q = 0,1 en 0/8; las 6 páginas solas tienen poca potencia (q = 0,3: 1/8).
+- **Conclusión: NO SE CONFIRMA.** El indicio de E126c venía de los tramos de párrafo de ZL y de la detección parcial: con todas las estrellas desaparece y no
+  se repite fuera de muestra. Descartada una diferencia de vocabulario entre colores de ≥ 20 % de las palabras frecuentes; una diferencia menor (≤ 10 %) no se
+  puede descartar con este texto (decisión 15). Las estrellas alternan por adorno; no hay indicio de dos clases de recetas.
 
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN

@@ -710,7 +710,7 @@ manifiesto).
   (a) etiquetas de farmacia en el herbario: sin exceso; (b) 12 rótulos en círculo de f67r1/f67r2 = meses o signos en orden: sin señal (control con poder
   moderado); (c) estrellas de las recetas: alternan roja/clara (adorno), y las palabras de los párrafos de estrella roja difieren algo de las de los claros
   (p ≈ 0,01-0,02, clasificador AUC 0,60): indicio débil, por confirmar asignando cada línea a su estrella.
-- 2026-12-30 15:00: usuario: "Adelante" (confirmar las estrellas) → E126d: anotadas a ojo las 321 estrellas de las 23 páginas de recetas (rojas y claras,
+- 2026-12-30 14:30: usuario: "Adelante" (confirmar las estrellas) → E126d: anotadas a ojo las 321 estrellas de las 23 páginas de recetas (rojas y claras,
   alternan en el 95 % de los casos), cada línea asignada a su estrella. El indicio NO se confirma: 23 páginas p 0,09-0,23; las 17 de E126c con los tramos bien
   hechos p 0,12-0,21; las 6 páginas nuevas p 0,7; fuera de muestra AUC 0,53-0,56 (p 0,13-0,32). Control: la prueba ve un cambio del 20 % de las palabras
   frecuentes, no uno del 10 %.

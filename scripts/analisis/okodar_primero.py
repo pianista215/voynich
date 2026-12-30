@@ -125,6 +125,25 @@ if GRUPO == "llave":
 elif GRUPO == "fin":
     CAND = FIN
 
+NSEN = 4
+
+
+def senuelos(lang):
+    """Control de sesgo (2026-12-30): por cada candidata de los tres grupos, NSEN palabras de la misma longitud y frecuencia parecida en el corpus que NO
+    significan nada de eso. Las candidatas son palabras frecuentes (letras y trozos frecuentes) y el nulo son palabras al azar: si los señuelos también
+    salen con p baja más de lo esperado, el exceso de las candidatas es sesgo y no señal."""
+    cnt = Counter((ROOT / f"data/lang/{lang}/corpus.txt").read_text().split())
+    todas = set()
+    for d in (CAND, LLAVE, FIN):
+        todas |= set(normalize_words(d.get(lang, "")))
+    rango = {w: i for i, (w, _) in enumerate(cnt.most_common())}
+    out = []
+    for w in sorted(todas):
+        r = rango.get(w, len(rango))
+        pool = sorted((abs(rango[x] - r), x) for x in rango if len(x) == len(w) and x not in todas and cnt[x] >= 5)
+        out += [x for _, x in pool[:NSEN]]
+    return list(dict.fromkeys(out))
+
 
 def guard():
     return CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"), aux=True)
@@ -395,7 +414,7 @@ def t_real(arg):
     g = guard()
     lx = lexico(lang)
     voc = vocab_voynich(quita)
-    cands = list(dict.fromkeys(normalize_words(CAND[lang])))
+    cands = senuelos(lang) if GRUPO == "senuelo" else list(dict.fromkeys(normalize_words(CAND[lang])))
     g0 = tuple(tokenize("okodar", "glyph"))
     res = []
     for fam in FAM:
@@ -414,7 +433,7 @@ def main():
         for r in pool.imap_unordered(t_real, tareas):
             res += r
             print(f"{r[0][1]} alta {r[0][5]}: {len(r)} pruebas, mejor p {min(x[0] for x in r):.3f}", flush=True)
-    o = [f"# E128k · ¿okodar = {dict(comienzo='«primero / comienzo / principio / oriente / uno»', llave='«llave / comienzo / inicio / primero / arranque»', fin='«fin / final / último / cénit / occidente»')[GRUPO]}? (cuna en todas las familias de cifrado)", "",
+    o = [f"# E128k · ¿okodar = {dict(comienzo='«primero / comienzo / principio / oriente / uno»', senuelo='señuelos (control de sesgo: palabras de igual longitud y frecuencia que las candidatas, sin ese significado)', llave='«llave / comienzo / inicio / primero / arranque»', fin='«fin / final / último / cénit / occidente»')[GRUPO]}? (cuna en todas las familias de cifrado)", "",
          "Clave parcial fijada por okodar = palabra (todas las claves posibles de cada familia); se leen todas las palabras del manuscrito hechas solo con "
          "esos glifos y se cuentan los tokens que salen palabra de la lengua (≥ 2 letras). p frente a 200 palabras al azar de la misma lengua y longitud que también encajan en okodar, "
          "tratadas igual. Familias y controles: ver el script y `results/okodar_primero_control.md`.", ""]

@@ -725,3 +725,6 @@ manifiesto).
   de la época anotadas para probarlas como listas en el ataque de la rueda cuando acabe la calibración.
 - 2026-12-30 18:00: "Al ser caras de mujer podrían ser diosas de la antigüedad?" → E128c: las caras no permiten distinguir sexo; los 12 dioses de Manilio
   (6 diosas, 6 dioses) no casan con los colores rojo/blanco (8/12, lo que da el azar). Dioses de Manilio y Horas de Higino, a la tanda de listas.
+- 2026-12-30 18:30: "Mira esas figuras. Santas… reglas de matemáticas… música… Ciudades. Prueba todo lo que se te ocurra. Si la clave encaja se tiene que ver claro"
+  → E128d: 25 listas nuevas con orden fijo (santos y santas del canon, letanía, tonos, algorismo, piedras, profetas, casas, dioses…), 1296 parejas en cadena tras la
+  calibración. E128e: el control de "leer el resto de la página con la clave" falla incluso con la lista verdadera: con 20 palabras no se vería claro.

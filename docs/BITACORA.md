@@ -1933,6 +1933,23 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   cualquier patrón 6/6 al azar llega a 8 (p ≈ 1). **No.** (cálculo en línea, sin script)
 - A la tanda de listas de E128: los 12 dioses de Manilio por orden de signos y las 12 Horas (diosas de las horas, Higino) si se confirma el texto.
 
+### E128d · TANDA AMPLIA DE LISTAS (usuario 2026-12-30: "Santas… reglas de matemáticas… música… ciudades. Prueba todo lo que se te ocurra. Si la clave encaja se tiene que ver claro") · `LISTAS=amplia scripts/analisis/rueda.py real|nulo` → `results/rueda_real_amplia.md`, `results/rueda_nulo_amplia.md`
+- Solo listas con ORDEN FIJO de la época (sin orden, 12 palabras cualesquiera encajan con todo; por eso ciudades no: no hay lista canónica ordenada).
+  +13 de 12: dioses de Manilio (por signos) y de Ennio, 12 casas, horas 1-12, números 1-12 (la, it), tribus (Gén 49), piedras del Apocalipsis (Ap 21),
+  frutos del Espíritu (Gál 5,22 Vulgata), mártires y apóstoles del Communicantes (canon de la misa), profetas menores, 12 césares.
+  +12 de 8: horas canónicas, formas de la luna (Isidoro), figuras/aspectos (Isidoro), partes de la oración (Donato), vicios de Casiano, 8 tonos de la música,
+  santos del Nobis quoque, santas (María + las 7 del canon; letanía), Filosofía + 7 artes, números 1-8, algorismo de Sacrobosco (sin numeratio).
+  En total 36 × 18 × 2 esquemas = 1296 parejas. Cribado con NN = 30 barajadas por pareja; las mejores, con más barajadas y juegos falsos (como E127e).
+- Lanzado en cadena tras la calibración de E128 (tarea en segundo plano).
+
+### E128e · ¿"SE TIENE QUE VER CLARO"? LECTURA FUERA DE MUESTRA · `scripts/analisis/rueda_lee.py control` → `results/rueda_lee_control.md`
+- Idea: con la clave ajustada en las 20 palabras de la rueda, leer el resto de f67r2 (anillo rojo, párrafos, encabezados) y ver si sale lengua mejor que
+  con claves de listas barajadas. CONTROL POSITIVO (decisión 15): listas latinas + latín del tamaño del resto, todo con la misma clave verbosa al azar.
+- Resultado: **el control FALLA**. Con la lista VERDADERA el resto se lee como galimatías (legibilidad 0,10-0,44) y solo 1 de 12 casos supera al nulo
+  (p ≤ 0,05). 20 palabras cortas no fijan una clave verbosa (homófonos, glifos dobles, nulos) que sirva para leer otro texto.
+- Conclusión: con este tipo de cifra, acertar la lista de la rueda NO se vería "claro" en el resto de la página; la prueba no tiene potencia y no se aplica al
+  real (no descartaría nada). Haría falta más texto con contenido conocido.
+
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN
   INICIALIZAR (basura). `transposition.decimation_decode` recorta ahora al mayor largo coprimo con K. 105464 verificado: legibilidad −0,12…+0,02 en las 7 páginas

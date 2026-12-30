@@ -48,8 +48,42 @@ OCHO = {
     "planetas8_la": "saturnus iupiter mars sol uenus mercurius luna terra",
     "planetas8_it": "saturno giove marte sole venere mercurio luna terra",
 }
-TOP = 3
+# E128d (usuario 2026-12-30: "Santas… reglas de matemáticas… música… ciudades. Prueba todo lo que se te ocurra"). Solo listas con ORDEN FIJO de la época
+# (sin orden, 12 palabras cualesquiera encajan con cualquier cosa). LISTAS=amplia las añade; salidas con sufijo _amplia.
+DOCE2 = {
+    "dioses_manilio": "pallas uenus phoebus mercurius iuppiter ceres uulcanus mars diana uesta iuno neptunus",   # Astronomica II, por signos desde Aries
+    "dioses_ennio": "iuno uesta minerua ceres diana uenus mars mercurius iouis neptunus uulcanus apollo",       # verso de Ennio (Dii Consentes)
+    "casas_la": "uita lucrum fratres genitor nati ualetudo uxor mors pietas regnum benefacta carcer",          # verso de las 12 casas
+    "horas12_la": "prima secunda tertia quarta quinta sexta septima octaua nona decima undecima duodecima",
+    "numeros12_la": "unus duo tres quattuor quinque sex septem octo nouem decem undecim duodecim",
+    "numeros12_it": "uno due tre quattro cinque sei sette otto noue dieci undici dodici",
+    "tribus_la": "ruben simeon leui iuda dan nephthali gad aser issachar zabulon ioseph beniamin",              # Gen 49
+    "piedras_la": "iaspis sapphirus chalcedonius smaragdus sardonyx sardius chrysolithus beryllus topazius chrysoprasus hyacinthus amethystus",  # Ap 21
+    "frutos_la": "caritas gaudium pax patientia benignitas bonitas longanimitas mansuetudo fides modestia continentia castitas",  # Gal 5,22 Vulgata
+    "martires_canon": "linus cletus clemens xystus cornelius cyprianus laurentius chrysogonus iohannes paulus cosmas damianus",  # Communicantes
+    "apostoles_canon": "petrus paulus andreas iacobus iohannes thomas iacobus philippus bartholomaeus matthaeus simon thaddaeus",  # Communicantes
+    "profetas_la": "osee ioel amos abdias ionas michaeas nahum habacuc sophonias aggaeus zacharias malachias",  # 12 menores, Vulgata
+    "cesares_la": "caesar augustus tiberius caligula claudius nero galba otho uitellius uespasianus titus domitianus",
+}
+OCHO2 = {
+    "horas_canonicas": "matutinum laudes prima tertia sexta nona uesperae completorium",
+    "luna_isidoro": "interlunium bicornis sectilis dimidia plena dimidia sectilis bicornis",                    # Etym. III.54-55
+    "figuras_isidoro": "diametra quadrata trigona hexagona asyndeta simul superferens superfertur",              # Etym. III, "Expositio figurarum" (aspectos)
+    "partes_oracion": "nomen pronomen uerbum aduerbium participium coniunctio praepositio interiectio",           # Donato
+    "vicios_casiano": "gula fornicatio filargyria ira tristitia acedia cenodoxia superbia",
+    "tonos_musica": "dorius hypodorius phrygius hypophrygius lydius hypolydius mixolydius hypomixolydius",
+    "santos_nobis": "iohannes stephanus matthias barnabas ignatius alexander marcellinus petrus",               # Nobis quoque (canon)
+    "santas_canon": "maria felicitas perpetua agatha lucia agnes caecilia anastasia",                           # María + las 7 del canon
+    "santas_letania": "maria magdalena agatha lucia agnes caecilia catharina anastasia",                        # letanía de los santos
+    "artes_filosofia": "philosophia grammatica rhetorica dialectica arithmetica musica geometria astronomia",
+    "numeros8_la": "unus duo tres quattuor quinque sex septem octo",
+    "algorismo": "additio subtractio mediatio duplatio multiplicatio diuisio progressio radix",                 # Sacrobosco sin numeratio
+}
 import os
+SUF = ""
+if os.environ.get("LISTAS") == "amplia":
+    DOCE.update(DOCE2); OCHO.update(OCHO2); SUF = "_amplia"
+TOP = 3
 SALTA = float(os.environ.get("SALTA", "0.10"))   # control: letras saltadas (0,35 ≈ largo de los rótulos reales, abreviados)
 
 
@@ -160,7 +194,7 @@ def main():
         with Pool(4) as p:
             res = p.map(tarea_real, args)
         json.dump([(a, b, e, list(map(lambda x: x if not isinstance(x, tuple) else list(x), r))) for a, b, e, r in res],
-                  open(ROOT / "results/rueda_real.json", "w"), indent=0)
+                  open(ROOT / f"results/rueda_real{SUF}.json", "w"), indent=0)
         res.sort(key=lambda x: x[3][0])
         o = ["# E128 · Ataque a la rueda de f67r2: 12 caras + 8 del centro con UNA clave", "",
              "Estadístico = coste de compartir la clave (conjunto − por separado); cuanto MÁS BAJO, mejor encajan las dos listas a la vez.", "",
@@ -168,11 +202,11 @@ def main():
         for a, b, e, (st, cj, ca, cb, oa, ob) in res[:40]:
             WA = normalize_words(DOCE[a]); WB = normalize_words(OCHO[b])
             o.append(f"| {a} | {b} | {e} | {st:.1f} | {cj:.1f} | {ca:.1f} | {cb:.1f} | {WA[oa[1]]} {'→' if oa[0] == 1 else '←'} | {WB[ob[1]]} {'→' if ob[0] == 1 else '←'} |")
-        (ROOT / "results/rueda_real.md").write_text("\n".join(o) + "\n")
+        (ROOT / f"results/rueda_real{SUF}.md").write_text("\n".join(o) + "\n")
         print("\n".join(o))
     elif modo == "nulo":
         NN = int(os.environ.get("NN", "100"))
-        real = {(a, b, e): r for a, b, e, r in json.load(open(ROOT / "results/rueda_real.json"))}
+        real = {(a, b, e): r for a, b, e, r in json.load(open(ROOT / f"results/rueda_real{SUF}.json"))}
         args = [(a, b, e, s) for (a, b, e) in real for s in range(NN)]
         with Pool(4) as p:
             res = p.map(tarea_nulo, args, chunksize=20)
@@ -184,7 +218,7 @@ def main():
             v = np.array(nul[k])
             filas.append((float(np.mean(v <= r[0])), k, r, float(v.mean()), float(v.std())))
         filas.sort(key=lambda x: (x[0], x[2][0]))
-        json.dump([(p_, list(k), r, m, sd) for p_, k, r, m, sd in filas], open(ROOT / "results/rueda_nulo.json", "w"), indent=0)
+        json.dump([(p_, list(k), r, m, sd) for p_, k, r, m, sd in filas], open(ROOT / f"results/rueda_nulo{SUF}.json", "w"), indent=0)
         ps = np.array([f[0] for f in filas])
         o = ["# E128 · Ataque a la rueda: p de cada pareja frente a sus listas barajadas", "",
              f"{len(filas)} parejas (lista de 12 × lista de 8 × esquema), {NN} barajadas cada una. Parejas con p ≤ 0,05: {int((ps <= 0.05).sum())} "
@@ -193,7 +227,7 @@ def main():
         for p_, (a, b, e), r, m, sd in filas[:30]:
             WA = normalize_words(DOCE[a]); WB = normalize_words(OCHO[b]); oa, ob = r[4], r[5]
             o.append(f"| {a} | {b} | {e} | {r[0]:.1f} | {m:.1f} ± {sd:.1f} | {p_:.3f} | {WA[oa[1]]} {'→' if oa[0] == 1 else '←'} | {WB[ob[1]]} {'→' if ob[0] == 1 else '←'} |")
-        (ROOT / "results/rueda_nulo.md").write_text("\n".join(o) + "\n")
+        (ROOT / f"results/rueda_nulo{SUF}.md").write_text("\n".join(o) + "\n")
         print("\n".join(o))
 
 

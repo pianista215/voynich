@@ -2002,6 +2002,21 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   (`rueda_falsos_canon.py`). Pero entre 1296 pruebas se esperan ≈ 17 así; en eva la misma pareja da p = 0,93; y la clave es degenerada (o/s/p/cph → a,
   ch/r/n/y → s: "iohannes" → iahanas, "thomas" → msmas): encajan las terminaciones -as/-us, no los nombres. **No cuenta.**
 
+### E128j · FASES DEL DÍA Y GRADOS (usuario 2026-12-30: "fases del día (amanecer atardecer noche etc) o grados de sabiduría (ignorante...)") · `TANDA=dia NN=50 rueda2.py`
+- Fuentes comprobadas (thelatinlibrary, en `data/raw/censorinus`, `data/raw/isidoro_7`, `data/raw/isidoro_11`):
+  - Censorino, De die natali 24: 17 partes del día en círculo: media nox, de media nocte, gallicinium, conticinium, ante lucem, diluculum, mane, ad meridiem,
+    meridies, de meridie, suprema, vespera, crepusculum, luminibus accensis / prima face, concubium, intempesta nox, ad mediam noctem → ventanas de 12 y de 8.
+  - Isidoro V.30-31: "partes diei tres: mane, meridies et suprema"; "noctis partes septem: vesper, crepusculum, conticinium, intempestum, gallicinium,
+    matutinum, diluculum" → 10 en círculo (ventanas de 8) y las 7 de la noche (hueco libre).
+  - Grados: clero de Isidoro VII.12 (ostiarius, psalmista, lector, exorcista, acolythus, subdiaconus, diaconus, presbyter, episcopus; ventanas de 8), las 7
+    órdenes (sin psalmista ni obispo), edades de Isidoro XI.2 (6 + senium). De memoria, sin fuente descargada: 7 grados del alma de Agustín (De quantitate
+    animae 33: animatio … contemplatio), escala del entendimiento de Llull (lapis flamma planta brutum homo caelum angelus deus), 9 coros de Dionisio.
+  - Los dones del Espíritu Santo (sapientia … timor) ya van en la tanda de alquimia (E128g).
+- Parejas: las 9 nuevas de 8 contra las 40 de 12; Censorino@12 contra todas las de 8 (402 parejas × glyph/eva, 50 barajadas por lista). El mecanismo de
+  ventanas tiene su control (E128h: Hermes); las listas de 7 con hueco van igual que en E128g.
+- Orden de la cadena (cortas primero): lenguas → hermes → dia → alquimia. Al cancelar la cadena anterior con TaskStop también murió el python de "lenguas"
+  (≈ 20 min perdidos): TaskStop mata el árbol entero; para reordenar, matar SOLO el bash por PID.
+
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN
   INICIALIZAR (basura). `transposition.decimation_decode` recorta ahora al mayor largo coprimo con K. 105464 verificado: legibilidad −0,12…+0,02 en las 7 páginas

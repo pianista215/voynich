@@ -736,3 +736,6 @@ manifiesto).
   Control del modo permisivo: pierde potencia sin errores de segmentación; se hará como segunda pasada con penalización 3.
 - 2026-12-30 21:00: "¿Alguna noticia?" → tanda amplia (santos, música, matemáticas, piedras, horas…) calibrada: sin señal (E128i). Detectado y corregido
   el cálculo de "lo esperable por azar" con p discreta (era más alto de lo que decíamos: la calibración de E128 tampoco tenía exceso).
+- 2026-12-30 21:30: "Piensa también si pueden ser fases del día (amanecer atardecer noche etc) o si pueden ser grados de sabiduría (ignorante... Etc)" →
+  E128j: partes del día de Censorino (17) e Isidoro (3 + 7 de la noche), grados del clero, edades, grados del alma (Agustín), escala de Llull, coros
+  angélicos; en cadena delante de la alquimia. Antes: apóstoles + santas del canon (p 0,013) descartada (no se sostiene en eva, clave degenerada).

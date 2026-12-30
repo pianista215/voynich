@@ -7,8 +7,13 @@
 Mismo método que `rueda.py` (top 3 orientaciones por lista, ajuste conjunto de las 9 combinaciones, estadístico = coste de compartir la clave), pero las mejores
 orientaciones de cada lista (real o barajada con la semilla s) se calculan UNA vez y se reutilizan en todas sus parejas. Nulo: NN barajadas por lista.
 Listas de 7 → una palabra del centro libre (8 huecos); de 15 → ventanas. El nulo hace lo mismo.
+  - "dia" (E128j, usuario: "fases del día (amanecer, atardecer, noche…)" y "grados de sabiduría (ignorante…)"): las 17 partes del día de Censorino
+    (De die natali 24, círculo de medianoche a medianoche) en ventanas de 12 y de 8; las 3 del día + 7 de la noche de Isidoro (Etym. V.30-31, 10 en
+    círculo → ventanas de 8) y las 7 de la noche solas; grados: clero de Isidoro (VII.12, 9 → ventanas de 8), las 7 órdenes, edades (XI.2, 6 + senium),
+    los 7 grados del alma de Agustín (De quantitate animae 33) y la escala de Llull (De ascensu et descensu intellectus, 8), de memoria; los 9 coros
+    angélicos (Dionisio). Las nuevas de 8/7/ventana contra TODAS las de 12; Censorino@12 contra todas las de 8.
   - "alquimia": las parejas de E128g (listas nuevas de alquimia, elementos y de 7), aquí por ser mucho más rápido que `rueda.py nulo`.
-Uso: TANDA=alquimia|hermes|lenguas NN=50 nice -n 10 .venv/bin/python scripts/analisis/rueda2.py -> results/rueda2_<tanda>.md/.json
+Uso: TANDA=alquimia|hermes|lenguas|dia NN=50 nice -n 10 .venv/bin/python scripts/analisis/rueda2.py -> results/rueda2_<tanda>.md/.json
 """
 import itertools
 import json
@@ -36,6 +41,19 @@ HERMES = {   # Agrippa, De occulta philosophia I.32 (esotericarchives.com, trad.
     "estrellas15": "algol pleiades aldebaran capella sirius procyon regulus alkaid algorab spica arcturus alphecca antares uega algedi",
     "piedras15": "adamas crystallus carbunculus sapphirus beryllus achates granatus magnes onyx smaragdus iaspis topazius sardonyx chrysolithus chalcedonius",
     "hierbas15": "elleborus feniculum carduus marrubium sauina calendula chelidonia cichorium lappa saluia plantago rosmarinus aristolochia cichorium maiorana",
+}
+
+DIA = {   # E128j (fuentes: data/raw/censorinus, data/raw/isidoro_luna (V no; III), data/raw/isidoro_7, data/raw/isidoro_11; thelatinlibrary.com)
+    "censorino17": "medianox demedianocte gallicinium conticinium antelucem diluculum mane admeridiem meridies demeridie suprema uespera crepusculum "
+                   "primaface concubium intempesta admediamnoctem",
+    "dianoche10_isidoro": "mane meridies suprema uesper crepusculum conticinium intempestum gallicinium matutinum diluculum",
+    "noche7_isidoro": "uesper crepusculum conticinium intempestum gallicinium matutinum diluculum",
+    "clero9_isidoro": "ostiarius psalmista lector exorcista acolythus subdiaconus diaconus presbyter episcopus",
+    "ordenes7": "ostiarius lector exorcista acolythus subdiaconus diaconus presbyter",
+    "edades7_isidoro": "infantia pueritia adolescentia iuuentus grauitas senectus senium",
+    "grados_alma7": "animatio sensus ars uirtus tranquillitas ingressio contemplatio",
+    "escala_llull8": "lapis flamma planta brutum homo caelum angelus deus",
+    "coros9": "seraphim cherubim throni dominationes uirtutes potestates principatus archangeli angeli",
 }
 
 # Por lengua: 12 (caras) y 8/7 (centro). Grafías de la época en lo posible; checo con dígrafos de h. 1400 como su corpus (č→cz ř→rz š→ss ž→z v→w).
@@ -89,6 +107,17 @@ def listas_y_parejas():
             for b in [x for x in L if x.endswith("@8")]:
                 if a.split("@")[0] in HERMES or b.split("@")[0] in HERMES:
                     P.append((a, b))
+    elif TANDA == "dia":
+        for k, v in RU.DOCE.items():
+            L[k + "@12"] = (normalize_words(v), 12)
+        for k, v in RU.OCHO.items():
+            L[k + "@8"] = (normalize_words(v), 8)
+        L["censorino17@12"] = (normalize_words(DIA["censorino17"]), 12)
+        nuevas8 = []
+        for k, v in DIA.items():
+            L[k + "@8"] = (normalize_words(v), 8); nuevas8.append(k + "@8")
+        P = [(a, b) for a in L if a.endswith("@12") for b in nuevas8]
+        P += [("censorino17@12", b) for b in L if b.endswith("@8") and b not in nuevas8]
     elif TANDA == "alquimia":   # E128g: solo las parejas con alguna lista nueva (alquimia, elementos, listas de 7)
         for k, v in RU.DOCE.items():
             L[k + "@12"] = (normalize_words(v), 12)
@@ -103,7 +132,7 @@ def listas_y_parejas():
                 L[f"{k}_{lg}@8"] = (normalize_words(v), 8)
             P += [(f"{a}_{lg}@12", f"{b}_{lg}@8") for a in L12[lg] for b in L8[lg]]
     for k, (w, n) in L.items():
-        assert len(w) in (n, n - 1) or (len(w) == 15), (k, len(w), n)
+        assert len(w) in (n, n - 1) or len(w) > n, (k, len(w), n)
     return L, P
 
 

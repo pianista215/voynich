@@ -1,6 +1,6 @@
 # E128 · Control positivo del ataque a la rueda (12 + 8 con la misma clave verbosa al azar)
 
-Letras saltadas: 0.35.
+Letras saltadas: 0.35. Ligaduras (bigrama = 1 glifo): 0. Glifos partidos en dos: 0.0. Alineamiento permisivo: False.
 
 | listas | semilla | largo medio (glifos) | estadístico con las listas verdaderas | ¿orientaciones correctas? | p (40 barajadas) | estadístico con lista B equivocada |
 |---|---|---|---|---|---|---|

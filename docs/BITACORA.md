@@ -1913,6 +1913,19 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   coherente en los dos anillos (cara de las 9 = septentrio, centro de las 9 = aquilo, ambos al revés del reloj). Ojo: las dos listas comparten palabras
   (abarata compartir la clave): calibración con listas barajadas por pareja en marcha (`rueda.py nulo`, 100 por pareja).
 
+### E128b · ¿FASES DE LA LUNA? SIMETRÍA EN ESPEJO (usuario 2026-12-30: "podrían ser las fases de la luna… qué ideas raras pero que encajen podrían tener esta duplicidad 8/12") · `scripts/analisis/espejo.py` → `results/espejo_f67r2.md`
+- Fuente: Isidoro, Etym. III.54 *De formis lunae* (The Latin Library, `data/raw/isidoro_luna/etym3.html`, no versionado): bicornis, sectilis, dimidia, plena,
+  dimidia, sectilis, bicornis + III.55 interlunium = 8 formas en círculo, SIMÉTRICAS (mismo nombre a ambos lados de la llena). Si el centro (8) o las caras (12)
+  fueran una lista así, las palabras en posiciones espejo se parecerían. Estadístico: mejor eje (por posiciones o entre ellas), distancia media de las parejas
+  espejo; nulo: mismas palabras barajadas con su mejor eje (20.000). Con/sin letra alta; glifos, EVA, bigramas.
+- Resultado: centro p 0,94-0,98 (glifos/EVA; más DISPAREJO que al azar), bigramas 0,69; caras p 0,10-0,34. Con y sin letra alta igual. **Sin simetría en espejo.**
+  El detalle de las galgas del centro (p k p alrededor de okodar, la 4ª) sale 1 de cada 21 por azar, pero elegido después de mirar: no cuenta.
+- Los dibujos tampoco cambian de fase: las 12 caras llevan la media luna igual y del mismo lado.
+- Ideas 8/12 de la época anotadas para el ataque de E128 (listas cortas de nombres): 8 horas canónicas, 8 formas de la luna (Isidoro), 8 "figuras" astrológicas
+  de Isidoro III.14 (diametra, quadrata, trigona, hexagona, asyndeta, simul, superferens, superfertur), 12 casas astrológicas (verso "vita, lucrum, fratres,
+  genitor, nati, valetudo, uxor, mors, pietas, regnum, benefacta, carcer"), 8 partes de la oración (Donato), 8 vicios de Casiano, 8 bienaventuranzas/12 apóstoles,
+  12 signos en la 8ª esfera. Se añadirán en una sola tanda cuando acabe la calibración de E128, contando todas las listas en la corrección por azar.
+
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN
   INICIALIZAR (basura). `transposition.decimation_decode` recorta ahora al mayor largo coprimo con K. 105464 verificado: legibilidad −0,12…+0,02 en las 7 páginas

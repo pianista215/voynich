@@ -720,3 +720,6 @@ manifiesto).
 - 2026-12-30 15:30: E127b-e (seguimiento de f67r2): rótulo de cara frente a su sector: nada. Meses/signos con los rótulos de las caras: algunas listas salían
   bien (p 0,01-0,02) pero con arranques contradictorios y latín nulo; el control justo (juegos falsos de rótulos con vecinos igual de parecidos, 20 listas)
   iguala a las caras (p ≈ 0,15) → no encajan con meses ni signos más que rótulos cualesquiera.
+- 2026-12-30 17:45: "He mirado y podrían ser las fases de la luna… Qué ideas raras pero que encajen podrían tener esta duplicidad 8/12" → E128b: Isidoro da 8
+  formas de la luna simétricas (bicornis, sectilis, dimidia, plena… + interlunio); ni el centro ni las caras tienen simetría en espejo (p 0,10-0,98). Ideas 8/12
+  de la época anotadas para probarlas como listas en el ataque de la rueda cuando acabe la calibración.

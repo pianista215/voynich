@@ -723,3 +723,5 @@ manifiesto).
 - 2026-12-30 17:45: "He mirado y podrían ser las fases de la luna… Qué ideas raras pero que encajen podrían tener esta duplicidad 8/12" → E128b: Isidoro da 8
   formas de la luna simétricas (bicornis, sectilis, dimidia, plena… + interlunio); ni el centro ni las caras tienen simetría en espejo (p 0,10-0,98). Ideas 8/12
   de la época anotadas para probarlas como listas en el ataque de la rueda cuando acabe la calibración.
+- 2026-12-30 18:00: "Al ser caras de mujer podrían ser diosas de la antigüedad?" → E128c: las caras no permiten distinguir sexo; los 12 dioses de Manilio
+  (6 diosas, 6 dioses) no casan con los colores rojo/blanco (8/12, lo que da el azar). Dioses de Manilio y Horas de Higino, a la tanda de listas.

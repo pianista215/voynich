@@ -1926,6 +1926,13 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   genitor, nati, valetudo, uxor, mors, pietas, regnum, benefacta, carcer"), 8 partes de la oración (Donato), 8 vicios de Casiano, 8 bienaventuranzas/12 apóstoles,
   12 signos en la 8ª esfera. Se añadirán en una sola tanda cuando acabe la calibración de E128, contando todas las listas en la corrección por azar.
 
+### E128c · ¿DIOSAS? (usuario 2026-12-30: "Al ser caras de mujer podrían ser diosas de la antigüedad?")
+- Las 12 caras (foto) son diminutas y casi iguales: una media luna con cara; no se distingue sexo.
+- Manilio (Astronomica II) da un dios tutelar a cada signo, 6 diosas y 6 dioses: Palas, Venus, Apolo, Mercurio, Júpiter, Ceres, Vulcano, Marte, Diana, Vesta,
+  Juno, Neptuno (F F M M M F M M F F F M). Las caras tienen 6 rojas y 6 blancas: ¿color = sexo? Mejor acuerdo en 24 orientaciones × 2 asignaciones: 8/12;
+  cualquier patrón 6/6 al azar llega a 8 (p ≈ 1). **No.** (cálculo en línea, sin script)
+- A la tanda de listas de E128: los 12 dioses de Manilio por orden de signos y las 12 Horas (diosas de las horas, Higino) si se confirma el texto.
+
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN
   INICIALIZAR (basura). `transposition.decimation_decode` recorta ahora al mayor largo coprimo con K. 105464 verificado: legibilidad −0,12…+0,02 en las 7 páginas

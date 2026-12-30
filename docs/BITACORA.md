@@ -1989,6 +1989,9 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Más rápido: las 3 mejores orientaciones de cada lista (real o barajada) se calculan una vez y sirven para todas sus parejas. La tanda de alquimia
   (E128g, 672 parejas) se pasa aquí en vez de `rueda.py nulo` (cadena anterior cancelada antes de empezar). NN = 50 por lista.
 - En cadena tras `rueda.py nulo` de _amplia: lenguas → hermes → alquimia.
+- **Resultado «lenguas»** (`results/rueda2_lenguas.md`): 216 pruebas (108 parejas × glyph/eva), p ≤ 0,05 en 7 (por azar ≈ 8), p = 0,02 (la mínima) en 3
+  (≈ 4). Las de arriba sin coherencia entre esquemas (signos+planetas ingleses solo en eva; meses+planetas castellanos solo en glyph). **Sin señal** en
+  francés, occitano, catalán, castellano, checo, alemán del sur, italiano, inglés medio ni neerlandés.
 
 ### E128i · TANDA AMPLIA CALIBRADA (santos, música, matemáticas, piedras, horas, Isidoro, vicios…) · `LISTAS=amplia NN=30 rueda.py nulo`
 - 1296 parejas (DOCE2 + OCHO2 + las de E128 × glyph/eva), 30 barajadas cada una (`results/rueda_nulo_amplia.md/.json`).

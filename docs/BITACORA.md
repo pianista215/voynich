@@ -1734,6 +1734,17 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Cola: al principio de `selector2` (detrás de E120): criba de raros (~1,5 h) → control → ataque raros (5 lenguas + fr_abr, la_abr; 150 reglas por sección, ~10 h)
   → control agrupada → trocitos de cada palabra con agrupada `auto` (las familia/K que pasan E117; la, it, cs_old, la_abr; 60 reglas por sección) y con fr_abr,
   la_abr_sv, fr_abr_sv (~13 h) → el resto de la tanda 2.
+### E122 · Regla florentina CON NULOS (hueco abierto de E74, 2026-12-30) · `scripts/analisis/florentino_nulos.py` → `results/florentino_nulos.md`
+- Regla de Capponi (c_i = c_{i-1} + 1 + p_i, en un alfabeto de orden secreto) más signos NULOS que no mueven el estado: sin los nulos, todas las filas
+  P(signo | anterior) son la misma distribución cambiada de sitio (dispersión de su entropía ≈ 0). E74 solo midió la variante sin nulos.
+- Prueba: quitar cada conjunto de 0-4 tipos de glifo entre los 18 más frecuentes (4.048 conjuntos) y medir la dispersión (como E74, filas ≥ 300 casos al mismo n).
+- **Control positivo** (latín con la regla, 3 nulos al 20 %, 2 % de signos cambiados, 3 semillas): sin quitar nada 0,197-0,200; el conjunto VERDADERO sale el
+  PRIMERO de 4.048 con 0,021-0,025. Control negativo (latín sin cifrar): 0,474 → mejor 0,122 quitando 4 letras.
+- **Voynich** (mejor conjunto de 4.048): B glyph 0,697 → 0,294 (e y i q); B verbose 0,497 → 0,262 (ch y qo sh); A glyph 0,717 → 0,259 (o i a q);
+  A verbose 0,360 → 0,205 (y qo s dy); sin letra alta igual (B glyph 0,296, B verbose 0,263, A glyph 0,250, A verbose 0,350 → 0,169). Siempre ≥ 8 veces el control y PEOR que el latín sin
+  cifrar con 4 letras quitadas. **Descartada la regla florentina con hasta 4 tipos de nulo** (troceos glyph y verbose, con y sin letra alta). No medido: nulos que
+  también mueven el estado, o más de 4 tipos de nulo.
+
 ### E123 · ¿Escrito por COLUMNAS y copiado por filas? Transposición de palabras entre líneas (idea 2026-12-30, "sigue pensando ideas") · `scripts/analisis/vertical.py` → `results/vertical.md`
 - Idea: si el claro se escribió en una rejilla por filas y se copió por columnas, las palabras ligadas (concordancia de E96) quedarían una ENCIMA de otra.
 - Medida (sin clave; solo líneas seguidas, decisión 14): exceso de información mutua de final (2 últimos glifos), principio y palabra entera entre vecinas en la
@@ -1835,7 +1846,7 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
   más corta a la más larga: aprendido/cribs/posicional ~5 h; + multi_fr, pum, brutal_fr ~15 h; + slots_nuevas, multi_nuevas, transp_nuevas,
   comun_nuevas, pum_nuevas ~45 h; + slots, brutal_nuevas ~62 h; + transp 77 h; + multi 106 h; + brutal **~140 h en total**. Lista de ids:
   se regenera con el criterio de arriba. **APROBADO Y LANZADO 2026-12-24 09:41**: copia `state/backup/search_antes_kl2_2026-12-24.db`; resultados viejos movidos a la tabla `results_kl2_viejo` (6.598); 6.598 trabajos a 'pending' (sin `comun_nuevas`, 157, por la decisión 13); colas GPU y CPU (22 hilos) con las 19 campañas de la más corta a la más larga (`state/cola_kl2_{gpu,cpu}.log`).
-- **`vms verify` falla con tokenización `eva`** si la otra página tiene glifos fuera del vocabulario de la clave ("index 177 is out of bounds",
+- [ARREGLADO 2026-12-30: era la decimación, ver «Arreglos»] **`vms verify` falla con tokenización `eva`** si la otra página tiene glifos fuera del vocabulario de la clave ("index 177 is out of bounds",
   hallazgo 105464 y otros 13 del archivo). Arreglar: glifos desconocidos → '?' (cobertura < 1).
 - **DECISIÓN 17 (usuario 2026-12-23): la transcripción de glifos puede tener errores.** Revisar qué experimentos hechos exigían encaje
   EXACTO de glifos (p. ej. E88, E91 con K=0, búsquedas de palabras clave literales) y anotar que no descartan lecturas con un glifo mal
@@ -1975,8 +1986,8 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
      sucesión de iniciales de una lengua tiene entropía ALTA y el Voynich baja → seguramente se descarta con E19; comprobarlo y anotarlo.
   6. **Clave corrida con un rezo** (desplazamiento = letra del Padrenuestro/Ave María repetido): cabe en el kernel (clases de posición con desplazamiento
      fijo). Prioridad baja: un polialfabético SUBE la entropía y el Voynich la tiene baja.
-- **Hueco abierto: regla florentina CON nulos** (E74 solo descarta la variante sin nulos; 2026-12-20). Sin medir; no contarla como descartada.
-- **E67 (`parte.py`), corregir y repetir**: en osp_xv, oc y ca varias configuraciones de `fin_linea`/`fin_palabra` colapsan a una sola letra
+- ~~Hueco abierto: regla florentina CON nulos~~ → HECHO (E122, 2026-12-30): descartada con hasta 4 tipos de nulo.
+- **E67 (`parte.py`), corregir y repetir** [→ E67 bis en el relevo, 2026-12-30]: en osp_xv, oc y ca varias configuraciones de `fin_linea`/`fin_palabra` colapsan a una sola letra
   ("iiiiii", "cccccc") y dan Δ falsos de hasta +0,366. No son señal, pero esas configuraciones tampoco quedan descartadas.
 
 - **Cifrados reales de 1400-1450 (2026-12-20; propuesto al usuario, SIN programar)**, por orden de preferencia:

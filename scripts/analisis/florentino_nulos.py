@@ -117,11 +117,11 @@ def main():
     for r in out:
         b, t = r["base"], r["top"][0]
         v = f"{r['verdad'][0]:.3f} ({r['puesto']})" if r["verdad"] else "—"
-        o.append(f"| {r['etiqueta']} | {r['n']} | {b[0]:.3f} | {' '.join(t[3]) or '∅'} | {t[0]:.3f} | {t[1]:.2f} | {v} |")
+        o.append(f"| {r['etiqueta']} | {r['n']} | {b[0]:.3f} | {' '.join(map(str, t[3])) or '∅'} | {t[0]:.3f} | {t[1]:.2f} | {v} |")
     o += ["", "## Los 5 mejores de cada texto del Voynich", ""]
     for r in out:
         if r["etiqueta"].startswith("Voynich"):
-            o.append(f"- {r['etiqueta']}: " + "; ".join(f"{' '.join(t[3]) or '∅'} {t[0]:.3f} (unif. {t[1]:.2f})" for t in r["top"]))
+            o.append(f"- {r['etiqueta']}: " + "; ".join(f"{' '.join(map(str, t[3])) or '∅'} {t[0]:.3f} (unif. {t[1]:.2f})" for t in r["top"]))
     (ROOT / "results/florentino_nulos.md").write_text("\n".join(o) + "\n")
     print("\n".join(o))
 

@@ -56,6 +56,11 @@ def keyed_columnar_decode(ct: np.ndarray, perm) -> np.ndarray:
 def decimation_decode(ct: np.ndarray, k: int) -> np.ndarray:
     """Se escribió tomando cada k-ésimo símbolo (k coprimo con n): c[j] = p[(j·k) mod n]."""
     n = len(ct)
+    # k no coprimo con n (p. ej. al verificar la clave en otra página): antes quedaban huecos SIN INICIALIZAR (basura -> IndexError
+    # en `vms verify`, hallazgo 105464). Se recorta al mayor n' <= n coprimo con k (los últimos símbolos se pierden).
+    while n > 1 and np.gcd(k, n) != 1:
+        n -= 1
+    ct = ct[:n]
     out = np.empty_like(ct)
     out[(np.arange(n) * k) % n] = ct
     return out

@@ -1734,6 +1734,44 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
 - Cola: al principio de `selector2` (detrás de E120): criba de raros (~1,5 h) → control → ataque raros (5 lenguas + fr_abr, la_abr; 150 reglas por sección, ~10 h)
   → control agrupada → trocitos de cada palabra con agrupada `auto` (las familia/K que pasan E117; la, it, cs_old, la_abr; 60 reglas por sección) y con fr_abr,
   la_abr_sv, fr_abr_sv (~13 h) → el resto de la tanda 2.
+### E123 · ¿Escrito por COLUMNAS y copiado por filas? Transposición de palabras entre líneas (idea 2026-12-30, "sigue pensando ideas") · `scripts/analisis/vertical.py` → `results/vertical.md`
+- Idea: si el claro se escribió en una rejilla por filas y se copió por columnas, las palabras ligadas (concordancia de E96) quedarían una ENCIMA de otra.
+- Medida (sin clave; solo líneas seguidas, decisión 14): exceso de información mutua de final (2 últimos glifos), principio y palabra entera entre vecinas en la
+  línea (H) y en la misma posición de la línea siguiente desde el principio (V) o desde el final (Vf), frente a la 2.ª palabra tomada de otra línea a 3-8 líneas.
+- **Control**: latín seguido H/final +0,378, V +0,009; latín escrito por filas y copiado por columnas H +0,006, V +0,295, Vf +0,298 → la prueba lo ve de sobra.
+- **Voynich**: B H/final +0,070, V +0,020, Vf +0,005; A +0,049 / +0,004 / +0,004 (igual sin letra alta). La ligazón está EN LA LÍNEA, como un texto escrito
+  por filas. **Descartada** la transposición de palabras entre líneas (por columnas, desde el principio o el final). Lo único vertical: en A, palabras ENTERAS
+  repetidas en la misma posición desde el final en líneas seguidas (+0,12): la autocopia de líneas vecinas ya conocida (fase 12), no una transposición.
+
+### E124 · CONTRACCIÓN: palabra = primera + última letra de una palabra del claro (idea 2026-12-30) · `voynich/derivadas.construye_fl`, `scripts/cola_contraccion.sh` → `results/pareja*.jsonl` (lenguas `<l>_fl`)
+- Motivo: la contracción es LA abreviatura medieval más común (dns = dominus, scs = sanctus, gra = gratia): primera(s) letra(s) + última(s) + signo. Encaja
+  con la palabra rígida del Voynich (principio + cuerpo + rima): principio = 1.ª letra, rima = última, el cuerpo = signo de abreviatura. Distinto de E54 (allí la
+  palabra = DOS LETRAS SEGUIDAS del texto continuo) y de E64/E120 (abreviadas reales y sin vocales).
+- Lenguas derivadas `<l>_fl` (cada palabra real → 1.ª + última letra; las de una letra igual): techo/suelo la −4,320/−5,003, it −4,134/−5,514, fr −4,646/−5,732,
+  gmh −4,584/−5,719, cs_old −5,078/−5,908. Ataque = el de E54 sin cambios (`scripts/pareja.py --splits par --langs <l>_fl`; principio+final, 100/50/15 homófonos).
+- **Control positivo** (contracción simulada palabra a palabra con el 10 % final del corpus, 15 % ilegible, 1.500.000 iteraciones, 2 semillas):
+  | lengua | palabras | letras | acuerdo (su Markov) | leg (Markov) |
+  |---|---|---|---|---|
+  | la | 23.000 (B) | 95,3-96,0 % | 0,98 (0,47-0,48) | 0,83-0,89 (0,48-0,57) |
+  | la | 11.500 (A) | 94,1-95,0 % | 0,97-0,99 (0,49-0,50) | 0,86 (0,54-0,62) |
+  | it | 23.000 | 98,6-98,7 % | 0,99 (0,58-0,93) | 1,00 (0,84-0,87) |
+  | fr | 23.000 | 97,7 % | 0,99-1,00 (0,34-0,35) | 1,04-1,07 (0,90-0,93) |
+  | gmh | ~6.700 (todo lo apartado) | 24-60 % | 0,30-0,51 | — |
+  | cs_old | ~8.200 (todo lo apartado) | 14-19 % | 0,20-0,28 | — |
+  Funciona en latín, italiano y francés; en alemán y checo el texto apartado es demasiado corto: allí un resultado vacío NO descarta (decisión 15).
+  En italiano el Markov llega a acuerdo 0,93: decide la legibilidad frente a los controles, no solo el acuerdo.
+- Cola: `cpu|contraccion1` (5 lenguas, B/A/todo × fwd/rev/wordrev, con y sin letra alta, ~2,5 h; detrás de E67 bis) y `cpu|contraccion2` (19 lenguas, troceo fijo
+  y aprendido, ~12 h; detrás de la tanda 1 del selector).
+
+### Arreglos y repeticiones pendientes (2026-12-30)
+- **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN
+  INICIALIZAR (basura). `transposition.decimation_decode` recorta ahora al mayor largo coprimo con K. 105464 verificado: legibilidad −0,12…+0,02 en las 7 páginas
+  (en su página 0,2): sobreajuste, como ya decía su veredicto. Las búsquedas no estaban afectadas (`pum scan` solo genera K coprimos). Los otros 18 "error" del
+  archivo son anillos antiguos sin verificación implementada.
+- **E67 bis** (preparado el 2026-12-20 y nunca lanzado): las 40 configuraciones atascadas repitiendo una letra se repiten con el modelo sin premio a rachas
+  (`scripts/cola_parte_bis.sh` → `results/parte_bis.jsonl`, ~2 h, en el relevo detrás de la sílaba por partes). Las 12 de `fin_linea`/`fin_palabra` que colapsan a
+  "iiii" NO se repiten: un solo símbolo (`y`, 40 %) ya supera a toda letra de cualquier lengua (no puede ser una letra por glifo).
+
 ## Trampas conocidas (no volver a caer)
 - Relevo: el proceso lanzado sale como `/bin/bash scripts/cola_X.sh` (con shebang), NO `bash scripts/...`: el patrón `pgrep -f "^bash scripts/cola_X.sh"` no lo ve y el relevo lanzaría otra copia. Usar `pgrep -f "bash scripts/[c]ola_X.sh"` (el corchete evita que el propio `bash -c` coincida).
 - Yale (collections.library.yale.edu): robots.txt prohíbe `/manifests/`, `/pdfs/`, `/mirador/`. LEER el robots.txt en una orden APARTE antes de pedir nada. Imágenes: Commons.

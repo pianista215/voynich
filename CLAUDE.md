@@ -373,6 +373,9 @@ Tests (los ejecuta el usuario): `.venv/bin/pytest -q tests/`
   deja `state/e120.ok`). `scripts/agrupada.py` hace VALIDACIÓN CRUZADA por defecto (clave con el 80 %, lee el 20 % apartado; `--sin-cv` la quita). Parar: matar su bash y su python por PID.
 - **Cifra de selector (E121), 2026-12-29**: `cpu|selector1` (`scripts/cola_selector.sh 1`, ~12 h, detrás de E119 y delante de E120; deja `state/selector1.ok`) y
   `cpu|selector2` (`scripts/cola_selector.sh 2`, >100 h, detrás de E120; deja `state/selector.ok`; empieza por glifos RAROS de inicio/fin y la cifra AGRUPADA/abreviadas dentro de los trocitos, ~25 h). CPU 6 hilos, nice, reanudable en `results/selector*.jsonl`. Parar: matar su bash y su python por PID.
+- **E67 bis y contracción (E124), 2026-12-30**: `cpu|parte_bis` (`scripts/cola_parte_bis.sh`, ~2 h, deja `state/parte_bis.ok`), `cpu|contraccion1`
+  (`scripts/cola_contraccion.sh 1`, ~2,5 h, deja `state/contraccion1.ok`) detrás de la sílaba por partes, y `cpu|contraccion2` (`... 2`, ~12 h, detrás de la tanda 1 del
+  selector; deja `state/contraccion.ok`). Reanudables (`results/parte_bis.jsonl`, `results/pareja*.jsonl`). Parar: matar su bash y su python por PID.
 - **Todo script nuevo de CPU lleva `CpuGuard(cfg, aux=True)`** (aux: reanuda a 78 °C, no a 72; encima del KL2 la CPU no baja de ~77 y se quedaba pausado para siempre) (2026-12-24: `ruido_control.py` no lo tenía y con 8 hilos + GPU mantuvo la CPU a 84-86 °C).
 - **Repetición del fallo KL2 (2026-12-24, aprobada)**: `cola.sh` GPU y CPU (THREADS=22) con 6.598 trabajos reencolados en 19 campañas
   (posicional_fr … brutal, de la más corta a la más larga; ~140 h). Parada y reanudación como cualquier `cola.sh` (misma lista).

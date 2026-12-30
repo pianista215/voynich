@@ -65,6 +65,17 @@ def construye_sv(lids: list[str]) -> None:
         _guarda(f"{lid}_sv", langmodel.build(d, [" ".join(sv)]))
 
 
+def construye_fl(lids: list[str]) -> None:
+    """E124: CONTRACCIÓN (la abreviatura medieval más común: dns = dominus, scs = sanctus): cada palabra -> primera + última letra
+    (las de una letra quedan igual). `<l>_fl`. Hipótesis: palabra del Voynich = principio (1.ª letra) + final (última)."""
+    for lid in lids:
+        d = ROOT / "data/lang" / f"{lid}_fl"
+        if (d / "model.npz").exists():
+            continue
+        ws = (ROOT / "data/lang" / lid / "corpus.txt").read_text().split()
+        _guarda(f"{lid}_fl", langmodel.build(d, [" ".join(w[0] + w[-1] if len(w) > 1 else w for w in ws)]))
+
+
 def _guarda(lid, st):
     (ROOT / "data/lang" / lid / "stats.json").write_text(json.dumps(st, indent=1))
     print(f"[{lid}] {st['n_words']} palabras, {st['n_letters']} letras, techo {st['ceiling']:.3f} suelo {st['floor']:.3f}", flush=True)

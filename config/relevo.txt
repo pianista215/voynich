@@ -28,6 +28,8 @@ cpu|nomen|pgrep -f "bash scripts/[c]ola_nomen.sh"|test -e state/nomen.ok|scripts
 cpu|recargas|pgrep -f "bash scripts/[c]ola_recargas.sh"|test -e state/recargas.ok|scripts/cola_recargas.sh|test -e state/nomen.ok
 # E112 (aprobado 2026-12-27: "Espera que pase nomenclator y lanzamos luego esto"): SÍLABA POR PARTES. Controles positivos 97-99,7 %. Requisito: nomenclátor terminado.
 cpu|silaba|pgrep -f "bash scripts/[c]ola_silaba.sh"|test -e state/silaba.ok|scripts/cola_silaba.sh|test -e state/nomen.ok
+# E67 bis (pendiente desde 2026-12-20, preparado y sin lanzar): 40 configuraciones atascadas ("iiii") con el modelo sin premio a rachas, ~2 h.
+cpu|parte_bis|pgrep -f "bash scripts/[c]ola_parte_bis.sh"|test -e state/parte_bis.ok|scripts/cola_parte_bis.sh
 # E117 (usuario 2026-12-28: "Prepáralo y mételo consecuentemente a la cola"): cifra agrupada. Trabajo cpu (uno a la vez): detrás del nomenclátor y de la
 # sílaba por partes (más corta). Controles (~45 min) → solo lo que pasa → Voynich fwd/rev/wordrev + sin letra alta (~20 h por dirección).
 cpu|agrupada|pgrep -f "bash scripts/[c]ola_agrupada.sh"|test -e state/agrupada.ok|scripts/cola_agrupada.sh|test -e state/nomen.ok

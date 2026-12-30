@@ -1889,6 +1889,15 @@ orden de palabras relevante en `posicional`). `scripts/analisis/fronteras.py`, `
     cualesquiera** (y los arranques se contradecían). Nota de método: con listas de 12 nombres correlacionadas, la "p" de E126b no es nominal (≈ 13 % de
     falsos positivos con 40 órdenes): los resultados de E126b sobre f67r1 y el anillo rojo (5/80) siguen siendo nulos.
 
+- **E127f · "okodar" dos veces en f67r2** (pregunta del usuario: el rótulo de una cara aparece igual en el anillo de dentro): son DOS escrituras distintas en
+  el pergamino (no un duplicado de la imagen): el rótulo junto a la cara de las 9 (F10, blanca, 12.º de ZL) y la 4.ª de las 8 palabras del anillo interior,
+  al otro lado de la estrella (hacia las 3). Misma grafía (o-k-o-d-a-r). La línea de puntos que sale de una punta de la estrella va hacia la cara F10.
+  okodar sale 5 veces en todo ZL (aquí ×2, f1v, f70r2 en un círculo, fRos en un círculo). Repetir un rótulo de ≥ 5 letras en la MISMA página de astronomía
+  es raro: 16 de 485 (fuera de la Rosa, que acumula 9): f72r2 okaly, f72v3 okaly/otaly, f72v2 cheoldy, f73r otaly, f73v oteody y este.
+- **Raspados y cambios de tinta (aparcado, usuario 2026-12-30)**: el primer mapa de color de tinta (teselas, a*/b* fuera de lo normal) marca sobre todo la
+  PINTURA de plantas y figuras (f49r, f6v, f3r, f75r…), no tinta distinta. Para retomarlo: separar texto de pintura (máscara de trazo fino) y mirar solo líneas
+  de texto. Prototipo en el scratchpad (no versionado): tinta.py.
+
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN
   INICIALIZAR (basura). `transposition.decimation_decode` recorta ahora al mayor largo coprimo con K. 105464 verificado: legibilidad −0,12…+0,02 en las 7 páginas

@@ -30,16 +30,26 @@ PASOS = 6000
 REIN = 4          # reinicios del recocido por clave
 
 
+# Lecturas alternativas de los rótulos (decisión 17; usuario 2026-12-31: "puede que haya otros glifos mal transcritos"): Takahashi (IT2a) y las
+# alternativas [a:b] de ZL. okodar se queda como está (el usuario lo lee claro en la foto). Cada rótulo puntúa con su MEJOR variante.
+VARIANTES = {"dchdar": ["dchodar"], "ytchodly": ["ytchodyy"], "soear": ["soeor"], "oepchod": ["oepchol"]}
+
+
 def rotulos(quita, se):
+    """-> lista de rótulos; cada uno, lista de variantes (tuplas de glifos)."""
     c, z = R.rueda()
     out = []
     for w in c + z:
-        g = [x for x in tokenize(w.replace(".", "").replace(",", ""), "glyph")]
-        if g == list("okodar"):
+        w = w.replace(".", "").replace(",", "")
+        if w == "okodar":
             continue
-        if quita and g and g[0] in ALTA:
-            g = g[1:]
-        out.append(tuple(g[::-1] if se == "rev" else g))
+        vs = []
+        for x in [w] + VARIANTES.get(w, []):
+            g = list(tokenize(x, "glyph"))
+            if quita and g and g[0] in ALTA:
+                g = g[1:]
+            vs.append(tuple(g[::-1] if se == "rev" else g))
+        out.append(vs)
     return out
 
 
@@ -66,7 +76,7 @@ class Tol:
 
 def mejor(rot, fijo, tol, maxnul, rng):
     """Recocido sobre los glifos libres. -> (puntuación, clave completa, lecturas)."""
-    libres = sorted({g for r in rot for g in r} - set(fijo))
+    libres = sorted({g for r in rot for v in r for g in v} - set(fijo))
     nfijos = sum(1 for v in fijo.values() if v == "")
     key = dict(fijo)
     for g in libres:
@@ -75,7 +85,7 @@ def mejor(rot, fijo, tol, maxnul, rng):
     def sc(k):
         if sum(1 for g in libres if k[g] == "") + nfijos > maxnul:
             return -1.0
-        return sum(tol.val("".join(k[g] for g in r)) for r in rot)
+        return sum(max(tol.val("".join(k[g] for g in v)) for v in r) for r in rot)
     cur = best = sc(key); bk = dict(key)
     for it in range(PASOS):
         T = 1.0 * (1 - it / PASOS) + 0.02
@@ -100,7 +110,8 @@ def mejor(rot, fijo, tol, maxnul, rng):
                 if v > cur:
                     cur, old, mejora = v, L, True
             key[g] = old
-    return cur, dict(key), ["".join(key[g] for g in r) for r in rot]
+    lee = lambda r: max(("".join(key[g] for g in v) for v in r), key=tol.val)  # noqa: E731
+    return cur, dict(key), [lee(r) for r in rot]
 
 
 def compat(rot, K, base_txt):
@@ -109,9 +120,11 @@ def compat(rot, K, base_txt):
     -> cuántos rótulos son compatibles con alguna palabra de la lengua (≥ 2 letras) y cuántas letras fijas pone la clave en ellos."""
     n = 0
     for r in rot:
-        pat = "".join(re.escape(K[g]) if g in K else "[a-z]?" for g in r)
-        if any(g in K and K[g] for g in r) and re.search("^" + pat + "$", base_txt, re.M):
-            n += 1
+        for v in r:
+            pat = "".join(re.escape(K[g]) if g in K else "[a-z]?" for g in v)
+            if any(g in K and K[g] for g in v) and re.search("^" + pat + "$", base_txt, re.M):
+                n += 1
+                break
     return n
 
 
@@ -183,7 +196,7 @@ def t_cp(arg):
     O.guard()
     rng = np.random.default_rng(seed)
     lx = O.lexico(lang); tol = Tol(lx, fam)
-    largos = [len(r) for r in rotulos(False, "fwd")]
+    largos = [len(r[0]) for r in rotulos(False, "fwd")]
     pal = [str(rng.choice([w for w in lx.pool if len(w) == n] or lx.pool)) for n in largos]
     Kv = claves_de(cuna, fam, "fwd")[0]
     letras = sorted(set("".join(pal)))
@@ -199,7 +212,7 @@ def t_cp(arg):
             if rng.random() < 0.1:
                 x.insert(int(rng.integers(len(x) + 1)), g)
         return tuple(x)
-    rot = [cif(w) for w in pal]
+    rot = [[cif(w)] for w in pal]
 
     def puntua(word):
         r = [mejor(rot, K, tol, O.FAM[fam]["nul"], rng) for K in claves_de(word, fam, "fwd") for _ in range(REIN)]

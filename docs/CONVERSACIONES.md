@@ -752,3 +752,10 @@ manifiesto).
 - 2026-12-30 23:30: "para ahora y mañana le damos" → parada nocturna. PENDIENTE al reanudar: (1) control de E128m (`okodar_rueda.py cp`, se paró con 2/12
   casos: it inicio p 0,005 y 0,37) y después la prueba real; (2) control de E128l (`okodar_crece.py cp`) y lanzarla; (3) tanda «alquimia» de la rueda
   (`TANDA=alquimia NN=50 rueda2.py`, cortada a medias, no reanudable); (4) pasada permisiva de las tandas de la rueda.
+
+### 2026-12-31 ~15:00 · Parada de Nochevieja
+- Usuario: "Paramos todo por hoy". Parado: relevo, `okodar_par` (E128o, 45 líneas hechas → `results/parciales/okodar_par_parcial_20261231.log`; sin reanudación, hay que relanzarlo entero o solo las que faltan),
+  rueda real E128m (41/42 en `results/okodar_rueda.jsonl`, reanudable: `scripts/analisis/okodar_rueda.py` hace solo la que falta y escribe el .md),
+  espera de las variantes de okodar (ykodar, okodor, okadar, okodas, otodar × llave/comienzo/fin; sin empezar), autosave y vigía.
+- Pendiente al reanudar: vigía, autosave, la rueda (1 caso), las variantes de okodar (cuidado con la memoria: `okodar_par` ocupaba 18 GB; no a la vez), relevo el último.
+  Propuesto: repetir E128q (k = n) prohibiendo que una letra tenga más de 2 glifos (sin claves que colapsan, tipo "manana").

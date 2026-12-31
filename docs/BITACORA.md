@@ -2101,6 +2101,18 @@ reales o no… no sobre el libro entero sino sobre esos trozos del círculo") ·
   dudoso l/d). 18 pruebas, p ≤ 0,05 en 1 (azar 0,9: gmh ein + rain → "ann rain ainer"). inicio: idiio dinio idioc (peor que los señuelos). La clave
   inicio + unicum da otolor "inimio", ytokar "uninio/uninuo", otardy "iniocu/inuocu": no salen palabras (otodor daría "inicio", pero es okodar con t por k).
 
+- **E128q juego de las 3 palabras con k = n** (`okodar_kn.py`, 2026-12-31; usuario: "me da la sensación que el carácter de la k es una n… juguemos
+  solo con estas 3 palabras"): okodar = W1 recorre TODO el léxico (sustitución con homófonos, ≤ 2 nulos) y ytodal = W2 (1 glifo mal leído), con la k
+  fija; validación en otolor|otodor, ytokar, otardy. Control: la misma búsqueda con k = cada una de las otras letras (y nulo). 7 lenguas × fwd/rev.
+  Laxo (a una letra 0,5): la prueba se SATURA (casi todas las letras llegan a 2,5-3) y n queda a media tabla (puesto medio ≈ 10 de 20; arriba solo
+  en ca fwd, empatada con 3 letras, y 2.º en osp_xv fwd). Estricto (sin nulos, solo palabras exactas): con k = n no hay ninguna palabra italiana ni
+  véneta de forma "XnX…"; latín initio + ytodal = initio → otodor "initio" (1/3); osp rev da 2/3 con "manana" (mañana), pero es una clave que
+  COLAPSA (k, d, t → n; o, a, y → a): todos los rótulos leen "manana". Sin señal para k = n con estas 3 palabras; la pista k = n sigue abierta
+  (solo baja de prioridad). `results/okodar_kn.md`.
+- **Nuevas familias (silábica, progresiva) para okodar** (E128n): comienzo 18/29 y 0/2 por azar, llave 10/26 y 1/6, fin 17/30 y 0/1: por debajo del azar.
+- E128m (rueda real) murió por falta de memoria con 38/42 hechos (`okodar_par` ocupa 18 GB); los 38 se recuperaron del log a
+  `results/okodar_rueda.jsonl` y el script es ahora reanudable; se repiten solo los 4 que faltan (abreviada fwd de initio y initia).
+
 ### PISTAS ABIERTAS (cunas con indicio; una prueba negativa con clave a medias NO las cierra, solo baja su prioridad — usuario 2026-12-30)
 - okodar (f67r2, ruedas) = inicio / inizio (it, vec; sustitución con homófonos o→i k→n d→c a→i r→o) · llaue (osp_xv, osp_med; o→l k→∅ d→a a→u r→e) ·
   "uno": een (nl_xv, dum), ein (gmh), oon (enm), uno (osp_xv, osp_med, it) · inici (ca, al revés) · initio / initia / initium (la, la_rit, abreviada) ·

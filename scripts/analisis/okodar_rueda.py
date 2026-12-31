@@ -166,10 +166,18 @@ def t(arg):
 
 def main():
     tareas = [(c, q) for c in CANDS for q in (True, False)]
-    res = []
+    # reanudable (2026-12-31: la cadena murió por falta de memoria con 38/42 hechos): cada resultado a results/okodar_rueda.jsonl;
+    # los ya hechos se saltan (también los recuperados del log, con mejores_senuelos vacío)
+    JL = ROOT / "results/okodar_rueda.jsonl"
+    res = [json.loads(x) for x in open(JL)] if JL.exists() else []
+    hechos = {(r["lang"], r["w"], r["fam"], r["se"], r["quita"]) for r in res}
+    tareas = [(c, q) for c, q in tareas if (c[0], c[1], c[2], c[3], q) not in hechos]
+    print(f"{len(hechos)} hechos, {len(tareas)} por hacer", flush=True)
     with Pool(3) as pool:
         for r in pool.imap_unordered(t, tareas):
             res.append(r)
+            with open(JL, "a") as f:
+                f.write(json.dumps(r, ensure_ascii=False, default=str) + "\n")
             print(f"{r['lang']:7s} {r['w']:8s} {r['fam']:11s} {r['se']} {'sin' if r['quita'] else 'con'} alta: {r['sc']:.1f} laxa {r['laxa']} (señ. {r['laxa_nulo']}, p {r['laxa_p']}) "
                   f"(señuelos {r['nulo']} ± {r['desv']}) p {r['p']:.3f} {r['seg']}s | {' '.join(r['lecturas'])}", flush=True)
     res.sort(key=lambda r: (r["p"], -r["sc"]))

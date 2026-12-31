@@ -48,11 +48,21 @@ FAM = {   # nulos, parejas de glifos → letra, glifo → 2 letras, posicional, 
     "posic_verbosa": dict(nul=2, par=2, dos=2, pos=True, abr=False),
     "abreviada": dict(nul=1, par=0, dos=0, pos=False, abr=True),
     "anagrama": dict(nul=2, par=0, dos=0, pos=False, abr=False, bolsa=True),
+    # Añadidas 2026-12-31 (usuario: "analiza si hay alguna transposición o idea que convierta okodar en inicio y que no estemos teniendo en cuenta"):
+    # SILÁBICA: unidades de 1-2 glifos → 1-3 letras (cifra de sílabas / verbosa generalizada: ok→"in", dar→"cio"…).
+    "silabica": dict(nul=1, par=4, dos=4, sil=3, pos=False, abr=False),
+    # PROGRESIVA: César progresivo DENTRO de la palabra (letra i = base[glifo] + K·i, K = 1..23; K = 0 es la sustitución): las dos o y la a pueden
+    # ser letras distintas sin homófonos.
+    "progresiva": dict(nul=0, par=0, dos=0, pos=False, abr=False, prog=True),
 }
 
 import os  # noqa: E402
 GRUPO = os.environ.get("GRUPO", "comienzo")   # comienzo | llave (llave, arranque, inicio…) | fin (fin, final, último, cénit, occidente…)
-SUF = "" if GRUPO == "comienzo" else "_" + GRUPO
+# CUNA: la lectura de okodar que se prueba (decisión 17, glifos mal leídos): okodar (ZL), okadar (Takahashi, cara de f67r2), okodas (Takahashi, centro),
+# ykodar (Rosa ×2 y f90r1), okodor (confusión a/o: inicio sin homófonos), otodar (confusión k/t). FAMS: familias a probar (por defecto todas).
+CUNA = os.environ.get("CUNA", "okodar")
+FAMS = [f for f in os.environ.get("FAMS", ",".join(FAM)).split(",") if f]
+SUF = ("" if GRUPO == "comienzo" else "_" + GRUPO) + ("" if CUNA == "okodar" else "_" + CUNA) + os.environ.get("TAG", "")
 
 # Grafías aproximadas de la época (sin fuente para cada una). "oriente" porque en un círculo astronómico el comienzo suele ser el este; "uno" porque primero = 1.
 CAND = {
@@ -149,6 +159,9 @@ def guard():
     return CpuGuard(yaml.safe_load((ROOT / "config/search.yaml").read_text()).get("cpu_safety"), aux=True)
 
 
+AL = "".join(__import__("voynich.langmodel", fromlist=["ALPHABET"]).ALPHABET)
+
+
 def clase(i, k, n):
     """Posición de una unidad de k glifos que empieza en i dentro de una palabra de n glifos."""
     return "sol" if k == n else "ini" if i == 0 else "fin" if i + k == n else "med"
@@ -228,6 +241,21 @@ def claves(g0, w, fam):
         rb(0, Counter(w), {}, 0)
         return out
     n = len(g0)
+    if P.get("prog"):
+        if len(w) != n or any(ch not in AL for ch in w):
+            return out
+        for k in range(1, 24):
+            K = {}
+            for i, (g, ch) in enumerate(zip(g0, w)):
+                b = AL[(AL.index(ch) - k * i) % 24]
+                if K.setdefault(((g,), None), b) != b:
+                    break
+            else:
+                K[(("#K",), None)] = str(k)
+                out.add(tuple(sorted(K.items())))
+        return out
+    maxl1 = P.get("sil") or (2 if P["dos"] else 1)
+    maxl2 = P.get("sil") or 1
 
     def rec(i, j, K, nn, npar, ndos):
         if i == n:
@@ -248,12 +276,12 @@ def claves(g0, w, fam):
                 sal = [w[j:j + 1]] if j < len(w) else []
                 if k == 1 and nn < P["nul"]:
                     sal.append("")
-                if k == 1 and ndos < P["dos"] and j + 1 < len(w):
-                    sal.append(w[j:j + 2])
+                if ndos < P["dos"]:
+                    sal += [w[j:j + L] for L in range(2, (maxl1 if k == 1 else maxl2) + 1) if j + L <= len(w)]
             for s in sal:
                 nuevo = u not in K
                 rec(i + k, j + len(s), {**K, u: s} if nuevo else K, nn + (nuevo and s == ""), npar + (nuevo and k == 2),
-                    ndos + (nuevo and len(s) == 2))
+                    ndos + (nuevo and len(s) >= 2))
     rec(0, 0, {}, 0, 0, 0)
     return out
 
@@ -261,6 +289,12 @@ def claves(g0, w, fam):
 def lecturas(v, K, pos):
     """Lecturas posibles de v con la clave K ({(glifos, clase|None): salida}); vacío si no se puede leer entera."""
     n = len(v)
+    if (("#K",), None) in K:                     # progresiva
+        k = int(K[(("#K",), None)])
+        try:
+            return {"".join(AL[(AL.index(K[((g,), None)]) + k * i) % 24] for i, g in enumerate(v))}
+        except KeyError:
+            return set()
     memo = {}
 
     def r(i):
@@ -347,6 +381,13 @@ def cifra_control(trozo, fam, r):
     if fam in ("verbosa", "posic_verbosa"):
         for k, ch in enumerate(r.choice(letras, 3, replace=False)):
             base[ch] = (simb[60 + 2 * k], simb[61 + 2 * k])
+    if fam == "silabica":                       # 6 bigramas frecuentes → 1 símbolo; 3 letras → 2 símbolos
+        big = Counter(w[i:i + 2] for w in trozo for i in range(len(w) - 1))
+        silab = {b: (simb[150 + i],) for i, (b, _) in enumerate(big.most_common(6))}
+        for k, ch in enumerate(r.choice(letras, 3, replace=False)):
+            base[ch] = (simb[60 + 2 * k], simb[61 + 2 * k])
+    kprog = int(r.integers(1, 24))
+    inv = {AL[i]: (simb[170 + i],) for i in range(24)}     # progresiva: símbolo de la letra base
     porpos = {c: {ch: (simb[100 + 25 * j + i],) for i, ch in enumerate(letras)} for j, c in enumerate(("ini", "med", "fin", "sol"))}
     cache = {}
 
@@ -361,7 +402,17 @@ def cifra_control(trozo, fam, r):
         if fam == "anagrama":
             rr = np.random.default_rng(zlib.crc32(w.encode()))
             x = "".join(rr.permutation(list(w)))
-        if fam.startswith("posic"):
+        if fam == "silabica":
+            out, i = [], 0
+            while i < len(x):
+                if x[i:i + 2] in silab:
+                    out += list(silab[x[i:i + 2]]); i += 2
+                else:
+                    out += list(base[x[i]]); i += 1
+            cache[w] = tuple(out)
+        elif fam == "progresiva":
+            cache[w] = tuple(inv[AL[(AL.index(ch) - kprog * i) % 24]][0] for i, ch in enumerate(x))
+        elif fam.startswith("posic"):
             out = []
             for i, ch in enumerate(x):
                 c = clase(i, 1, len(x))
@@ -397,7 +448,7 @@ def t_control(arg):
 
 
 def control():
-    tareas = [(lang, fam, s, se) for fam in FAM for lang in ("la", "it") for s in range(3) for se in (("fwd", "rev") if fam == "sustitucion" else ("fwd",))]
+    tareas = [(lang, fam, s, se) for fam in FAMS for lang in ("la", "it") for s in range(3) for se in (("fwd", "rev") if fam == "sustitucion" else ("fwd",))]
     o = ["# E128k · Control positivo de «okodar = primero», por familia de cifrado", "",
          "Texto conocido (~37 000 palabras) cifrado con la familia; la okodar sintética es una palabra de 5-7 letras del texto (frecuencia ≥ 3); léxico SIN el "
          "trozo cifrado. Misma prueba que la real (200 palabras al azar de la misma longitud que TAMBIÉN encajan). `rev`: palabras escritas al revés.", "",
@@ -405,7 +456,7 @@ def control():
     with Pool(3) as pool:
         for lang, fam, s, se, w0, ng, tok, m, sd, p, nn in pool.imap(t_control, tareas):
             o.append(f"| {fam} | {lang} | {s} | {se} | {w0} | {ng} | {tok} | {m:.0f} ± {sd:.0f} (n={nn}) | {p:.3f} |"); print(o[-1], flush=True)
-    (ROOT / "results/okodar_primero_control.md").write_text("\n".join(o) + "\n")
+    (ROOT / f"results/okodar_primero_control{os.environ.get('TAG', '')}.md").write_text("\n".join(o) + "\n")
 
 
 # ------------------------------------------------------------------ prueba real
@@ -415,9 +466,9 @@ def t_real(arg):
     lx = lexico(lang)
     voc = vocab_voynich(quita)
     cands = senuelos(lang) if GRUPO == "senuelo" else list(dict.fromkeys(normalize_words(CAND[lang])))
-    g0 = tuple(tokenize("okodar", "glyph"))
+    g0 = tuple(tokenize(CUNA, "glyph"))
     res = []
-    for fam in FAM:
+    for fam in FAMS:
         for se in (("fwd",) if FAM[fam].get("bolsa") else ("fwd", "rev")):
             gg = g0[::-1] if se == "rev" else g0
             vv = Counter({(v[::-1] if se == "rev" else v): c for v, c in voc.items()})
@@ -433,12 +484,12 @@ def main():
         for r in pool.imap_unordered(t_real, tareas):
             res += r
             print(f"{r[0][1]} alta {r[0][5]}: {len(r)} pruebas, mejor p {min(x[0] for x in r):.3f}", flush=True)
-    o = [f"# E128k · ¿okodar = {dict(comienzo='«primero / comienzo / principio / oriente / uno»', senuelo='señuelos (control de sesgo: palabras de igual longitud y frecuencia que las candidatas, sin ese significado)', llave='«llave / comienzo / inicio / primero / arranque»', fin='«fin / final / último / cénit / occidente»')[GRUPO]}? (cuna en todas las familias de cifrado)", "",
+    o = [f"# E128k · ¿{CUNA} = {dict(comienzo='«primero / comienzo / principio / oriente / uno»', senuelo='señuelos (control de sesgo: palabras de igual longitud y frecuencia que las candidatas, sin ese significado)', llave='«llave / comienzo / inicio / primero / arranque»', fin='«fin / final / último / cénit / occidente»')[GRUPO]}? (cuna en todas las familias de cifrado)", "",
          "Clave parcial fijada por okodar = palabra (todas las claves posibles de cada familia); se leen todas las palabras del manuscrito hechas solo con "
          "esos glifos y se cuentan los tokens que salen palabra de la lengua (≥ 2 letras). p frente a 200 palabras al azar de la misma lengua y longitud que también encajan en okodar, "
          "tratadas igual. Familias y controles: ver el script y `results/okodar_primero_control.md`.", ""]
     o += ["| familia | pruebas | encajan | p ≤ 0,05 | por azar | p ≤ 0,01 | por azar |", "|---|---|---|---|---|---|---|"]
-    for fam in FAM:
+    for fam in FAMS:
         ps = np.array([r[0] for r in res if r[3] == fam]); enc = sum(1 for r in res if r[3] == fam and r[10])
         o.append(f"| {fam} | {len(ps)} | {enc} | {(ps <= 0.05).sum()} | {0.05 * enc:.1f} | {(ps <= 0.01).sum()} | {0.01 * enc:.1f} |")
     o += ["", "(«por azar» sobre las que encajan: una palabra que no se puede leer en okodar con esa familia da p = 1.)", "",

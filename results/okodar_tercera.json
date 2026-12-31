@@ -1,0 +1,1028 @@
+[
+{
+"lang": "gmh",
+"w1": "ein",
+"fam": "sustitucion",
+"se": "fwd",
+"val": 3.0,
+"w2": "rain",
+"lecturas": [
+"ann",
+"rain",
+"ainer"
+],
+"nulo": 2.14,
+"p": 0.02,
+"senuelos": [
+[
+"wie",
+"sein",
+2.5,
+[
+"sne",
+"swie",
+"sie"
+]
+],
+[
+"gie",
+"ende",
+2.5,
+[
+"nie",
+"enge",
+"neie"
+]
+],
+[
+"main",
+"kain",
+2.5,
+[
+"ann",
+"kamin",
+"ainak"
+]
+],
+[
+"ain",
+"dein",
+2.5,
+[
+"dan",
+"din",
+"dina"
+]
+]
+]
+},
+{
+"lang": "nl_xv",
+"w1": "een",
+"fam": "sustitucion",
+"se": "fwd",
+"val": 3.0,
+"w2": "twee",
+"lecturas": [
+"ten",
+"teen",
+"ten"
+],
+"nulo": 2.4,
+"p": 0.176,
+"senuelos": [
+[
+"enen",
+"seer",
+3.0,
+[
+"eere",
+"sen",
+"ens"
+]
+],
+[
+"aen",
+"sake",
+3.0,
+[
+"sen",
+"sen",
+"sena"
+]
+],
+[
+"ene",
+"mine",
+3.0,
+[
+"mee",
+"mee",
+"men"
+]
+],
+[
+"toe",
+"uoor",
+3.0,
+[
+"ure",
+"uoe",
+"uoet"
+]
+]
+]
+},
+{
+"lang": "dum",
+"w1": "een",
+"fam": "sustitucion",
+"se": "fwd",
+"val": 3.0,
+"w2": "twee",
+"lecturas": [
+"ten",
+"teen",
+"ten"
+],
+"nulo": 2.44,
+"p": 0.196,
+"senuelos": [
+[
+"iii",
+"siin",
+3.0,
+[
+"sii",
+"sii",
+"sii"
+]
+],
+[
+"ore",
+"uort",
+3.0,
+[
+"ute",
+"uore",
+"ure"
+]
+],
+[
+"iet",
+"hise",
+3.0,
+[
+"het",
+"het",
+"heti"
+]
+],
+[
+"uet",
+"uwes",
+3.0,
+[
+"uet",
+"uut",
+"ute"
+]
+]
+]
+},
+{
+"lang": "gml",
+"w1": "ende",
+"fam": "sustitucion",
+"se": "fwd",
+"val": 2.5,
+"w2": "sede",
+"lecturas": [
+"see",
+"sede",
+"sden"
+],
+"nulo": 2.13,
+"p": 0.294,
+"senuelos": [
+[
+"nnde",
+"enen",
+3.0,
+[
+"ene",
+"ende",
+"eden"
+]
+],
+[
+"uule",
+"uure",
+2.5,
+[
+"uee",
+"uule",
+"uleu"
+]
+],
+[
+"onde",
+"unde",
+2.5,
+[
+"uee",
+"uode",
+"uden"
+]
+],
+[
+"orde",
+"unde",
+2.5,
+[
+"uee",
+"uode",
+"uder"
+]
+]
+]
+},
+{
+"lang": "osp_xv",
+"w1": "uno",
+"fam": "sustitucion",
+"se": "rev",
+"val": 2.5,
+"w2": "eres",
+"lecturas": [
+"uee",
+"unoes",
+"sune"
+],
+"nulo": 2.23,
+"p": 0.431,
+"senuelos": [
+[
+"uee",
+"deia",
+3.0,
+[
+"uea",
+"uea",
+"eua"
+]
+],
+[
+"ues",
+"deia",
+3.0,
+[
+"uea",
+"usa",
+"eua"
+]
+],
+[
+"sol",
+"alla",
+2.5,
+[
+"sal",
+"sola",
+"alsol"
+]
+],
+[
+"dio",
+"dios",
+2.5,
+[
+"dio",
+"doos",
+"sido"
+]
+]
+]
+},
+{
+"lang": "nl_xv",
+"w1": "ende",
+"fam": "sustitucion",
+"se": "rev",
+"val": 2.5,
+"w2": "lede",
+"lecturas": [
+"ele",
+"enee",
+"dene"
+],
+"nulo": 2.22,
+"p": 0.471,
+"senuelos": [
+[
+"eede",
+"deel",
+3.0,
+[
+"edele",
+"edel",
+"ele"
+]
+],
+[
+"uele",
+"lede",
+3.0,
+[
+"eede",
+"lede",
+"eude"
+]
+],
+[
+"elke",
+"rike",
+2.5,
+[
+"ere",
+"elee",
+"kele"
+]
+],
+[
+"naem",
+"iare",
+2.5,
+[
+"nie",
+"name",
+"enae"
+]
+]
+]
+},
+{
+"lang": "osp_xv",
+"w1": "uno",
+"fam": "sustitucion",
+"se": "fwd",
+"val": 2.5,
+"w2": "auer",
+"lecturas": [
+"aro",
+"ano",
+"anou"
+],
+"nulo": 2.27,
+"p": 0.529,
+"senuelos": [
+[
+"usa",
+"usar",
+3.0,
+[
+"usa",
+"uua",
+"uas"
+]
+],
+[
+"ese",
+"usar",
+3.0,
+[
+"use",
+"uee",
+"ues"
+]
+],
+[
+"uso",
+"caer",
+2.5,
+[
+"aro",
+"causo",
+"asoc"
+]
+],
+[
+"yda",
+"huye",
+2.5,
+[
+"uea",
+"huyda",
+"udah"
+]
+]
+]
+},
+{
+"lang": "it",
+"w1": "uno",
+"fam": "sustitucion",
+"se": "rev",
+"val": 2.5,
+"w2": "ella",
+"lecturas": [
+"uel",
+"uola",
+"anul"
+],
+"nulo": 2.45,
+"p": 0.784,
+"senuelos": [
+[
+"uie",
+"dici",
+3.0,
+[
+"udi",
+"uei",
+"iui"
+]
+],
+[
+"suo",
+"uuol",
+3.0,
+[
+"sul",
+"suol",
+"sul"
+]
+],
+[
+"fer",
+"uedi",
+3.0,
+[
+"fui",
+"feri",
+"fei"
+]
+],
+[
+"dir",
+"uide",
+3.0,
+[
+"due",
+"dire",
+"die"
+]
+]
+]
+},
+{
+"lang": "enm",
+"w1": "oon",
+"fam": "sustitucion",
+"se": "fwd",
+"val": 2.5,
+"w2": "four",
+"lecturas": [
+"oon",
+"foon",
+"onof"
+],
+"nulo": 2.5,
+"p": 0.804,
+"senuelos": [
+[
+"dye",
+"elde",
+3.0,
+[
+"lye",
+"elde",
+"leye"
+]
+],
+[
+"hye",
+"syde",
+3.0,
+[
+"see",
+"she",
+"sey"
+]
+],
+[
+"iye",
+"hyer",
+3.0,
+[
+"hye",
+"hie",
+"hey"
+]
+],
+[
+"set",
+"nero",
+3.0,
+[
+"eet",
+"nest",
+"eten"
+]
+]
+]
+},
+{
+"lang": "ca",
+"w1": "inici",
+"fam": "sustitucion",
+"se": "rev",
+"val": 2.0,
+"w2": "icio",
+"lecturas": [
+"iioi",
+"icio",
+"nioi"
+],
+"nulo": 2.09,
+"p": 0.843,
+"senuelos": [
+[
+"uiii",
+"iura",
+3.0,
+[
+"iiii",
+"iia",
+"aui"
+]
+],
+[
+"xiii",
+"puia",
+2.5,
+[
+"ipii",
+"iia",
+"axi"
+]
+],
+[
+"alls",
+"molt",
+2.5,
+[
+"alt",
+"alst",
+"lalt"
+]
+],
+[
+"alta",
+"ells",
+2.5,
+[
+"ats",
+"alas",
+"tals"
+]
+]
+]
+},
+{
+"lang": "la",
+"w1": "initio",
+"fam": "sustitucion",
+"se": "fwd",
+"val": 2.0,
+"w2": "nimio",
+"lecturas": [
+"initio",
+"ninio",
+"iniot"
+],
+"nulo": 2.05,
+"p": 0.961,
+"senuelos": [
+[
+"uiuat",
+"iusti",
+2.5,
+[
+"uiuiu",
+"iuit",
+"uita"
+]
+],
+[
+"uiis",
+"sine",
+2.5,
+[
+"sis",
+"suis",
+"sisi"
+]
+],
+[
+"puer",
+"essem",
+2.5,
+[
+"sur",
+"esper",
+"serue"
+]
+],
+[
+"uult",
+"mala",
+2.5,
+[
+"aut",
+"mault",
+"altum"
+]
+]
+]
+},
+{
+"lang": "enm",
+"w1": "last",
+"fam": "sustitucion",
+"se": "rev",
+"val": 2.0,
+"w2": "erst",
+"lecturas": [
+"let",
+"latt",
+"slat"
+],
+"nulo": 2.17,
+"p": 0.961,
+"senuelos": [
+[
+"slee",
+"been",
+2.5,
+[
+"see",
+"sleen",
+"nesle"
+]
+],
+[
+"thee",
+"been",
+2.5,
+[
+"teene",
+"then",
+"thne"
+]
+],
+[
+"noes",
+"yore",
+2.5,
+[
+"nye",
+"nose",
+"enoe"
+]
+],
+[
+"seye",
+"been",
+2.5,
+[
+"syn",
+"seen",
+"ysen"
+]
+]
+]
+},
+{
+"lang": "osp_med",
+"w1": "llaue",
+"fam": "sustitucion",
+"se": "fwd",
+"val": 1.5,
+"w2": "elada",
+"lecturas": [
+"lelale",
+"elue",
+"leuea"
+],
+"nulo": 2.1,
+"p": 0.98,
+"senuelos": [
+[
+"asno",
+"usan",
+3.0,
+[
+"uno",
+"uano",
+"unos"
+]
+],
+[
+"ella",
+"uale",
+2.5,
+[
+"uea",
+"uela",
+"ulal"
+]
+],
+[
+"suso",
+"iesu",
+2.5,
+[
+"sesos",
+"iesu",
+"seoi"
+]
+],
+[
+"uida",
+"dios",
+2.5,
+[
+"dia",
+"duda",
+"ddai"
+]
+]
+]
+},
+{
+"lang": "la",
+"w1": "inicio",
+"fam": "sustitucion",
+"se": "fwd",
+"val": 1.5,
+"w2": "tibi",
+"lecturas": [
+"itiio",
+"tinio",
+"itioc"
+],
+"nulo": 2.05,
+"p": 0.98,
+"senuelos": [
+[
+"uiuat",
+"iusti",
+2.5,
+[
+"uiuiu",
+"iuit",
+"uita"
+]
+],
+[
+"uiis",
+"sine",
+2.5,
+[
+"sis",
+"suis",
+"sisi"
+]
+],
+[
+"puer",
+"essem",
+2.5,
+[
+"sur",
+"esper",
+"serue"
+]
+],
+[
+"uult",
+"mala",
+2.5,
+[
+"aut",
+"mault",
+"altum"
+]
+]
+]
+},
+{
+"lang": "vec",
+"w1": "inicio",
+"fam": "sustitucion",
+"se": "fwd",
+"val": 1.5,
+"w2": "fini",
+"lecturas": [
+"ifiio",
+"finio",
+"ifioc"
+],
+"nulo": 2.13,
+"p": 1.0,
+"senuelos": [
+[
+"iiii",
+"iiii",
+3.0,
+[
+"iiii",
+"iiii",
+"iiii"
+]
+],
+[
+"tutto",
+"uate",
+2.5,
+[
+"tutto",
+"ututo",
+"tuto"
+]
+],
+[
+"cocto",
+"coto",
+2.5,
+[
+"ccoco",
+"coto",
+"cto"
+]
+],
+[
+"elli",
+"dole",
+2.5,
+[
+"dei",
+"deli",
+"dlil"
+]
+]
+]
+},
+{
+"lang": "it",
+"w1": "inicio",
+"fam": "sustitucion",
+"se": "fwd",
+"val": 1.5,
+"w2": "dici",
+"lecturas": [
+"idiio",
+"dinio",
+"idioc"
+],
+"nulo": 2.08,
+"p": 1.0,
+"senuelos": [
+[
+"erede",
+"erede",
+2.5,
+[
+"erede",
+"erere",
+"erede"
+]
+],
+[
+"stai",
+"assai",
+2.5,
+[
+"sii",
+"assai",
+"saita"
+]
+],
+[
+"pier",
+"uide",
+2.5,
+[
+"uer",
+"uper",
+"ueri"
+]
+],
+[
+"dier",
+"uide",
+2.5,
+[
+"uer",
+"uder",
+"ueri"
+]
+]
+]
+},
+{
+"lang": "it",
+"w1": "inizio",
+"fam": "sustitucion",
+"se": "fwd",
+"val": 1.5,
+"w2": "anzi",
+"lecturas": [
+"inizio",
+"aninio",
+"inioza"
+],
+"nulo": 2.08,
+"p": 1.0,
+"senuelos": [
+[
+"erede",
+"erede",
+2.5,
+[
+"erede",
+"erere",
+"erede"
+]
+],
+[
+"stai",
+"assai",
+2.5,
+[
+"sii",
+"assai",
+"saita"
+]
+],
+[
+"pier",
+"uide",
+2.5,
+[
+"uer",
+"uper",
+"ueri"
+]
+],
+[
+"dier",
+"uide",
+2.5,
+[
+"uer",
+"uder",
+"ueri"
+]
+]
+]
+},
+{
+"lang": "osp_xv",
+"w1": "llaue",
+"fam": "sustitucion",
+"se": "fwd",
+"val": 1.5,
+"w2": "alas",
+"lecturas": [
+"lalle",
+"alue",
+"lauea"
+],
+"nulo": 2.11,
+"p": 1.0,
+"senuelos": [
+[
+"asno",
+"usar",
+3.0,
+[
+"uso",
+"uano",
+"unos"
+]
+],
+[
+"seso",
+"desto",
+2.5,
+[
+"sesos",
+"deseo",
+"seod"
+]
+],
+[
+"uaya",
+"sabe",
+2.5,
+[
+"sea",
+"suya",
+"syaa"
+]
+],
+[
+"oydo",
+"leydo",
+2.5,
+[
+"loo",
+"lodo",
+"ldoy"
+]
+]
+]
+}
+]

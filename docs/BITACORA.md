@@ -2081,10 +2081,31 @@ reales o no… no sobre el libro entero sino sobre esos trozos del círculo") ·
   letras de la clave verdadera; mismos señuelos. Primera versión con fallos (optimizador corto: la verdadera solo 13-14 de 18; patrón de la cuna distinto
   del de okodar → 17-26 señuelos): aun así latín initio 15,5-17,5 frente a 10 ± 1 de los señuelos. Corregidos los dos y repetido.
 
+### E128n-p · okodar (2026-12-31): formas de cifrar nuevas, lecturas alternativas, colisión con ytodal y validación con terceras palabras
+- **Transcripciones** (usuario: "en la foto leo claramente okodar"): Takahashi lee la cara "okadar" y el centro "okodas"; ZL okodar en las dos. Revisado a
+  ojo en Voynich-New-121.jpg: las dos parecen okodar. La Rosa tiene "ykodar ykodar" (y f90r1 ykodar). La línea de puntos de la estrella va hacia la izquierda,
+  entre s.air (1.º del anillo interior) y oran (último), y apunta al okodar de las caras (9 h); el okodar interior está enfrente (3 h). Lectura propia: parece
+  una carta astrológica (ascendente a la izquierda, 12 casas) → okodar en los dos extremos del horizonte ("horizonte/ascendente/ángulo"?): propuesto, sin lanzar.
+- **E128n** (`okodar_primero.py`): familias nuevas SILÁBICA (1-2 glifos → 1-3 letras) y PROGRESIVA (César progresivo dentro de la palabra); variable CUNA
+  (okadar, okodas, ykodar, okodor = confusión a/o → inicio sin homófonos, otodar). Control (`results/okodar_primero_control_nuevas.md`): silábica 2/6,
+  progresiva 2/6 (no descartan). En cola: okodar con las nuevas y luego las 5 lecturas alternativas con todas las familias (ykodar primero).
+- **k = n por estadística (solo f67r2)**: k 5,3 % (n: 6,3-7,4 %), pero k nunca va al final de palabra (n: 16-35 % al final). La "n" de EVA va siempre al
+  final: k = n en medio y n = n al final sería un cifrado posicional. **l = m**: glifo l 6,1 %, 55 % al final (manuscrito) ≈ m latina 5,9 %, 49 % al final;
+  en italiano/castellano la m casi nunca es final → encaja solo en latín. Clave o→i k→n t→n d→c r→o y→u l→m (a→i/u) sobre f67r2 frente a 500 claves al
+  azar: latín 4-5 palabras (azar 3 ± 3), italiano 12 (io ×6; p 0,046 con 6 pruebas), castellano 1-7: nada por encima del azar.
+- **E128o colisión okodar + ytodal** (`okodar_par.py`; usuario: ytodal, cara clara de arriba, "unicum/animal"): ytodal comparte o, d, a; W2 buscada en todo
+  el léxico (1 glifo tolerado); ganancia de la clave conjunta frente a 50 señuelos con su mejor W2'. Control 6/7 recuperado (p ≤ 0,05). unicum encaja con
+  inicio solo si la a de ytodal está mal leída (a→u frente a a→i). Real: inicio + "ricco" (it) / "dico" (vec): ganancia igual que los señuelos (p 0,45-0,84).
+- **E128p validación con terceras palabras** (`okodar_tercera.py`; usuario: "usa una tercera palabra como test… transcripción propia"): con los 8 glifos
+  de okodar+ytodal quedan leídos ENTEROS otolor, ytokar y otardy (transcripción propia sobre la foto: otardy y ytokar como ZL; otolor con el 4.º glifo
+  dudoso l/d). 18 pruebas, p ≤ 0,05 en 1 (azar 0,9: gmh ein + rain → "ann rain ainer"). inicio: idiio dinio idioc (peor que los señuelos). La clave
+  inicio + unicum da otolor "inimio", ytokar "uninio/uninuo", otardy "iniocu/inuocu": no salen palabras (otodor daría "inicio", pero es okodar con t por k).
+
 ### PISTAS ABIERTAS (cunas con indicio; una prueba negativa con clave a medias NO las cierra, solo baja su prioridad — usuario 2026-12-30)
 - okodar (f67r2, ruedas) = inicio / inizio (it, vec; sustitución con homófonos o→i k→n d→c a→i r→o) · llaue (osp_xv, osp_med; o→l k→∅ d→a a→u r→e) ·
   "uno": een (nl_xv, dum), ein (gmh), oon (enm), uno (osp_xv, osp_med, it) · inici (ca, al revés) · initio / initia / initium (la, la_rit, abreviada) ·
   ende (gml, nl_xv), last (enm) · verbosa/posicional (fuera del solver): erste/ersten (fnhd, gmh), eerst (nl_xv, dum), primier (oc).
+- ytodal = unicum (la; con okodar = inicio salvo la a) · glifo l = m final latina (estadística de posición) · k = n en medio y n (EVA) = n final (posicional).
 
 ### Arreglos y repeticiones pendientes (2026-12-30)
 - **`vms verify` con decimación** (hallazgo 105464, "index 177 is out of bounds"): `dec:K` en otra página con K no coprimo con su largo dejaba huecos SIN

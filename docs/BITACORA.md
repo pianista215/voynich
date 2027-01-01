@@ -2113,6 +2113,28 @@ reales o no… no sobre el libro entero sino sobre esos trozos del círculo") ·
 - E128m (rueda real) murió por falta de memoria con 38/42 hechos (`okodar_par` ocupa 18 GB); los 38 se recuperaron del log a
   `results/okodar_rueda.jsonl` y el script es ahora reanudable; se repiten solo los 4 que faltan (abreviada fwd de initio y initia).
 
+### IDEAS PARA PONER EN MARCHA (usuario 2027-01-01, Año Nuevo; NO lanzadas, pendientes de diseñar con él "fresco")
+Palabras del usuario: "¿sustituciones o anillo fácil, pero que vaya por pares e impares?… fuerza bruta real sobre una colección pequeña de palabras como
+hicimos. Pero nuestros diccionarios… tampoco son 100 % de fiar… hay que levantar la liebre, podría haber incluso abreviaturas… Y claro todo esto podría ir
+mezclado. No sé la mejor forma de profundizar sobre todas estas ideas y probarlas de una forma razonable."
+1. **Dos anillos alternos (pares / impares)**: la 1.ª usa el anillo A, la 2.ª el B, la 3.ª otra vez el A… Hay que probar las DOS lecturas de "la primera":
+   (a) por LETRA dentro de la palabra (glifo 1, 3, 5 → A; 2, 4, 6 → B) y (b) por PALABRA (palabra 1, 3, 5 → A; 2, 4 → B).
+2. **Anillo por posición** (letra dentro de la palabra): (a) primera y última con su anillo propio y las del medio con otro; (b) solo la primera con un
+   anillo y el resto con otro; (c) solo la última con uno y el resto con otro.
+3. **Un solo anillo y la última palabra/grupo = terminación**: el final se lee como una terminación común (latín -us, -um, -orum, -ibus, -is…) en vez de letra a letra.
+4. **Mezclas** de lo anterior (p. ej. 2a + 3).
+- **Ya hecho antes (no repetir tal cual, pero no cierra estas ideas)**: `slots` (alfabeto propio para inicial/medio/final/palabra de una letra, GPU, páginas
+  enteras, sin señal; E13/E24), `pos: word:free` (desplazamiento según posición en la palabra), anillos alternos por palabra `alt` (E28-E30, campañas
+  `anillos*`), terminaciones abreviadas (E51). Lo NUEVO de la idea: sobre una COLECCIÓN PEQUEÑA (rótulos de la rueda de f67r2, como E128m/q), con fuerza
+  bruta REAL en lo que sea pequeño, diccionario TOLERANTE (a una letra, abreviaturas, comodines) y combinando esquemas.
+- **Propuesta de diseño (Claude, para discutir)**: un único script "gramática de esquemas" = ALFABETO BASE (qué letra es cada glifo: no cabe en fuerza bruta,
+  24! → recocido o cuna okodar fija) × HORARIO (qué anillo toca a cada glifo: 1a, 1b, 2a, 2b, 2c, nada) × ANILLOS (si son "fáciles" = el alfabeto girado k
+  pasos: 24² = 576 claves con dos anillos, 24³ = 13.824 con tres → fuerza bruta completa) × FINAL (letra a letra o tabla de terminaciones de la lengua).
+  Puntuación tolerante (exacta 1, a una letra o abreviatura conocida 0,5, comodines para letras no fijadas) y, para no engañarnos: (i) control positivo por
+  esquema (rótulos sintéticos cifrados con ESE esquema, varias semillas, el largo real), (ii) nulo = el mismo esquema sobre rótulos de otra rueda/página o
+  señuelos, (iii) contar cuántos esquemas se prueban (con tantas combinaciones alguna sale por azar: p corregida). Orden: los de fuerza bruta completa
+  primero (anillos fáciles con la cuna okodar fijando la base), después los que necesitan recocido.
+
 ### PISTAS ABIERTAS (cunas con indicio; una prueba negativa con clave a medias NO las cierra, solo baja su prioridad — usuario 2026-12-30)
 - okodar (f67r2, ruedas) = inicio / inizio (it, vec; sustitución con homófonos o→i k→n d→c a→i r→o) · llaue (osp_xv, osp_med; o→l k→∅ d→a a→u r→e) ·
   "uno": een (nl_xv, dum), ein (gmh), oon (enm), uno (osp_xv, osp_med, it) · inici (ca, al revés) · initio / initia / initium (la, la_rit, abreviada) ·

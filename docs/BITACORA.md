@@ -2112,6 +2112,9 @@ reales o no… no sobre el libro entero sino sobre esos trozos del círculo") ·
 - **Nuevas familias (silábica, progresiva) para okodar** (E128n): comienzo 18/29 y 0/2 por azar, llave 10/26 y 1/6, fin 17/30 y 0/1: por debajo del azar.
 - E128m (rueda real) murió por falta de memoria con 38/42 hechos (`okodar_par` ocupa 18 GB); los 38 se recuperaron del log a
   `results/okodar_rueda.jsonl` y el script es ahora reanudable; se repiten solo los 4 que faltan (abreviada fwd de initio y initia).
+  **Terminada (2027-01-02 13:56), 42/42**: p ≤ 0,05 estricta en 6 (azar ≈ 2,1), laxa en 0. Mejores: nl_xv een fwd 0,030; la initio abreviada fwd
+  con alta 0,035 ("iueio idiio … mito meio … mio"); osp_xv uno rev 0,035; dum een 0,050; nl_xv ende rev 0,050 (con y sin alta). Ninguna lectura de la
+  rueda con aspecto de texto; exceso leve y repartido entre lenguas sin relación → sin señal clara; initio sigue en PISTAS ABIERTAS. `results/okodar_rueda.md`.
 
 ### IDEAS PARA PONER EN MARCHA (usuario 2027-01-01, Año Nuevo; NO lanzadas, pendientes de diseñar con él "fresco")
 Palabras del usuario: "¿sustituciones o anillo fácil, pero que vaya por pares e impares?… fuerza bruta real sobre una colección pequeña de palabras como

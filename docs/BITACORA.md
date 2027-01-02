@@ -2196,7 +2196,10 @@ dibujado: revisado en la foto) y sigue alejándose de oran: s.air, soear, cpheey
   repeticiones colapsaba en "sume sume sume"): sin potencia con 8 rótulos → NO se lanzó (no descarta nada).
 - 2.ª versión: criptograma de E129b (sustitución con homófonos, glifo = letra, sin nulos) con el diccionario reducido a los verbos; nulo = colecciones
   markov1 con los mismos largos. **Control positivo: 16/16 recuperados** (8/8 y 12/12 exactos, p en el mínimo). Limitación: solo cifra de sustitución
-  (un verbo verboso o abreviado no se vería). Resultado: (en curso)
+  (un verbo verboso o abreviado no se vería).
+- **Resultado (84 pruebas): p ≤ 0,05 en 1 (por azar ≈ 4,2)** → los rótulos NO leen como verbos de receta con sustitución simple. Lo poco que sale
+  es la pareja ytodal/okodar (misma forma) leyendo el mismo verbo ("digere … digere", "hierue … hierue") y, en el interior, 3-4 de 8 (nulos 2-3). Sin
+  "toma" en s.air. Queda abierto con cifra verbosa/abreviada (no cubierta). `results/receta_rueda_cripto.md`.
 
 
 ### PISTAS ABIERTAS (cunas con indicio; una prueba negativa con clave a medias NO las cierra, solo baja su prioridad — usuario 2026-12-30)

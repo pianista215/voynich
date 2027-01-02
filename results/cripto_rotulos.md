@@ -2,7 +2,7 @@
 
 Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidatos primero): nº de rótulos que son palabra EXACTA del léxico, frente a colecciones markov1 con los mismos largos resueltas igual. Control positivo (f67r2, la): sustitución simple y anillos fáciles recuperan 17-20/20; anillos libres a medias; con TERMINACIÓN inventa lecturas (13-15 'palabras', 0-2 verdaderas): ahí no cuenta como señal.
 
-465 pruebas; p ≤ 0,05 en 39 (por azar ≈ 23.2); p ≤ 0,01 en 0 (≈ 4.7).
+479 pruebas; p ≤ 0,05 en 40 (por azar ≈ 24.0); p ≤ 0,01 en 0 (≈ 4.8).
 
 | colección | lengua | letra alta | sentido | horario | anillo | term. | exactas | nulos | máx nulo | p | giros | lecturas |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -10,6 +10,7 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | osp_med | quitada | rev | ext_med | libre |  | 14/20 | 10.1 ± 1.35 | 13 | 0.032 | [0, 0] | casadas casar passada pasada · · · · sera · casada casada cras casas asi casada · auras cada para |
 | f67r2_rueda | it | puesta | rev | palabra_par | libre | sí | 14/20 | 10.1 ± 1.25 | 13 | 0.032 | [0, 0] | · douersi disdice · · · · auuerra cede · uedere douere udire douere ella douere debole ardore uice lode |
 | f67r2_rueda | osp_xv | puesta | rev | palabra_par | libre | sí | 14/20 | 10.27 ± 1.18 | 13 | 0.032 | [0, 0] | · sacando murmurar · · · · alcanzar rara · camara sacaua crudo sacado assi sacaua raposa ayrado cura casa |
+| f67r2_rueda | osp_med | quitada | rev | palabra_par | libre | sí | 14/20 | 10.17 ± 1.04 | 12 | 0.032 | [0, 0] | deuedes senores · · · · auedes senores omnes · deuedes senores diera senora mundo senores despues senera · ueses |
 | f67r2_rueda | osp_med | quitada | rev | fin_resto | libre |  | 13/20 | 8.67 ± 1.16 | 11 | 0.032 | [0, 0] | mananas mando · · · · · · cura manana manana manana mias manas una manana · ueras maca fama |
 | f67r2_rueda | osp_med | puesta | rev | ini_resto | facil |  | 13/20 | 9.3 ± 0.86 | 11 | 0.032 | [0, 12] | casadas casas · · · espada · · fria · casada casada cras casas esso casada · erias casa papa |
 | f67r2_rueda | la | quitada | rev | palabra_par | libre | sí | 13/20 | 10.13 ± 1.02 | 12 | 0.032 | [0, 0] | · dixerunt · · attendit · · dixerunt dabit · dederit dixerit · debet autem dixerit negauit dixit dedit uidit |
@@ -48,6 +49,7 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | ca | quitada | rev | palabra_par | libre | sí | 14/20 | 10.37 ± 1.28 | 14 | 0.065 | [0, 0] | merexer tenen retretes · · · · banderes tenia · merexia tendria · tenda eren tendria tendria bonea metia metia |
 | f67r2_rueda | osp_xv | quitada | rev | palabra_par | libre | sí | 13/20 | 9.97 ± 1.33 | 14 | 0.065 | [0, 0] | penadas palabra · · arreglar · llegar palabras lugar · paladar paladar · pagar unas paladar · pagar pelar · |
 | f67r2_rueda | vec | quitada | fwd | palabra_par | libre | sí | 13/20 | 9.73 ± 1.48 | 13 | 0.065 | [0, 0] | · esere contento couerto · · spento · poco · · uiuere onze tuore ffare uiuere · trouare pone uerso |
+| f67r2_rueda | osp_med | quitada | rev | ini_resto | libre | sí | 13/20 | 9.57 ± 1.45 | 13 | 0.065 | [0, 0] | casadas casado passada pasada · · · · mata · casada casada cuando · esto casada · estando cada para |
 | f67r2_rueda | la | puesta | fwd | palabra_par | libre |  | 12/20 | 9.7 ± 1.22 | 12 | 0.065 | [0, 0] | · edere amittit reuera · · · · iram · initia uiuere mira fuere illa uiuere · fruar · uero |
 | f67r2_rueda | la | quitada | fwd | palabra_par | libre |  | 12/20 | 9.4 ± 1.11 | 12 | 0.065 | [0, 0] | · edere amittit reuera · · · · iram · initia uiuere mira fuere · uiuere inquit fruar · uero |
 | f67r2_rueda | it | puesta | rev | ini_resto | libre |  | 12/20 | 8.97 ± 1.33 | 12 | 0.065 | [0, 0] | · · uendere uenere attender · · · fede · uedere uenere · · anni uenere femine arder uere aere |
@@ -57,6 +59,7 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | osp_xv | puesta | rev | ext_med | facil |  | 11/20 | 8.6 ± 0.92 | 11 | 0.065 | [0, 0] | paladar pasos · · · espada · · sera · pasada pasada pias · ella pasada · · pasa capa |
 | f67r2_rueda | osp_xv | puesta | rev | fin_resto | facil |  | 11/20 | 8.67 ± 0.87 | 11 | 0.065 | [0, 0] | paladar pasos · · · espada · · sera · pasada pasada pias · ella pasada · · pasa capa |
 | f67r2_rueda | vec | puesta | rev | ini_resto | libre | sí | 11/20 | 8.87 ± 0.92 | 11 | 0.065 | [0, 0] | · metili mettere metile · · · · meti · mitili metili miele · illi metili fiioli · · meti |
+| f67r2_rueda | osp_med | quitada | rev | uno | facil | sí | 11/20 | 8.37 ± 1.02 | 11 | 0.065 | [0] | deuedes deuedes · · · · · · dades · deuedes deuedes diese deuese auia deuedes · · dedes dedes |
 | f67r2_rueda | la | puesta | rev | uno | facil |  | 10/20 | 7.63 ± 1.05 | 10 | 0.065 | [0] | · domum · · · · · · sagi · didici domini duos donis anni domini diuini · · fodi |
 | f67r2_rueda | vec | quitada | fwd | uno | facil |  | 10/20 | 7.37 ± 0.91 | 10 | 0.065 | [0] | · esere · uiuere · · · · uiua · · uiuere arme autre ttu uiuere · · uare uero |
 | f67r2_rueda | la | puesta | rev | fin_resto | facil |  | 10/20 | 8.2 ± 0.79 | 10 | 0.065 | [0, 0] | · domum · · · · · · sagi · didici domini duos donis anni domini diuini · · fodi |
@@ -92,6 +95,7 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | ca | quitada | rev | palabra_par | libre |  | 12/20 | 9.67 ± 1.35 | 13 | 0.129 | [0, 0] | · entrat · · offerta · · entrame tela · · entrar · entra ell entrar tailla egona feta oner |
 | f67r2_rueda | la | quitada | fwd | palabra_par | libre | sí | 12/20 | 10.13 ± 1.02 | 12 | 0.129 | [0, 0] | · edere turberis frueris · · · · autem · amabat uiuere uret · uuas uiuere audiant tradas · uero |
 | f67r2_rueda | ca | quitada | fwd | palabra_par | libre | sí | 12/20 | 10.17 ± 1.04 | 12 | 0.129 | [0, 0] | · · · anaren aquella · · · anaua · · anaren dels tauen lla anaren aludaren terra ades anem |
+| f67r2_rueda | osp_med | quitada | fwd | palabra_par | libre | sí | 12/20 | 9.83 ± 1.39 | 13 | 0.129 | [0, 0] | · dedes · seades atreuudo · · · agora · amatar ayades · fases llos ayades alabado fechos auer · |
 | f67r2_rueda | it | quitada | rev | ini_resto | libre |  | 11/20 | 9.03 ± 1.17 | 12 | 0.129 | [0, 0] | · · tennero tenero auuenne · · · cose · tenere tenere · · ell tenere fedele esser · aere |
 | f67r2_rueda | osp_xv | puesta | rev | ini_resto | libre |  | 11/20 | 8.83 ± 1.37 | 12 | 0.129 | [0, 0] | paladar pasos passado pasado · · · · toda · pasada pasada · · alla pasada · andad · para |
 | f67r2_rueda | ca | quitada | fwd | fin_resto | libre |  | 11/20 | 8.93 ± 1.12 | 11 | 0.129 | [0, 0] | · · · anauen aquells · · · anar · · anauen · uaien iia anauen aiudar uenia auen ades |
@@ -99,6 +103,7 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | la | quitada | fwd | ini_resto | libre | sí | 11/20 | 9.23 ± 1.09 | 11 | 0.129 | [0, 0] | dicitis estis amittit · · · nititur · super · scitis scitis uias uitis atque scitis · · · · |
 | f67r2_rueda | osp_med | puesta | fwd | fin_resto | libre | sí | 11/20 | 8.7 ± 1.35 | 11 | 0.129 | [0, 0] | · dedes · · · · · · ante · asadas ayades ueas · ella ayades aldeas uenga aues auer |
 | f67r2_rueda | osp_med | puesta | rev | fin_resto | libre | sí | 11/20 | 9.07 ± 1.24 | 12 | 0.129 | [0, 0] | · parte garganta · · · · · nada · pagada paraua plan pasan assi paraua · andan · papa |
+| f67r2_rueda | osp_med | quitada | fwd | fin_resto | libre | sí | 11/20 | 9.1 ± 0.98 | 11 | 0.129 | [0, 0] | · dedes · · · · · · ante · asadas ayades ueas · lla ayades aldeas uenga aues auer |
 | f67r2_rueda | osp_xv | quitada | rev | uno | facil |  | 10/20 | 7.77 ± 1.26 | 10 | 0.129 | [0] | paredes parar · · · · · arreada sabe · · parece pias pares · parece · ambas pase · |
 | f67r2_rueda | la | puesta | rev | letra_par | facil |  | 10/20 | 8.43 ± 0.8 | 10 | 0.129 | [0, 21] | · domini · · · · · · mihi · diuini domini dari · mori domini minori · domi fodi |
 | f67r2_rueda | la | quitada | fwd | ext_med | facil |  | 10/20 | 8.37 ± 0.91 | 10 | 0.129 | [0, 17] | · motus · statue · · · · suas status · status suis · bis status siloae · · saul |
@@ -207,6 +212,7 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | la | puesta | fwd | uno | facil | sí | 9/20 | 7.97 ± 1.11 | 10 | 0.290 | [0] | · · · initium · · · · igitur · initio initio dico · anni initio inquit digni · · |
 | f67r2_rueda | vec | puesta | fwd | uno | facil | sí | 9/20 | 8.03 ± 1.11 | 11 | 0.290 | [0] | · · · asapere · · sapesse · amare · · asapere · · ella asapere alesare · auere auere |
 | f67r2_rueda | la_rit | puesta | rev | fin_resto | libre | sí | 8/20 | 6.93 ± 0.93 | 9 | 0.290 | [0, 0] | seculum secula · · effectum · · · iesum · · seculum · · ecce seculum · ensem · · |
+| f67r2_rueda | osp_med | quitada | rev | letra_par | libre | sí | 12/20 | 11.0 ± 1.71 | 16 | 0.323 | [0, 0] | mananas manera · · · · conseio · cosa mananas manana manana mundo · non manana · · maca fama |
 | f67r2_rueda | ca | puesta | fwd | palabra_par | libre | sí | 11/20 | 9.87 ± 1.43 | 12 | 0.323 | [0, 0] | · · barberia · · · · paraules arbre · acabat anauen · tauen elles anauen aludaren tendes · anem |
 | f67r2_rueda | la | puesta | fwd | fin_resto | libre |  | 10/20 | 8.87 ± 1.02 | 11 | 0.323 | [0, 0] | · bibat · · · · · · ante · amabat amabat · · tuum amabat audiam manum amat adam |
 | f67r2_rueda | osp_xv | quitada | rev | ini_resto | libre |  | 10/20 | 9.0 ± 1.21 | 12 | 0.323 | [0, 0] | · casas passada pasada · · · · para · casada casada · · uee casada · · cada para |
@@ -348,6 +354,7 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | it | quitada | fwd | letra_par | facil |  | 9/20 | 9.03 ± 1.17 | 12 | 0.581 | [0, 12] | · auanti · auanti · · · · amar · · auanti egli · era auanti · · arti aita |
 | f67r2_rueda | it | quitada | rev | ext_med | facil |  | 9/20 | 8.7 ± 0.97 | 11 | 0.581 | [0, 9] | · · · ueleno uccello · · · uero · ueleno ueleno · · oue ueleno · · uelo uelo |
 | f67r2_rueda | la_rit | quitada | rev | letra_par | libre | sí | 9/20 | 8.9 ± 1.08 | 11 | 0.581 | [0, 0] | satanam satanam · · · · sancte · etiam · satanam satanam sunt · nobis satanam · · · · |
+| f67r2_rueda | la | puesta | fwd | palabra_par | facil | sí | 9/20 | 8.47 ± 1.06 | 10 | 0.581 | [0, 0] | · · · initium · · · · igitur · initio initio dico · anni initio inquit digni · · |
 | f67r2_rueda | osp_xv | quitada | fwd | uno | facil |  | 8/20 | 7.6 ± 0.99 | 10 | 0.581 | [0] | · dudas · · · · · · acad · aradas aradas days · uua aradas · · · asaz |
 | f67r2_rueda | osp_med | puesta | fwd | uno | facil |  | 8/20 | 7.53 ± 1.02 | 9 | 0.581 | [0] | · dedes · · · · · · abad · asadas ayades deus · ella ayades · debia · · |
 | f67r2_rueda | osp_xv | puesta | fwd | palabra_par | facil |  | 8/20 | 7.57 ± 0.96 | 9 | 0.581 | [0, 11] | · · · · · · · · rios andaua · dadiua sino · hiio dadiua rimero · · daua |
@@ -402,14 +409,17 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | it | quitada | fwd | ext_med | libre | sí | 9/20 | 9.6 ± 1.5 | 13 | 0.774 | [0, 0] | disidero intero stettero · atterra · · · altro · · · uerro uidero odio · · · · auea |
 | f67r2_rueda | vec | puesta | fwd | palabra_par | libre | sí | 9/20 | 9.33 ± 1.07 | 11 | 0.774 | [0, 0] | · · · amante tortelli · potere · orando · · amante dela · ella amante · stata · · |
 | f67r2_rueda | vec | quitada | fwd | ext_med | libre | sí | 9/20 | 9.27 ± 1.18 | 13 | 0.774 | [0, 0] | · · conuene · · · · contento pena · potuto · anno · dito · pianti · pono pena |
+| f67r2_rueda | la | puesta | fwd | letra_par | facil | sí | 9/20 | 9.27 ± 1.06 | 11 | 0.774 | [0, 1] | · · · · · · · · iesus · initium idipsum otium · autem idipsum iussit · ipsum iesus |
 | f67r2_rueda | vec | quitada | rev | fin_resto | libre |  | 8/20 | 8.4 ± 1.02 | 10 | 0.774 | [0, 0] | · merce · · esserti · · · tuli metili mitili · · · una · · uoler meti · |
 | f67r2_rueda | ca | quitada | rev | palabra_par | facil |  | 8/20 | 7.97 ± 0.8 | 10 | 0.774 | [0, 12] | · entit · entrar · · · · rete · · entrar · · ell entrar · regne · oner |
 | f67r2_rueda | la_rit | puesta | fwd | palabra_par | libre | sí | 8/20 | 8.57 ± 1.28 | 11 | 0.774 | [0, 0] | · · cantantur · litaniis · · quatenus · · · tutelam · · annus tutelam · illius · tulo |
 | f67r2_rueda | la_rit | puesta | rev | fin_resto | facil |  | 7/20 | 7.0 ± 0.73 | 9 | 0.774 | [0, 16] | · · · · · · · · · · · aequum amen · tuum aequum iustum tamen · meam |
 | f67r2_rueda | it | quitada | rev | letra_par | libre |  | 11/20 | 11.37 ± 1.2 | 14 | 0.806 | [0, 0] | · · · · · · essere asciuga uidi · uicini uicini uiso · all uicini ciuili · uiui uiui |
+| f67r2_rueda | osp_med | quitada | fwd | letra_par | libre | sí | 11/20 | 11.5 ± 1.63 | 15 | 0.806 | [0, 0] | fagades · · · · · manera · agora · acabar acabar seer · dura acabar auriades senora amar · |
 | f67r2_rueda | osp_med | quitada | fwd | letra_par | facil |  | 9/20 | 9.03 ± 0.84 | 11 | 0.806 | [0, 0] | dauales dedes · · · · · · · · · ayades ueas · lla ayades aldeas uenga aues · |
 | f67r2_rueda | la_rit | puesta | rev | letra_par | libre | sí | 9/20 | 9.47 ± 1.06 | 12 | 0.806 | [0, 0] | satanam satanam · · · · sancte · etiam · satanam satanam sunt · ante satanam · · · · |
 | f67r2_rueda | vec | quitada | fwd | ini_resto | libre | sí | 9/20 | 9.5 ± 1.28 | 12 | 0.806 | [0, 0] | uisione · contento · · · niente · bono · · · unde · non · bollire · bone bene |
+| f67r2_rueda | osp_med | quitada | fwd | ext_med | libre | sí | 9/20 | 10.03 ± 1.49 | 13 | 0.806 | [0, 0] | detener meter mientes · · · detenia · agora · atener · seer · ende · · · · auer |
 | f67r2_rueda | vec | quitada | fwd | fin_resto | libre |  | 8/20 | 8.3 ± 1.04 | 11 | 0.806 | [0, 0] | · esere perdere peuere · · · · · · · uiuere · · uui uiuere · · uere uero |
 | f67r2_rueda | la_rit | puesta | fwd | letra_par | facil |  | 7/20 | 7.1 ± 0.83 | 9 | 0.806 | [0, 16] | · · · · · · · · · · initio initio malo · audi initio iussit mater · · |
 | f67r2_rueda | la_rit | quitada | fwd | fin_resto | facil |  | 7/20 | 7.13 ± 0.81 | 9 | 0.806 | [0, 1] | · · · · · · · · ille · · ibidem deum · uum ibidem iussit · idem · |
@@ -419,7 +429,9 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | osp_med | puesta | fwd | ini_resto | facil |  | 9/20 | 9.43 ± 1.15 | 12 | 0.839 | [0, 11] | · daria · · · · · · para · · podria misa · seer podria pecado · paia paia |
 | f67r2_rueda | it | puesta | fwd | ini_resto | libre | sí | 9/20 | 9.6 ± 1.2 | 12 | 0.839 | [0, 0] | · andato guardando · · · fidare · stato · spirito · fatto · alla · · fatta · stato |
 | f67r2_rueda | it | quitada | fwd | ini_resto | libre | sí | 9/20 | 9.7 ± 1.29 | 12 | 0.839 | [0, 0] | · andato guardando · · · fidare · stella · spirito · fatto · che · · fatte · stato |
+| f67r2_rueda | osp_med | quitada | fwd | ini_resto | libre | sí | 9/20 | 9.73 ± 1.44 | 13 | 0.839 | [0, 0] | dauales ueies queriendo · priessa · · · puede quales · · · tales ello · · · pues · |
 | f67r2_rueda | ca | puesta | rev | fin_resto | libre | sí | 8/20 | 8.73 ± 1.15 | 11 | 0.839 | [0, 0] | · metges retretes · · · · · tenia · merexia · mies · ells · · · metia temia |
+| f67r2_rueda | osp_med | quitada | rev | fin_resto | libre | sí | 8/20 | 8.9 ± 1.22 | 11 | 0.839 | [0, 0] | enuidia entre entender · · · mentira · dise · · · · enuio iuan · · · ende · |
 | f67r2_rueda | la_rit | puesta | rev | ini_resto | facil |  | 7/20 | 7.33 ± 0.87 | 9 | 0.839 | [0, 4] | · domum · domine · · · · feci · · domini · · ille domini · iacob · · |
 | f67r2_rueda | la_rit | quitada | rev | uno | facil |  | 6/20 | 6.03 ± 0.71 | 7 | 0.839 | [0] | · domum · domini · · · · tibi · · domini · dicit · domini · · · · |
 | f67r2_rueda | it | quitada | fwd | letra_par | libre |  | 10/20 | 10.97 ± 1.54 | 15 | 0.871 | [0, 0] | caualli gigli · · · · taglio intagli · · inizia inizia alla · lei inizia · altri · · |
@@ -435,8 +447,10 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | la_rit | quitada | rev | ini_resto | facil |  | 7/20 | 7.13 ± 0.67 | 9 | 0.871 | [0, 17] | · domum · domini · · · · mihi · · domini · dicit · domini · · · soli |
 | f67r2_rueda | ca | quitada | fwd | ext_med | libre |  | 9/20 | 9.97 ± 1.2 | 12 | 0.903 | [0, 0] | reberen · · · · · genero absenta alte aberen aberen · · · era · · · aren aren |
 | f67r2_rueda | la | quitada | fwd | ext_med | libre | sí | 9/20 | 10.0 ± 1.61 | 13 | 0.903 | [0, 0] | dimisit metit tristis · · · · · enim · emisit · · misit est · · · erit enim |
+| f67r2_rueda | la | puesta | fwd | ext_med | facil | sí | 9/20 | 9.7 ± 1.04 | 12 | 0.903 | [0, 9] | uicinis · · · · · nititur · super · scitis scitis eius · annis scitis · · suis · |
 | f67r2_rueda | la_rit | quitada | fwd | ini_resto | libre | sí | 7/20 | 7.77 ± 1.02 | 10 | 0.903 | [0, 0] | aeternum signum benignus · · · · · orate · · · · cereum ora · · · · omnes |
 | f67r2_rueda | ca | puesta | rev | uno | facil | sí | 7/20 | 7.87 ± 0.92 | 9 | 0.903 | [0] | · metges retretes · · · · · tenia · merexia · · · ells · · · metia temia |
+| f67r2_rueda | osp_med | quitada | rev | ext_med | libre | sí | 9/20 | 10.33 ± 1.56 | 14 | 0.935 | [0, 0] | deuedes · repuesta · · · · · omnes · deuedes · diese deuese que · despues · · ueses |
 | f67r2_rueda | osp_xv | puesta | fwd | ext_med | libre |  | 8/20 | 9.73 ± 1.59 | 15 | 0.935 | [0, 0] | · · · · renzilla · uezina · todo · tienes · · · hiio · tienes · this taia |
 | f67r2_rueda | ca | puesta | rev | ext_med | libre |  | 8/20 | 9.47 ± 1.28 | 12 | 0.935 | [0, 0] | · · infanta · · · · · tres · frares · fent · alli · cruels ament · anas |
 | f67r2_rueda | ca | puesta | rev | fin_resto | facil |  | 8/20 | 8.43 ± 0.8 | 10 | 0.935 | [0, 11] | · · · · · · · · feya · corona corona · color ells corona · enyor · poca |

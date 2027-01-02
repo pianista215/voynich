@@ -48,7 +48,22 @@ DOCE.update({
     "ordinales12_it": "primo secondo terzo quarto quinto sesto settimo ottauo nono decimo undecimo duodecimo",
     "ordinales12_osp": "primero segundo tercero quarto quinto sexto septimo octauo noueno dezeno onzeno dozeno",
 })
+# Heptameron (Pietro d'Abano, s. XIV; esotericarchives.com, ed. Peterson; usuario 2027-01-02: "pasos de una receta o de un ritual"): los círculos de
+# magia ritual llevan ANILLOS DE NOMBRES que se recorren en orden. Grafías leídas de un resumen de la página (hay variantes: se prueban las dos).
+DOCE.update({
+    "hept_horas_dia_a": "yayn ianor nasnia salla sadedali thamur ourer thanir neron iayon abai natalon",
+    "hept_horas_dia_b": "yayn ianor nasnia salla sadedali thamur ourer tamic neron iayon abay natalon",
+    "hept_horas_noche_a": "beron barol thanu athir mathon rana netos tafrac sassur aglo calerna salam",
+    "hept_horas_noche_b": "beron barol thami athar mathon rana netos tafrac saffur aglo caleruа salam".replace("а", "a"),
+})
+# 2.º círculo (12 nombres) en PRIMAVERA: 3 ángeles del día + estación (Talui) + 4 ángeles de la estación + cabeza del signo + tierra, sol, luna
+_VER = "talui caracasa core amatiel commissoros spugliguel amaday abraym agusita"
+for _dia, _ang in (("domingo", "michael dardiel huratapel"), ("lunes", "gabriel michael samael"), ("martes", "samael satael amabiel"),
+                   ("miercoles", "raphael miel seraphiel"), ("jueves", "sachiel castiel asasiel"), ("viernes", "anael rachiel sachiel"),
+                   ("sabado", "cassiel machatan uriel")):
+    DOCE[f"hept_circulo_ver_{_dia}"] = f"{_ang} {_VER}"
 OCHO = dict(RU.OCHO); OCHO.update(RU.OCHO2); OCHO.update(RU.OCHO3)
+OCHO["hept_angeles7_mas_dios"] = "michael gabriel samael raphael sachiel anael cassiel adonay"   # 7 ángeles de los días + un nombre divino (8)
 OCHO.update({
     "numeros8_it": "uno due tre quattro cinque sei sette otto",
     "ordinales8_la": "primus secundus tertius quartus quintus sextus septimus octauus",

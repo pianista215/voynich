@@ -2184,6 +2184,20 @@ dibujado: revisado en la foto) y sigue alejándose de oran: s.air, soear, cpheey
 - **Control positivo** (`results/punto_rueda_cp.md`): caras 21/24 con p ≤ 0,05 (casi todas rango 1); anillo interior 11/18 (poder moderado, 8 rótulos);
   con letras saltadas al 35 % igual. Calibración con 12 juegos FALSOS de rótulos con vecinos parecidos (E127d) en `results/punto_rueda_calib.md`.
 - Resultado: (en curso)
+- **Listas del Heptameron añadidas** (usuario: "si fueran pasos de una receta o de un ritual…"; "Adelante"): los círculos de magia ritual de Pietro
+  d'Abano (s. XIV) son anillos concéntricos de NOMBRES que se recorren en orden. Nombres de las 12 horas del día y de la noche (dos grafías: la página se
+  leyó por resumen y hay variantes), el 2.º círculo de primavera (12 nombres: 3 ángeles del día + Talui + 4 ángeles + cabeza del signo + tierra, sol, luna;
+  uno por cada día) y 7 ángeles de los días + Adonay (8). Fuente: esotericarchives.com/solomon/heptamer.htm (ed. Peterson). Se pasan tras la 1.ª tanda.
+
+### E130b · ¿Los rótulos de la rueda son PASOS DE UNA RECETA (verbos en imperativo)? (usuario 2027-01-02) · `scripts/analisis/receta_rueda.py` → `results/receta_rueda*.md`
+- Verbos de recetario en 7 lenguas (la, it, osp_xv, ca, fr, enm, gmh; 20-49 por lengua: toma/recipe, tere, misce, coque, cola, destilla, calcina…).
+  Anillo interior desde s.air (con la s suelta dentro o FUERA: ℞ / artículo) y caras; con/sin letra alta; fwd/rev.
+- 1.ª versión (emparejamiento libre con alineamiento verboso, letras saltadas): **control positivo FALLIDO** (0/8 verbos verdaderos, p 0,18-0,82; con
+  repeticiones colapsaba en "sume sume sume"): sin potencia con 8 rótulos → NO se lanzó (no descarta nada).
+- 2.ª versión: criptograma de E129b (sustitución con homófonos, glifo = letra, sin nulos) con el diccionario reducido a los verbos; nulo = colecciones
+  markov1 con los mismos largos. **Control positivo: 16/16 recuperados** (8/8 y 12/12 exactos, p en el mínimo). Limitación: solo cifra de sustitución
+  (un verbo verboso o abreviado no se vería). Resultado: (en curso)
+
 
 ### PISTAS ABIERTAS (cunas con indicio; una prueba negativa con clave a medias NO las cierra, solo baja su prioridad — usuario 2026-12-30)
 - okodar (f67r2, ruedas) = inicio / inizio (it, vec; sustitución con homófonos o→i k→n d→c a→i r→o) · llaue (osp_xv, osp_med; o→l k→∅ d→a a→u r→e) ·

@@ -2,7 +2,7 @@
 
 Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidatos primero): nº de rótulos que son palabra EXACTA del léxico, frente a colecciones markov1 con los mismos largos resueltas igual. Control positivo (f67r2, la): sustitución simple y anillos fáciles recuperan 17-20/20; anillos libres a medias; con TERMINACIÓN inventa lecturas (13-15 'palabras', 0-2 verdaderas): ahí no cuenta como señal.
 
-515 pruebas; p ≤ 0,05 en 41 (por azar ≈ 25.8); p ≤ 0,01 en 0 (≈ 5.2).
+522 pruebas; p ≤ 0,05 en 41 (por azar ≈ 26.1); p ≤ 0,01 en 0 (≈ 5.2).
 
 | colección | lengua | letra alta | sentido | horario | anillo | term. | exactas | nulos | máx nulo | p | giros | lecturas |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -121,6 +121,7 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | osp_xv | quitada | rev | uno | facil | sí | 10/20 | 8.27 ± 1.29 | 12 | 0.129 | [0] | · curar murmurar · · · · · reia · camara curada cruda casada esta curada · · cura · |
 | f67r2_rueda | osp_med | quitada | fwd | uno | facil | sí | 10/20 | 8.2 ± 1.17 | 11 | 0.129 | [0] | · · · acabado · · · · ayades · acabado acabado mando · lla acabado alabado · amado atal |
 | f67r2_rueda | la | quitada | fwd | palabra_par | facil | sí | 10/20 | 8.3 ± 1.04 | 10 | 0.129 | [0, 0] | · · amittit · · · · · itaque · initium initium mirum · uuas initium iussit mitras · igitur |
+| f67r2_rueda | la_rit | quitada | rev | ini_resto | facil | sí | 10/20 | 8.03 ± 1.11 | 11 | 0.129 | [0, 3] | sanatae satanam · · · · · · · sanatae sanatae satanae suae · ante satanae · aquae · papae |
 | f67r2_rueda | vec | quitada | rev | palabra_par | facil |  | 9/20 | 7.47 ± 0.88 | 10 | 0.129 | [0, 0] | · · · · · · · · late · uedere uolere uuol · all uolere legale · uole doue |
 | f67r2_rueda | la_rit | puesta | fwd | fin_resto | libre | sí | 9/20 | 7.47 ± 0.96 | 10 | 0.129 | [0, 0] | · · · initio · · · · igitur · initio initio cito · annus initio initio · · igitur |
 | f67r2_rueda | la_rit | quitada | rev | letra_par | facil | sí | 9/20 | 7.57 ± 0.88 | 10 | 0.129 | [0, 10] | satanam satanam · satanam · · · · totam · · satanam super · deus satanam sanctam · · · |
@@ -214,6 +215,7 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | osp_xv | quitada | fwd | letra_par | libre |  | 13/20 | 11.47 ± 1.63 | 15 | 0.290 | [0, 0] | tenemos dedos · · · acorde redoma · assi · acabar amador roer remos mas amador · roias · aros |
 | f67r2_rueda | ca | quitada | fwd | palabra_par | libre |  | 11/20 | 9.93 ± 0.96 | 12 | 0.290 | [0, 0] | · · · anaren · · · · amat · acabat anaren tant tauen iia anaren aiudar terra · anem |
 | f67r2_rueda | osp_med | puesta | rev | ext_med | libre | sí | 11/20 | 9.6 ± 1.14 | 12 | 0.290 | [0, 0] | casadas cantar · danados arrancar · · · senor casados cacador · cras casas assi · · · calor · |
+| f67r2_rueda | it | puesta | rev | letra_par | facil | sí | 11/20 | 9.9 ± 1.14 | 13 | 0.290 | [0, 1] | · uolesse · dolersi · · · · lume · uedere uolere uanno · tutto uolere · temono uole doue |
 | f67r2_rueda | la | quitada | rev | ini_resto | libre |  | 10/20 | 8.97 ± 1.22 | 13 | 0.290 | [0, 0] | · praua fratres · · · · · iste · petere praebe pure · · praebe deuote patre · prae |
 | f67r2_rueda | la_rit | puesta | rev | letra_par | libre |  | 10/20 | 8.83 ± 1.1 | 11 | 0.290 | [0, 0] | · dicere · · · · pluere · ille · · dicere deus · fiat dicere terrae filii · fide |
 | f67r2_rueda | vec | quitada | rev | palabra_par | libre |  | 10/20 | 8.9 ± 1.16 | 11 | 0.290 | [0, 0] | · · · · esserti · · ascolta tati · mitili sicomo · · all sicomo · autin meti uiso |
@@ -290,6 +292,7 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | it | quitada | fwd | fin_resto | libre |  | 10/20 | 9.1 ± 1.08 | 11 | 0.419 | [0, 0] | dauanti · attenti auanti · · · · amar · · auanti · tanti · auanti animal · atti alto |
 | f67r2_rueda | it | puesta | rev | ini_resto | facil |  | 10/20 | 9.3 ± 1.0 | 11 | 0.419 | [0, 2] | · · · · · · · · · · uedere uedere uien uelen alla uedere fedele auien uene mese |
 | f67r2_rueda | la | puesta | rev | ext_med | libre | sí | 10/20 | 9.43 ± 1.36 | 13 | 0.419 | [0, 0] | · uenit tendere · attendit · · · iesus · uidimus uenimus · · ecce uenimus · essent uerus · |
+| f67r2_rueda | it | puesta | fwd | ext_med | facil | sí | 10/20 | 9.6 ± 0.99 | 12 | 0.419 | [0, 4] | · · · erauate · · · · erano · erauate erauate parte · enne erauate entrare parte · erano |
 | f67r2_rueda | la_rit | puesta | fwd | palabra_par | libre |  | 9/20 | 8.27 ± 0.96 | 10 | 0.419 | [0, 0] | · · · · · · · monitum · · initio initio uero filio tuum initio iussit finem · · |
 | f67r2_rueda | it | puesta | rev | uno | facil |  | 9/20 | 7.97 ± 1.49 | 11 | 0.419 | [0] | · · · · attender · · · naue · uedere uenere · uelen alla uenere debole · uene · |
 | f67r2_rueda | it | puesta | rev | fin_resto | libre | sí | 9/20 | 8.33 ± 1.42 | 12 | 0.419 | [0, 0] | · fondo concorsi · acconcera · · · rado · fecero · · fecer accio · · ardor foro · |
@@ -332,6 +335,7 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | ca | puesta | rev | palabra_par | libre |  | 10/20 | 9.27 ± 1.36 | 12 | 0.516 | [0, 0] | · tornar · · · · claros tornant pero · doloro tornen drap · ells tornen · temor · · |
 | f67r2_rueda | osp_med | puesta | rev | palabra_par | libre |  | 10/20 | 9.7 ± 1.35 | 13 | 0.516 | [0, 0] | · · · · fiiuelos · · senales pero · goloso manana · malas ella manana · solas · fama |
 | f67r2_rueda | osp_med | puesta | fwd | ini_resto | libre | sí | 10/20 | 9.53 ± 1.65 | 12 | 0.516 | [0, 0] | · · sienten · centella tiento detenia · trota · tienen · · · fiio · tienen yerro tien · |
+| f67r2_rueda | it | puesta | fwd | fin_resto | facil | sí | 10/20 | 9.4 ± 1.33 | 12 | 0.516 | [0, 11] | · · · · · · · · amore · amauano amauano magno · alla amauano alquante mamma amano abate |
 | f67r2_rueda | vec | puesta | fwd | palabra_par | libre |  | 9/20 | 8.8 ± 1.14 | 12 | 0.516 | [0, 0] | · · · · temanzza · · aprenda elio · · esente onze sente illi esente · stata · · |
 | f67r2_rueda | ca | puesta | fwd | ini_resto | libre |  | 9/20 | 8.63 ± 1.02 | 10 | 0.516 | [0, 0] | · grans cantant · · · · · puia coerns poetes · unes ueles alli · · · pans · |
 | f67r2_rueda | vec | puesta | fwd | ini_resto | facil |  | 9/20 | 8.63 ± 0.95 | 11 | 0.516 | [0, 8] | · · · · · · · · dise beueua deueua deueua nuda · · deueua daraue · deua daua |
@@ -395,6 +399,7 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | vec | quitada | fwd | ini_resto | libre |  | 9/20 | 8.9 ± 1.04 | 12 | 0.613 | [0, 0] | · pesse lesesse · · · · · pene · parere · osse · non · podere · pese pese |
 | f67r2_rueda | osp_xv | quitada | fwd | ext_med | facil |  | 9/20 | 8.8 ± 0.83 | 10 | 0.613 | [0, 20] | · · · · · · · · esso · emilio egisto otro · oso egisto espeio · esto esta |
 | f67r2_rueda | vec | quitada | fwd | fin_resto | libre | sí | 9/20 | 8.7 ± 1.13 | 11 | 0.613 | [0, 0] | · · ardendo amando · · · · amare · · amando · · uui amando auerano · ardo andare |
+| f67r2_rueda | it | puesta | fwd | palabra_par | facil | sí | 9/20 | 8.63 ± 0.98 | 10 | 0.613 | [0, 2] | · · · cicilia · · · · abate cicilia · cicilia gioia · alla cicilia alquante · · caldo |
 | f67r2_rueda | la_rit | quitada | rev | ext_med | libre |  | 8/20 | 7.9 ± 1.11 | 11 | 0.613 | [0, 0] | satanam · laudate · · · · · siue · · · suas · etc · sancte eruas · sale |
 | f67r2_rueda | la | puesta | fwd | palabra_par | facil |  | 8/20 | 7.63 ± 0.75 | 9 | 0.613 | [0, 0] | · bibat · · · · · · agam · amabat amabat · · illa amabat · magna amat · |
 | f67r2_rueda | osp_med | puesta | fwd | letra_par | libre | sí | 11/20 | 10.87 ± 1.48 | 13 | 0.645 | [0, 0] | paraiso · · · · · maestro · agora · acabar acabar usar · abia acabar abogado usado amar · |
@@ -446,11 +451,13 @@ Solucionador de criptogramas con poda (haz de 300, el rótulo con menos candidat
 | f67r2_rueda | la_rit | puesta | rev | fin_resto | facil |  | 7/20 | 7.0 ± 0.73 | 9 | 0.774 | [0, 16] | · · · · · · · · · · · aequum amen · tuum aequum iustum tamen · meam |
 | f67r2_rueda | it | quitada | rev | letra_par | libre |  | 11/20 | 11.37 ± 1.2 | 14 | 0.806 | [0, 0] | · · · · · · essere asciuga uidi · uicini uicini uiso · all uicini ciuili · uiui uiui |
 | f67r2_rueda | osp_med | quitada | fwd | letra_par | libre | sí | 11/20 | 11.5 ± 1.63 | 15 | 0.806 | [0, 0] | fagades · · · · · manera · agora · acabar acabar seer · dura acabar auriades senora amar · |
+| f67r2_rueda | it | puesta | fwd | ini_resto | facil | sí | 10/20 | 10.27 ± 0.93 | 12 | 0.806 | [0, 16] | · rimando cantando comando · · amante · della · · domando · · accio domando · · dando donna |
 | f67r2_rueda | osp_med | quitada | fwd | letra_par | facil |  | 9/20 | 9.03 ± 0.84 | 11 | 0.806 | [0, 0] | dauales dedes · · · · · · · · · ayades ueas · lla ayades aldeas uenga aues · |
 | f67r2_rueda | la_rit | puesta | rev | letra_par | libre | sí | 9/20 | 9.47 ± 1.06 | 12 | 0.806 | [0, 0] | satanam satanam · · · · sancte · etiam · satanam satanam sunt · ante satanam · · · · |
 | f67r2_rueda | vec | quitada | fwd | ini_resto | libre | sí | 9/20 | 9.5 ± 1.28 | 12 | 0.806 | [0, 0] | uisione · contento · · · niente · bono · · · unde · non · bollire · bone bene |
 | f67r2_rueda | osp_med | quitada | fwd | ext_med | libre | sí | 9/20 | 10.03 ± 1.49 | 13 | 0.806 | [0, 0] | detener meter mientes · · · detenia · agora · atener · seer · ende · · · · auer |
 | f67r2_rueda | la | quitada | rev | letra_par | facil | sí | 9/20 | 9.4 ± 1.08 | 11 | 0.806 | [0, 1] | · nomine hominis · · · · · · · nihili nomini nonne · sunt nomini · sidone · boni |
+| f67r2_rueda | it | puesta | fwd | letra_par | facil | sí | 9/20 | 9.37 ± 0.98 | 12 | 0.806 | [0, 0] | · · · · · · · · accio · amauano amauano fanno · abbia amauano abbiate faccia · abate |
 | f67r2_rueda | vec | quitada | fwd | fin_resto | libre |  | 8/20 | 8.3 ± 1.04 | 11 | 0.806 | [0, 0] | · esere perdere peuere · · · · · · · uiuere · · uui uiuere · · uere uero |
 | f67r2_rueda | la | quitada | rev | palabra_par | facil | sí | 8/20 | 8.7 ± 1.19 | 11 | 0.806 | [0, 13] | · · purpuram · · · · · redit · peperit · pluam · erit · peperit syriam · uidit |
 | f67r2_rueda | la_rit | puesta | fwd | letra_par | facil |  | 7/20 | 7.1 ± 0.83 | 9 | 0.806 | [0, 16] | · · · · · · · · · · initio initio malo · audi initio iussit mater · · |

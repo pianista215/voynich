@@ -2166,6 +2166,25 @@ mezclado. No sé la mejor forma de profundizar sobre todas estas ideas y probarl
 - Anécdota de la sustitución simple en f67r2 (latín, prueba de velocidad): 9/20 exactas frente a nulos 7 ± 1 (máx 9): okodar = "egenum" ×2, qotoear =
   "uenenum"… sin calibrar todavía.
 
+### E130a · La LÍNEA DE PUNTOS de f67r2 marca dónde EMPEZAR a leer (usuario 2027-01-02) · `scripts/analisis/punto_rueda.py` → `results/punto_rueda*.md`
+Palabras del usuario: "los puntos esos no creo que sean el horizonte. Creo que marcan por dónde hay que empezar a leer… la ruleta será una serie de algo
+pero no creo que sean puntos cardinales"; "la primera palabra no sería okodar"; "Es la que empieza como una interrogación y espacio otra palabra. ¿Posible
+'el X'?"; "Yo hablaba del [anillo] más interno". → La serie empieza en **s.air** (1.º del anillo interior en ZL; el "." de ZL es un ESPACIO, no un punto
+dibujado: revisado en la foto) y sigue alejándose de oran: s.air, soear, cpheey, okodar, oepchod, s.acthhy, osar, oran. Las caras quizá siguen después.
+- Cambia E126b-E128 (que probaban las 24/16 rotaciones): con el arranque FIJO la prueba tiene mucha más potencia. La idea del "horizonte" (E128n) queda
+  aparcada (el usuario no cree en puntos cardinales).
+- **"s" suelta** en todo el MS: 350 veces (10.ª "palabra"), delante de palabras cortas (aiin 59, ar 20, or 12, y 10, air 9…), que TAMBIÉN aparecen
+  pegadas con más frecuencia (saiin 127, sar 81, sain 64, sair 29) → se comporta como algo antepuesto que a veces se escribe separado (artículo,
+  conjunción, preposición; cf. E82: s con perfil de conjunción pegada). Compatible con "el X"; no lo prueba.
+- Método: alineamiento de E126b (clave común glifo → letra o nulo, letras saltadas), arranque fijo; p frente a 400 órdenes al azar de la MISMA lista con
+  el mismo arranque, y "rango" = puesto de la orientación del punto entre todas las rotaciones. Modos: `centro_sair` (1 orientación), `centro` (2 sentidos),
+  caras `okodar_ultimo` (empieza en la cara de al lado), `okodar_fuera` (okodar = marca, 11 caras), `okodar_primero`. Con/sin letra alta; anillo interior
+  con la s suelta dentro o FUERA (artículo). 51 listas de 12 (meses desde enero y desde MARZO, signos, números, ordinales, vientos, apóstoles, dioses, casas,
+  procesos alquímicos…) y 23 de 8 (vientos, planetas, horas canónicas, luna de Isidoro, partes de la oración, vicios, tonos, artes, números, ordinales…).
+- **Control positivo** (`results/punto_rueda_cp.md`): caras 21/24 con p ≤ 0,05 (casi todas rango 1); anillo interior 11/18 (poder moderado, 8 rótulos);
+  con letras saltadas al 35 % igual. Calibración con 12 juegos FALSOS de rótulos con vecinos parecidos (E127d) en `results/punto_rueda_calib.md`.
+- Resultado: (en curso)
+
 ### PISTAS ABIERTAS (cunas con indicio; una prueba negativa con clave a medias NO las cierra, solo baja su prioridad — usuario 2026-12-30)
 - okodar (f67r2, ruedas) = inicio / inizio (it, vec; sustitución con homófonos o→i k→n d→c a→i r→o) · llaue (osp_xv, osp_med; o→l k→∅ d→a a→u r→e) ·
   "uno": een (nl_xv, dum), ein (gmh), oon (enm), uno (osp_xv, osp_med, it) · inici (ca, al revés) · initio / initia / initium (la, la_rit, abreviada) ·

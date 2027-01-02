@@ -2135,6 +2135,22 @@ mezclado. No sé la mejor forma de profundizar sobre todas estas ideas y probarl
   señuelos, (iii) contar cuántos esquemas se prueban (con tantas combinaciones alguna sale por azar: p corregida). Orden: los de fuerza bruta completa
   primero (anillos fáciles con la cuna okodar fijando la base), después los que necesitan recocido.
 
+### E129 · Anillos por pares/impares y por posición sobre rótulos (ideas del usuario 2027-01-01; lanzado 2027-01-02)
+- **Primer intento, recocido** (`scripts/analisis/anillos_rotulos.py`: alfabeto base + horario de anillos + giros + terminación, nulo markov1 de
+  rótulos): el CONTROL POSITIVO FALLA (con 20 rótulos y ~30 símbolos el recocido saca 10-13/20 con la clave verdadera a 20/20; los nulos 14-15). No se
+  usa para resultados; queda el código (colecciones, nulos markov, horarios) que reutiliza el segundo.
+- **Solucionador de criptogramas** (`scripts/analisis/cripto_rotulos.py`): palabras del diccionario rótulo a rótulo, coherentes con lo ya fijado, haz de
+  300, el rótulo con MENOS candidatos primero (con "el más largo primero" el control se quedaba en 11-13/20). Homófonos sí, nulos no. Giros de los
+  anillos fáciles por FUERZA BRUTA (24 con dos anillos). Puntuación = rótulos que son palabra exacta; nulo = 30 colecciones markov1 con los mismos
+  largos y variantes, resueltas igual.
+  Control positivo (la, f67r2, 2 semillas): sustitución simple 20/20 (19-20 verdaderas); letra_par y palabra_par fáciles 20/20 (17-20 verdaderas);
+  anillos LIBRES a medias (1/20 y 20/20); con TERMINACIÓN inventa lecturas (13-15 "palabras", 0-2 verdaderas) → ahí un resultado alto NO es señal.
+  Tres anillos (ini_med_fin, 576 giros) aplazado por tiempo (~30 min por resolución).
+  Prueba real: f67r2 (12 caras + 8 centro), 7 lenguas, con/sin letra alta, fwd/rev, 22 esquemas. Resultados en `results/cripto_rotulos.md/.jsonl`.
+  Pendiente: replicar lo que salga en las otras ruedas (zodiaco f70v2-f73v, f68r1, f68r2, f69r; `COLS=`).
+- Anécdota de la sustitución simple en f67r2 (latín, prueba de velocidad): 9/20 exactas frente a nulos 7 ± 1 (máx 9): okodar = "egenum" ×2, qotoear =
+  "uenenum"… sin calibrar todavía.
+
 ### PISTAS ABIERTAS (cunas con indicio; una prueba negativa con clave a medias NO las cierra, solo baja su prioridad — usuario 2026-12-30)
 - okodar (f67r2, ruedas) = inicio / inizio (it, vec; sustitución con homófonos o→i k→n d→c a→i r→o) · llaue (osp_xv, osp_med; o→l k→∅ d→a a→u r→e) ·
   "uno": een (nl_xv, dum), ein (gmh), oon (enm), uno (osp_xv, osp_med, it) · inici (ca, al revés) · initio / initia / initium (la, la_rit, abreviada) ·

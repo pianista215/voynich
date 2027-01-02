@@ -2146,6 +2146,9 @@ mezclado. No sé la mejor forma de profundizar sobre todas estas ideas y probarl
   Control positivo (la, f67r2, 2 semillas): sustitución simple 20/20 (19-20 verdaderas); letra_par y palabra_par fáciles 20/20 (17-20 verdaderas);
   anillos LIBRES a medias (1/20 y 20/20); con TERMINACIÓN inventa lecturas (13-15 "palabras", 0-2 verdaderas) → ahí un resultado alto NO es señal.
   Tres anillos (ini_med_fin, 576 giros) aplazado por tiempo (~30 min por resolución).
+  Control completo (la + it × 2 semillas, palabras verdaderas recuperadas de 20; `results/cripto_rotulos_cp.md`): FÁCILES todos bien (uno 12-20,
+  letra_par 16-20, palabra_par 17-20, ext_med 17-20, ini_resto 18-20, fin_resto 17-20); LIBRES bien en palabra_par/ini_resto/fin_resto (11-20), a
+  medias en ext_med (0-16) y MAL en letra_par (0-3 salvo una semilla); con TERMINACIÓN casi nunca (0-15, casi siempre 0-2): sus resultados no cuentan.
   Prueba real: f67r2 (12 caras + 8 centro), 7 lenguas, con/sin letra alta, fwd/rev, 22 esquemas. Resultados en `results/cripto_rotulos.md/.jsonl`.
   Pendiente: replicar lo que salga en las otras ruedas (zodiaco f70v2-f73v, f68r1, f68r2, f69r; `COLS=`).
 - Anécdota de la sustitución simple en f67r2 (latín, prueba de velocidad): 9/20 exactas frente a nulos 7 ± 1 (máx 9): okodar = "egenum" ×2, qotoear =

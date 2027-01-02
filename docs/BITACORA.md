@@ -2127,6 +2127,15 @@ mezclado. No sé la mejor forma de profundizar sobre todas estas ideas y probarl
   enteras, sin señal; E13/E24), `pos: word:free` (desplazamiento según posición en la palabra), anillos alternos por palabra `alt` (E28-E30, campañas
   `anillos*`), terminaciones abreviadas (E51). Lo NUEVO de la idea: sobre una COLECCIÓN PEQUEÑA (rótulos de la rueda de f67r2, como E128m/q), con fuerza
   bruta REAL en lo que sea pequeño, diccionario TOLERANTE (a una letra, abreviaturas, comodines) y combinando esquemas.
+5. **Identificar la(s) palabra(s) que hacen de CONJUNCIÓN** (usuario 2027-01-02: "si existen podríamos inferir más fácil el idioma; si no existe podría
+   ser alguno que no tenga conjunciones o estar escrito raro"). Aprobada para cuando haya hueco. Base ya hecha: E82 (`conjuncion.py`: perfil de 7 rasgos
+   aprendido en 11 lenguas y probado en la 12.ª; `daiin` 1.ª de 60, pero cierra párrafos) y E14/E18 (glifos `s`/`t`/`k` con perfil de conjunción
+   PEGADA). Lo nuevo: (a) lista completa de candidatas en A y en B y en cada sección, no solo `daiin`; (b) además de la conjunción suelta, la PEGADA
+   al principio (como el "wa-"/"ve-" árabe y hebreo, o la y/e pegada de los escribas) y al final (como el "-que" latino); (c) usar su "firma"
+   (largo, % del texto, posiciones en la línea, qué la rodea, "X y X") para ordenar las lenguas candidatas: una conjunción de 1 letra (e, y, i) no
+   deja la misma huella que et/und/and/ende; (d) si NINGUNA palabra ni glifo pegado tiene perfil de conjunción: anotarlo como pista (lengua con
+   conjunción enclítica, texto tipo lista/receta/tabla, o cifrado que la esconde). Control: el mismo detector sobre las lenguas del corpus, también
+   quitándoles la conjunción o pegándola, para ver qué huella deja cada caso.
 - **Propuesta de diseño (Claude, para discutir)**: un único script "gramática de esquemas" = ALFABETO BASE (qué letra es cada glifo: no cabe en fuerza bruta,
   24! → recocido o cuna okodar fija) × HORARIO (qué anillo toca a cada glifo: 1a, 1b, 2a, 2b, 2c, nada) × ANILLOS (si son "fáciles" = el alfabeto girado k
   pasos: 24² = 576 claves con dos anillos, 24³ = 13.824 con tres → fuerza bruta completa) × FINAL (letra a letra o tabla de terminaciones de la lengua).
